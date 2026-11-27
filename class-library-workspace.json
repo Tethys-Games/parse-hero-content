@@ -1,0 +1,19 @@
+{
+  "schema_version": 6,
+  "modules": [
+    {
+      "name": "basic_classes",
+      "path": "modules/basic_classes/module.phpkg",
+      "bindings": {
+        "taxonomy": {
+          "module": "workshop_taxonomy"
+        }
+      }
+    },
+    {
+      "name": "workshop_taxonomy",
+      "path": "modules/workshop_taxonomy/module.phpkg"
+    }
+  ],
+  "plays": []
+}

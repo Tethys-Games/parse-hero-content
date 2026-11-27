@@ -1,0 +1,60 @@
+module workshop_taxonomy
+edition = workshop_2
+exports = [label.melee, label.spell, label.utility, label.weapon, label.physical, label.magical, label.arcane, label.fire, label.frost, label.holy, label.nature, label.shadow, label.non_contact, label.weapon_contact, label.magic, label.curse, label.enrage]
+
+[label melee]
+domain = ability
+
+[label spell]
+domain = ability
+
+[label utility]
+domain = ability
+
+[label weapon]
+domain = ability
+
+[label physical]
+domain = damage
+
+[label magical]
+domain = damage
+
+[label arcane]
+domain = damage
+parent = label.magical
+
+[label fire]
+domain = damage
+parent = label.magical
+
+[label frost]
+domain = damage
+parent = label.magical
+
+[label holy]
+domain = damage
+parent = label.magical
+
+[label nature]
+domain = damage
+parent = label.magical
+
+[label shadow]
+domain = damage
+parent = label.magical
+
+[label non_contact]
+domain = damage
+
+[label weapon_contact]
+domain = damage
+
+[label magic]
+domain = effect
+
+[label curse]
+domain = effect
+
+[label enrage]
+domain = effect

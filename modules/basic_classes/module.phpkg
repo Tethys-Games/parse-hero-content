@@ -1,3 +1,4 @@
 module basic_classes
-edition = workshop_1
+edition = workshop_2
+dependencies = [taxonomy]
 exports = [class.melee, class.ranged, ability.melee_attack, ability.cleave, ability.ranged_attack, ability.curse, effect.curse, ability.recover]

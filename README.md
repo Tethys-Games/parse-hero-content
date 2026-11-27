@@ -5,6 +5,17 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
+On the authoring-refactor Draft, the Basic Classes library and its declared
+taxonomy use `workshop_2`. `class-library-workspace.json` selects both exact
+module inputs. It prepares Melee and Ranged, all five abilities and Curse
+independently of an encounter. The full release workspace is still undergoing
+conversion. From the matching application checkout, run
+`python tools/workshop.py author inspect --input ../parse-hero-content/class-library-workspace.json`
+to see the resolved class members and label parents. Use `author check` with
+the same input to validate edits. The previous compiler67 catalog is available at `0735d30f`.
+[Editable Basic Classes](modules/basic_classes/module.phpkg) and
+[shared labels](modules/workshop_taxonomy/module.phpkg).
+
 Edit source and open one PR. Trusted CI validates that original candidate read-only.
 On Windows, `ph-content.cmd check` is the optional local convenience command using
 the same pinned managed preparer. Native M5 accepts these same authored modules and
