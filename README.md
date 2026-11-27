@@ -14,7 +14,7 @@ conversion. From the matching application checkout, run
 to see the resolved class members and label parents. Use `author check` with
 the same input to validate edits. The three ordinary training plays also prepare
 from `practice-workspace.json`. For example, inspect `grant-practice-ranged`
-with `python tools/workshop.py author inspect --input ../parse-hero-content/practice-workspace.json --play grant-practice-ranged`. The previous compiler67 catalog is available at `0735d30f`.
+with `python tools/workshop.py author inspect --input ../parse-hero-content/practice-workspace.json --play grant-practice-ranged`. The three-entry `practice-release-workspace.json` uses those same sources for a local configured installation. The previous compiler67 catalog is available at `0735d30f`.
 [Editable Basic Classes](modules/basic_classes/module.phpkg) and
 [shared labels](modules/workshop_taxonomy/module.phpkg).
 
