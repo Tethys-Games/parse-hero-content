@@ -1,7 +1,6 @@
 npc egg_whelp
-archetype_key = installed.npc.basic_walker_pool
-behavior = whelp
-kit = class.whelp
-health = 100
+behavior = behavior.whelp
 radius_mm = 350
 height_mm = 1200
+health = 100
+kit = class.whelp

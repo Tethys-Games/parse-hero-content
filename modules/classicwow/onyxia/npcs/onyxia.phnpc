@@ -1,7 +1,6 @@
 npc onyxia
-archetype_key = installed.npc.basic_walker_pool
-behavior = ground_watch
-kit = class.broodmother
-health = 900
+behavior = behavior.ground_watch
 radius_mm = 1500
 height_mm = 2400
+health = 900
+kit = class.broodmother

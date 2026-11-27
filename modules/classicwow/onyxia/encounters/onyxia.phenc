@@ -1,166 +1,262 @@
 encounter onyxia
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.onyxia
-npc_template = onyxia
+[require/point onyxia]
+
+[role onyxia]
+site = require.onyxia
+npc = npc.onyxia
 stable_actor_key = actor.onyxia
+anchors = [{ parameter = require.face_flame, value = anchor.south }]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 600
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.west_outer
-npc_template = egg_whelp
+[require/point west_outer]
+
+[role west_outer]
+site = require.west_outer
+npc = npc.egg_whelp
 stable_actor_key = actor.west_outer
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 8
+required_for_victory = false
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.west_inner
-npc_template = egg_whelp
+[require/point west_inner]
+
+[role west_inner]
+site = require.west_inner
+npc = npc.egg_whelp
 stable_actor_key = actor.west_inner
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 8
+required_for_victory = false
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.east_inner
-npc_template = egg_whelp
+[require/point east_inner]
+
+[role east_inner]
+site = require.east_inner
+npc = npc.egg_whelp
 stable_actor_key = actor.east_inner
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 8
+required_for_victory = false
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.east_outer
-npc_template = egg_whelp
+[require/point east_outer]
+
+[role east_outer]
+site = require.east_outer
+npc = npc.egg_whelp
 stable_actor_key = actor.east_outer
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 8
+required_for_victory = false
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.spacing_proxy
-npc_template = spacing_proxy
+[require/point spacing_proxy]
+
+[role spacing_proxy]
+site = require.spacing_proxy
+npc = npc.spacing_proxy
 stable_actor_key = actor.spacing_proxy
+minimum_humans = 1
+maximum_humans = 1
+health_per_additional_human = 0
+required_for_victory = false
+alliance = party
 
-[spawn]
-placement = encounter_placement.flight_north_center
-npc_template = flight_whelp
+[require/point flight_north_center]
+
+[role flight_north_center]
+site = require.flight_north_center
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_north_center
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_east_inner
-npc_template = flight_whelp
+[require/point flight_east_inner]
+
+[role flight_east_inner]
+site = require.flight_east_inner
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_east_inner
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_west_inner
-npc_template = flight_whelp
+[require/point flight_west_inner]
+
+[role flight_west_inner]
+site = require.flight_west_inner
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_west_inner
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_north_west
-npc_template = flight_whelp
+[require/point flight_north_west]
+
+[role flight_north_west]
+site = require.flight_north_west
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_north_west
+minimum_humans = 2
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_east_center
-npc_template = flight_whelp
+[require/point flight_east_center]
+
+[role flight_east_center]
+site = require.flight_east_center
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_east_center
+minimum_humans = 3
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_west_center
-npc_template = flight_whelp
+[require/point flight_west_center]
+
+[role flight_west_center]
+site = require.flight_west_center
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_west_center
+minimum_humans = 4
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_north_east
-npc_template = flight_whelp
+[require/point flight_north_east]
+
+[role flight_north_east]
+site = require.flight_north_east
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_north_east
+minimum_humans = 5
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_east_outer
-npc_template = flight_whelp
+[require/point flight_east_outer]
+
+[role flight_east_outer]
+site = require.flight_east_outer
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_east_outer
+minimum_humans = 6
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_west_outer
-npc_template = flight_whelp
+[require/point flight_west_outer]
+
+[role flight_west_outer]
+site = require.flight_west_outer
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_west_outer
+minimum_humans = 7
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.flight_north_far
-npc_template = flight_whelp
+[require/point flight_north_far]
+
+[role flight_north_far]
+site = require.flight_north_far
+npc = npc.flight_whelp
 stable_actor_key = actor.flight_north_far
+minimum_humans = 8
+maximum_humans = 100
+health_per_additional_human = 12
+required_for_victory = true
+alliance = enemy
 
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.onyxia, encounter_placement.west_outer, encounter_placement.west_inner, encounter_placement.east_inner, encounter_placement.east_outer, encounter_placement.spacing_proxy, encounter_placement.flight_north_center, encounter_placement.flight_east_inner, encounter_placement.flight_west_inner, encounter_placement.flight_north_west, encounter_placement.flight_east_center, encounter_placement.flight_west_center, encounter_placement.flight_north_east, encounter_placement.flight_east_outer, encounter_placement.flight_west_outer, encounter_placement.flight_north_far]
-roster_min_humans = [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8]
-roster_max_humans = [100, 100, 100, 100, 100, 1, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
-roster_required = [true, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true]
-roster_alliances = [enemy, enemy, enemy, enemy, enemy, party, enemy, enemy, enemy, enemy, enemy, enemy, enemy, enemy, enemy, enemy]
-roster_health_per_additional_human = [600, 8, 8, 8, 8, 0, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
-floor_lifetime = following_warning
-floor_center_x_mm = 2800
-floor_second_x_mm = 8200
-floor_center_z_mm = 0
-floor_half_x_mm = 600
-floor_half_z_mm = 9000
-floor_height_mm = 2000
-floor_level_mm = 0
-floor_delay_ms = 6100
-floor_interval_ms = 1000
-floor_pulses = 3
-floor_damage = 70
-floor_damage_family = magical
-floor_damage_school = fire
-floor_contact = non_contact
+[require/surface_point object_pull]
+
+[require/surface_point object_steady_footing]
+
+[require/surface_point anchor_east]
+
+[require/surface_point anchor_north]
+
+[require/surface_point anchor_south]
+
+[require/surface_point anchor_west]
+
+[require/point floor_center]
+
+[require/point floor_second_center]
+
+[require/point flight_ground]
+
+[require/point flight_air]
+
+[require/point flight_near]
+
+[require/point flight_far]
+
+[require/point flight_landing]
+
+[require/point contact_east_minimum]
+
+[require/point contact_east_maximum]
+
+[require/point contact_west_minimum]
+
+[require/point contact_west_maximum]
+
+[composition/pull]
+roles = [role.onyxia, role.west_outer, role.west_inner, role.east_inner, role.east_outer, role.spacing_proxy, role.flight_north_center, role.flight_east_inner, role.flight_west_inner, role.flight_north_west, role.flight_east_center, role.flight_west_center, role.flight_north_east, role.flight_east_outer, role.flight_west_outer, role.flight_north_far]
 deadline_ms = 150000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
 
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 7000)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+[floor/following_warning]
+center = require.floor_center
+second_center = require.floor_second_center
+half_extents_xz_mm = (600, 9000)
+interval_ms = 1000
+damage = 70
+height_mm = 2000
+delay_ms = 6100
+pulses = 3
+classification = { damage_category = [taxonomy/label.fire], damage_contact = [taxonomy/label.non_contact] }
 
-[anchor.north]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, -10250)
+[grant/interaction steady_footing]
+definition = ability.steady_footing
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
 
-[anchor.east]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (10250, 0)
-
-[anchor.south]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, 10250)
-
-[anchor.west]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (-10250, 0)
-
-[contact_group.west]
-minimum_xyz_mm = (-7750, 0, -6000)
-maximum_xyz_mm = (-5250, 750, -3500)
-roles = [encounter_placement.west_outer, encounter_placement.west_inner]
-
-[contact_group.east]
-minimum_xyz_mm = (5250, 0, -6000)
-maximum_xyz_mm = (7750, 750, -3500)
-roles = [encounter_placement.east_inner, encounter_placement.east_outer]
-
-[flight_route]
-owner = encounter_placement.onyxia
-ground_xyz_mm = (0, 0, 0)
-air_xyz_mm = (0, 6000, 0)
-near_xyz_mm = (-9000, 6000, 0)
-far_xyz_mm = (9000, 6000, 0)
-landing_xyz_mm = (9000, 0, 0)
-maximum_speed_mm_per_second = 6000
+[flight]
+owner = role.onyxia
+ground = require.flight_ground
+air = require.flight_air
+near = require.flight_near
+far = require.flight_far
+landing = require.flight_landing
 announce_ms = 32000
 takeoff_ms = 35000
 ascend_ms = 3000
@@ -170,41 +266,91 @@ traverse_after_ms = 22000
 traverse_ms = 3000
 minimum_air_ms = 35000
 descend_ms = 3000
+maximum_speed_mm_per_second = 6000
 recovery_ms = 2000
-displacement = exclusive_during_route
 
-[route_milestones]
-wave_roles = [encounter_placement.flight_north_center, encounter_placement.flight_east_inner, encounter_placement.flight_west_inner, encounter_placement.flight_north_west, encounter_placement.flight_east_center, encounter_placement.flight_west_center, encounter_placement.flight_north_east, encounter_placement.flight_east_outer, encounter_placement.flight_west_outer, encounter_placement.flight_north_far]
+[flight_milestones]
+wave_roles = [role.flight_north_center, role.flight_east_inner, role.flight_west_inner, role.flight_north_west, role.flight_east_center, role.flight_west_center, role.flight_north_east, role.flight_east_outer, role.flight_west_outer, role.flight_north_far]
 protect_health_until_supported = true
 require_support_for_victory = true
 
-[route_actions]
-air_action = fireball
-air_offsets_ms = [5000, 13000, 31000]
-air_repeat_ms = 8000
-traversal_action = deep_breath
-supported_action = bellowing_roar
-supported_offsets_ms = [10000, 32000]
+[flight_event/airborne]
+member = member.fireball
+offsets_ms = [5000, 13000, 31000]
+repeat_ms = 8000
 
-[grant.steady_footing]
-definition = ability.steady_footing
-scope = participant
-slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
-retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+[flight_event/before_traversal]
+member = member.deep_breath
 
-[object.steady_footing]
-grant = steady_footing
-after_ms = 0
-position_xz_mm = (-1800, 8500)
+[flight_event/supported]
+member = member.bellowing_roar
+offsets_ms = [10000, 32000]
+
+[contact_group east]
+minimum = require.contact_east_minimum
+maximum = require.contact_east_maximum
+roles = [role.east_inner, role.east_outer]
+
+[contact_group west]
+minimum = require.contact_west_minimum
+maximum = require.contact_west_maximum
+roles = [role.west_outer, role.west_inner]
+
+[require/site_set escape_routes]
+
+[bind/member_sites]
+class = class.broodmother
+member = member.cleave
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.broodmother
+member = member.flame_breath
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.broodmother
+member = member.wing_buffet
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.broodmother
+member = member.tail_sweep
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.broodmother
+member = member.fireball
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.broodmother
+member = member.deep_breath
+parameter = require.escape_routes
+value = require.escape_routes
+
+[anchor north]
+site = require.anchor_north
+
+[anchor east]
+site = require.anchor_east
+
+[anchor south]
+site = require.anchor_south
+
+[anchor west]
+site = require.anchor_west
+
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+
+[interaction/grant steady_footing]
+site = require.object_steady_footing
+range_mm = 2500
+grant = grant.steady_footing

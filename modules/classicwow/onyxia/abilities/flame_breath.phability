@@ -1,41 +1,38 @@
 ability flame_breath
 
-[program]
-execution = staged
-ai_eligible = true
-category = spell
-potency = definition_only
+[require/site_set escape_routes]
 
-[activation]
-kind = cast
+[activation/cast]
+category = spell
 cast_ms = 1500
 cost = 0
 cooldown_ms = 0
 locomotion = root_translation
 
-[target]
-kind = captured_cone
+[target/captured_cone]
 relation = hostile
 range_mm = 7000
 facing_degrees = 100
 maximum_targets = 512
-exit_anchors = [1, 2, 3, 4]
 corridor_step_mm = 250
+escape_policy = required
+exit_set = require.escape_routes
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 70
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 windup = cone_sector
 impact = flash
 tint = red
-
-[classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = fire

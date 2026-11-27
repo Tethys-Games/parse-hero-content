@@ -1,112 +1,115 @@
 map onyxia
 
-[ground_region.chamber]
+[ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 12000)]
 
-[spawn.player_one]
+[spawn player_one]
 position_xyz_mm = (-700, 0, 8000)
 yaw_centi_deg = 0
 
-[spawn.player_two]
+[spawn player_two]
 position_xyz_mm = (700, 0, 8000)
 yaw_centi_deg = 0
 
-[encounter_placement.onyxia]
-encounter_id = onyxia
+[site/point onyxia]
 position_xyz_mm = (0, 0, 0)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.west_outer]
-encounter_id = onyxia
+[site/point west_outer]
 position_xyz_mm = (-6750, 0, -4000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.west_inner]
-encounter_id = onyxia
+[site/point west_inner]
 position_xyz_mm = (-5850, 0, -5000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.east_inner]
-encounter_id = onyxia
+[site/point east_inner]
 position_xyz_mm = (5850, 0, -5000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.east_outer]
-encounter_id = onyxia
+[site/point east_outer]
 position_xyz_mm = (6750, 0, -4000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.spacing_proxy]
-encounter_id = onyxia
+[site/point spacing_proxy]
 position_xyz_mm = (0, 0, 3600)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_north_center]
-encounter_id = onyxia
+[site/point flight_north_center]
 position_xyz_mm = (0, 0, -9000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_east_inner]
-encounter_id = onyxia
+[site/point flight_east_inner]
 position_xyz_mm = (8900, 0, 0)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_west_inner]
-encounter_id = onyxia
+[site/point flight_west_inner]
 position_xyz_mm = (-8900, 0, 0)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_north_west]
-encounter_id = onyxia
+[site/point flight_north_west]
 position_xyz_mm = (-1050, 0, -9000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_east_center]
-encounter_id = onyxia
+[site/point flight_east_center]
 position_xyz_mm = (8900, 0, 1050)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_west_center]
-encounter_id = onyxia
+[site/point flight_west_center]
 position_xyz_mm = (-8900, 0, 1050)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_north_east]
-encounter_id = onyxia
+[site/point flight_north_east]
 position_xyz_mm = (1050, 0, -9000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_east_outer]
-encounter_id = onyxia
+[site/point flight_east_outer]
 position_xyz_mm = (8900, 0, -1050)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_west_outer]
-encounter_id = onyxia
+[site/point flight_west_outer]
 position_xyz_mm = (-8900, 0, -1050)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[encounter_placement.flight_north_far]
-encounter_id = onyxia
+[site/point flight_north_far]
 position_xyz_mm = (2100, 0, -9000)
-yaw_centi_deg = 18000
-trigger = trigger.onyxia
 
-[trigger.onyxia]
-kind = encounter_start
+[site/surface_point anchor_east]
+position_xz_mm = (10250, 0)
+
+[site/surface_point anchor_north]
+position_xz_mm = (0, -10250)
+
+[site/surface_point anchor_south]
+position_xz_mm = (0, 10250)
+
+[site/surface_point anchor_west]
+position_xz_mm = (-10250, 0)
+
+[site/point contact_east_maximum]
+position_xyz_mm = (7750, 750, -3500)
+
+[site/point contact_east_minimum]
+position_xyz_mm = (5250, 0, -6000)
+
+[site/point contact_west_maximum]
+position_xyz_mm = (-5250, 750, -3500)
+
+[site/point contact_west_minimum]
+position_xyz_mm = (-7750, 0, -6000)
+
+[site/point flight_air]
+position_xyz_mm = (0, 6000, 0)
+
+[site/point flight_far]
+position_xyz_mm = (9000, 6000, 0)
+
+[site/point flight_ground]
+position_xyz_mm = (0, 0, 0)
+
+[site/point flight_landing]
+position_xyz_mm = (9000, 0, 0)
+
+[site/point flight_near]
+position_xyz_mm = (-9000, 6000, 0)
+
+[site/point floor_center]
+position_xyz_mm = (2800, 0, 0)
+
+[site/point floor_second_center]
+position_xyz_mm = (8200, 0, 0)
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 7000)
+
+[site/surface_point object_steady_footing]
+position_xz_mm = (-1800, 8500)
+
+[site_set escape_routes]
+members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]

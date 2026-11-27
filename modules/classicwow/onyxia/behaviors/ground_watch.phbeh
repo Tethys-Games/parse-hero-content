@@ -1,103 +1,102 @@
 behavior ground_watch
-behavior_kind = finite_modes
+initial_state = state.front
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 100
-initial_mode = front
 
-[mode.front]
-intent = hold
-action = cleave
-start_after_ms = 6000
-repeat_after_ms = 6000
-facing = anchor
-facing_anchor = 3
+[require/anchor face_flame]
 
-[mode.flame]
-intent = hold
-action = flame_breath
-start_after_ms = 1
-repeat_after_ms = 600000
-facing = anchor
-facing_anchor = 3
+[state flame]
+facing = { kind = anchor, anchor = require.face_flame }
+policies = [policy.flame]
 
-[mode.wing]
-intent = hold
-action = wing_buffet
-start_after_ms = 1
-repeat_after_ms = 600000
-facing = anchor
-facing_anchor = 3
+[policy/fixed flame]
+invoke = invoke.flame
+first_after_ms = 1
+repeat_ms = 600000
 
-[mode.tail]
-intent = hold
-action = tail_sweep
-start_after_ms = 1
-repeat_after_ms = 600000
-facing = anchor
-facing_anchor = 3
+[invoke flame]
+member = member.flame_breath
 
-[transition]
-mode = front
-order = 1
-condition = combat_window
-comparison = eq
-value = true
-after_ms = 1
-next = flame
-window_after_ms = 12000
-window_repeat_ms = 24000
-window_count = 4
-window_duration_ms = 100
+[state front]
+facing = { kind = anchor, anchor = require.face_flame }
+policies = [policy.front]
 
-[transition]
-mode = front
-order = 2
-condition = combat_window
-comparison = eq
-value = true
-after_ms = 1
-next = wing
-window_after_ms = 20000
-window_repeat_ms = 48000
-window_count = 2
-window_duration_ms = 100
+[policy/fixed front]
+invoke = invoke.front
+first_after_ms = 6000
+repeat_ms = 6000
 
-[transition]
-mode = front
-order = 3
-condition = combat_window
-comparison = eq
-value = true
-after_ms = 1
-next = tail
-window_after_ms = 28000
-window_repeat_ms = 24000
-window_count = 3
-window_duration_ms = 100
+[invoke front]
+member = member.cleave
 
-[transition]
-mode = flame
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[state tail]
+facing = { kind = anchor, anchor = require.face_flame }
+policies = [policy.tail]
+
+[policy/fixed tail]
+invoke = invoke.tail
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke tail]
+member = member.tail_sweep
+
+[state wing]
+facing = { kind = anchor, anchor = require.face_flame }
+policies = [policy.wing]
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke wing]
+member = member.wing_buffet
+
+[transition/elapsed]
+from = state.flame
+to = state.front
 after_ms = 1600
-next = front
 
-[transition]
-mode = wing
-order = 1
-condition = elapsed
-comparison = eq
-value = true
-after_ms = 1600
-next = front
+[transition/window]
+from = state.front
+to = state.flame
+after_ms = 1
+clock = ground_cycle
+first_after_ms = 12000
+repeat_ms = 24000
+width_ms = 100
+count = 4
 
-[transition]
-mode = tail
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[transition/window]
+from = state.front
+to = state.wing
+after_ms = 1
+clock = ground_cycle
+first_after_ms = 20000
+repeat_ms = 48000
+width_ms = 100
+count = 2
+
+[transition/window]
+from = state.front
+to = state.tail
+after_ms = 1
+clock = ground_cycle
+first_after_ms = 28000
+repeat_ms = 24000
+width_ms = 100
+count = 3
+
+[transition/elapsed]
+from = state.tail
+to = state.front
 after_ms = 1600
-next = front
+
+[transition/elapsed]
+from = state.wing
+to = state.front
+after_ms = 1600

@@ -1,22 +1,19 @@
 ability steady_footing
+controllers = [player]
 
-[program]
-execution = staged
+[activation/instant]
 category = utility
-
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 35000
 
-[target]
-kind = self
+[target/self]
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = fear_break
+[payload/fear_break]
+
+[calculation]
+source_modifiers = capture_at_commit
 
 [presentation]
 impact = flash

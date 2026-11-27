@@ -15,3 +15,10 @@ The final Roar warns for two seconds and fears eligible humans for three seconds
 The qualification-only flight workspace uses a Rangefinder in place of Basic Melee with the same Onyxia map and encounter. Its longbow deals Physical damage at 12 m. Sound Edge retains its 2.5 m Magical contact, Overtone carries its three ordered operations, and Lifting Chord carries damage and displacement at expiry. Onyxia explicitly selects her flight wave, visible finish floor and supported victory milestone. The captured lane pulse starts traversal. Her airborne sites and two supported warnings each have their own action schedule.
 
 Hover Trial moves a conductor at a 3 m foot height on a timed path. Its other resident starts on the ground. The conductor can take lethal damage before landing. Ground Warning uses a grounded studio, with two marked strips and three finite pulses following a Pull-clock warning. Neither fixture adds a selectable Onyxia play.
+
+The workshop_2 ground controller binds its facing parameter to the public
+south anchor on the boss role. Its three ordered windows use the ground-cycle
+clock. Each Whelp keeps the original world-aligned patrol offsets and faces
+its chosen human between bite opportunities. The flight workspace retains
+the exact map targets for the warning exits, floor strips, contact banks
+and five flight points in the Session. [Ground controller](../modules/classicwow/onyxia/behaviors/ground_watch.phbeh) · [Encounter](../modules/classicwow/onyxia/encounters/onyxia.phenc) · [Map](../modules/classicwow/onyxia/maps/onyxia.phmap)

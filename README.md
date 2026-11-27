@@ -22,6 +22,11 @@ The four Resonance qualification plays share `resonance-workspace.json`. Run
 `python tools/workshop.py author inspect --input ../parse-hero-content/resonance-workspace.json --play resonance-trial`
 from the matching application checkout. Standing Wave binds its field centers and escape routes at its grant. Antiphonal Trial selects the guarded and late roles at Pull. Hover Trial follows its five map points and Ground Warning uses its two strip centers. [Resonance source](fixtures/resonance_discipline/module.phpkg)
 
+The three plays in `flight-workspace.json` use the same editable
+Onyxia and Resonance modules. To inspect the boss's four ground states and
+flight ownership, run `python tools/workshop.py author inspect --input ../parse-hero-content/flight-workspace.json --play classicwow-onyxia`
+from the matching application checkout. [Onyxia practice](docs/onyxia.md)
+
 Edit source and open one PR. Trusted CI validates that original candidate read-only.
 On Windows, `ph-content.cmd check` is the optional local convenience command using
 the same pinned managed preparer. Native M5 accepts these same authored modules and
