@@ -1,7 +1,6 @@
 npc ranged_opponent
-archetype_key = installed.npc.basic_walker_pool
-behavior = ranged_opponent
-kit = class.ranged_opponent
-health = 1000
+behavior = behavior.ranged_opponent
 radius_mm = 400
 height_mm = 1800
+health = 1000
+kit = class.ranged_opponent

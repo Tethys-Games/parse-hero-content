@@ -1,13 +1,11 @@
 class melee_opponent
 player_selectable = false
+abilities = [
+    { id = cleave, definition = ability.npc_cleave, resource = resource.energy },
+    { id = melee_attack, definition = ability.npc_melee_attack, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.cleave]
-definition = ability.npc_cleave
-
-[action.melee_attack]
-definition = ability.npc_melee_attack
+primary = true

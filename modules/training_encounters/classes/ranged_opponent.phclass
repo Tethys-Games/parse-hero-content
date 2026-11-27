@@ -1,13 +1,11 @@
 class ranged_opponent
 player_selectable = false
+abilities = [
+    { id = curse, definition = ability.npc_curse, resource = resource.energy },
+    { id = ranged_attack, definition = ability.npc_ranged_attack, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.curse]
-definition = ability.npc_curse
-
-[action.ranged_attack]
-definition = ability.npc_ranged_attack
+primary = true

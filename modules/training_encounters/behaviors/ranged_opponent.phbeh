@@ -1,8 +1,19 @@
 behavior ranged_opponent
-behavior_kind = reactive
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
-reactive_actions = [curse, ranged_attack]
-retreat_distance_mm = 3000
-retreat_region_radius_mm = 14000
-retreat_stall_ms = 1000
+
+[policy/ready readiness]
+candidates = [invoke.curse, invoke.ranged_attack]
+retreat = { distance_mm = 3000, region_radius_mm = 14000, stall_ms = 1000, stop_distance_mm = 150 }
+
+[invoke curse]
+member = member.curse
+recipient = { cohort = eligible_actors }
+
+[invoke ranged_attack]
+member = member.ranged_attack
+recipient = { cohort = eligible_actors }

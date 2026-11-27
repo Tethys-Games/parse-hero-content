@@ -2,13 +2,15 @@ effect slow
 disposition = harmful
 dispel_category = magic
 
-[movement]
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 5000
-movement_permille = 500
+
+[movement/scale]
+factor = 50%
 group = 1
-grouping = strongest_source
-refresh = same_source
-source_lifetime = target_owned
 
 [presentation]
 persistent = ring

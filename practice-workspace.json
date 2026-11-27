@@ -1,0 +1,93 @@
+{
+  "schema_version": 6,
+  "modules": [
+    {
+      "name": "basic_classes",
+      "path": "modules/basic_classes/module.phpkg",
+      "bindings": {
+        "taxonomy": {
+          "module": "workshop_taxonomy"
+        }
+      }
+    },
+    {
+      "name": "training_encounters",
+      "path": "modules/training_encounters/module.phpkg",
+      "bindings": {
+        "basics": {
+          "module": "basic_classes"
+        },
+        "taxonomy": {
+          "module": "workshop_taxonomy"
+        }
+      }
+    },
+    {
+      "name": "workshop_taxonomy",
+      "path": "modules/workshop_taxonomy/module.phpkg"
+    }
+  ],
+  "plays": [
+    {
+      "name": "training-dummy",
+      "player": "basic_classes/class.melee",
+      "encounter": "training_encounters/encounter.training_dummy",
+      "map": "training_encounters/map.training_dummy",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ],
+      "context_bindings": [
+        {
+          "requirement": "encounter/require.dummy",
+          "target": "map/site.dummy"
+        }
+      ]
+    },
+    {
+      "name": "grant-practice-melee",
+      "player": "basic_classes/class.melee",
+      "encounter": "training_encounters/encounter.melee_practice",
+      "map": "training_encounters/map.melee_practice",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ],
+      "context_bindings": [
+        {
+          "requirement": "encounter/require.opponent",
+          "target": "map/site.opponent"
+        },
+        {
+          "requirement": "encounter/require.object_defend",
+          "target": "map/site.object_defend"
+        },
+        {
+          "requirement": "encounter/require.object_slow",
+          "target": "map/site.object_slow"
+        }
+      ]
+    },
+    {
+      "name": "grant-practice-ranged",
+      "player": "basic_classes/class.melee",
+      "encounter": "training_encounters/encounter.ranged_practice",
+      "map": "training_encounters/map.ranged_practice",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ],
+      "context_bindings": [
+        {
+          "requirement": "encounter/require.opponent",
+          "target": "map/site.opponent"
+        },
+        {
+          "requirement": "encounter/require.object_dispel",
+          "target": "map/site.object_dispel"
+        },
+        {
+          "requirement": "encounter/require.object_interrupt",
+          "target": "map/site.object_interrupt"
+        }
+      ]
+    }
+  ]
+}
