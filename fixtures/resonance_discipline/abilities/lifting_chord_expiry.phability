@@ -1,0 +1,19 @@
+ability lifting_chord_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_base_alliance
+radius_mm = 1700
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 28
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 5000
+landing = { safe_speed_mm_per_s = 3000, mm_per_s_per_health = 100, maximum_damage = 150 }

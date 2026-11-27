@@ -2,10 +2,10 @@ effect resounding_fear
 disposition = harmful
 dispel_category = none
 
-[constraint]
-kind = fear
+[lifetime]
 duration_ms = 1000
-role_mask = 0
+
+[constraint/fear]
 
 [presentation]
 persistent = ring

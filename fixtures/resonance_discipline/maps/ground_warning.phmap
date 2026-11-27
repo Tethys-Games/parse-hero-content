@@ -1,19 +1,29 @@
 map ground_warning
-[ground_region.studio]
+[ground_region studio]
 top_height_mm = 0
 points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
-[spawn.performer]
+[spawn performer]
 position_xyz_mm = (0, 0, 2200)
 yaw_centi_deg = 0
-[encounter_placement.conductor]
-encounter_id = ground_warning
+[site/point conductor]
 position_xyz_mm = (1500, 0, -1000)
-yaw_centi_deg = 18000
-trigger = trigger.trial
-[encounter_placement.answer]
-encounter_id = ground_warning
+[site/point answer]
 position_xyz_mm = (5400, 0, -4100)
-yaw_centi_deg = 0
-trigger = trigger.trial
-[trigger.trial]
-kind = encounter_start
+
+[site/surface_point anchor_left]
+position_xz_mm = (-5000, -4700)
+
+[site/surface_point anchor_right]
+position_xz_mm = (6000, 5500)
+
+[site/point floor_center]
+position_xyz_mm = (0, 0, 0)
+
+[site/point floor_second_center]
+position_xyz_mm = (3200, 0, 0)
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 2200)
+
+[site_set escape_routes]
+members = [site.anchor_left, site.anchor_right]

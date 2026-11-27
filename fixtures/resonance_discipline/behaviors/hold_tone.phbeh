@@ -1,10 +1,18 @@
 behavior hold_tone
-behavior_kind = finite_modes
+initial_state = state.hold
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (1500, -1000)
 stop_distance_mm = 150
-initial_mode = hold
-[mode.hold]
-intent = hold
-action = signal_flash
-start_after_ms = 60000
-repeat_after_ms = 60000
+
+[state hold]
+policies = [policy.hold]
+
+[policy/fixed hold]
+invoke = invoke.hold
+first_after_ms = 60000
+repeat_ms = 60000
+
+[invoke hold]
+member = member.signal_flash

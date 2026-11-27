@@ -1,49 +1,44 @@
 ability overtone
+controllers = [player]
 
-[program]
-execution = staged
+[activation/cast]
 category = spell
-
-[activation]
-kind = cast
 cast_ms = 1500
 payment_interval_ms = 500
 locomotion = interrupt_voluntary
 cost = 18
 cooldown_ms = 500
 
-[target]
-kind = actor
+[target/actor]
 range_metric = body_midpoint_3d
 range_mm = 12000
 facing_degrees = 120
 
-[delivery]
-kind = seeking
+[delivery/seeking]
 speed_mm_per_second = 3200
 radius_mm = 125
 lifetime_ms = 6000
 
-[payload]
-operation = apply_effect
+[payload/apply_effect]
 effect = effect.resonance
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 25
 
-[payload]
-operation = apply_effect
+[payload/apply_effect]
 effect = effect.ringing
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.arcane]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 windup = beam
 flight = orb
 impact = flash
 tint = cyan
-
-[classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = arcane

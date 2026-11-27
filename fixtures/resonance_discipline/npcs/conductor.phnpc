@@ -1,7 +1,6 @@
 npc conductor
-archetype_key = installed.npc.basic_walker_pool
-behavior = hold_tone
-kit = class.conductor
-health = 900
+behavior = behavior.hold_tone
 radius_mm = 350
 height_mm = 1600
+health = 900
+kit = class.conductor

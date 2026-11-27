@@ -1,32 +1,29 @@
 ability reground
+controllers = [player]
 
-[program]
-execution = staged
+[activation/instant]
 category = utility
-
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 5500
 
-[target]
-kind = self
+[target/self]
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = remove_effect
+[payload/remove_effect]
 effect = effect.resonance
 
-[payload]
-operation = recover_resource
+[payload/recover_resource]
 amount = 32
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [taxonomy/label.utility]
+ability_form = [taxonomy/label.utility]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 impact = flash
 tint = cyan
-
-[classification]
-form = utility
-contact = non_contact

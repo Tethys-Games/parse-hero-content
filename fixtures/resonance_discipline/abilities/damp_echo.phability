@@ -1,30 +1,28 @@
 ability damp_echo
+controllers = [player]
 
-[program]
-execution = staged
+[activation/instant]
 category = utility
-
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 0
 
-[target]
-kind = actor
+[target/actor]
 range_metric = body_midpoint_3d
 range_mm = 12000
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = remove_effect
+[payload/remove_effect]
 effect = effect.ringing
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [taxonomy/label.utility]
+ability_form = [taxonomy/label.utility]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 impact = flash
 tint = violet
-
-[classification]
-form = utility
-contact = non_contact

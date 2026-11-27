@@ -1,38 +1,32 @@
 ability forked_quarrel
+controllers = [player]
 
-[program]
-execution = staged
+[activation/instant]
 category = melee
-projectile_properties = damage_mutable
-shared_impact = opposing_circle_split
-shared_radius_mm = 2500
-shared_maximum_targets = 3
-
-[activation]
-kind = instant
 cost = 9
 cooldown_ms = 1000
 
-[target]
-kind = facing_trajectory
+[target/facing_trajectory]
 
-[delivery]
-kind = linear
+[delivery/linear]
 speed_mm_per_second = 9000
 radius_mm = 180
 lifetime_ms = 2400
+shared_impact = { mutation = damage, radius_mm = 2500, maximum_targets = 3 }
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 36
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [taxonomy/label.melee]
+ability_form = [taxonomy/label.weapon]
+damage_category = [taxonomy/label.physical]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 flight = orb
 impact = flash
 tint = amber
-
-[classification]
-form = weapon
-contact = non_contact
-damage_family = physical
-damage_school = physical

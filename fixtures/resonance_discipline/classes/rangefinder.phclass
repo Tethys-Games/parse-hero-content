@@ -1,27 +1,15 @@
 class rangefinder
 player_selectable = true
+abilities = [
+    { id = longbow, definition = ability.longbow, resource = resource.resonance },
+    { id = sound_edge, definition = ability.sound_edge, resource = resource.resonance },
+    { id = overtone, definition = ability.overtone, resource = resource.resonance },
+    { id = lifting_chord, definition = ability.lifting_chord, resource = resource.resonance },
+    { id = damp_echo, definition = ability.damp_echo, resource = resource.resonance },
+]
+bar = [member.longbow, member.sound_edge, member.overtone, member.lifting_chord]
 
-[resource.resonance/bounded_int]
+[resource/bounded_int resonance]
 maximum = 90
 initial = 72
-reset = initial
-
-[action.longbow]
-definition = ability.longbow
-[action.sound_edge]
-definition = ability.sound_edge
-[action.overtone]
-definition = ability.overtone
-[action.lifting_chord]
-definition = ability.lifting_chord
-[action.damp_echo]
-definition = ability.damp_echo
-
-[binding.1]
-action = longbow
-[binding.2]
-action = sound_edge
-[binding.3]
-action = overtone
-[binding.4]
-action = lifting_chord
+primary = true

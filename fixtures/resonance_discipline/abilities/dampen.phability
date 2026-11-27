@@ -1,24 +1,21 @@
 ability dampen
+controllers = [player]
 
-[program]
-execution = staged
+[activation/held_channel]
 category = utility
-
-[activation]
-kind = held_channel
 cost = 0
 cooldown_ms = 30000
 duration_ms = 1000
 locomotion = root_translation
 
-[target]
-kind = self
+[target/self]
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage_immunity
+[payload/damage_immunity]
+
+[calculation]
+source_modifiers = capture_at_commit
 
 [presentation]
 tint = cyan

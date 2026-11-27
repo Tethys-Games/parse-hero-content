@@ -1,62 +1,69 @@
 encounter antiphonal_trial
 player_health = 1000
-[spawn]
-placement = encounter_placement.resonator
-npc_template = resonator
+
+[require/point resonator]
+
+[role resonator]
+site = require.resonator
+npc = npc.resonator
 stable_actor_key = actor.resonator
-[spawn]
-placement = encounter_placement.answer
-npc_template = resonator
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 0
+required_for_victory = true
+alliance = enemy
+
+[require/point answer]
+
+[role answer]
+site = require.answer
+npc = npc.resonator
 stable_actor_key = actor.answer
-[spawn]
-placement = encounter_placement.countervoice
-npc_template = resonator
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 0
+required_for_victory = true
+alliance = enemy
+
+[require/point countervoice]
+
+[role countervoice]
+site = require.countervoice
+npc = npc.resonator
 stable_actor_key = actor.countervoice
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.resonator, encounter_placement.answer, encounter_placement.countervoice]
-roster_min_humans = [1, 1, 1]
-roster_max_humans = [100, 100, 100]
-roster_required = [true, true, false]
-roster_alliances = [enemy, enemy, enemy]
-roster_health_per_additional_human = [0, 0, 0]
-intermission_after_ms = 3000
-intermission_duration_ms = 3000
-roster_intermission_roles = [guarded, late, continuing]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 0
+required_for_victory = false
+alliance = enemy
+
+[require/surface_point object_lifting_chord]
+
+[require/surface_point object_pull]
+
+[composition/pull]
+roles = [role.resonator, role.answer, role.countervoice]
 deadline_ms = 24000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
 
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 2200)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+[intermission]
+clock = combat_start
+after_ms = 3000
+duration_ms = 3000
+guarded = [role.resonator]
+late = [role.answer]
 
-[grant.lifting_chord]
+[grant/interaction lifting_chord]
 definition = ability.lifting_chord
-scope = participant
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
 
-[object.lifting_chord]
-grant = lifting_chord
-after_ms = 0
-position_xz_mm = (-1600, 2200)
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+
+[interaction/grant lifting_chord]
+site = require.object_lifting_chord
+range_mm = 2500
+grant = grant.lifting_chord

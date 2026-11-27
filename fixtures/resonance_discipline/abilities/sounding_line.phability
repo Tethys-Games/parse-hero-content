@@ -1,47 +1,40 @@
 ability sounding_line
 
-[program]
-execution = staged
-ai_eligible = true
-category = spell
-potency = definition_only
+[require/site_set escape_routes]
 
-[activation]
-kind = instant
+[activation/instant]
+category = spell
 cost = 0
 cooldown_ms = 0
 
-[target]
-kind = ground_sites
-
-[delivery]
-kind = direct
-
-[payload]
-operation = damage
-amount = 18
-
-[emitter]
-shape = projected_ground_lane
-lifetime = paid_at_lock
-contact = complete_opposing_cohort
+[target/ground_sites]
 placement = source_floor
-length_mm = 6000
-width_mm = 2000
+range_mm = 12000
+escape_policy = required
+exit_set = require.escape_routes
+corridor_step_mm = 250
+
+[delivery/ground_lane]
+lifetime = paid_at_lock
 height_mm = 1700
-warning_ms = 1000
+width_mm = 2000
+length_mm = 6000
 duration_ms = 33
 pulse_ms = 33
-range_mm = 12000
-exit_anchors = [1, 2]
-corridor_step_mm = 250
+warning_ms = 1000
+
+[payload/damage]
+amount = 18
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 impact = flash
 tint = amber
-
-[classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = fire

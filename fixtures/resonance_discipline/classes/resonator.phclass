@@ -1,10 +1,10 @@
 class resonator
 player_selectable = false
+abilities = [
+    { id = dampen, definition = ability.dampen, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.dampen]
-definition = ability.dampen
+primary = true

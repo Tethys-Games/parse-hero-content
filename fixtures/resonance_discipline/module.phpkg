@@ -1,3 +1,4 @@
 module resonance_discipline
-edition = workshop_1
+edition = workshop_2
+dependencies = [taxonomy]
 exports = [class.wavebinder, encounter.resonance_trial, map.resonance_trial, encounter.antiphonal_trial, map.antiphonal_trial, class.rangefinder, encounter.hover_trial, map.hover_trial, encounter.ground_warning, map.ground_warning]

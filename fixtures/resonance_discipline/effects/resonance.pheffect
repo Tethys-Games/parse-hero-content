@@ -2,16 +2,17 @@ effect resonance
 disposition = harmful
 dispel_category = magic
 
-[modifier]
-boundary = incoming_health
-operation = scale_permille
-value = 1500
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
-order = 2
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 6500
-filter_damage_family = magical
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = taxonomy/label.magical }] }
 
 [presentation]
 persistent = ring

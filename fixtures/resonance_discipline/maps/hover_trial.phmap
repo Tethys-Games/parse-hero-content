@@ -1,19 +1,38 @@
 map hover_trial
-[ground_region.studio]
+[ground_region studio]
 top_height_mm = 0
 points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
-[spawn.performer]
+[spawn performer]
 position_xyz_mm = (0, 0, 2200)
 yaw_centi_deg = 0
-[encounter_placement.conductor]
-encounter_id = hover_trial
+[site/point conductor]
 position_xyz_mm = (1500, 0, -1000)
-yaw_centi_deg = 18000
-trigger = trigger.trial
-[encounter_placement.answer]
-encounter_id = hover_trial
+[site/point answer]
 position_xyz_mm = (5500, 0, -5000)
-yaw_centi_deg = 0
-trigger = trigger.trial
-[trigger.trial]
-kind = encounter_start
+
+[site/surface_point anchor_left]
+position_xz_mm = (-5000, -4700)
+
+[site/surface_point anchor_right]
+position_xz_mm = (6000, 5500)
+
+[site/point flight_air]
+position_xyz_mm = (1500, 3000, -1000)
+
+[site/point flight_far]
+position_xyz_mm = (1500, 3000, 2500)
+
+[site/point flight_ground]
+position_xyz_mm = (1500, 0, -1000)
+
+[site/point flight_landing]
+position_xyz_mm = (1500, 0, 2500)
+
+[site/point flight_near]
+position_xyz_mm = (1500, 3000, -3500)
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 2200)
+
+[site_set escape_routes]
+members = [site.anchor_left, site.anchor_right]
