@@ -16,3 +16,8 @@ amount = 50
 
 [payload/recipient_planar_impulse]
 amount = 100
+
+[classification]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]
