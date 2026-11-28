@@ -1,39 +1,33 @@
 ability firesworn_strike
 
-[program]
-execution = staged
-ai_eligible = true
+[activation/cast]
 category = melee
-potency = definition_only
-
-[activation]
-kind = cast
 cast_ms = 700
 cost = 0
 cooldown_ms = 0
 locomotion = root_translation
 
-[target]
-kind = actor
+[target/actor]
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 3500
 facing_degrees = 90
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 10
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.melee]
+ability_form = [taxonomy/label.weapon]
+damage_category = [taxonomy/label.physical]
+damage_contact = [taxonomy/label.weapon_contact]
 
 [presentation]
 windup = beam
 impact = flash
 tint = red
-
-[classification]
-form = weapon
-contact = weapon_contact
-damage_family = physical
-damage_school = physical

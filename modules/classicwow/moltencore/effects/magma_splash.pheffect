@@ -1,0 +1,17 @@
+effect magma_splash
+disposition = harmful
+
+[lifetime]
+duration_ms = 12000
+maximum_stacks = 8
+refresh = extend_keep_clock
+
+[modifier/scale]
+quantity = incoming_damage
+factor = { base = 100%, add_per_stack = 5% }
+after_priority = 2
+filter = { subject = damage_category, all = [{ is_a = taxonomy/label.physical }] }
+
+[periodic]
+interval_ms = 3000
+invoke = { ability = ability.magma_splash_pulse, entry = pulse.tick }

@@ -1,9 +1,11 @@
 npc son_of_flame
-archetype_key = installed.npc.basic_walker_pool
-behavior = son_of_flame
-health = 270
+behavior = behavior.son_of_flame
 radius_mm = 350
 height_mm = 1600
-creature = elemental
-banish_allowed = false
-bind_allowed = true
+health = 270
+
+[classification]
+actor = [taxonomy/label.elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }

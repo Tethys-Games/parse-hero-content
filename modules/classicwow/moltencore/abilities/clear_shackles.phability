@@ -1,34 +1,25 @@
 ability clear_shackles
+controllers = [player]
 
-[program]
-execution = staged
+[activation/instant]
 category = utility
-
-
-[activation]
-kind = instant
-
 cost = 0
 cooldown_ms = 3000
 
-
-[target]
-kind = actor
+[target/actor]
 relation = base_friendly_or_self
 range_metric = body_midpoint_3d
 range_mm = 12000
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = cleanse
-maximum_count = 1
-dispel_category = none
-removal_disposition = harmful
-removal_facet = movement_slow
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, facts_all = [movement_slow] }
+
+[calculation]
+source_modifiers = capture_at_commit
 
 [presentation]
-
 impact = flash
 tint = cyan

@@ -1,9 +1,15 @@
 effect polymorph
 disposition = harmful
 dispel_category = magic
-[constraint]
-kind = polymorph
+
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 20000
+
+[constraint/polymorph]
+
 [presentation]
 persistent = ring
 removal = fade

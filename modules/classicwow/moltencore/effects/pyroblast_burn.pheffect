@@ -1,13 +1,14 @@
 effect pyroblast_burn
 disposition = harmful
-[periodic]
+
+[lifetime]
 duration_ms = 12000
-pulse_ms = 3000
-pulse_amount = 15
-grouping = source_target_definition
-refresh = preserve_cadence_capture
-source_lifetime = target_owned
-periodic_cost = application_paid
+
+[periodic]
+interval_ms = 3000
+operation = damage
+amount = 15
+
 [presentation]
 persistent = ring
 pulse = flash

@@ -1,170 +1,301 @@
 encounter garr
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.garr
-npc_template = garr
+[require/point garr]
+
+[role garr]
+site = require.garr
+npc = npc.garr
 stable_actor_key = actor.garr
+conditions = [{ parameter = require.strengthening, value = condition.garr_strengthening }]
+anchors = [{ parameter = require.face_pressure, value = anchor.east }]
+minimum_humans = 1
+health_per_additional_human = 600
 
-[spawn]
-placement = encounter_placement.firesworn_1
-npc_template = firesworn
+[require/point firesworn_1]
+
+[role firesworn_1]
+site = require.firesworn_1
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_1
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_1_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 1
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_2
-npc_template = firesworn
+[require/point firesworn_2]
+
+[role firesworn_2]
+site = require.firesworn_2
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_2
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_2_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 1
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_3
-npc_template = firesworn
+[require/point firesworn_3]
+
+[role firesworn_3]
+site = require.firesworn_3
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_3
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_3_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 1
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_4
-npc_template = firesworn
+[require/point firesworn_4]
+
+[role firesworn_4]
+site = require.firesworn_4
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_4
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_4_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 2
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_5
-npc_template = firesworn
+[require/point firesworn_5]
+
+[role firesworn_5]
+site = require.firesworn_5
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_5
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_5_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 3
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_6
-npc_template = firesworn
+[require/point firesworn_6]
+
+[role firesworn_6]
+site = require.firesworn_6
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_6
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_6_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 4
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_7
-npc_template = firesworn
+[require/point firesworn_7]
+
+[role firesworn_7]
+site = require.firesworn_7
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_7
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_7_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 5
+health_per_additional_human = 180
 
-[spawn]
-placement = encounter_placement.firesworn_8
-npc_template = firesworn
+[require/point firesworn_8]
+
+[role firesworn_8]
+site = require.firesworn_8
+npc = npc.firesworn
 stable_actor_key = actor.firesworn_8
+conditions = [{ parameter = require.anxiety, value = condition.firesworn_8_anxiety }]
+cast_pools = [{ parameter = require.immolate, value = cast_pool.immolate }]
+minimum_humans = 6
+health_per_additional_human = 180
 
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.garr, encounter_placement.firesworn_1, encounter_placement.firesworn_2, encounter_placement.firesworn_3, encounter_placement.firesworn_4, encounter_placement.firesworn_5, encounter_placement.firesworn_6, encounter_placement.firesworn_7, encounter_placement.firesworn_8]
-roster_min_humans = [1, 1, 1, 1, 2, 3, 4, 5, 6]
-roster_health_per_additional_human = [600, 180, 180, 180, 180, 180, 180, 180, 180]
-roster_health_threshold_permille = [0, 250, 250, 250, 250, 250, 250, 250, 250]
-roster_latch_health_threshold = [false, true, true, true, true, true, true, true, true]
+[require/surface_point object_banish]
+
+[require/surface_point object_clear_shackles]
+
+[require/surface_point object_practice_focus]
+
+[require/surface_point object_pull]
+
+[require/surface_point anchor_east]
+
+[require/surface_point anchor_north]
+
+[require/surface_point anchor_south]
+
+[require/surface_point anchor_west]
+
+[condition/proximity firesworn_1_anxiety]
+subject = role.firesworn_1
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_2_anxiety]
+subject = role.firesworn_2
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_3_anxiety]
+subject = role.firesworn_3
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_4_anxiety]
+subject = role.firesworn_4
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_5_anxiety]
+subject = role.firesworn_5
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_6_anxiety]
+subject = role.firesworn_6
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_7_anxiety]
+subject = role.firesworn_7
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/proximity firesworn_8_anxiety]
+subject = role.firesworn_8
+reference = role.garr
+frame = planar
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/defeated_roles garr_strengthening]
+subject = role.garr
+roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+
+[composition/pull]
+roles = [role.garr, role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
 deadline_ms = 120000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
 
-[defeat_consequence.eruption]
-roles = [encounter_placement.firesworn_1, encounter_placement.firesworn_2, encounter_placement.firesworn_3, encounter_placement.firesworn_4, encounter_placement.firesworn_5, encounter_placement.firesworn_6, encounter_placement.firesworn_7, encounter_placement.firesworn_8]
-fuse_ms = 3000
-radius_mm = 4000
-damage = 200
-impulse_mm = 1800
+[condition/health_crossed firesworn_1_health]
+role = role.firesworn_1
+threshold = 25%
 
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 7000)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+[condition/health_crossed firesworn_2_health]
+role = role.firesworn_2
+threshold = 25%
 
-[critical_cast_group.immolate]
-maximum_slots = 3
-spacing_ms = 7000
+[condition/health_crossed firesworn_3_health]
+role = role.firesworn_3
+threshold = 25%
 
-[grant.banish]
+[condition/health_crossed firesworn_4_health]
+role = role.firesworn_4
+threshold = 25%
+
+[condition/health_crossed firesworn_5_health]
+role = role.firesworn_5
+threshold = 25%
+
+[condition/health_crossed firesworn_6_health]
+role = role.firesworn_6
+threshold = 25%
+
+[condition/health_crossed firesworn_7_health]
+role = role.firesworn_7
+threshold = 25%
+
+[condition/health_crossed firesworn_8_health]
+role = role.firesworn_8
+threshold = 25%
+
+[grant/interaction banish]
 definition = ability.banish
-scope = participant
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.banish]
-grant = banish
-after_ms = 0
-position_xz_mm = (-1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+placement = supplemental
+cooldown_owner = entitlement
 
-[grant.clear_shackles]
+[grant/interaction clear_shackles]
 definition = ability.clear_shackles
-scope = participant
 slot = 2
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.clear_shackles]
-grant = clear_shackles
-after_ms = 0
-position_xz_mm = (1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+placement = supplemental
+cooldown_owner = entitlement
 
-[grant.practice_focus]
+[grant/interaction practice_focus]
 definition = ability.practice_focus
-scope = participant
 slot = 3
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.practice_focus]
-grant = practice_focus
-after_ms = 0
-position_xz_mm = (0, 10000)
+placement = supplemental
+cooldown_owner = entitlement
+
+[on/defeated eruption]
+roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+invoke = { ability = ability.eruption_discharge, entry = event.discharge }
+
+[cast_pool immolate]
+maximum_slots = 3
+reuse_interval_ms = 7000
+
+[require/site_set escape_routes]
+
+[bind/member_sites]
+class = class.garr
+member = member.garr_strike
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.garr
+member = member.magma_shackles
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.garr
+member = member.antimagic_pulse
+parameter = require.escape_routes
+value = require.escape_routes
+
+[anchor south]
+site = require.anchor_south
+
+[anchor east]
+site = require.anchor_east
+
+[anchor west]
+site = require.anchor_west
+
+[anchor north]
+site = require.anchor_north
+
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
 
-[anchor.south]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, 12500)
+[interaction/grant banish]
+site = require.object_banish
+range_mm = 2500
+grant = grant.banish
 
-[anchor.east]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (15000, 0)
+[interaction/grant clear_shackles]
+site = require.object_clear_shackles
+range_mm = 2500
+grant = grant.clear_shackles
 
-[anchor.west]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (-15000, 0)
-
-[anchor.north]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, -15000)
+[interaction/grant practice_focus]
+site = require.object_practice_focus
+range_mm = 2500
+grant = grant.practice_focus

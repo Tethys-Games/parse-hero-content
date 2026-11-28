@@ -1,19 +1,23 @@
 behavior flamewaker_healer
-behavior_kind = finite_modes
+initial_state = state.bolt
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
-initial_mode = bolt
 
-[mode.bolt]
-intent = hold
-action = flamewaker_shadow_bolt
-start_after_ms = 4400
-repeat_after_ms = 12000
-critical_group = dangerous
+[require/cast_pool dangerous]
+
+[state bolt]
+policies = [policy.bolt]
+
+[policy/fixed bolt]
+invoke = invoke.bolt
+first_after_ms = 4400
+repeat_ms = 12000
 admission_window_ms = 1500
+cast_pool = require.dangerous
 
-[reactive_action.flamewaker_shadow_bolt]
-cohort = enrolled_humans
-order = cycling
-movement = hold
-range_mm = 12000
+[invoke bolt]
+member = member.flamewaker_shadow_bolt
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }

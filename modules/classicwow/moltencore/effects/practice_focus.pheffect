@@ -1,16 +1,19 @@
 effect practice_focus
 disposition = beneficial
 dispel_category = magic
-storage = independent_self
-[modifier]
-boundary = source_potency
-operation = scale_permille
-value = 1500
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
-order = 1
+
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 16000
+grouping = independent_self
+refresh = reject_active
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 150%
+
 [presentation]
 persistent = ring
 removal = fade

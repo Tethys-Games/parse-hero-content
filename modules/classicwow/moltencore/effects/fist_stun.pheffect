@@ -2,10 +2,13 @@ effect fist_stun
 disposition = harmful
 dispel_category = none
 
-[constraint]
-kind = stun
+[require/role_set affected_roles]
+
+[lifetime]
 duration_ms = 2000
-role_mask = 8
+
+[constraint/stun]
+roles = require.affected_roles
 
 [presentation]
 persistent = ring

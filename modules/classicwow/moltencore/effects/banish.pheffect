@@ -1,9 +1,12 @@
 effect banish
 disposition = harmful
 dispel_category = none
-[constraint]
-kind = banish
+
+[lifetime]
 duration_ms = 10000
+
+[constraint/banish]
+
 [presentation]
 persistent = ring
 removal = fade

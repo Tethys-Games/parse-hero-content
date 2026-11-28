@@ -1,7 +1,7 @@
 npc core_rager
-archetype_key = installed.npc.basic_walker_pool
-behavior = core_rager
-kit = class.core_rager
-health = 300
+behavior = behavior.core_rager
 radius_mm = 400
 height_mm = 1800
+health = 300
+kit = class.core_rager
+abilities = [{ id = core_rager_trust_scale, definition = ability.core_rager_trust_scale, install = passive }]

@@ -1,17 +1,17 @@
 effect demoralizing_shout
 disposition = harmful
 dispel_category = none
-storage = shared_cohort
-[modifier]
-boundary = source_potency
-operation = scale_permille
-value = 650
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
-order = 1
+
+[lifetime]
 duration_ms = 8000
-filter_form = weapon
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 65%
+filter = { subject = ability_form, all = [taxonomy/label.weapon] }
+
 [presentation]
 persistent = ring
 removal = fade

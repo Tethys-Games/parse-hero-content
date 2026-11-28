@@ -5,17 +5,19 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-On the authoring-refactor Draft, the Basic Classes library and its declared
-taxonomy use `workshop_2`. `class-library-workspace.json` selects both exact
-module inputs. It prepares Melee and Ranged, all five abilities and Curse
-independently of an encounter. The full release workspace is still undergoing
-conversion. From the matching application checkout, run
-`python tools/workshop.py author inspect --input ../parse-hero-content/class-library-workspace.json`
-to see the resolved class members and label parents. Use `author check` with
-the same input to validate edits. The three ordinary training plays also prepare
-from `practice-workspace.json`. For example, inspect `grant-practice-ranged`
-with `python tools/workshop.py author inspect --input ../parse-hero-content/practice-workspace.json --play grant-practice-ranged`. The three-entry `practice-release-workspace.json` uses those same sources for a local configured installation. The previous compiler67 catalog is available at `0735d30f`.
-[Editable Basic Classes](modules/basic_classes/module.phpkg) and
+All seven definition families in this Draft use `workshop_2`. The main
+`workspace.json` selects 14 plays. Each play names the encounter, map, classes
+and the exact map sites supplying the encounter’s requirements. The compiler
+includes those bindings in the Session identity. Two maps can supply different
+positions for the same encounter.
+
+From the matching application checkout, inspect Lucifron with
+`python tools/workshop.py author inspect --input ../parse-hero-content/workspace.json --play classicwow-moltencore-lucifron`.
+Use `author check` with the same workspace to validate edits. The local release
+catalog is `release-workspace.json`. The three training plays also use
+`practice-workspace.json` and `practice-release-workspace.json`. For a
+class-only check, `class-library-workspace.json` selects Melee, Ranged and their
+declared taxonomy. [Editable classes](modules/basic_classes/module.phpkg) and
 [shared labels](modules/workshop_taxonomy/module.phpkg).
 
 The four Resonance qualification plays share `resonance-workspace.json`. Run
@@ -55,21 +57,21 @@ resonator. A player can acquire Lifting Chord and Standing Wave there. These
 context actions exercise a following expiry and a finite escalating channel
 through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes availability of the same resonator on a three-second interval. Its exact clocks expose paid windups, attached modifiers and resource pulses across both boundaries.
 
-Each `module` manifest declares
-`edition = workshop_1` exactly once. Definitions use declarations such as `class trainee`,
-named sections such as `[action.channel]`, and short policy names. Qualified current
-spellings assert the edition's contract and cannot override it. Adding a
-definition needs no source-list edit. The three source modules are:
-`basic_classes` owns Melee/Ranged, their four paid offensive abilities, free recovery and shared Curse;
-`training_encounters` owns the dummy and both opponent practices, private NPC kits and
-variants, grant utilities and shared Slow. NPC Curse imports `basics/effect.curse`.
-`classicwow_moltencore` adds Garr and Firesworn with two private ordinary NPC kits at
-`modules/classicwow/moltencore`, without a dependency on Training Encounters.
+Each module declares `edition = workshop_2` once. Definitions use a kind and a
+local name, such as `class melee`. A named typed section places the variant
+before the name, as in `[resource/bounded_int energy]`. Callable and passive
+memberships belong in the actor’s `abilities` list. The training module imports
+the Basic Classes Curse as `basics/effect.curse`. Molten Core and Onyxia own
+their encounters, maps and NPC definitions. The shared taxonomy supplies
+declared classifications to their actual consumers.
+
 The three retained public entries are `training-dummy` (Training Dummy),
 `grant-practice-melee` (Melee Opponent Practice) and `grant-practice-ranged` (Ranged
 Opponent Practice). Each retains both Basics in one immutable Session. A participant's
 personal choice does not change that Session's identity. The candidate entries
-`classicwow-moltencore-garr`, `classicwow-moltencore-lucifron`, `classicwow-moltencore-magmadar`, `classicwow-moltencore-gehennas`, `classicwow-moltencore-sulfuron`, `classicwow-moltencore-golemagg`, `classicwow-moltencore-shazzrah` and `classicwow-moltencore-majordomo` also admit both Basics in one Session.
+`classicwow-moltencore-garr`, `classicwow-moltencore-lucifron`, `classicwow-moltencore-magmadar`, `classicwow-moltencore-gehennas`, `classicwow-moltencore-sulfuron`, `classicwow-moltencore-golemagg`, `classicwow-moltencore-shazzrah`, `classicwow-moltencore-majordomo`,
+`classicwow-moltencore-geddon`, `classicwow-moltencore-ragnaros` and
+`classicwow-onyxia` also admit both Basics in one Session.
 Lucifron selects both Basics, one shared enemy kit and one solo-proxy kit; retained Garr
 definitions validate without occupying another active kit.
 The production dummy retains 60,000 health and a three-second respawn. Older Training,
@@ -81,19 +83,11 @@ activate it or authorize execution.
 The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
 is the maintained language reference.
 
-The candidate reader uses semantic contract 56 and identity algorithm 4.
-Transport compatibility is owned by the application.
-`tools/validator.json` continues to identify the public compiler41 distribution.
-Its presence does not establish publication or activation; the external workflow remains
-the required gate. Local checks do not replace that gate.
-The selected content PR records review and candidate status for the coordinated
-validator, trusted-workflow and content transition.
-The externally selected workflow remains the required validation gate; candidate YAML
-and local validation cannot replace it. Completed activation receipts belong in the
-[application workshop runbook](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md).
-Application deployment and workshop freeze remain separate. See the
-[maintainer availability guidance](docs/maintainers.md) for the local-workshop and
-anonymous shared-NAT limits.
+The Draft uses candidate compiler and semantic contract 68, with identity
+algorithm 4. The explicit offline migration uses application `d8234976` and
+content `0735d30f` as its compiler67 inputs. The published compiler41 kit and
+its matching public content have their own protection gate. Candidate
+validation uses the application Draft locally. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md#november-26-authoring-refactor).
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;

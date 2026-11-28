@@ -1,33 +1,34 @@
 ability blast_wave
-[program]
-execution = staged
+
+[activation/cast]
 category = spell
-ai_eligible = true
-potency = definition_only
-[activation]
-kind = cast
 cast_ms = 1500
 cost = 0
 cooldown_ms = 0
 locomotion = root_translation
-[target]
-kind = captured_cone
+
+[target/captured_cone]
 relation = hostile
 range_mm = 4000
 facing_degrees = 360
 maximum_targets = 512
-coverage = complete_radial
-[delivery]
-kind = direct
-[payload]
-operation = damage
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
 amount = 70
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]
+
 [presentation]
 windup = cone_sector
 impact = flash
 tint = amber
-[classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = fire

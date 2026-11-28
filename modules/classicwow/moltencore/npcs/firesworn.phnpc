@@ -1,10 +1,12 @@
 npc firesworn
-archetype_key = installed.npc.basic_walker_pool
-behavior = firesworn
-kit = class.firesworn
-health = 300
+behavior = behavior.firesworn
 radius_mm = 400
 height_mm = 1800
+health = 300
+kit = class.firesworn
 
-creature = elemental
-banish_allowed = true
+[classification]
+actor = [taxonomy/label.elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [banish] }

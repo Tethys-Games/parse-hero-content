@@ -2,10 +2,14 @@ effect magic_reflection
 disposition = beneficial
 dispel_category = none
 
-[reaction_shield]
-kind = initial_harmful_spell
+[lifetime]
 duration_ms = 10000
-role_mask = 510
+
+[require/role_set affected_roles]
+
+[shield/initial_packet]
+roles = require.affected_roles
+filter = { subject = ability_form, all = [taxonomy/label.spell] }
 
 [presentation]
 persistent = ring

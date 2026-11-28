@@ -1,22 +1,14 @@
 class majordomo_steward
 player_selectable = false
+abilities = [
+    { id = personal_aegis, definition = ability.personal_aegis, resource = resource.energy },
+    { id = coals, definition = ability.coals, resource = resource.energy },
+    { id = coal_teleport, definition = ability.coal_teleport, resource = resource.energy },
+    { id = damage_shield, definition = ability.damage_shield, resource = resource.energy },
+    { id = magic_reflection, definition = ability.magic_reflection, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.personal_aegis]
-definition = ability.personal_aegis
-
-[action.coals]
-definition = ability.coals
-
-[action.coal_teleport]
-definition = ability.coal_teleport
-
-[action.damage_shield]
-definition = ability.damage_shield
-
-[action.magic_reflection]
-definition = ability.magic_reflection
+primary = true

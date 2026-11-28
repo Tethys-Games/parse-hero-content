@@ -1,16 +1,19 @@
 effect deaden_magic
 disposition = beneficial
 dispel_category = magic
-[modifier]
-boundary = incoming_health
-operation = scale_permille
-value = 500
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
-order = 2
+
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 12000
-filter_damage_family = magical
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = taxonomy/label.magical }] }
+
 [presentation]
 persistent = ring
 removal = fade

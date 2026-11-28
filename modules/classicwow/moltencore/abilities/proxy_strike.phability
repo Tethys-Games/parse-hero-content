@@ -1,32 +1,24 @@
 ability proxy_strike
 
-[program]
-execution = staged
+[activation/instant]
 category = melee
-ai_eligible = true
-
-[activation]
-kind = instant
-
 cost = 8
 cooldown_ms = 2000
 
-
-[target]
-kind = actor
+[target/actor]
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 2500
 facing_degrees = 90
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 20
 
-[presentation]
+[calculation]
+source_modifiers = capture_at_commit
 
+[presentation]
 impact = flash
 tint = amber

@@ -1,43 +1,49 @@
 map sulfuron
-[ground_region.chamber]
+[ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
-[spawn.player_one]
+[spawn player_one]
 position_xyz_mm = (-700, 0, 8000)
 yaw_centi_deg = 0
-[spawn.player_two]
+[spawn player_two]
 position_xyz_mm = (700, 0, 8000)
 yaw_centi_deg = 0
 
-[encounter_placement.sulfuron]
-encounter_id = sulfuron
+[site/point sulfuron]
 position_xyz_mm = (0, 0, 0)
-yaw_centi_deg = 18000
-trigger = trigger.sulfuron
 
-[encounter_placement.priest_west]
-encounter_id = sulfuron
+[site/point priest_west]
 position_xyz_mm = (-4500, 0, 2000)
-yaw_centi_deg = 18000
-trigger = trigger.sulfuron
 
-[encounter_placement.priest_east]
-encounter_id = sulfuron
+[site/point priest_east]
 position_xyz_mm = (4500, 0, 2000)
-yaw_centi_deg = 18000
-trigger = trigger.sulfuron
 
-[encounter_placement.priest_northwest]
-encounter_id = sulfuron
+[site/point priest_northwest]
 position_xyz_mm = (-4500, 0, -2000)
-yaw_centi_deg = 18000
-trigger = trigger.sulfuron
 
-[encounter_placement.priest_northeast]
-encounter_id = sulfuron
+[site/point priest_northeast]
 position_xyz_mm = (4500, 0, -2000)
-yaw_centi_deg = 18000
-trigger = trigger.sulfuron
 
-[trigger.sulfuron]
-kind = encounter_start
+[site/surface_point anchor_east]
+position_xz_mm = (12500, 0)
+
+[site/surface_point anchor_north]
+position_xz_mm = (0, -12500)
+
+[site/surface_point anchor_south]
+position_xz_mm = (0, 12500)
+
+[site/surface_point anchor_west]
+position_xz_mm = (-12500, 0)
+
+[site/surface_point object_dispel_magic]
+position_xz_mm = (1800, 8500)
+
+[site/surface_point object_interrupt]
+position_xz_mm = (-1800, 8500)
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 7000)
+
+[site_set escape_routes]
+members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]

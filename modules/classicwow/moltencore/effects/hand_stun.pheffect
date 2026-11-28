@@ -2,10 +2,10 @@ effect hand_stun
 disposition = harmful
 dispel_category = none
 
-[constraint]
-kind = stun
+[lifetime]
 duration_ms = 1500
-role_mask = 0
+
+[constraint/stun]
 
 [presentation]
 persistent = ring

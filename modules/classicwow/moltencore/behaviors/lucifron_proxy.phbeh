@@ -1,17 +1,18 @@
 behavior lucifron_proxy
-behavior_kind = reactive
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
-reactive_actions = [proxy_strike, proxy_recover]
-retreat_distance_mm = 0
-retreat_region_radius_mm = 17000
-retreat_stall_ms = 1000
 
-[reactive_action.proxy_strike]
-cohort = named_role
-role = encounter_placement.lucifron
-movement = approach
+[policy/ready readiness]
+candidates = [invoke.proxy_strike, invoke.proxy_recover]
 
-[reactive_action.proxy_recover]
-cohort = self
-exclude_self = false
+[invoke proxy_strike]
+member = member.proxy_strike
+recipient = { cohort = named_role, movement = approach, role = role.lucifron }
+
+[invoke proxy_recover]
+member = member.proxy_recover
+recipient = { cohort = self, exclude_self = false }

@@ -1,7 +1,6 @@
 npc magmadar
-archetype_key = installed.npc.basic_walker_pool
-behavior = magmadar
-kit = class.magmadar
-health = 1800
+behavior = behavior.magmadar
 radius_mm = 800
 height_mm = 2600
+health = 1800
+kit = class.magmadar

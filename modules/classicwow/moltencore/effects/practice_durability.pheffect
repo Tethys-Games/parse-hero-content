@@ -1,14 +1,13 @@
 effect practice_durability
 disposition = beneficial
-[modifier]
-boundary = incoming_health
-operation = scale_permille
-value = 400
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
-order = 1
+
+[lifetime]
 duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 40%
+
 [presentation]
 persistent = ring
 removal = fade

@@ -2,15 +2,15 @@ effect gehennas_curse
 disposition = harmful
 dispel_category = curse
 
-[modifier]
-boundary = incoming_healing
-operation = scale_permille
-value = 250
-order = 1
+[classification]
+effect = [taxonomy/label.curse]
+
+[lifetime]
 duration_ms = 15000
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
+
+[modifier/scale]
+quantity = incoming_healing
+factor = 25%
 
 [presentation]
 persistent = ring

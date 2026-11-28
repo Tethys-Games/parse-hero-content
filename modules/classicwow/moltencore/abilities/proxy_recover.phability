@@ -1,28 +1,20 @@
 ability proxy_recover
 
-[program]
-execution = staged
+[activation/instant]
 category = utility
-ai_eligible = true
-
-[activation]
-kind = instant
-
 cost = 0
 cooldown_ms = 6000
 
+[target/self]
 
-[target]
-kind = self
+[delivery/direct]
 
-[delivery]
-kind = direct
-
-[payload]
-operation = recover_resource
+[payload/recover_resource]
 amount = 40
 
-[presentation]
+[calculation]
+source_modifiers = capture_at_commit
 
+[presentation]
 impact = flash
 tint = cyan

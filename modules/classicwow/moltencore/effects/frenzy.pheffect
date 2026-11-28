@@ -2,15 +2,15 @@ effect frenzy
 disposition = beneficial
 dispel_category = enrage
 
-[modifier]
-boundary = routine_cadence
-operation = scale_permille
-value = 2000
-order = 1
+[classification]
+effect = [taxonomy/label.enrage]
+
+[lifetime]
 duration_ms = 14000
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
+
+[modifier/scale]
+quantity = schedule_progress
+factor = 200%
 
 [presentation]
 persistent = ring

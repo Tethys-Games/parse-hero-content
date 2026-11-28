@@ -1,7 +1,6 @@
 npc geddon
-archetype_key = installed.npc.basic_walker_pool
-behavior = geddon
-kit = class.geddon
-health = 600
+behavior = behavior.geddon
 radius_mm = 400
 height_mm = 1800
+health = 600
+kit = class.geddon

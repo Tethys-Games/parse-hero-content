@@ -1,16 +1,12 @@
 class gehennas
 player_selectable = false
+abilities = [
+    { id = rain_of_fire, definition = ability.rain_of_fire, resource = resource.energy },
+    { id = gehennas_curse, definition = ability.gehennas_curse, resource = resource.energy },
+    { id = shadow_bolt, definition = ability.shadow_bolt, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.rain_of_fire]
-definition = ability.rain_of_fire
-
-[action.gehennas_curse]
-definition = ability.gehennas_curse
-
-[action.shadow_bolt]
-definition = ability.shadow_bolt
+primary = true

@@ -1,40 +1,49 @@
 map gehennas
 
-[ground_region.chamber]
+[ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
-[spawn.player_one]
+[spawn player_one]
 position_xyz_mm = (-700, 0, 8000)
 yaw_centi_deg = 0
 
-[spawn.player_two]
+[spawn player_two]
 position_xyz_mm = (700, 0, 8000)
 yaw_centi_deg = 0
 
-[encounter_placement.gehennas]
-encounter_id = gehennas
+[site/point gehennas]
 position_xyz_mm = (0, 0, 0)
-yaw_centi_deg = 18000
-trigger = trigger.gehennas
 
-[encounter_placement.guard_left]
-encounter_id = gehennas
+[site/point guard_left]
 position_xyz_mm = (-2500, 0, 1500)
-yaw_centi_deg = 18000
-trigger = trigger.gehennas
 
-[encounter_placement.guard_right]
-encounter_id = gehennas
+[site/point guard_right]
 position_xyz_mm = (2500, 0, 1500)
-yaw_centi_deg = 18000
-trigger = trigger.gehennas
 
-[encounter_placement.gehennas_proxy]
-encounter_id = gehennas
+[site/point gehennas_proxy]
 position_xyz_mm = (-3500, 0, 3500)
-yaw_centi_deg = 27000
-trigger = trigger.gehennas
 
-[trigger.gehennas]
-kind = encounter_start
+[site/surface_point anchor_east]
+position_xz_mm = (12500, 0)
+
+[site/surface_point anchor_north]
+position_xz_mm = (0, -12500)
+
+[site/surface_point anchor_south]
+position_xz_mm = (0, 12500)
+
+[site/surface_point anchor_west]
+position_xz_mm = (-12500, 0)
+
+[site/surface_point object_field_recovery]
+position_xz_mm = (1800, 8500)
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 7000)
+
+[site/surface_point object_remove_curse]
+position_xz_mm = (-1800, 8500)
+
+[site_set escape_routes]
+members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]

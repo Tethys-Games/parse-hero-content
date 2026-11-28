@@ -1,0 +1,18 @@
+ability erupting_flame_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_base_alliance
+radius_mm = 2500
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
+
+[payload/recipient_planar_impulse]
+amount = 100

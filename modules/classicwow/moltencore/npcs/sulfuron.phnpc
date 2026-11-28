@@ -1,7 +1,6 @@
 npc sulfuron
-archetype_key = installed.npc.basic_walker_pool
-behavior = sulfuron
-kit = class.sulfuron
-health = 500
+behavior = behavior.sulfuron
 radius_mm = 650
 height_mm = 2400
+health = 500
+kit = class.sulfuron

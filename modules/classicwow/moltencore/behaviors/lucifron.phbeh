@@ -1,34 +1,26 @@
 behavior lucifron
-behavior_kind = reactive
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
-reactive_actions = [cost_curse, impending_doom, shadow_shock, lucifron_cleave]
-retreat_distance_mm = 0
-retreat_region_radius_mm = 17000
-retreat_stall_ms = 1000
 
-[reactive_action.cost_curse]
-cohort = enrolled_humans
-order = cycling
-movement = hold
-range_mm = 12000
-first_after_ms = 6000
-absent_effect = effect.lucifron_cost
+[policy/ready readiness]
+candidates = [invoke.cost_curse, invoke.impending_doom, invoke.shadow_shock, invoke.lucifron_cleave]
 
-[reactive_action.impending_doom]
-cohort = base_party
-order = cycling
-movement = hold
-range_mm = 12000
-first_after_ms = 14000
-absent_effect = effect.lucifron_doom
+[invoke cost_curse]
+member = member.cost_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.lucifron_cost, range_mm = 12000, first_after_ms = 6000 }
 
-[reactive_action.shadow_shock]
-cohort = base_party
-movement = hold
-first_after_ms = 4000
+[invoke impending_doom]
+member = member.impending_doom
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.lucifron_doom, range_mm = 12000, first_after_ms = 14000 }
 
-[reactive_action.lucifron_cleave]
-cohort = enrolled_humans
-movement = hold
-first_after_ms = 2000
+[invoke shadow_shock]
+member = member.shadow_shock
+recipient = { cohort = base_party, movement = hold, first_after_ms = 4000 }
+
+[invoke lucifron_cleave]
+member = member.lucifron_cleave
+recipient = { cohort = enrolled_humans, movement = hold, first_after_ms = 2000 }

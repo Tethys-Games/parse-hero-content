@@ -1,27 +1,22 @@
 ability dominate
 
-[program]
-execution = staged
+[activation/instant]
 category = spell
-ai_eligible = true
-
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 30000
 
-[target]
-kind = actor
+[target/actor]
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 12000
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = apply_effect
+[payload/apply_effect]
 effect = effect.dominate
+
+[calculation]
+source_modifiers = capture_at_commit
 
 [presentation]
 impact = flash

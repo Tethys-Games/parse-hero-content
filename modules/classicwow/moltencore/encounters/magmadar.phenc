@@ -1,110 +1,115 @@
 encounter magmadar
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.magmadar
-npc_template = magmadar
+[require/point magmadar]
+
+[role magmadar]
+site = require.magmadar
+npc = npc.magmadar
 stable_actor_key = actor.magmadar
+role_references = [{ parameter = require.proxy_bomb, value = role.magmadar_proxy }]
+anchors = [{ parameter = require.face_bomb, value = anchor.south }, { parameter = require.turn_breath, value = anchor.north }]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 600
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.magmadar_proxy
-npc_template = magmadar_proxy
+[require/point magmadar_proxy]
+
+[role magmadar_proxy]
+site = require.magmadar_proxy
+npc = npc.magmadar_proxy
 stable_actor_key = actor.magmadar_proxy
+minimum_humans = 1
+maximum_humans = 1
+health_per_additional_human = 0
+required_for_victory = false
+alliance = party
 
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.magmadar, encounter_placement.magmadar_proxy]
-roster_min_humans = [1, 1]
-roster_max_humans = [100, 1]
-roster_required = [true, false]
-roster_alliances = [enemy, party]
-roster_health_per_additional_human = [600, 0]
+[require/surface_point object_fear_break]
+
+[require/surface_point object_pull]
+
+[require/surface_point object_tranquilize]
+
+[require/surface_point anchor_east]
+
+[require/surface_point anchor_north]
+
+[require/surface_point anchor_south]
+
+[require/surface_point anchor_west]
+
+[composition/pull]
+roles = [role.magmadar, role.magmadar_proxy]
 deadline_ms = 150000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
-choice_policy = sparse_event_hash
-choice_seed = 74327
-choice_chance_permille = 160
-choice_maximum_deviations = 2
-choice_spacing_ms = 20000
+choices = { seed = 74327, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
 
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 7000)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
-
-[grant.fear_break]
+[grant/interaction fear_break]
 definition = ability.fear_break
-scope = participant
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
 
-[object.fear_break]
-grant = fear_break
-after_ms = 0
-position_xz_mm = (-1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
-
-[grant.tranquilize]
+[grant/interaction tranquilize]
 definition = ability.tranquilize
-scope = participant
 slot = 2
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
 
-[object.tranquilize]
-grant = tranquilize
-after_ms = 0
-position_xz_mm = (1800, 8500)
+[role_set panic_targets]
+members = [role.magmadar_proxy]
+
+[bind/effect_roles]
+effect = effect.panic
+parameter = require.affected_roles
+value = role_set.panic_targets
+
+[require/site_set escape_routes]
+
+[bind/member_sites]
+class = class.magmadar
+member = member.lava_bomb
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.magmadar
+member = member.lava_breath
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.magmadar
+member = member.panic
+parameter = require.escape_routes
+value = require.escape_routes
+
+[anchor north]
+site = require.anchor_north
+
+[anchor east]
+site = require.anchor_east
+
+[anchor south]
+site = require.anchor_south
+
+[anchor west]
+site = require.anchor_west
+
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
 
-[anchor.north]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, -12500)
+[interaction/grant fear_break]
+site = require.object_fear_break
+range_mm = 2500
+grant = grant.fear_break
 
-[anchor.east]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (12500, 0)
-
-[anchor.south]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, 12500)
-
-[anchor.west]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (-12500, 0)
+[interaction/grant tranquilize]
+site = require.object_tranquilize
+range_mm = 2500
+grant = grant.tranquilize

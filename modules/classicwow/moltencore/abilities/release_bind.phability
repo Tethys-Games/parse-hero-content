@@ -1,23 +1,25 @@
 ability release_bind
-[program]
-execution = staged
+controllers = [player]
+
+[activation/instant]
 category = utility
-potency = definition_only
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 0
 locomotion = unrestricted
-[target]
-kind = actor
+
+[target/actor]
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 12000
-[delivery]
-kind = direct
-[payload]
-operation = remove_effect
+
+[delivery/direct]
+
+[payload/remove_effect]
 effect = effect.bind
+
+[calculation]
+source_modifiers = definition_only
+
 [presentation]
 impact = flash
 tint = cyan

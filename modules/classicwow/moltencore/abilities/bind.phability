@@ -1,24 +1,27 @@
 ability bind
-[program]
-execution = staged
+controllers = [player]
+
+[activation/cast]
 category = spell
-potency = definition_only
-[activation]
-kind = cast
 cast_ms = 500
 cost = 0
 cooldown_ms = 10000
 locomotion = unrestricted
-[target]
-kind = actor
+
+[target/actor]
+query = { subject = recipient, all = [taxonomy/label.elemental] }
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 12000
-[delivery]
-kind = direct
-[payload]
-operation = apply_effect
+
+[delivery/direct]
+
+[payload/apply_effect]
 effect = effect.bind
+
+[calculation]
+source_modifiers = definition_only
+
 [presentation]
 windup = beam
 impact = flash

@@ -1,79 +1,84 @@
 behavior magmadar
-behavior_kind = finite_modes
+initial_state = state.bomb
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 0
-initial_mode = bomb
 
-[mode.bomb]
-intent = hold
-action = lava_bomb
-start_after_ms = 1000
-repeat_after_ms = 30000
-facing = anchor
-facing_anchor = 3
-variation = proxy_offset
-variation_role = 2
-variation_offset = 3
+[require/role proxy_bomb]
 
-[mode.breath]
-intent = hold
-action = lava_breath
-start_after_ms = 4000
-repeat_after_ms = 6000
-cadence_action = frenzy
-facing = anchor
-facing_anchor = 3
-variation = reference_turn
-variation_anchor = 2
+[require/anchor turn_breath]
 
-[transition]
-mode = bomb
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[require/anchor face_bomb]
+
+[state bomb]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.bomb]
+
+[policy/fixed bomb]
+invoke = invoke.bomb
+first_after_ms = 1000
+repeat_ms = 30000
+
+[invoke bomb]
+member = member.lava_bomb
+variation = { kind = proxy_offset, role = require.proxy_bomb, offset_slot = 3 }
+
+[state breath]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.breath]
+
+[policy/rate breath]
+invoke = invoke.breath
+first_after_ms = 4000
+attachment = member.frenzy
+repeat_ms = 6000
+
+[invoke breath]
+member = member.lava_breath
+variation = { kind = reference_turn, anchor = require.turn_breath }
+
+[state frenzy]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.frenzy]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke frenzy]
+member = member.frenzy
+
+[state panic]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.panic]
+
+[policy/fixed panic]
+invoke = invoke.panic
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke panic]
+member = member.panic
+
+[transition/elapsed]
+from = state.bomb
+to = state.panic
 after_ms = 4000
-next = panic
 
-[mode.panic]
-intent = hold
-action = panic
-start_after_ms = 500
-repeat_after_ms = 30000
-facing = anchor
-facing_anchor = 3
-
-[transition]
-mode = panic
-order = 1
-condition = elapsed
-comparison = eq
-value = true
-after_ms = 3500
-next = frenzy
-
-[mode.frenzy]
-intent = hold
-action = frenzy
-start_after_ms = 500
-repeat_after_ms = 30000
-facing = anchor
-facing_anchor = 3
-
-[transition]
-mode = frenzy
-order = 1
-condition = elapsed
-comparison = eq
-value = true
-after_ms = 2000
-next = breath
-
-[transition]
-mode = breath
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[transition/elapsed]
+from = state.breath
+to = state.bomb
 after_ms = 20500
-next = bomb
+
+[transition/elapsed]
+from = state.frenzy
+to = state.breath
+after_ms = 2000
+
+[transition/elapsed]
+from = state.panic
+to = state.frenzy
+after_ms = 3500

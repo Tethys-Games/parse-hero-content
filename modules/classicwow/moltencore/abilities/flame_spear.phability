@@ -1,28 +1,25 @@
 ability flame_spear
 
-[program]
-execution = tracking_ground_area
-cast_ms = 2000
-lock_ms = 1200
+[activation/cast]
+category = spell
 cost = 0
+cast_ms = 2000
 cooldown_ms = 0
+
+[target/actor]
+range_mm = 12000
+
+[delivery/track_then_lock]
+lock_ms = 1200
+radius_mm = 2000
+height_mm = 2400
+membership = complete_frozen_cohort
+
+[payload/damage]
 amount = 35
-movement_permille = 1000
-target_range_mm = 12000
-area_radius_mm = 2000
-area_height_mm = 2400
-area_maximum_targets = 512
-area_membership = complete_frozen_cohort
-ai_eligible = true
-pre_lock_loss = cancel
-post_lock_loss = retain_ground
-empty_query = reject_unpaid
-miss = commit
-commitment = application
-application = ground_circle_damage
 
 [classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = fire
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]

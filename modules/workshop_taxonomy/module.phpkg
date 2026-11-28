@@ -1,6 +1,9 @@
 module workshop_taxonomy
 edition = workshop_2
-exports = [label.melee, label.spell, label.utility, label.weapon, label.physical, label.magical, label.arcane, label.fire, label.frost, label.holy, label.nature, label.shadow, label.non_contact, label.weapon_contact, label.magic, label.curse, label.enrage]
+exports = [label.elemental, label.melee, label.spell, label.utility, label.weapon, label.physical, label.magical, label.arcane, label.fire, label.frost, label.holy, label.nature, label.shadow, label.non_contact, label.weapon_contact, label.magic, label.curse, label.enrage]
+
+[label elemental]
+domain = actor
 
 [label melee]
 domain = ability

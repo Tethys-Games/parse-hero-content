@@ -7,8 +7,8 @@ and whitespace do not change a revision; gameplay and exact dependency changes d
 Do not enter generated IDs, hashes or a revision argument, or commit `release.json`.
 
 Start a definition with its kind and local name, for example `ability channel`.
-Use schema-defined named sections, such as `[resource.focus/bounded_int]` and `[action.channel]`.
-A `module` manifest declares `edition = workshop_1`, exports and dependency slots. Recognized files below
+Use schema-defined named sections, such as `[resource/bounded_int focus]` and `[ability channel]`.
+A `module` manifest declares `edition = workshop_2`, exports and dependency slots. Recognized files below
 its directory belong to that module unless a child module starts a new boundary.
 Private unused definitions are still checked and retained; do not hide invalid work by
 omitting an export. Duplicate names in the same scope reject. Class-local names, typed
@@ -19,18 +19,20 @@ Use `alias/kind.export_name` only in a typed consumer that admits that kind. Exp
 be owned locally; dependencies cannot be re-exported. A public NPC or behavior library
 needs no default play. Class `player_selectable` and encounter grants are separate permissions.
 
-Write programs in `.phability` files and bind a class action with `definition`.
-Staged plans serve ordinary actions; specialized plans retain their channel, tracking,
-release, world and grant behavior. Reusable `effect` definitions in `.pheffect`
-files own periodic, mark, modifier, movement or finite harmful-control payloads and resolve in their definition owner's
-typed module context. Explicit typed support slots bind shared effects.
-An action's resource binding is inferred when unique. Its action cooldown and any
-explicitly bound cooldown group keep independent readiness. Optional
-matching assertions normalize identically; contradictory assertions reject. Tracking's
-explicit actor-or-encounter permission and encounter access choices remain meaningful.
-Possess and return live in private files while the encounter keeps finite grants and
-state. The former encounter `[ability]` spelling is retired. Moving a program into a
-new file intentionally changes module identity; validation/import do not make that edit.
+Write reusable abilities in `.phability` files. A class binds a callable
+definition with an `abilities` record and places its `member.name` on the bar.
+A passive membership installs a subscription or contribution. A request
+declares its permitted controllers. Event and pulse entries take their
+captured context and payment from the installing occurrence. A reusable
+effect can own a periodic entry, a quantitative modifier and a movement
+contribution under one lifetime. Its module resolves private support.
+Each actor can have one named resource pool. Choose a resource or the typed
+`resource.primary` alias at the consumer.
+
+An encounter declares named roles, requirements, role sets and operations.
+The map owns its physical sites. Bind an encounter requirement to a map site
+or set in the play’s `context_bindings` list. Inspect a selected play to see
+its resolved bindings, effective values, classifications and memberships.
 
 Grant practices use direct encounter ability grants, interaction-only acquisition,
 entitlement cooldowns, explicit friendly/self targeting, held protection, Interrupt,

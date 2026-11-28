@@ -1,27 +1,24 @@
 ability tranquilize
+controllers = [player]
 
-[program]
-execution = staged
+[activation/instant]
 category = utility
-
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 10000
 
-[target]
-kind = actor
+[target/actor]
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 12000
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = cleanse
-maximum_count = 1
-dispel_category = enrage
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [taxonomy/label.enrage] }
+
+[calculation]
+source_modifiers = capture_at_commit
 
 [presentation]
 impact = flash

@@ -1,15 +1,19 @@
 effect ignite
 disposition = harmful
 dispel_category = magic
-[periodic]
+
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 12000
-pulse_ms = 2000
-pulse_resource_drain = 10
-pulse_amount = 20
-grouping = source_target_definition
-refresh = preserve_cadence_capture
-source_lifetime = target_owned
-periodic_cost = application_paid
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 20
+drain = { target = recipient, resource = resource.primary, amount = 10, no_resource = skip }
+
 [presentation]
 persistent = ring
 pulse = flash

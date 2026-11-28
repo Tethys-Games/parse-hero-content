@@ -1,16 +1,12 @@
 class garr
 player_selectable = false
+abilities = [
+    { id = garr_strike, definition = ability.garr_strike, resource = resource.energy },
+    { id = magma_shackles, definition = ability.magma_shackles, resource = resource.energy },
+    { id = antimagic_pulse, definition = ability.antimagic_pulse, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.garr_strike]
-definition = ability.garr_strike
-
-[action.magma_shackles]
-definition = ability.magma_shackles
-
-[action.antimagic_pulse]
-definition = ability.antimagic_pulse
+primary = true

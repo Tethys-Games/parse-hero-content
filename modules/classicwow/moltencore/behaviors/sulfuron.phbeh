@@ -1,81 +1,87 @@
 behavior sulfuron
-behavior_kind = finite_modes
+initial_state = state.hand
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
-initial_mode = hand
 
-[navigation]
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-1000, 0), (1000, 0)]
 terminal = loop
 tether_radius_mm = 10000
 pursuit_radius_mm = 7000
 stall_ms = 1000
-[waypoint]
-order = 1
-offset_x_mm = -1000
-offset_z_mm = 0
-[waypoint]
-order = 2
-offset_x_mm = 1000
-offset_z_mm = 0
+stop_distance_mm = 150
 
-[mode.hand]
-intent = hold
-action = hand_of_ragnaros
-start_after_ms = 1200
-repeat_after_ms = 30000
+[require/anchor face_pressure]
 
-[mode.shout]
-intent = hold
-action = demoralizing_shout
-start_after_ms = 500
-repeat_after_ms = 30000
+[state hand]
+navigation = { profile = navigation.patrol }
+policies = [policy.hand]
 
-[mode.spear]
-intent = hold
-action = flame_spear
-start_after_ms = 500
-repeat_after_ms = 30000
+[policy/fixed hand]
+invoke = invoke.hand
+first_after_ms = 1200
+repeat_ms = 30000
 
-[mode.pressure]
-intent = hold
-action = sulfuron_strike
-start_after_ms = 1000
-repeat_after_ms = 4000
-facing = anchor
-facing_anchor = 3
+[invoke hand]
+member = member.hand_of_ragnaros
 
-[transition]
-mode = hand
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[state pressure]
+facing = { kind = anchor, anchor = require.face_pressure }
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/fixed pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+repeat_ms = 4000
+
+[invoke pressure]
+member = member.sulfuron_strike
+
+[state shout]
+navigation = { profile = navigation.patrol }
+policies = [policy.shout]
+
+[policy/fixed shout]
+invoke = invoke.shout
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke shout]
+member = member.demoralizing_shout
+
+[state spear]
+navigation = { profile = navigation.patrol }
+policies = [policy.spear]
+
+[policy/fixed spear]
+invoke = invoke.spear
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke spear]
+member = member.flame_spear
+
+[transition/elapsed]
+from = state.hand
+to = state.shout
 after_ms = 4000
-next = shout
 
-[transition]
-mode = shout
-order = 1
-condition = elapsed
-comparison = eq
-value = true
-after_ms = 2500
-next = spear
-
-[transition]
-mode = spear
-order = 1
-condition = elapsed
-comparison = eq
-value = true
-after_ms = 3500
-next = pressure
-
-[transition]
-mode = pressure
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[transition/elapsed]
+from = state.pressure
+to = state.hand
 after_ms = 12000
-next = hand
+
+[transition/elapsed]
+from = state.shout
+to = state.spear
+after_ms = 2500
+
+[transition/elapsed]
+from = state.spear
+to = state.pressure
+after_ms = 3500

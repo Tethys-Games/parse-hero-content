@@ -1,9 +1,13 @@
 effect mangle_slow
 disposition = harmful
-[movement]
+
+[lifetime]
 duration_ms = 8000
-movement_permille = 750
+
+[movement/scale]
+factor = 75%
 group = 1
+
 [presentation]
 persistent = ring
 removal = fade

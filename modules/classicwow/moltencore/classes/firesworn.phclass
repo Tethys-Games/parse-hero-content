@@ -1,13 +1,11 @@
 class firesworn
 player_selectable = false
+abilities = [
+    { id = firesworn_strike, definition = ability.firesworn_strike, resource = resource.energy },
+    { id = firesworn_immolate, definition = ability.firesworn_immolate, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.firesworn_strike]
-definition = ability.firesworn_strike
-
-[action.firesworn_immolate]
-definition = ability.firesworn_immolate
+primary = true

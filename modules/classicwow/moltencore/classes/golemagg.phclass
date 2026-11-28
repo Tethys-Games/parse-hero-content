@@ -1,15 +1,12 @@
 class golemagg
 player_selectable = false
-[resource.energy/bounded_int]
+abilities = [
+    { id = pyroblast, definition = ability.pyroblast, resource = resource.energy },
+    { id = earthquake, definition = ability.earthquake, resource = resource.energy },
+    { id = practice_durability, definition = ability.practice_durability, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.pyroblast]
-definition = ability.pyroblast
-
-[action.earthquake]
-definition = ability.earthquake
-
-[action.practice_durability]
-definition = ability.practice_durability
+primary = true

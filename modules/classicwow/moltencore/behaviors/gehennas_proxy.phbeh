@@ -1,26 +1,18 @@
 behavior gehennas_proxy
-behavior_kind = finite_modes
+initial_state = state.cross_route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (3500, 3500)
 stop_distance_mm = 150
-initial_mode = cross_route
 
-[mode.cross_route]
-intent = move_to_point
-action = none
-start_after_ms = 0
-repeat_after_ms = 0
+[state cross_route]
+navigation = { profile = navigation.destination }
 
-[mode.wait]
-intent = hold
-action = none
-start_after_ms = 0
-repeat_after_ms = 0
+[state wait]
 
-[transition]
-mode = cross_route
-order = 1
-condition = arrived
-comparison = eq
-value = true
+[transition/condition]
+from = state.cross_route
+to = state.wait
 after_ms = 100
-next = wait
+condition = navigation.arrived

@@ -2,10 +2,13 @@ effect panic
 disposition = harmful
 dispel_category = none
 
-[constraint]
-kind = fear
+[require/role_set affected_roles]
+
+[lifetime]
 duration_ms = 4000
-role_mask = 2
+
+[constraint/fear]
+roles = require.affected_roles
 
 [presentation]
 persistent = ring

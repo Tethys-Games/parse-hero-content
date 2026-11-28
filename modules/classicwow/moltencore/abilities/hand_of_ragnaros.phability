@@ -1,49 +1,44 @@
 ability hand_of_ragnaros
 
-[program]
-execution = staged
-ai_eligible = true
-category = spell
-potency = definition_only
+[require/site_set escape_routes]
 
-[activation]
-kind = cast
+[activation/cast]
+category = spell
 cast_ms = 2200
 cost = 0
 cooldown_ms = 0
 locomotion = root_translation
 
-[target]
-kind = captured_cone
+[target/captured_cone]
 relation = hostile
 range_mm = 5000
 facing_degrees = 360
 maximum_targets = 512
-exit_anchors = [1, 2, 3, 4]
 corridor_step_mm = 250
+escape_policy = required
+exit_set = require.escape_routes
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 40
 
-[payload]
-operation = apply_effect
+[payload/apply_effect]
 effect = effect.hand_stun
 
-[payload]
-operation = recipient_planar_impulse
+[payload/recipient_planar_impulse]
 amount = 180
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 windup = cone_sector
 impact = flash
 tint = amber
-
-[classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = fire

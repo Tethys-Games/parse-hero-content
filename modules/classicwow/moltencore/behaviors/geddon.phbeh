@@ -1,110 +1,89 @@
 behavior geddon
-behavior_kind = finite_modes
+initial_state = state.hold
+observe_arrival = navigation.destination
+
+[navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
-initial_mode = hold
 
-[mode.hold]
-intent = hold
-action = none
-start_after_ms = 0
-repeat_after_ms = 0
+[state bomb]
+policies = [policy.bomb]
 
-[mode.ignite]
-intent = hold
-action = ignite
-start_after_ms = 1
-repeat_after_ms = 600000
+[policy/fixed bomb]
+invoke = invoke.bomb
+first_after_ms = 1
+repeat_ms = 600000
 
-[mode.bomb]
-intent = hold
-action = living_bomb
-start_after_ms = 1
-repeat_after_ms = 600000
+[invoke bomb]
+member = member.living_bomb
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.living_bomb, range_mm = 12000 }
 
-[mode.inferno]
-intent = hold
-action = inferno
-start_after_ms = 1
-repeat_after_ms = 600000
+[state hold]
 
-[transition]
-mode = hold
-order = 1
-condition = combat_window
-comparison = eq
-value = true
-after_ms = 1
-next = bomb
-window_after_ms = 12000
-window_repeat_ms = 28000
-window_count = 3
-window_duration_ms = 500
+[state ignite]
+policies = [policy.ignite]
 
-[transition]
-mode = bomb
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[policy/fixed ignite]
+invoke = invoke.ignite
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke ignite]
+member = member.ignite
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 1, group_humans_per_recipient = 1 }
+
+[state inferno]
+policies = [policy.inferno]
+
+[policy/fixed inferno]
+invoke = invoke.inferno
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke inferno]
+member = member.inferno
+
+[transition/elapsed]
+from = state.bomb
+to = state.hold
 after_ms = 1000
-next = hold
 
-[transition]
-mode = hold
-order = 2
-condition = combat_window
-comparison = eq
-value = true
+[transition/window]
+from = state.hold
+to = state.bomb
 after_ms = 1
-next = ignite
-window_after_ms = 22000
-window_repeat_ms = 24000
-window_count = 5
-window_duration_ms = 500
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 28000
+width_ms = 500
+count = 3
 
-[transition]
-mode = ignite
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[transition/window]
+from = state.hold
+to = state.ignite
+after_ms = 1
+clock = combat_start
+first_after_ms = 22000
+repeat_ms = 24000
+width_ms = 500
+count = 5
+
+[transition/window]
+from = state.hold
+to = state.inferno
+after_ms = 1
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 71000
+width_ms = 500
+count = 2
+
+[transition/elapsed]
+from = state.ignite
+to = state.hold
 after_ms = 1000
-next = hold
 
-[transition]
-mode = hold
-order = 3
-condition = combat_window
-comparison = eq
-value = true
-after_ms = 1
-next = inferno
-window_after_ms = 1000
-window_repeat_ms = 71000
-window_count = 2
-window_duration_ms = 500
-
-[transition]
-mode = inferno
-order = 1
-condition = elapsed
-comparison = eq
-value = true
+[transition/elapsed]
+from = state.inferno
+to = state.hold
 after_ms = 10500
-next = hold
-
-[reactive_action.ignite]
-cohort = enrolled_humans
-order = cycling
-movement = hold
-range_mm = 12000
-group_maximum = 1
-group_humans_per_recipient = 1
-
-[reactive_action.living_bomb]
-cohort = base_party
-order = cycling
-movement = hold
-range_mm = 12000
-absent_effect = effect.living_bomb

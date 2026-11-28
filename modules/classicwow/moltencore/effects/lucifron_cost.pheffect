@@ -2,15 +2,15 @@ effect lucifron_cost
 disposition = harmful
 dispel_category = curse
 
-[modifier]
-boundary = actor_resource_cost
-operation = scale_permille
-value = 2000
-order = 1
+[classification]
+effect = [taxonomy/label.curse]
+
+[lifetime]
 duration_ms = 12000
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
+
+[modifier/scale]
+quantity = activation_cost
+factor = 200%
 
 [presentation]
 persistent = ring

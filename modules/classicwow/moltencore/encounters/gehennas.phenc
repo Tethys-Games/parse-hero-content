@@ -1,121 +1,134 @@
 encounter gehennas
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.gehennas
-npc_template = gehennas
+[require/point gehennas]
+
+[role gehennas]
+site = require.gehennas
+npc = npc.gehennas
 stable_actor_key = actor.gehennas
+role_references = [{ parameter = require.proxy_rain, value = role.gehennas_proxy }]
+anchors = [{ parameter = require.face_rain, value = anchor.south }]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 500
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.guard_left
-npc_template = flamewaker_guard
+[require/point guard_left]
+
+[role guard_left]
+site = require.guard_left
+npc = npc.flamewaker_guard
 stable_actor_key = actor.guard_left
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 150
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.guard_right
-npc_template = flamewaker_guard_right
+[require/point guard_right]
+
+[role guard_right]
+site = require.guard_right
+npc = npc.flamewaker_guard_right
 stable_actor_key = actor.guard_right
+minimum_humans = 2
+maximum_humans = 100
+health_per_additional_human = 150
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.gehennas_proxy
-npc_template = gehennas_proxy
+[require/point gehennas_proxy]
+
+[role gehennas_proxy]
+site = require.gehennas_proxy
+npc = npc.gehennas_proxy
 stable_actor_key = actor.gehennas_proxy
+minimum_humans = 1
+maximum_humans = 1
+health_per_additional_human = 0
+required_for_victory = false
+alliance = party
 
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.gehennas, encounter_placement.guard_left, encounter_placement.guard_right, encounter_placement.gehennas_proxy]
-roster_min_humans = [1, 1, 2, 1]
-roster_max_humans = [100, 100, 100, 1]
-roster_required = [true, true, true, false]
-roster_alliances = [enemy, enemy, enemy, party]
-roster_health_per_additional_human = [500, 150, 150, 0]
+[require/surface_point object_field_recovery]
+
+[require/surface_point object_pull]
+
+[require/surface_point object_remove_curse]
+
+[require/surface_point anchor_east]
+
+[require/surface_point anchor_north]
+
+[require/surface_point anchor_south]
+
+[require/surface_point anchor_west]
+
+[composition/pull]
+roles = [role.gehennas, role.guard_left, role.guard_right, role.gehennas_proxy]
 deadline_ms = 150000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
-choice_policy = sparse_event_hash
-choice_seed = 16061
-choice_chance_permille = 160
-choice_maximum_deviations = 2
-choice_spacing_ms = 20000
+choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
 
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 7000)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
-
-[grant.remove_curse]
+[grant/interaction remove_curse]
 definition = ability.remove_curse
-scope = participant
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
 
-[object.remove_curse]
-grant = remove_curse
-after_ms = 0
-position_xz_mm = (-1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
-
-[grant.field_recovery]
-uses_per_attempt = 2
+[grant/interaction field_recovery]
 definition = ability.field_recovery
-scope = participant
 slot = 2
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
 
-[object.field_recovery]
-grant = field_recovery
-after_ms = 0
-position_xz_mm = (1800, 8500)
+[role_set fist_stun_targets]
+members = [role.gehennas_proxy]
+
+[bind/effect_roles]
+effect = effect.fist_stun
+parameter = require.affected_roles
+value = role_set.fist_stun_targets
+
+[require/site_set escape_routes]
+
+[bind/member_sites]
+class = class.flamewaker_guard
+member = member.fist_of_ragnaros
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.gehennas
+member = member.rain_of_fire
+parameter = require.escape_routes
+value = require.escape_routes
+
+[anchor north]
+site = require.anchor_north
+
+[anchor east]
+site = require.anchor_east
+
+[anchor south]
+site = require.anchor_south
+
+[anchor west]
+site = require.anchor_west
+
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
 
-[anchor.north]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, -12500)
+[interaction/grant remove_curse]
+site = require.object_remove_curse
+range_mm = 2500
+grant = grant.remove_curse
 
-[anchor.east]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (12500, 0)
-
-[anchor.south]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, 12500)
-
-[anchor.west]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (-12500, 0)
+[interaction/grant field_recovery]
+site = require.object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery

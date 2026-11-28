@@ -1,22 +1,38 @@
 map shazzrah
-[ground_region.chamber]
+[ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
-[spawn.player_one]
+[spawn player_one]
 position_xyz_mm = (-600, 0, 7000)
 yaw_centi_deg = 0
-[spawn.player_two]
+[spawn player_two]
 position_xyz_mm = (600, 0, 7000)
 yaw_centi_deg = 0
-[encounter_placement.shazzrah]
-encounter_id = shazzrah
+[site/point shazzrah]
 position_xyz_mm = (0, 0, 0)
-yaw_centi_deg = 18000
-trigger = trigger.shazzrah
-[encounter_placement.shazzrah_proxy]
-encounter_id = shazzrah
+[site/point shazzrah_proxy]
 position_xyz_mm = (0, 0, -1000)
-yaw_centi_deg = 18000
-trigger = trigger.shazzrah
-[trigger.shazzrah]
-kind = encounter_start
+
+[site/surface_point anchor_empty_side]
+position_xz_mm = (7000, -7000)
+
+[site/surface_point anchor_southeast]
+position_xz_mm = (7000, 7000)
+
+[site/surface_point anchor_southwest]
+position_xz_mm = (-7000, 7000)
+
+[site/surface_point anchor_west]
+position_xz_mm = (-7000, -7000)
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 6500)
+
+[site/surface_point object_purge]
+position_xz_mm = (1800, 6500)
+
+[site/surface_point object_remove_curse]
+position_xz_mm = (-1800, 6500)
+
+[site_set escape_routes]
+members = [site.anchor_empty_side, site.anchor_southeast, site.anchor_southwest, site.anchor_west]

@@ -1,25 +1,19 @@
 ability frenzy
 
-[program]
-execution = staged
-ai_eligible = true
+[activation/instant]
 category = spell
-potency = definition_only
-
-[activation]
-kind = instant
 cost = 0
 cooldown_ms = 0
 
-[target]
-kind = self
+[target/self]
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = apply_effect
+[payload/apply_effect]
 effect = effect.frenzy
+
+[calculation]
+source_modifiers = definition_only
 
 [presentation]
 impact = flash

@@ -1,160 +1,200 @@
 encounter ragnaros
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.ragnaros
-npc_template = ragnaros
+[require/point ragnaros]
+
+[role ragnaros]
+site = require.ragnaros
+npc = npc.ragnaros
 stable_actor_key = actor.ragnaros
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 600
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.cinder_proxy
-npc_template = geddon_proxy
+[require/point cinder_proxy]
+
+[role cinder_proxy]
+site = require.cinder_proxy
+npc = npc.geddon_proxy
 stable_actor_key = actor.cinder_proxy
+minimum_humans = 1
+maximum_humans = 1
+health_per_additional_human = 0
+required_for_victory = false
+alliance = party
 
-[spawn]
-placement = encounter_placement.son_1
-npc_template = son_of_flame
+[require/point son_1]
+
+[role son_1]
+site = require.son_1
+npc = npc.son_of_flame
 stable_actor_key = actor.son_1
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_2
-npc_template = son_of_flame
+[require/point son_2]
+
+[role son_2]
+site = require.son_2
+npc = npc.son_of_flame
 stable_actor_key = actor.son_2
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_3
-npc_template = son_of_flame
+[require/point son_3]
+
+[role son_3]
+site = require.son_3
+npc = npc.son_of_flame
 stable_actor_key = actor.son_3
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_4
-npc_template = son_of_flame
+[require/point son_4]
+
+[role son_4]
+site = require.son_4
+npc = npc.son_of_flame
 stable_actor_key = actor.son_4
+minimum_humans = 2
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_5
-npc_template = son_of_flame
+[require/point son_5]
+
+[role son_5]
+site = require.son_5
+npc = npc.son_of_flame
 stable_actor_key = actor.son_5
+minimum_humans = 3
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_6
-npc_template = son_of_flame
+[require/point son_6]
+
+[role son_6]
+site = require.son_6
+npc = npc.son_of_flame
 stable_actor_key = actor.son_6
+minimum_humans = 4
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_7
-npc_template = son_of_flame
+[require/point son_7]
+
+[role son_7]
+site = require.son_7
+npc = npc.son_of_flame
 stable_actor_key = actor.son_7
+minimum_humans = 5
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.son_8
-npc_template = son_of_flame
+[require/point son_8]
+
+[role son_8]
+site = require.son_8
+npc = npc.son_of_flame
 stable_actor_key = actor.son_8
+minimum_humans = 6
+maximum_humans = 100
+health_per_additional_human = 20
+required_for_victory = true
+alliance = enemy
 
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.ragnaros, encounter_placement.cinder_proxy, encounter_placement.son_1, encounter_placement.son_2, encounter_placement.son_3, encounter_placement.son_4, encounter_placement.son_5, encounter_placement.son_6, encounter_placement.son_7, encounter_placement.son_8]
-roster_min_humans = [1, 1, 1, 1, 1, 2, 3, 4, 5, 6]
-roster_max_humans = [100, 1, 100, 100, 100, 100, 100, 100, 100, 100]
-roster_required = [true, false, true, true, true, true, true, true, true, true]
-roster_alliances = [enemy, party, enemy, enemy, enemy, enemy, enemy, enemy, enemy, enemy]
-roster_health_per_additional_human = [600, 0, 20, 20, 20, 20, 20, 20, 20, 20]
-floor_lifetime = encounter_active
-floor_center_x_mm = 0
-floor_center_z_mm = -8000
-floor_half_x_mm = 12000
-floor_half_z_mm = 4000
-floor_level_mm = -160
-floor_interval_ms = 1000
-floor_damage = 20
-floor_damage_family = magical
-floor_damage_school = fire
-floor_contact = non_contact
-aura_source_roles = 1020
-aura_radius_mm = 3000
-aura_height_mm = 4000
-aura_interval_ms = 1000
-aura_resource_drain = 5
-intermission_after_ms = 45000
-intermission_duration_ms = 30000
-roster_intermission_roles = [guarded, continuing, late, late, late, late, late, late, late, late]
+[require/surface_point object_bind]
+
+[require/surface_point object_pull]
+
+[require/surface_point object_release_bind]
+
+[require/surface_point object_tempering_chill]
+
+[require/point floor_center]
+
+[composition/pull]
+roles = [role.ragnaros, role.cinder_proxy, role.son_1, role.son_2, role.son_3, role.son_4, role.son_5, role.son_6, role.son_7, role.son_8]
 deadline_ms = 150000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
 
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 7000)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+[role_set aura_sources]
+members = [role.son_1, role.son_2, role.son_3, role.son_4, role.son_5, role.son_6, role.son_7, role.son_8]
 
-[grant.bind]
+[aura/following]
+sources = role_set.aura_sources
+radius_mm = 3000
+height_mm = 4000
+interval_ms = 1000
+drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
+
+[floor/encounter_active]
+center = require.floor_center
+half_extents_xz_mm = (12000, 4000)
+interval_ms = 1000
+damage = 20
+classification = { damage_category = [taxonomy/label.fire], damage_contact = [taxonomy/label.non_contact] }
+
+[intermission]
+clock = combat_start
+after_ms = 45000
+duration_ms = 30000
+guarded = [role.ragnaros]
+late = [role.son_1, role.son_2, role.son_3, role.son_4, role.son_5, role.son_6, role.son_7, role.son_8]
+
+[grant/interaction bind]
 definition = ability.bind
-scope = participant
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.bind]
-grant = bind
-after_ms = 0
-position_xz_mm = (-1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+placement = supplemental
+cooldown_owner = entitlement
 
-[grant.release_bind]
+[grant/interaction release_bind]
 definition = ability.release_bind
-scope = participant
 slot = 2
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.release_bind]
-grant = release_bind
-after_ms = 0
-position_xz_mm = (1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+placement = supplemental
+cooldown_owner = entitlement
 
-[grant.tempering_chill]
+[grant/interaction tempering_chill]
 definition = ability.tempering_chill
-scope = participant
 slot = 3
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.tempering_chill]
-grant = tempering_chill
-after_ms = 0
-position_xz_mm = (0, 8500)
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+
+[interaction/grant bind]
+site = require.object_bind
+range_mm = 2500
+grant = grant.bind
+
+[interaction/grant release_bind]
+site = require.object_release_bind
+range_mm = 2500
+grant = grant.release_bind
+
+[interaction/grant tempering_chill]
+site = require.object_tempering_chill
+range_mm = 2500
+grant = grant.tempering_chill

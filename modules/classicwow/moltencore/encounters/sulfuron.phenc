@@ -1,122 +1,195 @@
 encounter sulfuron
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.sulfuron
-npc_template = sulfuron
+[require/point sulfuron]
+
+[role sulfuron]
+site = require.sulfuron
+npc = npc.sulfuron
 stable_actor_key = actor.sulfuron
+anchors = [{ parameter = require.face_pressure, value = anchor.south }]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 500
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.priest_west
-npc_template = flamewaker_priest
+[require/point priest_west]
+
+[role priest_west]
+site = require.priest_west
+npc = npc.flamewaker_priest
 stable_actor_key = actor.priest_west
+conditions = [{ parameter = require.inspire, value = condition.priest_west_inspire }]
+cast_pools = [{ parameter = require.dark_mending, value = cast_pool.dark_mending }]
+anchors = [{ parameter = require.face_pressure, value = anchor.south }]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 100
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.priest_east
-npc_template = flamewaker_priest
+[require/point priest_east]
+
+[role priest_east]
+site = require.priest_east
+npc = npc.flamewaker_priest
 stable_actor_key = actor.priest_east
+conditions = [{ parameter = require.inspire, value = condition.priest_east_inspire }]
+cast_pools = [{ parameter = require.dark_mending, value = cast_pool.dark_mending }]
+anchors = [{ parameter = require.face_pressure, value = anchor.south }]
+minimum_humans = 1
+maximum_humans = 100
+health_per_additional_human = 100
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.priest_northwest
-npc_template = flamewaker_priest
+[require/point priest_northwest]
+
+[role priest_northwest]
+site = require.priest_northwest
+npc = npc.flamewaker_priest
 stable_actor_key = actor.priest_northwest
+conditions = [{ parameter = require.inspire, value = condition.priest_northwest_inspire }]
+cast_pools = [{ parameter = require.dark_mending, value = cast_pool.dark_mending }]
+anchors = [{ parameter = require.face_pressure, value = anchor.south }]
+minimum_humans = 2
+maximum_humans = 100
+health_per_additional_human = 100
+required_for_victory = true
+alliance = enemy
 
-[spawn]
-placement = encounter_placement.priest_northeast
-npc_template = flamewaker_priest
+[require/point priest_northeast]
+
+[role priest_northeast]
+site = require.priest_northeast
+npc = npc.flamewaker_priest
 stable_actor_key = actor.priest_northeast
+conditions = [{ parameter = require.inspire, value = condition.priest_northeast_inspire }]
+cast_pools = [{ parameter = require.dark_mending, value = cast_pool.dark_mending }]
+anchors = [{ parameter = require.face_pressure, value = anchor.south }]
+minimum_humans = 3
+maximum_humans = 100
+health_per_additional_human = 100
+required_for_victory = true
+alliance = enemy
 
-[composition]
-start = pull_frozen_humans
-roster_placements = [encounter_placement.sulfuron, encounter_placement.priest_west, encounter_placement.priest_east, encounter_placement.priest_northwest, encounter_placement.priest_northeast]
-roster_min_humans = [1, 1, 1, 2, 3]
-roster_max_humans = [100, 100, 100, 100, 100]
-roster_required = [true, true, true, true, true]
-roster_alliances = [enemy, enemy, enemy, enemy, enemy]
-roster_health_per_additional_human = [500, 100, 100, 100, 100]
+[require/surface_point object_dispel_magic]
+
+[require/surface_point object_interrupt]
+
+[require/surface_point object_pull]
+
+[require/surface_point anchor_east]
+
+[require/surface_point anchor_north]
+
+[require/surface_point anchor_south]
+
+[require/surface_point anchor_west]
+
+[condition/proximity priest_east_inspire]
+subject = role.priest_east
+reference = role.sulfuron
+frame = planar
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_northeast_inspire]
+subject = role.priest_northeast
+reference = role.sulfuron
+frame = planar
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_northwest_inspire]
+subject = role.priest_northwest
+reference = role.sulfuron
+frame = planar
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_west_inspire]
+subject = role.priest_west
+reference = role.sulfuron
+frame = planar
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[composition/pull]
+roles = [role.sulfuron, role.priest_west, role.priest_east, role.priest_northwest, role.priest_northeast]
 deadline_ms = 180000
-completion = required_roster_defeated
-after_completion = retain_for_retry
-failure = deadline_or_cohort_defeat
-reset = settle_owned_then_fresh_attempt
 
-[critical_cast_group.dark_mending]
-maximum_slots = 3
-spacing_ms = 8000
-
-[object.pull]
-purpose = pull
-after_ms = 0
-position_xz_mm = (0, 7000)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
-
-[grant.interrupt]
+[grant/interaction interrupt]
 definition = ability.interrupt
-scope = participant
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.interrupt]
-grant = interrupt
-after_ms = 0
-position_xz_mm = (-1800, 8500)
-range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+placement = supplemental
+cooldown_owner = entitlement
 
-[grant.dispel_magic]
+[grant/interaction dispel_magic]
 definition = ability.dispel_magic
-scope = participant
 slot = 2
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
-[object.dispel_magic]
-grant = dispel_magic
-after_ms = 0
-position_xz_mm = (1800, 8500)
+placement = supplemental
+cooldown_owner = entitlement
+
+[cast_pool dark_mending]
+maximum_slots = 3
+reuse_interval_ms = 8000
+
+[require/site_set escape_routes]
+
+[bind/member_sites]
+class = class.flamewaker_priest
+member = member.priest_strike
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.sulfuron
+member = member.hand_of_ragnaros
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.sulfuron
+member = member.demoralizing_shout
+parameter = require.escape_routes
+value = require.escape_routes
+
+[bind/member_sites]
+class = class.sulfuron
+member = member.sulfuron_strike
+parameter = require.escape_routes
+value = require.escape_routes
+
+[anchor north]
+site = require.anchor_north
+
+[anchor east]
+site = require.anchor_east
+
+[anchor south]
+site = require.anchor_south
+
+[anchor west]
+site = require.anchor_west
+
+[interaction/pull pull]
+site = require.object_pull
 range_mm = 2500
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
 
-[anchor.north]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, -12500)
+[interaction/grant interrupt]
+site = require.object_interrupt
+range_mm = 2500
+grant = grant.interrupt
 
-[anchor.east]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (12500, 0)
-
-[anchor.south]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (0, 12500)
-
-[anchor.west]
-capture = immutable_world_position
-support = canonical_destination
-missing = reject_no_retarget
-position_xz_mm = (-12500, 0)
+[interaction/grant dispel_magic]
+site = require.object_dispel_magic
+range_mm = 2500
+grant = grant.dispel_magic

@@ -1,40 +1,37 @@
 ability garr_strike
 
-[program]
-execution = staged
-ai_eligible = true
-category = melee
-potency = definition_only
+[require/site_set escape_routes]
 
-[activation]
-kind = cast
+[activation/cast]
+category = melee
 cast_ms = 700
 cost = 0
 cooldown_ms = 0
 locomotion = root_translation
 
-[target]
-kind = captured_cone
+[target/captured_cone]
 range_mm = 3500
 facing_degrees = 90
 maximum_targets = 512
-exit_anchors = [1, 2, 3, 4]
 corridor_step_mm = 250
+escape_policy = required
+exit_set = require.escape_routes
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 18
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.melee]
+ability_form = [taxonomy/label.weapon]
+damage_category = [taxonomy/label.physical]
+damage_contact = [taxonomy/label.weapon_contact]
 
 [presentation]
 windup = cone_sector
 impact = flash
 tint = red
-
-[classification]
-form = weapon
-contact = weapon_contact
-damage_family = physical
-damage_school = physical

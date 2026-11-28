@@ -1,16 +1,12 @@
 class flamewaker_guardian
 player_selectable = false
+abilities = [
+    { id = fire_blast, definition = ability.fire_blast, resource = resource.energy },
+    { id = blast_wave, definition = ability.blast_wave, resource = resource.energy },
+    { id = flamewaker_shadow_bolt, definition = ability.flamewaker_shadow_bolt, resource = resource.energy },
+]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.fire_blast]
-definition = ability.fire_blast
-
-[action.blast_wave]
-definition = ability.blast_wave
-
-[action.flamewaker_shadow_bolt]
-definition = ability.flamewaker_shadow_bolt
+primary = true

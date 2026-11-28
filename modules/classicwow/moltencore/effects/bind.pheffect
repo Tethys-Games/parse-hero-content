@@ -1,9 +1,12 @@
 effect bind
 disposition = harmful
 dispel_category = none
-[constraint]
-kind = bind
+
+[lifetime]
 duration_ms = 8000
+
+[constraint/bind]
+
 [presentation]
 persistent = ring
 removal = fade

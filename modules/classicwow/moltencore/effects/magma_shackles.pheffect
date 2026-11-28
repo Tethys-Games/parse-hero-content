@@ -1,11 +1,19 @@
 effect magma_shackles
 disposition = harmful
 dispel_category = magic
-storage = shared_cohort
-[movement]
+
+[classification]
+effect = [taxonomy/label.magic]
+
+[lifetime]
 duration_ms = 8000
-movement_permille = 550
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[movement/scale]
+factor = 55%
 group = 1
+
 [presentation]
 persistent = ring
 removal = fade

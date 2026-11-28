@@ -1,16 +1,19 @@
 effect shazzrah_curse
 disposition = harmful
 dispel_category = curse
-[modifier]
-boundary = incoming_health
-operation = scale_permille
-value = 2000
-units = permille
-quantization = truncate_toward_zero
-overflow = clamp_health_units
-order = 2
+
+[classification]
+effect = [taxonomy/label.curse]
+
+[lifetime]
 duration_ms = 12000
-filter_damage_family = magical
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 200%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = taxonomy/label.magical }] }
+
 [presentation]
 persistent = ring
 removal = fade

@@ -1,44 +1,37 @@
 ability wrath
 
-[program]
-execution = staged
-ai_eligible = true
+[activation/cast]
 category = spell
-potency = definition_only
-
-[activation]
-kind = cast
 cast_ms = 1500
 cost = 0
 cooldown_ms = 0
 locomotion = root_translation
 
-[target]
-kind = captured_cone
+[target/captured_cone]
 relation = hostile
 range_mm = 4000
 facing_degrees = 360
 maximum_targets = 512
-coverage = complete_radial
+escape_policy = none
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 40
 
-[payload]
-operation = recipient_planar_impulse
+[payload/recipient_planar_impulse]
 amount = 150
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [taxonomy/label.spell]
+ability_form = [taxonomy/label.spell]
+damage_category = [taxonomy/label.fire]
+damage_contact = [taxonomy/label.non_contact]
 
 [presentation]
 windup = cone_sector
 impact = flash
 tint = amber
-
-[classification]
-form = spell
-contact = non_contact
-damage_family = magical
-damage_school = fire
