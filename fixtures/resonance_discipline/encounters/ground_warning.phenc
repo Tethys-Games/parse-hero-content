@@ -1,47 +1,23 @@
 encounter ground_warning
+map = ground_warning
 player_health = 1000
 
-[require/point conductor]
-
 [role conductor]
-site = require.conductor
-npc = npc.conductor
-stable_actor_key = actor.conductor
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
-required_for_victory = true
-alliance = enemy
-
-[require/point answer]
+site = conductor
+npc = conductor
 
 [role answer]
-site = require.answer
-npc = npc.resonator
-stable_actor_key = actor.answer
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
+site = answer
+npc = resonator
 required_for_victory = false
-alliance = enemy
-
-[require/surface_point object_pull]
-
-[require/surface_point anchor_left]
-
-[require/surface_point anchor_right]
-
-[require/point floor_center]
-
-[require/point floor_second_center]
 
 [composition/pull]
 roles = [role.conductor, role.answer]
 deadline_ms = 24000
 
 [floor/pull_warning]
-center = require.floor_center
-second_center = require.floor_second_center
+center = floor_center
+second_center = floor_second_center
 half_extents_xz_mm = (480, 3600)
 interval_ms = 500
 damage = 17
@@ -49,28 +25,8 @@ warning_after_ms = 1000
 height_mm = 1100
 delay_ms = 1500
 pulses = 3
-classification = { damage_category = [taxonomy/label.fire], damage_contact = [taxonomy/label.non_contact] }
-
-[require/site_set escape_routes]
-
-[bind/member_sites]
-class = class.conductor
-member = member.signal_flash
-parameter = require.escape_routes
-value = require.escape_routes
-
-[bind/member_sites]
-class = class.conductor
-member = member.sounding_line
-parameter = require.escape_routes
-value = require.escape_routes
-
-[anchor left]
-site = require.anchor_left
-
-[anchor right]
-site = require.anchor_right
+classification = { damage_category = [magical.fire], damage_contact = [non_contact] }
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500

@@ -1,72 +1,43 @@
 encounter golemagg
+map = golemagg
 player_health = 1000
 
-[require/point golemagg]
-
 [role golemagg]
-site = require.golemagg
-npc = npc.golemagg
-stable_actor_key = actor.golemagg
-conditions = [{ parameter = require.first_crossing, value = condition.golemagg_health }]
-minimum_humans = 1
+site = golemagg
+npc = golemagg
+conditions = [{ parameter = first_crossing, value = golemagg_health }]
 health_per_additional_human = 650
-required_for_victory = true
 
-[require/point rager_left]
+[roles core_rager]
+defaults = {
+    npc = core_rager,
+    conditions = [{ parameter = trust, value = core_rager_proximity }],
+    linked_to = golemagg,
+    required_for_victory = false,
+}
+members = [
+    { id = rager_left, site = rager_left },
+    { id = rager_right, site = rager_right, minimum_humans = 2 },
+]
 
-[role rager_left]
-site = require.rager_left
-npc = npc.core_rager
-stable_actor_key = actor.rager_left
-conditions = [{ parameter = require.trust, value = condition.rager_left_trust }]
-linked_to = role.golemagg
-minimum_humans = 1
-health_per_additional_human = 0
-required_for_victory = false
-
-[require/point rager_right]
-
-[role rager_right]
-site = require.rager_right
-npc = npc.core_rager
-stable_actor_key = actor.rager_right
-conditions = [{ parameter = require.trust, value = condition.rager_right_trust }]
-linked_to = role.golemagg
-minimum_humans = 2
-health_per_additional_human = 0
-required_for_victory = false
-
-[require/surface_point object_field_recovery]
-
-[require/surface_point object_pull]
-
-[condition/proximity rager_left_trust]
-subject = role.rager_left
-reference = role.golemagg
-frame = planar
-radius_mm = 4000
-boundary = within
-reference_life = living
-
-[condition/proximity rager_right_trust]
-subject = role.rager_right
-reference = role.golemagg
-frame = planar
+[condition/proximity core_rager_proximity]
+subject = self
+reference = golemagg
 radius_mm = 4000
 boundary = within
 reference_life = living
 
 [composition/pull]
-roles = [role.golemagg, role.rager_left, role.rager_right]
+roles = [golemagg, group.core_rager]
 deadline_ms = 100000
 choices = { seed = 18108, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
 
 [condition/health_crossed golemagg_health]
-role = role.golemagg
+role = golemagg
 threshold = 10%
 
 [grant/interaction field_recovery]
-definition = ability.field_recovery
+definition = field_recovery
 slot = 1
 retirement = cancel_now
 placement = supplemental
@@ -80,21 +51,18 @@ alternate_delay_ms = 6000
 target = frozen_humans
 invoke = { ability = ability.practice_recovery_heal, entry = event.heal }
 
-[schedule durability_setup]
-clock = final_arming
-request = { role = role.golemagg, member = member.practice_durability }
-
-[schedule durability_renewal]
-clock = combat_start
-request = { role = role.golemagg, member = member.practice_durability }
-first_after_ms = 55000
-until_ms = 59000
+[schedules durability]
+defaults = { request = { role = golemagg, member = practice_durability } }
+members = [
+    { id = durability_setup, clock = final_arming },
+    { id = durability_renewal, clock = combat_start, first_after_ms = 55000, until_ms = 59000 },
+]
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant field_recovery]
-site = require.object_field_recovery
+site = object_field_recovery
 range_mm = 2500
 grant = grant.field_recovery

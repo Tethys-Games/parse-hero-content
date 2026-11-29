@@ -24,10 +24,10 @@ amount = 40
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.arcane]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
 
 [presentation]
 windup = beam

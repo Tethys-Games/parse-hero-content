@@ -1,10 +1,9 @@
 encounter training_dummy
-
-[require/point dummy]
+map = training_dummy
 
 [role dummy]
-site = require.dummy
-npc = npc.dummy
+site = dummy
+npc = dummy
 stable_actor_key = actor.training_dummy
 respawn = on_death
 respawn_delay_ms = 3000

@@ -16,9 +16,6 @@ The qualification-only flight workspace uses a Rangefinder in place of Basic Mel
 
 Hover Trial moves a conductor at a 3 m foot height on a timed path. Its other resident starts on the ground. The conductor can take lethal damage before landing. Ground Warning uses a grounded studio, with two marked strips and three finite pulses following a Pull-clock warning. Neither fixture adds a selectable Onyxia play.
 
-The workshop_2 ground controller binds its facing parameter to the public
-south anchor on the boss role. Its three ordered windows use the ground-cycle
+The boss role binds the ground controller’s facing parameter to the chamber’s south anchor. Its three ordered windows use the ground-cycle
 clock. Each Whelp keeps the original world-aligned patrol offsets and faces
-its chosen human between bite opportunities. The flight workspace retains
-the exact map targets for the warning exits, floor strips, contact banks
-and five flight points in the Session. [Ground controller](../modules/classicwow/onyxia/behaviors/ground_watch.phbeh) · [Encounter](../modules/classicwow/onyxia/encounters/onyxia.phenc) · [Map](../modules/classicwow/onyxia/maps/onyxia.phmap)
+its chosen human between bite opportunities. The encounter owns the chamber map, floor strips, contact banks and five flight points. Warnings with required escape use the chamber’s current geometry. [Ground controller](../modules/classicwow/onyxia/behaviors/ground_watch.phbeh) · [Encounter](../modules/classicwow/onyxia/encounters/onyxia.phenc) · [Map](../modules/classicwow/onyxia/maps/onyxia.phmap)

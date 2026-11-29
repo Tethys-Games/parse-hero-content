@@ -1,6 +1,6 @@
 npc flamewaker_priest
-behavior = behavior.flamewaker_priest
+behavior = flamewaker_priest
 radius_mm = 450
 height_mm = 2400
 health = 450
-kit = class.flamewaker_priest
+class = flamewaker_priest

@@ -14,7 +14,7 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.mangle_slow
+effect = mangle_slow
 
 [calculation]
 source_modifiers = capture_at_commit

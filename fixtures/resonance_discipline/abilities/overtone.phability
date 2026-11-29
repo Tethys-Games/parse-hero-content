@@ -20,22 +20,22 @@ radius_mm = 125
 lifetime_ms = 6000
 
 [payload/apply_effect]
-effect = effect.resonance
+effect = resonance
 
 [payload/damage]
 amount = 25
 
 [payload/apply_effect]
-effect = effect.ringing
+effect = ringing
 
 [calculation]
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.arcane]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
 
 [presentation]
 windup = beam

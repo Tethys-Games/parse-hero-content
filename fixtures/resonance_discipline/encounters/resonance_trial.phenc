@@ -1,69 +1,39 @@
 encounter resonance_trial
+map = resonance_trial
 player_health = 1000
 
-[require/point resonator]
-
 [role resonator]
-site = require.resonator
-npc = npc.resonator
-stable_actor_key = actor.resonator
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
-required_for_victory = true
-alliance = enemy
-
-[require/surface_point object_lifting_chord]
-
-[require/surface_point object_pull]
-
-[require/surface_point object_standing_wave]
-
-[require/surface_point anchor_east]
-
-[require/surface_point anchor_west]
+site = resonator
+npc = resonator
 
 [composition/pull]
 roles = [role.resonator]
 deadline_ms = 120000
 
 [grant/interaction lifting_chord]
-definition = ability.lifting_chord
+definition = lifting_chord
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction standing_wave]
-definition = ability.standing_wave
+definition = standing_wave
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
-[require/site_set escape_routes]
-
-[bind/grant_sites]
-grant = grant.standing_wave
-parameter = require.escape_routes
-value = require.escape_routes
-
-[anchor east]
-site = require.anchor_east
-
-[anchor west]
-site = require.anchor_west
-
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant lifting_chord]
-site = require.object_lifting_chord
+site = object_lifting_chord
 range_mm = 2500
 grant = grant.lifting_chord
 
 [interaction/grant standing_wave]
-site = require.object_standing_wave
+site = object_standing_wave
 range_mm = 2500
 grant = grant.standing_wave

@@ -18,19 +18,19 @@ range_mm = 3500
 amount = 30
 
 [payload/apply_effect]
-effect = effect.mangle_bleed
+effect = mangle_bleed
 
 [payload/apply_effect]
-effect = effect.mangle_slow
+effect = mangle_slow
 
 [calculation]
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.weapon]
-damage_category = [taxonomy/label.physical]
-damage_contact = [taxonomy/label.weapon_contact]
+activation = [spell]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
 
 [presentation]
 windup = beam

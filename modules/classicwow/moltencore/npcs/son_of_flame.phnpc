@@ -1,11 +1,11 @@
 npc son_of_flame
-behavior = behavior.son_of_flame
+behavior = son_of_flame
 radius_mm = 350
 height_mm = 1600
 health = 270
 
 [classification]
-actor = [taxonomy/label.elemental]
+actor = [elemental]
 
 [response/control]
 allow = { subject = incoming_control, facts_all = [bind] }

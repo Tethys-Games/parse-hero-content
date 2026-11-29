@@ -1,6 +1,6 @@
 npc magmadar
-behavior = behavior.magmadar
+behavior = magmadar
 radius_mm = 800
 height_mm = 2600
 health = 1800
-kit = class.magmadar
+class = magmadar

@@ -1,7 +1,5 @@
 ability antimagic_pulse
 
-[require/site_set escape_routes]
-
 [activation/cast]
 category = spell
 cast_ms = 1000
@@ -14,23 +12,21 @@ relation = hostile
 range_mm = 12000
 facing_degrees = 360
 maximum_targets = 512
-corridor_step_mm = 250
 escape_policy = required
-exit_set = require.escape_routes
 
 [delivery/direct]
 
 [payload/remove_effect]
 disposition = beneficial
-query = { subject = attached_effect, all = [taxonomy/label.magic] }
+query = { subject = attached_effect, all = [magic] }
 
 [calculation]
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
 
 [presentation]
 windup = cone_sector

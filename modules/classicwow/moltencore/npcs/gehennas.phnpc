@@ -1,6 +1,6 @@
 npc gehennas
-behavior = behavior.gehennas
+behavior = gehennas
 radius_mm = 600
 height_mm = 2400
 health = 1250
-kit = class.gehennas
+class = gehennas

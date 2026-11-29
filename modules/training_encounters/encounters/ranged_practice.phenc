@@ -1,37 +1,32 @@
 encounter ranged_practice
+map = ranged_practice
 player_health = 1000
 
-[require/point opponent]
-
 [role opponent]
-site = require.opponent
-npc = npc.ranged_opponent
+site = opponent
+npc = ranged_opponent
 stable_actor_key = actor.practice_opponent
 
-[require/surface_point object_dispel]
-
-[require/surface_point object_interrupt]
-
 [grant/interaction interrupt]
-definition = ability.interrupt
+definition = interrupt
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel]
-definition = ability.dispel
+definition = dispel
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [interaction/grant interrupt]
-site = require.object_interrupt
+site = object_interrupt
 range_mm = 2500
 grant = grant.interrupt
 
 [interaction/grant dispel]
-site = require.object_dispel
+site = object_dispel
 range_mm = 2500
 grant = grant.dispel

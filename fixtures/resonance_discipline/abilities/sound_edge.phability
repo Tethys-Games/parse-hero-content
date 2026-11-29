@@ -14,7 +14,7 @@ facing_degrees = 120
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.resonance
+effect = resonance
 
 [payload/damage]
 amount = 16
@@ -23,10 +23,10 @@ amount = 16
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.melee]
-ability_form = [taxonomy/label.weapon]
-damage_category = [taxonomy/label.arcane]
-damage_contact = [taxonomy/label.weapon_contact]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [magical.arcane]
+damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash

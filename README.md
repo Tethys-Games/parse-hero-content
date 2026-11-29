@@ -5,24 +5,21 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-All seven definition families in this Draft use `workshop_2`. The main
-`workspace.json` selects 14 plays. Each play names the encounter, map, classes
-and the exact map sites supplying the encounter’s requirements. The compiler
-includes those bindings in the Session identity. Two maps can supply different
-positions for the same encounter.
+The candidate uses compiler69 and `workshop_3` for all seven definition families.
+The 14 plays in `workspace.json` select a named Encounter and eligible Class roots.
+Each encounter owns its map. Roles, floor geometry and interactions refer to named
+sites on that map. The prepared Session records their exact owners.
 
 From the matching application checkout, inspect Lucifron with
 `python tools/workshop.py author inspect --input ../parse-hero-content/workspace.json --play classicwow-moltencore-lucifron`.
 Use `author check` with the same workspace to validate edits. The local release
 catalog is `release-workspace.json`. The three training plays also use
 `practice-workspace.json` and `practice-release-workspace.json`. For a
-class-only check, `class-library-workspace.json` selects Melee, Ranged and their
-declared taxonomy. [Editable classes](modules/basic_classes/module.phpkg) and
-[shared labels](modules/workshop_taxonomy/module.phpkg).
+class-only check, `class-library-workspace.json` validates the complete Basic Classes library. [Editable classes](modules/basic_classes/module.phpkg)
 
 The four Resonance qualification plays share `resonance-workspace.json`. Run
 `python tools/workshop.py author inspect --input ../parse-hero-content/resonance-workspace.json --play resonance-trial`
-from the matching application checkout. Standing Wave binds its field centers and escape routes at its grant. Antiphonal Trial selects the guarded and late roles at Pull. Hover Trial follows its five map points and Ground Warning uses its two strip centers. [Resonance source](fixtures/resonance_discipline/module.phpkg)
+from the matching application checkout. Standing Wave binds its field centers at its grant and proves escape from the active geometry. Antiphonal Trial selects the guarded and late roles at Pull. Hover Trial follows its five map points and Ground Warning uses its two strip centers. [Resonance source](fixtures/resonance_discipline/module.phpkg)
 
 The three plays in `flight-workspace.json` use the same editable
 Onyxia and Resonance modules. To inspect the boss's four ground states and
@@ -40,8 +37,7 @@ It validates the complete original candidate inventory without querying a moving
 Safe path moves preserve identity; excessive selected metadata or ancestor depth fails
 with a source diagnostic before public acceptance. Rate-limit availability is separate.
 
-The thirteen-entry candidate through Ragnaros uses the unpublished
-compiler/capability 62 reader. The public gate uses compiler 41.
+Public distribution uses compiler41. The local Draft catalog also contains the Molten Core and Onyxia practices.
 [Play Garr locally](docs/garr.md) or
 [play the Lucifron control candidate](docs/lucifron.md), [play the Magmadar fear/Frenzy candidate](docs/magmadar.md), [play the Gehennas healing/Stun candidate](docs/gehennas.md), [work on Sulfuron's heal coverage](docs/sulfuron.md), [inspect Golemagg](docs/golemagg.md), [work on Shazzrah](docs/shazzrah.md), [inspect Majordomo](docs/majordomo.md), [play Geddon](docs/geddon.md), or [play Ragnaros](docs/ragnaros.md).
 
@@ -57,13 +53,12 @@ resonator. A player can acquire Lifting Chord and Standing Wave there. These
 context actions exercise a following expiry and a finite escalating channel
 through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes availability of the same resonator on a three-second interval. Its exact clocks expose paid windups, attached modifiers and resource pulses across both boundaries.
 
-Each module declares `edition = workshop_2` once. Definitions use a kind and a
+Each module declares `edition = workshop_3` once. Definitions use a kind and a
 local name, such as `class melee`. A named typed section places the variant
 before the name, as in `[resource/bounded_int energy]`. Callable and passive
-memberships belong in the actor’s `abilities` list. The training module imports
-the Basic Classes Curse as `basics/effect.curse`. Molten Core and Onyxia own
-their encounters, maps and NPC definitions. The shared taxonomy supplies
-declared classifications to their actual consumers.
+memberships belong in the actor�s `abilities` list. The training module imports
+the Basic Classes Curse as `basics/curse`. Molten Core and Onyxia own
+their encounters, maps and NPC definitions. A label such as `physical` has the same meaning across modules in its damage domain. Each play resolves its own exact dictionary.
 
 The three retained public entries are `training-dummy` (Training Dummy),
 `grant-practice-melee` (Melee Opponent Practice) and `grant-practice-ranged` (Ranged
@@ -77,17 +72,16 @@ definitions validate without occupying another active kit.
 The production dummy retains 60,000 health and a three-second respawn. Older Training,
 Context/Mobile Scout, Visitor/Frost and quick-dummy source now belongs to maintained
 application development fixtures, outside this production repository.
-All seven admitted definition kinds can be public exports: class, encounter, map,
-ability, effect, NPC and behavior. Exporting a definition does not grant play eligibility,
-activate it or authorize execution.
+Class and Encounter exports populate the chooser. A declared dependency alias also
+permits typed references to helpers owned by that exact module. Private helper
+definitions are validated even when the current play leaves them unused.
 The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
-is the maintained language reference.
+contains the language reference.
 
-The Draft uses candidate compiler and semantic contract 68, with identity
-algorithm 4. The explicit offline migration uses application `d8234976` and
-content `0735d30f` as its compiler67 inputs. The published compiler41 kit and
-its matching public content have their own protection gate. Candidate
-validation uses the application Draft locally. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md#november-26-authoring-refactor).
+The compiler68 migration compared the previous editable tree `f9f4015b` using
+the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
+application `d8234976` and content `0735d30f`. The Draft uses the local
+compiler69 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
@@ -105,7 +99,7 @@ Curse cools down for twelve. It retains a three-metre retreat goal only while bo
 actions cool down. Invalid or stalled goals exhaust five candidates and hold.
 The selected opponent and two Basics occupy three installed kits; the sibling opponent
 remains fully validated source but is inactive. The independent application fixture
-imports `practice/effect.slow` for its alternate delivery; no effect copy is required.
+imports `practice/slow` for its alternate delivery; no effect copy is required.
 
 The supported closure is at most 256 canonical source records and 384 KiB, including
 all private definitions, module manifests and the selected descriptor. Inspect each
@@ -120,7 +114,6 @@ Authored definitions, generated representations, documentation and helpers retai
 Parse Hero is permitted. Validator binaries retain their scoped free-use terms in
 [NOTICE.md](NOTICE.md). Application implementation and branding remain separate.
 
-Use `dependencies = [basics]` to declare the exact module alias. An external name such as
-`basics/effect.curse` includes its exported kind. A class declares Boolean
+Use `dependencies = [basics]` to declare the exact module alias. In a typed effect field, `basics/curse` resolves the effect owned by Basic Classes. A class declares Boolean
 `player_selectable`. Edit `modules/training_encounters/encounters/melee_practice.phenc`
 and explicitly restage the `grant-practice-melee` play.

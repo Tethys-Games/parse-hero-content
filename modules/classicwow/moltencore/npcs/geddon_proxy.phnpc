@@ -1,5 +1,5 @@
 npc geddon_proxy
-behavior = behavior.geddon_proxy
+behavior = geddon_proxy
 radius_mm = 350
 height_mm = 1800
 health = 1000

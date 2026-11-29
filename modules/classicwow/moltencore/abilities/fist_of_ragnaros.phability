@@ -1,7 +1,5 @@
 ability fist_of_ragnaros
 
-[require/site_set escape_routes]
-
 [activation/cast]
 category = spell
 cast_ms = 1300
@@ -14,14 +12,12 @@ relation = hostile
 range_mm = 4000
 facing_degrees = 360
 maximum_targets = 512
-corridor_step_mm = 250
 escape_policy = required
-exit_set = require.escape_routes
 
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.fist_stun
+effect = fist_stun
 
 [calculation]
 source_modifiers = definition_only

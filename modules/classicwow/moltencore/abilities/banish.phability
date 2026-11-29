@@ -9,7 +9,7 @@ cooldown_ms = 3500
 locomotion = unrestricted
 
 [target/actor]
-query = { subject = recipient, all = [taxonomy/label.elemental] }
+query = { subject = recipient, all = [elemental] }
 relation = hostile
 range_metric = body_midpoint_3d
 range_mm = 12000
@@ -17,7 +17,7 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.banish
+effect = banish
 
 [calculation]
 source_modifiers = definition_only

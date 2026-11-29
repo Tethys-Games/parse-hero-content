@@ -1,6 +1,6 @@
 npc flamewaker_guard
-behavior = behavior.flamewaker_guard
+behavior = flamewaker_guard
 radius_mm = 450
 height_mm = 2000
 health = 250
-kit = class.flamewaker_guard
+class = flamewaker_guard

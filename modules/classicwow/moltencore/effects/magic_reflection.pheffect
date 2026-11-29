@@ -9,7 +9,7 @@ duration_ms = 10000
 
 [shield/initial_packet]
 roles = require.affected_roles
-filter = { subject = ability_form, all = [taxonomy/label.spell] }
+filter = { subject = ability_form, all = [spell] }
 
 [presentation]
 persistent = ring

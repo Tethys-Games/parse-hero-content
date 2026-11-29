@@ -4,64 +4,31 @@ map garr
 top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
-[spawn player_one]
-position_xyz_mm = (-600, 0, 8000)
-yaw_centi_deg = 0
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
 
-[spawn player_two]
-position_xyz_mm = (600, 0, 8000)
-yaw_centi_deg = 0
+[sites/point]
+members = [
+    { id = garr, position_xyz_mm = (0, 0, -7000) },
+    { id = firesworn_1, position_xyz_mm = (-3500, 0, -4000) },
+    { id = firesworn_2, position_xyz_mm = (0, 0, -3500) },
+    { id = firesworn_3, position_xyz_mm = (3500, 0, -4000) },
+    { id = firesworn_4, position_xyz_mm = (-5000, 0, -6500) },
+    { id = firesworn_5, position_xyz_mm = (5000, 0, -6500) },
+    { id = firesworn_6, position_xyz_mm = (-3500, 0, -9000) },
+    { id = firesworn_7, position_xyz_mm = (3500, 0, -9000) },
+    { id = firesworn_8, position_xyz_mm = (0, 0, -11000) },
+]
 
-[site/point garr]
-position_xyz_mm = (0, 0, -7000)
-
-[site/point firesworn_1]
-position_xyz_mm = (-3500, 0, -4000)
-
-[site/point firesworn_2]
-position_xyz_mm = (0, 0, -3500)
-
-[site/point firesworn_3]
-position_xyz_mm = (3500, 0, -4000)
-
-[site/point firesworn_4]
-position_xyz_mm = (-5000, 0, -6500)
-
-[site/point firesworn_5]
-position_xyz_mm = (5000, 0, -6500)
-
-[site/point firesworn_6]
-position_xyz_mm = (-3500, 0, -9000)
-
-[site/point firesworn_7]
-position_xyz_mm = (3500, 0, -9000)
-
-[site/point firesworn_8]
-position_xyz_mm = (0, 0, -11000)
-
-[site/surface_point anchor_east]
-position_xz_mm = (15000, 0)
-
-[site/surface_point anchor_north]
-position_xz_mm = (0, -15000)
-
-[site/surface_point anchor_south]
-position_xz_mm = (0, 12500)
-
-[site/surface_point anchor_west]
-position_xz_mm = (-15000, 0)
-
-[site/surface_point object_banish]
-position_xz_mm = (-1800, 8500)
-
-[site/surface_point object_clear_shackles]
-position_xz_mm = (1800, 8500)
-
-[site/surface_point object_practice_focus]
-position_xz_mm = (0, 10000)
-
-[site/surface_point object_pull]
-position_xz_mm = (0, 7000)
-
-[site_set escape_routes]
-members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]
+[sites/surface_point]
+members = [
+    { id = anchor_east, position_xz_mm = (15000, 0) },
+    { id = object_banish, position_xz_mm = (-1800, 8500) },
+    { id = object_clear_shackles, position_xz_mm = (1800, 8500) },
+    { id = object_practice_focus, position_xz_mm = (0, 10000) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]

@@ -1,6 +1,6 @@
 npc magmadar_proxy
-behavior = behavior.magmadar_proxy
+behavior = magmadar_proxy
 radius_mm = 350
 height_mm = 1800
 health = 1000
-kit = class.magmadar
+class = magmadar

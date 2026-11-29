@@ -9,4 +9,4 @@ payment = none
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.magma_splash
+effect = magma_splash

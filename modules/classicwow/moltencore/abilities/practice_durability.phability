@@ -12,15 +12,15 @@ locomotion = unrestricted
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.practice_durability
+effect = practice_durability
 
 [calculation]
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.utility]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

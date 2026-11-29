@@ -10,7 +10,7 @@ refresh = extend_keep_clock
 quantity = incoming_damage
 factor = { base = 100%, add_per_stack = 5% }
 after_priority = 2
-filter = { subject = damage_category, all = [{ is_a = taxonomy/label.physical }] }
+filter = { subject = damage_category, all = [{ is_a = physical }] }
 
 [periodic]
 interval_ms = 3000

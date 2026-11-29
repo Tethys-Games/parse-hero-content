@@ -4,112 +4,53 @@ map onyxia
 top_height_mm = 0
 points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 12000)]
 
-[spawn player_one]
-position_xyz_mm = (-700, 0, 8000)
-yaw_centi_deg = 0
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
 
-[spawn player_two]
-position_xyz_mm = (700, 0, 8000)
-yaw_centi_deg = 0
-
-[site/point onyxia]
-position_xyz_mm = (0, 0, 0)
-
-[site/point west_outer]
-position_xyz_mm = (-6750, 0, -4000)
-
-[site/point west_inner]
-position_xyz_mm = (-5850, 0, -5000)
-
-[site/point east_inner]
-position_xyz_mm = (5850, 0, -5000)
-
-[site/point east_outer]
-position_xyz_mm = (6750, 0, -4000)
-
-[site/point spacing_proxy]
-position_xyz_mm = (0, 0, 3600)
-
-[site/point flight_north_center]
-position_xyz_mm = (0, 0, -9000)
-
-[site/point flight_east_inner]
-position_xyz_mm = (8900, 0, 0)
-
-[site/point flight_west_inner]
-position_xyz_mm = (-8900, 0, 0)
-
-[site/point flight_north_west]
-position_xyz_mm = (-1050, 0, -9000)
-
-[site/point flight_east_center]
-position_xyz_mm = (8900, 0, 1050)
-
-[site/point flight_west_center]
-position_xyz_mm = (-8900, 0, 1050)
-
-[site/point flight_north_east]
-position_xyz_mm = (1050, 0, -9000)
-
-[site/point flight_east_outer]
-position_xyz_mm = (8900, 0, -1050)
-
-[site/point flight_west_outer]
-position_xyz_mm = (-8900, 0, -1050)
-
-[site/point flight_north_far]
-position_xyz_mm = (2100, 0, -9000)
-
-[site/surface_point anchor_east]
-position_xz_mm = (10250, 0)
-
-[site/surface_point anchor_north]
-position_xz_mm = (0, -10250)
+[sites/point]
+members = [
+    { id = onyxia, position_xyz_mm = (0, 0, 0) },
+    { id = west_outer, position_xyz_mm = (-6750, 0, -4000) },
+    { id = west_inner, position_xyz_mm = (-5850, 0, -5000) },
+    { id = east_inner, position_xyz_mm = (5850, 0, -5000) },
+    { id = east_outer, position_xyz_mm = (6750, 0, -4000) },
+    { id = spacing_proxy, position_xyz_mm = (0, 0, 3600) },
+    { id = flight_north_center, position_xyz_mm = (0, 0, -9000) },
+    { id = flight_east_inner, position_xyz_mm = (8900, 0, 0) },
+    { id = flight_west_inner, position_xyz_mm = (-8900, 0, 0) },
+    { id = flight_north_west, position_xyz_mm = (-1050, 0, -9000) },
+    { id = flight_east_center, position_xyz_mm = (8900, 0, 1050) },
+    { id = flight_west_center, position_xyz_mm = (-8900, 0, 1050) },
+    { id = flight_north_east, position_xyz_mm = (1050, 0, -9000) },
+    { id = flight_east_outer, position_xyz_mm = (8900, 0, -1050) },
+    { id = flight_west_outer, position_xyz_mm = (-8900, 0, -1050) },
+    { id = flight_north_far, position_xyz_mm = (2100, 0, -9000) },
+]
 
 [site/surface_point anchor_south]
 position_xz_mm = (0, 10250)
 
-[site/surface_point anchor_west]
-position_xz_mm = (-10250, 0)
+[sites/point]
+members = [
+    { id = contact_east_maximum, position_xyz_mm = (7750, 750, -3500) },
+    { id = contact_east_minimum, position_xyz_mm = (5250, 0, -6000) },
+    { id = contact_west_maximum, position_xyz_mm = (-5250, 750, -3500) },
+    { id = contact_west_minimum, position_xyz_mm = (-7750, 0, -6000) },
+    { id = flight_air, position_xyz_mm = (0, 6000, 0) },
+    { id = flight_far, position_xyz_mm = (9000, 6000, 0) },
+    { id = flight_ground, position_xyz_mm = (0, 0, 0) },
+    { id = flight_landing, position_xyz_mm = (9000, 0, 0) },
+    { id = flight_near, position_xyz_mm = (-9000, 6000, 0) },
+    { id = floor_center, position_xyz_mm = (2800, 0, 0) },
+    { id = floor_second_center, position_xyz_mm = (8200, 0, 0) },
+]
 
-[site/point contact_east_maximum]
-position_xyz_mm = (7750, 750, -3500)
-
-[site/point contact_east_minimum]
-position_xyz_mm = (5250, 0, -6000)
-
-[site/point contact_west_maximum]
-position_xyz_mm = (-5250, 750, -3500)
-
-[site/point contact_west_minimum]
-position_xyz_mm = (-7750, 0, -6000)
-
-[site/point flight_air]
-position_xyz_mm = (0, 6000, 0)
-
-[site/point flight_far]
-position_xyz_mm = (9000, 6000, 0)
-
-[site/point flight_ground]
-position_xyz_mm = (0, 0, 0)
-
-[site/point flight_landing]
-position_xyz_mm = (9000, 0, 0)
-
-[site/point flight_near]
-position_xyz_mm = (-9000, 6000, 0)
-
-[site/point floor_center]
-position_xyz_mm = (2800, 0, 0)
-
-[site/point floor_second_center]
-position_xyz_mm = (8200, 0, 0)
-
-[site/surface_point object_pull]
-position_xz_mm = (0, 7000)
-
-[site/surface_point object_steady_footing]
-position_xz_mm = (-1800, 8500)
-
-[site_set escape_routes]
-members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]
+[sites/surface_point]
+members = [
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_steady_footing, position_xz_mm = (-1800, 8500) },
+]

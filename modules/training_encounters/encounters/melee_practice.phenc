@@ -1,37 +1,32 @@
 encounter melee_practice
+map = melee_practice
 player_health = 1000
 
-[require/point opponent]
-
 [role opponent]
-site = require.opponent
-npc = npc.melee_opponent
+site = opponent
+npc = melee_opponent
 stable_actor_key = actor.practice_opponent
 
-[require/surface_point object_defend]
-
-[require/surface_point object_slow]
-
 [grant/interaction slow]
-definition = ability.slow
+definition = slow
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction defend]
-definition = ability.defend
+definition = defend
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [interaction/grant slow]
-site = require.object_slow
+site = object_slow
 range_mm = 2500
 grant = grant.slow
 
 [interaction/grant defend]
-site = require.object_defend
+site = object_defend
 range_mm = 2500
 grant = grant.defend

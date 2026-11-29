@@ -1,45 +1,15 @@
 encounter hover_trial
+map = hover_trial
 player_health = 1000
 
-[require/point conductor]
-
 [role conductor]
-site = require.conductor
-npc = npc.conductor
-stable_actor_key = actor.conductor
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
-required_for_victory = true
-alliance = enemy
-
-[require/point answer]
+site = conductor
+npc = conductor
 
 [role answer]
-site = require.answer
-npc = npc.resonator
-stable_actor_key = actor.answer
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
+site = answer
+npc = resonator
 required_for_victory = false
-alliance = enemy
-
-[require/surface_point object_pull]
-
-[require/surface_point anchor_left]
-
-[require/surface_point anchor_right]
-
-[require/point flight_ground]
-
-[require/point flight_air]
-
-[require/point flight_near]
-
-[require/point flight_far]
-
-[require/point flight_landing]
 
 [composition/pull]
 roles = [role.conductor, role.answer]
@@ -47,11 +17,11 @@ deadline_ms = 24000
 
 [flight]
 owner = role.conductor
-ground = require.flight_ground
-air = require.flight_air
-near = require.flight_near
-far = require.flight_far
-landing = require.flight_landing
+ground = flight_ground
+air = flight_air
+near = flight_near
+far = flight_far
+landing = flight_landing
 announce_ms = 500
 takeoff_ms = 1000
 ascend_ms = 1000
@@ -64,26 +34,6 @@ descend_ms = 1000
 maximum_speed_mm_per_second = 6000
 recovery_ms = 500
 
-[require/site_set escape_routes]
-
-[bind/member_sites]
-class = class.conductor
-member = member.signal_flash
-parameter = require.escape_routes
-value = require.escape_routes
-
-[bind/member_sites]
-class = class.conductor
-member = member.sounding_line
-parameter = require.escape_routes
-value = require.escape_routes
-
-[anchor left]
-site = require.anchor_left
-
-[anchor right]
-site = require.anchor_right
-
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500

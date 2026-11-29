@@ -1,64 +1,36 @@
 map majordomo
+
 [ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
-[spawn player_one]
-position_xyz_mm = (-600, 0, 7000)
-yaw_centi_deg = 0
-[spawn player_two]
-position_xyz_mm = (600, 0, 7000)
-yaw_centi_deg = 0
 
-[site/point majordomo_steward]
-position_xyz_mm = (0, 0, -5000)
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
 
-[site/point elite_west]
-position_xyz_mm = (-2000, 0, 0)
+[sites/point]
+members = [
+    { id = majordomo_steward, position_xyz_mm = (0, 0, -5000) },
+    { id = elite_west, position_xyz_mm = (-2000, 0, 0) },
+    { id = healer_west, position_xyz_mm = (-3500, 0, -1800) },
+    { id = elite_east, position_xyz_mm = (2000, 0, 0) },
+    { id = healer_east, position_xyz_mm = (3500, 0, -1800) },
+    { id = elite_center, position_xyz_mm = (0, 0, 1000) },
+    { id = healer_center, position_xyz_mm = (0, 0, -2300) },
+    { id = elite_north, position_xyz_mm = (-1200, 0, -3500) },
+    { id = healer_north, position_xyz_mm = (1200, 0, -3500) },
+]
 
-[site/point healer_west]
-position_xyz_mm = (-3500, 0, -1800)
-
-[site/point elite_east]
-position_xyz_mm = (2000, 0, 0)
-
-[site/point healer_east]
-position_xyz_mm = (3500, 0, -1800)
-
-[site/point elite_center]
-position_xyz_mm = (0, 0, 1000)
-
-[site/point healer_center]
-position_xyz_mm = (0, 0, -2300)
-
-[site/point elite_north]
-position_xyz_mm = (-1200, 0, -3500)
-
-[site/point healer_north]
-position_xyz_mm = (1200, 0, -3500)
-
-[site/surface_point anchor_coals]
-position_xz_mm = (0, 2700)
-
-[site/surface_point anchor_east]
-position_xz_mm = (6500, 3000)
-
-[site/surface_point anchor_south]
-position_xz_mm = (0, 8500)
-
-[site/surface_point anchor_west]
-position_xz_mm = (-6500, 3000)
-
-[site/surface_point object_interrupt]
-position_xz_mm = (-1800, 8500)
-
-[site/surface_point object_polymorph]
-position_xz_mm = (1800, 8500)
-
-[site/surface_point object_pull]
-position_xz_mm = (0, 7000)
-
-[site_set escape_routes]
-members = [site.anchor_east, site.anchor_south, site.anchor_west]
+[sites/surface_point]
+members = [
+    { id = anchor_coals, position_xz_mm = (0, 2700) },
+    { id = object_interrupt, position_xz_mm = (-1800, 8500) },
+    { id = object_polymorph, position_xz_mm = (1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]
 
 [site_set field_sites]
-members = [site.anchor_coals]
+members = [anchor_coals]

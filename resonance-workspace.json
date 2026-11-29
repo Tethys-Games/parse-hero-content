@@ -1,27 +1,13 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "modules": [
     {
       "name": "basic_classes",
-      "path": "modules/basic_classes/module.phpkg",
-      "bindings": {
-        "taxonomy": {
-          "module": "workshop_taxonomy"
-        }
-      }
+      "path": "modules/basic_classes/module.phpkg"
     },
     {
       "name": "resonance_discipline",
-      "path": "fixtures/resonance_discipline/module.phpkg",
-      "bindings": {
-        "taxonomy": {
-          "module": "workshop_taxonomy"
-        }
-      }
-    },
-    {
-      "name": "workshop_taxonomy",
-      "path": "modules/workshop_taxonomy/module.phpkg"
+      "path": "fixtures/resonance_discipline/module.phpkg"
     }
   ],
   "plays": [
@@ -29,168 +15,32 @@
       "name": "resonance-trial",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "resonance_discipline/encounter.resonance_trial",
-      "map": "resonance_discipline/map.resonance_trial",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.resonator",
-          "target": "map/site.resonator"
-        },
-        {
-          "requirement": "encounter/require.object_lifting_chord",
-          "target": "map/site.object_lifting_chord"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_standing_wave",
-          "target": "map/site.object_standing_wave"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "antiphonal-trial",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "resonance_discipline/encounter.antiphonal_trial",
-      "map": "resonance_discipline/map.antiphonal_trial",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.resonator",
-          "target": "map/site.resonator"
-        },
-        {
-          "requirement": "encounter/require.answer",
-          "target": "map/site.answer"
-        },
-        {
-          "requirement": "encounter/require.countervoice",
-          "target": "map/site.countervoice"
-        },
-        {
-          "requirement": "encounter/require.object_lifting_chord",
-          "target": "map/site.object_lifting_chord"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        }
       ]
     },
     {
       "name": "hover-trial",
       "player": "resonance_discipline/class.rangefinder",
       "encounter": "resonance_discipline/encounter.hover_trial",
-      "map": "resonance_discipline/map.hover_trial",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.conductor",
-          "target": "map/site.conductor"
-        },
-        {
-          "requirement": "encounter/require.answer",
-          "target": "map/site.answer"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.anchor_left",
-          "target": "map/site.anchor_left"
-        },
-        {
-          "requirement": "encounter/require.anchor_right",
-          "target": "map/site.anchor_right"
-        },
-        {
-          "requirement": "encounter/require.flight_ground",
-          "target": "map/site.flight_ground"
-        },
-        {
-          "requirement": "encounter/require.flight_air",
-          "target": "map/site.flight_air"
-        },
-        {
-          "requirement": "encounter/require.flight_near",
-          "target": "map/site.flight_near"
-        },
-        {
-          "requirement": "encounter/require.flight_far",
-          "target": "map/site.flight_far"
-        },
-        {
-          "requirement": "encounter/require.flight_landing",
-          "target": "map/site.flight_landing"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "ground-warning",
       "player": "resonance_discipline/class.rangefinder",
       "encounter": "resonance_discipline/encounter.ground_warning",
-      "map": "resonance_discipline/map.ground_warning",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.conductor",
-          "target": "map/site.conductor"
-        },
-        {
-          "requirement": "encounter/require.answer",
-          "target": "map/site.answer"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.anchor_left",
-          "target": "map/site.anchor_left"
-        },
-        {
-          "requirement": "encounter/require.anchor_right",
-          "target": "map/site.anchor_right"
-        },
-        {
-          "requirement": "encounter/require.floor_center",
-          "target": "map/site.floor_center"
-        },
-        {
-          "requirement": "encounter/require.floor_second_center",
-          "target": "map/site.floor_second_center"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     }
   ]

@@ -23,10 +23,10 @@ amount = 75
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.physical]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [physical]
+damage_contact = [non_contact]
 
 [presentation]
 windup = cone_sector

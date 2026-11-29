@@ -19,6 +19,6 @@ speed_mm_per_s = 7500
 landing = { safe_speed_mm_per_s = 3000, mm_per_s_per_health = 100, maximum_damage = 150 }
 
 [classification]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.fire]
-damage_contact = [taxonomy/label.non_contact]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]

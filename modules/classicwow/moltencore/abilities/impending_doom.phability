@@ -13,7 +13,7 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.lucifron_doom
+effect = lucifron_doom
 
 [calculation]
 source_modifiers = capture_at_commit

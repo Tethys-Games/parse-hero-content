@@ -1,4 +1,4 @@
 module training_encounters
-edition = workshop_2
-dependencies = [basics, taxonomy]
-exports = [encounter.training_dummy, map.training_dummy, encounter.melee_practice, map.melee_practice, encounter.ranged_practice, map.ranged_practice, effect.slow]
+edition = workshop_3
+dependencies = [basics]
+exports = [encounter.melee_practice, encounter.ranged_practice, encounter.training_dummy]

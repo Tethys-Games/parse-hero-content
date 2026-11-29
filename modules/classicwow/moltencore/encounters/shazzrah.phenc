@@ -1,44 +1,19 @@
 encounter shazzrah
+map = shazzrah
 player_health = 1000
 
-[require/point shazzrah]
-
 [role shazzrah]
-site = require.shazzrah
-npc = npc.shazzrah
-stable_actor_key = actor.shazzrah
-anchors = [{ parameter = require.turn_frontal, value = anchor.empty_side }]
-minimum_humans = 1
-maximum_humans = 100
+site = shazzrah
+npc = shazzrah
+anchors = [{ parameter = turn_frontal, value = empty_side }]
 health_per_additional_human = 560
-required_for_victory = true
-alliance = enemy
-
-[require/point shazzrah_proxy]
 
 [role shazzrah_proxy]
-site = require.shazzrah_proxy
-npc = npc.shazzrah_proxy
-stable_actor_key = actor.shazzrah_proxy
-minimum_humans = 1
+site = shazzrah_proxy
+npc = shazzrah_proxy
 maximum_humans = 1
-health_per_additional_human = 0
 required_for_victory = false
 alliance = party
-
-[require/surface_point object_pull]
-
-[require/surface_point object_purge]
-
-[require/surface_point object_remove_curse]
-
-[require/surface_point anchor_empty_side]
-
-[require/surface_point anchor_southeast]
-
-[require/surface_point anchor_southwest]
-
-[require/surface_point anchor_west]
 
 [composition/pull]
 roles = [role.shazzrah, role.shazzrah_proxy]
@@ -46,101 +21,63 @@ deadline_ms = 100000
 choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
 
 [grant/interaction remove_curse]
-definition = ability.remove_curse
+definition = remove_curse
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction purge]
-definition = ability.purge
+definition = purge
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
-[schedule durability_setup]
-clock = final_arming
-request = { role = role.shazzrah, member = member.practice_durability }
+[schedules durability]
+defaults = { request = { role = shazzrah, member = practice_durability } }
+members = [
+    { id = durability_setup, clock = final_arming },
+    { id = durability_renewal, clock = combat_start, first_after_ms = 55000, until_ms = 59000 },
+]
 
-[schedule durability_renewal]
-clock = combat_start
-request = { role = role.shazzrah, member = member.practice_durability }
-first_after_ms = 55000
-until_ms = 59000
+[schedules blink]
+defaults = {
+    clock = combat_start,
+    request = { role = shazzrah, member = blink },
+    retain_result = false,
+}
+members = [
+    { id = blink_1, first_after_ms = 20000, until_ms = 21000 },
+    { id = blink_2, first_after_ms = 45000, until_ms = 46000 },
+    { id = blink_3, first_after_ms = 70000, until_ms = 71000 },
+]
 
-[schedule blink_1]
-clock = combat_start
-request = { role = role.shazzrah, member = member.blink }
-first_after_ms = 20000
-until_ms = 21000
-retain_result = false
-
-[schedule blink_2]
-clock = combat_start
-request = { role = role.shazzrah, member = member.blink }
-first_after_ms = 45000
-until_ms = 46000
-retain_result = false
-
-[schedule blink_3]
-clock = combat_start
-request = { role = role.shazzrah, member = member.blink }
-first_after_ms = 70000
-until_ms = 71000
-retain_result = false
-
-[schedule deaden_magic_1]
-clock = combat_start
-request = { role = role.shazzrah, member = member.deaden_magic }
-first_after_ms = 10000
-until_ms = 11000
-retain_result = false
-
-[schedule deaden_magic_2]
-clock = combat_start
-request = { role = role.shazzrah, member = member.deaden_magic }
-first_after_ms = 35000
-until_ms = 36000
-retain_result = false
-
-[schedule deaden_magic_3]
-clock = combat_start
-request = { role = role.shazzrah, member = member.deaden_magic }
-first_after_ms = 60000
-until_ms = 61000
-retain_result = false
-
-[require/site_set escape_routes]
-
-[bind/member_sites]
-class = class.shazzrah
-member = member.counterspell
-parameter = require.escape_routes
-value = require.escape_routes
+[schedules deaden]
+defaults = {
+    clock = combat_start,
+    request = { role = shazzrah, member = deaden_magic },
+    retain_result = false,
+}
+members = [
+    { id = deaden_magic_1, first_after_ms = 10000, until_ms = 11000 },
+    { id = deaden_magic_2, first_after_ms = 35000, until_ms = 36000 },
+    { id = deaden_magic_3, first_after_ms = 60000, until_ms = 61000 },
+]
 
 [anchor empty_side]
-site = require.anchor_empty_side
-
-[anchor west]
-site = require.anchor_west
-
-[anchor southwest]
-site = require.anchor_southwest
-
-[anchor southeast]
-site = require.anchor_southeast
+site = anchor_empty_side
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant remove_curse]
-site = require.object_remove_curse
+site = object_remove_curse
 range_mm = 2500
 grant = grant.remove_curse
 
 [interaction/grant purge]
-site = require.object_purge
+site = object_purge
 range_mm = 2500
 grant = grant.purge

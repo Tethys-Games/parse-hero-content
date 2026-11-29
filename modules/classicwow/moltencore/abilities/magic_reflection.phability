@@ -12,15 +12,15 @@ locomotion = root_translation
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.magic_reflection
+effect = magic_reflection
 
 [calculation]
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.utility]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
 
 [presentation]
 windup = beam

@@ -1,4 +1,3 @@
 module classicwow_moltencore
-edition = workshop_2
-dependencies = [taxonomy]
-exports = [encounter.garr, map.garr, encounter.lucifron, map.lucifron, encounter.magmadar, map.magmadar, encounter.gehennas, map.gehennas, encounter.sulfuron, map.sulfuron, encounter.golemagg, map.golemagg, encounter.shazzrah, map.shazzrah, encounter.majordomo, map.majordomo, encounter.geddon, map.geddon, encounter.ragnaros, map.ragnaros]
+edition = workshop_3
+exports = [encounter.garr, encounter.geddon, encounter.gehennas, encounter.golemagg, encounter.lucifron, encounter.magmadar, encounter.majordomo, encounter.ragnaros, encounter.shazzrah, encounter.sulfuron]

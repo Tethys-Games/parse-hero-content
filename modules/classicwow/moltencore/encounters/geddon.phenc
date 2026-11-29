@@ -1,113 +1,56 @@
 encounter geddon
+map = geddon
 player_health = 1000
 
-[require/point geddon]
-
 [role geddon]
-site = require.geddon
-npc = npc.geddon
-stable_actor_key = actor.geddon
-minimum_humans = 1
-maximum_humans = 100
+site = geddon
+npc = geddon
 health_per_additional_human = 600
-required_for_victory = true
-alliance = enemy
 
-[require/point west_proxy]
-
-[role west_proxy]
-site = require.west_proxy
-npc = npc.geddon_proxy
-stable_actor_key = actor.west_proxy
-minimum_humans = 1
-maximum_humans = 2
-health_per_additional_human = 0
-required_for_victory = false
-alliance = party
-
-[require/point east_proxy]
-
-[role east_proxy]
-site = require.east_proxy
-npc = npc.geddon_proxy
-stable_actor_key = actor.east_proxy
-minimum_humans = 1
-maximum_humans = 1
-health_per_additional_human = 0
-required_for_victory = false
-alliance = party
-
-[require/surface_point object_dispel_magic]
-
-[require/surface_point object_field_recovery]
-
-[require/surface_point object_pull]
-
-[require/surface_point anchor_east]
-
-[require/surface_point anchor_north]
-
-[require/surface_point anchor_south]
-
-[require/surface_point anchor_west]
+[roles geddon_proxy]
+defaults = { npc = geddon_proxy, required_for_victory = false, alliance = party }
+members = [
+    { id = west_proxy, site = west_proxy, maximum_humans = 2 },
+    { id = east_proxy, site = east_proxy, maximum_humans = 1 },
+]
 
 [composition/pull]
-roles = [role.geddon, role.west_proxy, role.east_proxy]
+roles = [geddon, group.geddon_proxy]
 deadline_ms = 120000
 
 [condition/health_crossed geddon_health]
-role = role.geddon
+role = geddon
 threshold = 10%
 
 [finish_window]
-start = condition.geddon_health
+start = geddon_health
 duration_ms = 8000
 
 [grant/interaction dispel_magic]
-definition = ability.dispel_magic
+definition = dispel_magic
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction field_recovery]
-definition = ability.field_recovery
+definition = field_recovery
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2
 
-[require/site_set escape_routes]
-
-[bind/member_sites]
-class = class.geddon
-member = member.inferno
-parameter = require.escape_routes
-value = require.escape_routes
-
-[anchor north]
-site = require.anchor_north
-
-[anchor east]
-site = require.anchor_east
-
-[anchor south]
-site = require.anchor_south
-
-[anchor west]
-site = require.anchor_west
-
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant dispel_magic]
-site = require.object_dispel_magic
+site = object_dispel_magic
 range_mm = 2500
 grant = grant.dispel_magic
 
 [interaction/grant field_recovery]
-site = require.object_field_recovery
+site = object_field_recovery
 range_mm = 2500
 grant = grant.field_recovery

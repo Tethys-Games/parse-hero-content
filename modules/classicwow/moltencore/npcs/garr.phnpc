@@ -1,9 +1,9 @@
 npc garr
-behavior = behavior.garr
+behavior = garr
 radius_mm = 600
 height_mm = 2400
 health = 1000
-kit = class.garr
+class = garr
 
 [classification]
-actor = [taxonomy/label.elemental]
+actor = [elemental]

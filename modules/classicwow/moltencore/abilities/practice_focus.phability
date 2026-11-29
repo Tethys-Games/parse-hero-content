@@ -13,7 +13,7 @@ locomotion = unrestricted
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.practice_focus
+effect = practice_focus
 
 [calculation]
 source_modifiers = definition_only

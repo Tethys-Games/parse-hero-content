@@ -4,35 +4,25 @@ map lucifron
 top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
-[spawn player_one]
-position_xyz_mm = (-600, 0, 8000)
-yaw_centi_deg = 0
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
 
-[spawn player_two]
-position_xyz_mm = (600, 0, 8000)
-yaw_centi_deg = 0
+[sites/point]
+members = [
+    { id = lucifron, position_xyz_mm = (0, 0, -3000) },
+    { id = protector_left, position_xyz_mm = (-2500, 0, -1000) },
+    { id = protector_right, position_xyz_mm = (2500, 0, -1000) },
+    { id = lucifron_proxy, position_xyz_mm = (0, 0, 1000) },
+]
 
-
-[site/point lucifron]
-position_xyz_mm = (0, 0, -3000)
-
-[site/point protector_left]
-position_xyz_mm = (-2500, 0, -1000)
-
-[site/point protector_right]
-position_xyz_mm = (2500, 0, -1000)
-
-[site/point lucifron_proxy]
-position_xyz_mm = (0, 0, 1000)
-
-[site/surface_point dominate_destination]
-position_xz_mm = (0, 6500)
-
-[site/surface_point object_dispel_magic]
-position_xz_mm = (1800, 8500)
-
-[site/surface_point object_pull]
-position_xz_mm = (0, 7000)
-
-[site/surface_point object_remove_curse]
-position_xz_mm = (-1800, 8500)
+[sites/surface_point]
+members = [
+    { id = dominate_destination, position_xz_mm = (0, 6500) },
+    { id = object_dispel_magic, position_xz_mm = (1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_remove_curse, position_xz_mm = (-1800, 8500) },
+]

@@ -15,7 +15,7 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/remove_effect]
-effect = effect.bind
+effect = bind
 
 [calculation]
 source_modifiers = definition_only

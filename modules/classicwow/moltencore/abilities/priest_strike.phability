@@ -1,7 +1,5 @@
 ability priest_strike
 
-[require/site_set escape_routes]
-
 [activation/cast]
 category = melee
 cast_ms = 700
@@ -13,9 +11,7 @@ locomotion = root_translation
 range_mm = 3500
 facing_degrees = 90
 maximum_targets = 512
-corridor_step_mm = 250
 escape_policy = required
-exit_set = require.escape_routes
 
 [delivery/direct]
 
@@ -26,10 +22,10 @@ amount = 10
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.melee]
-ability_form = [taxonomy/label.weapon]
-damage_category = [taxonomy/label.physical]
-damage_contact = [taxonomy/label.weapon_contact]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
 
 [presentation]
 windup = cone_sector

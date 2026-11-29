@@ -1,6 +1,6 @@
 npc onyxia
-behavior = behavior.ground_watch
+behavior = ground_watch
 radius_mm = 1500
 height_mm = 2400
 health = 900
-kit = class.broodmother
+class = broodmother

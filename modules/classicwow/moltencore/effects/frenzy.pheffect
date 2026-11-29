@@ -3,7 +3,7 @@ disposition = beneficial
 dispel_category = enrage
 
 [classification]
-effect = [taxonomy/label.enrage]
+effect = [enrage]
 
 [lifetime]
 duration_ms = 14000

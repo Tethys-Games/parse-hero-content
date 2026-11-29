@@ -1,23 +1,27 @@
 map antiphonal_trial
+
 [ground_region studio]
 top_height_mm = 0
 points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
+
 [obstacle practice_canopy]
 position_xz_mm = (-3300, 0)
 half_extents_xz_mm = (2000, 2000)
 underside_mm = 1600
+
 [spawn performer]
 position_xyz_mm = (0, 0, 2200)
 yaw_centi_deg = 0
-[site/point resonator]
-position_xyz_mm = (0, 0, 0)
-[site/point answer]
-position_xyz_mm = (5500, 0, -5000)
-[site/point countervoice]
-position_xyz_mm = (1200, 0, 0)
 
-[site/surface_point object_lifting_chord]
-position_xz_mm = (-1600, 2200)
+[sites/point]
+members = [
+    { id = resonator, position_xyz_mm = (0, 0, 0) },
+    { id = answer, position_xyz_mm = (5500, 0, -5000) },
+    { id = countervoice, position_xyz_mm = (1200, 0, 0) },
+]
 
-[site/surface_point object_pull]
-position_xz_mm = (0, 2200)
+[sites/surface_point]
+members = [
+    { id = object_lifting_chord, position_xz_mm = (-1600, 2200) },
+    { id = object_pull, position_xz_mm = (0, 2200) },
+]

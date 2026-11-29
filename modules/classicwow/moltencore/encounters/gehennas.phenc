@@ -1,69 +1,31 @@
 encounter gehennas
+map = gehennas
 player_health = 1000
 
-[require/point gehennas]
-
 [role gehennas]
-site = require.gehennas
-npc = npc.gehennas
-stable_actor_key = actor.gehennas
-role_references = [{ parameter = require.proxy_rain, value = role.gehennas_proxy }]
-anchors = [{ parameter = require.face_rain, value = anchor.south }]
-minimum_humans = 1
-maximum_humans = 100
+site = gehennas
+npc = gehennas
+role_references = [{ parameter = proxy_rain, value = gehennas_proxy }]
+anchors = [{ parameter = face_rain, value = south }]
 health_per_additional_human = 500
-required_for_victory = true
-alliance = enemy
-
-[require/point guard_left]
 
 [role guard_left]
-site = require.guard_left
-npc = npc.flamewaker_guard
-stable_actor_key = actor.guard_left
-minimum_humans = 1
-maximum_humans = 100
+site = guard_left
+npc = flamewaker_guard
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point guard_right]
 
 [role guard_right]
-site = require.guard_right
-npc = npc.flamewaker_guard_right
-stable_actor_key = actor.guard_right
+site = guard_right
+npc = flamewaker_guard_right
 minimum_humans = 2
-maximum_humans = 100
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point gehennas_proxy]
 
 [role gehennas_proxy]
-site = require.gehennas_proxy
-npc = npc.gehennas_proxy
-stable_actor_key = actor.gehennas_proxy
-minimum_humans = 1
+site = gehennas_proxy
+npc = gehennas_proxy
 maximum_humans = 1
-health_per_additional_human = 0
 required_for_victory = false
 alliance = party
-
-[require/surface_point object_field_recovery]
-
-[require/surface_point object_pull]
-
-[require/surface_point object_remove_curse]
-
-[require/surface_point anchor_east]
-
-[require/surface_point anchor_north]
-
-[require/surface_point anchor_south]
-
-[require/surface_point anchor_west]
 
 [composition/pull]
 roles = [role.gehennas, role.guard_left, role.guard_right, role.gehennas_proxy]
@@ -71,14 +33,14 @@ deadline_ms = 150000
 choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
 
 [grant/interaction remove_curse]
-definition = ability.remove_curse
+definition = remove_curse
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction field_recovery]
-definition = ability.field_recovery
+definition = field_recovery
 slot = 2
 retirement = cancel_now
 placement = supplemental
@@ -93,42 +55,19 @@ effect = effect.fist_stun
 parameter = require.affected_roles
 value = role_set.fist_stun_targets
 
-[require/site_set escape_routes]
-
-[bind/member_sites]
-class = class.flamewaker_guard
-member = member.fist_of_ragnaros
-parameter = require.escape_routes
-value = require.escape_routes
-
-[bind/member_sites]
-class = class.gehennas
-member = member.rain_of_fire
-parameter = require.escape_routes
-value = require.escape_routes
-
-[anchor north]
-site = require.anchor_north
-
-[anchor east]
-site = require.anchor_east
-
 [anchor south]
-site = require.anchor_south
-
-[anchor west]
-site = require.anchor_west
+site = anchor_south
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant remove_curse]
-site = require.object_remove_curse
+site = object_remove_curse
 range_mm = 2500
 grant = grant.remove_curse
 
 [interaction/grant field_recovery]
-site = require.object_field_recovery
+site = object_field_recovery
 range_mm = 2500
 grant = grant.field_recovery

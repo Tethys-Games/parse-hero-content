@@ -1,6 +1,6 @@
 npc majordomo_steward
-behavior = behavior.majordomo_steward
+behavior = majordomo_steward
 radius_mm = 400
 height_mm = 2000
 health = 1000
-kit = class.majordomo_steward
+class = majordomo_steward

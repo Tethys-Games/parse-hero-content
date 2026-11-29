@@ -15,7 +15,7 @@ range_mm = 12000
 
 [payload/remove_effect]
 disposition = beneficial
-query = { subject = attached_effect, all = [taxonomy/label.enrage] }
+query = { subject = attached_effect, all = [enrage] }
 
 [calculation]
 source_modifiers = capture_at_commit

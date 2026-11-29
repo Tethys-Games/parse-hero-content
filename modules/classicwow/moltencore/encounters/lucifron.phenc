@@ -1,82 +1,49 @@
 encounter lucifron
+map = lucifron
 player_health = 1000
 
-[require/point lucifron]
-
 [role lucifron]
-site = require.lucifron
-npc = npc.lucifron
-stable_actor_key = actor.lucifron
-minimum_humans = 1
-maximum_humans = 100
+site = lucifron
+npc = lucifron
 health_per_additional_human = 600
-required_for_victory = true
-alliance = enemy
-
-[require/point protector_left]
 
 [role protector_left]
-site = require.protector_left
-npc = npc.protector_left
-stable_actor_key = actor.protector_left
-minimum_humans = 1
-maximum_humans = 100
+site = protector_left
+npc = protector_left
 health_per_additional_human = 400
-required_for_victory = true
-alliance = enemy
-
-[require/point protector_right]
 
 [role protector_right]
-site = require.protector_right
-npc = npc.protector_right
-stable_actor_key = actor.protector_right
-minimum_humans = 1
-maximum_humans = 100
+site = protector_right
+npc = protector_right
 health_per_additional_human = 400
-required_for_victory = true
-alliance = enemy
-
-[require/point lucifron_proxy]
 
 [role lucifron_proxy]
-site = require.lucifron_proxy
-npc = npc.lucifron_proxy
-stable_actor_key = actor.lucifron_proxy
-minimum_humans = 1
+site = lucifron_proxy
+npc = lucifron_proxy
 maximum_humans = 1
-health_per_additional_human = 0
 required_for_victory = false
 alliance = party
-
-[require/surface_point object_dispel_magic]
-
-[require/surface_point object_pull]
-
-[require/surface_point object_remove_curse]
-
-[require/surface_point dominate_destination]
 
 [composition/pull]
 roles = [role.lucifron, role.protector_left, role.protector_right, role.lucifron_proxy]
 deadline_ms = 120000
 
 [grant/interaction remove_curse]
-definition = ability.remove_curse
+definition = remove_curse
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel_magic]
-definition = ability.dispel_magic
+definition = dispel_magic
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [control_navigation/world_goal dominate]
-destination = require.dominate_destination
+destination = dominate_destination
 stop_distance_mm = 160
 
 [control_policy dominate]
@@ -90,15 +57,15 @@ parameter = require.controller
 value = control_policy.dominate
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant remove_curse]
-site = require.object_remove_curse
+site = object_remove_curse
 range_mm = 2500
 grant = grant.remove_curse
 
 [interaction/grant dispel_magic]
-site = require.object_dispel_magic
+site = object_dispel_magic
 range_mm = 2500
 grant = grant.dispel_magic

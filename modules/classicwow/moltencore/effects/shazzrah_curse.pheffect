@@ -3,7 +3,7 @@ disposition = harmful
 dispel_category = curse
 
 [classification]
-effect = [taxonomy/label.curse]
+effect = [curse]
 
 [lifetime]
 duration_ms = 12000
@@ -12,7 +12,7 @@ duration_ms = 12000
 quantity = incoming_damage
 factor = 200%
 priority = 2
-filter = { subject = damage_category, all = [{ is_a = taxonomy/label.magical }] }
+filter = { subject = damage_category, all = [{ is_a = magical }] }
 
 [presentation]
 persistent = ring

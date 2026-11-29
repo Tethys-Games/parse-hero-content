@@ -18,7 +18,7 @@ escape_policy = none
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.resounding_fear
+effect = resounding_fear
 
 [calculation]
 source_modifiers = definition_only

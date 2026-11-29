@@ -1,7 +1,5 @@
 ability sounding_line
 
-[require/site_set escape_routes]
-
 [activation/instant]
 category = spell
 cost = 0
@@ -11,8 +9,6 @@ cooldown_ms = 0
 placement = source_floor
 range_mm = 12000
 escape_policy = required
-exit_set = require.escape_routes
-corridor_step_mm = 250
 
 [delivery/ground_lane]
 lifetime = paid_at_lock
@@ -30,10 +26,10 @@ amount = 18
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.fire]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

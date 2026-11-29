@@ -1,8 +1,6 @@
 ability standing_wave
 controllers = [player]
 
-[require/site_set escape_routes]
-
 [activation/cast]
 category = spell
 cast_ms = 500
@@ -14,8 +12,6 @@ locomotion = root_translation
 placement = source_floor
 range_mm = 12000
 escape_policy = required
-exit_set = require.escape_routes
-corridor_step_mm = 250
 
 [delivery/ground_cylinder]
 lifetime = stationary_channel
@@ -32,10 +28,10 @@ amount = 8
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.arcane]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

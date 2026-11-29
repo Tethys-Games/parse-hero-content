@@ -1,7 +1,5 @@
 ability coals
 
-[require/site_set escape_routes]
-
 [require/site_set field_sites]
 
 [activation/cast]
@@ -16,8 +14,6 @@ placement = single_anchor
 range_mm = 12000
 anchor_set = require.field_sites
 escape_policy = required
-exit_set = require.escape_routes
-corridor_step_mm = 250
 
 [delivery/ground_cylinder]
 lifetime = cast_commit_until_expiry_or_reset
@@ -33,10 +29,10 @@ amount = 60
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.fire]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

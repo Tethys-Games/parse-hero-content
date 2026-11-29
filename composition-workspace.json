@@ -1,14 +1,9 @@
 {
-  "schema_version": 6,
+  "schema_version": 7,
   "modules": [
     {
       "name": "basic_classes",
-      "path": "modules/basic_classes/module.phpkg",
-      "bindings": {
-        "taxonomy": {
-          "module": "workshop_taxonomy"
-        }
-      }
+      "path": "modules/basic_classes/module.phpkg"
     },
     {
       "name": "training_encounters",
@@ -16,42 +11,20 @@
       "bindings": {
         "basics": {
           "module": "basic_classes"
-        },
-        "taxonomy": {
-          "module": "workshop_taxonomy"
         }
       }
     },
     {
       "name": "classicwow_moltencore",
-      "path": "modules/classicwow/moltencore/module.phpkg",
-      "bindings": {
-        "taxonomy": {
-          "module": "workshop_taxonomy"
-        }
-      }
+      "path": "modules/classicwow/moltencore/module.phpkg"
     },
     {
       "name": "resonance_discipline",
-      "path": "fixtures/resonance_discipline/module.phpkg",
-      "bindings": {
-        "taxonomy": {
-          "module": "workshop_taxonomy"
-        }
-      }
+      "path": "fixtures/resonance_discipline/module.phpkg"
     },
     {
       "name": "classicwow_onyxia",
-      "path": "modules/classicwow/onyxia/module.phpkg",
-      "bindings": {
-        "taxonomy": {
-          "module": "workshop_taxonomy"
-        }
-      }
-    },
-    {
-      "name": "workshop_taxonomy",
-      "path": "modules/workshop_taxonomy/module.phpkg"
+      "path": "modules/classicwow/onyxia/module.phpkg"
     }
   ],
   "plays": [
@@ -59,868 +32,128 @@
       "name": "training-dummy",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "training_encounters/encounter.training_dummy",
-      "map": "training_encounters/map.training_dummy",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.dummy",
-          "target": "map/site.dummy"
-        }
       ]
     },
     {
       "name": "grant-practice-melee",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "training_encounters/encounter.melee_practice",
-      "map": "training_encounters/map.melee_practice",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.opponent",
-          "target": "map/site.opponent"
-        },
-        {
-          "requirement": "encounter/require.object_defend",
-          "target": "map/site.object_defend"
-        },
-        {
-          "requirement": "encounter/require.object_slow",
-          "target": "map/site.object_slow"
-        }
       ]
     },
     {
       "name": "grant-practice-ranged",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "training_encounters/encounter.ranged_practice",
-      "map": "training_encounters/map.ranged_practice",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.opponent",
-          "target": "map/site.opponent"
-        },
-        {
-          "requirement": "encounter/require.object_dispel",
-          "target": "map/site.object_dispel"
-        },
-        {
-          "requirement": "encounter/require.object_interrupt",
-          "target": "map/site.object_interrupt"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-garr",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.garr",
-      "map": "classicwow_moltencore/map.garr",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.garr",
-          "target": "map/site.garr"
-        },
-        {
-          "requirement": "encounter/require.firesworn_1",
-          "target": "map/site.firesworn_1"
-        },
-        {
-          "requirement": "encounter/require.firesworn_2",
-          "target": "map/site.firesworn_2"
-        },
-        {
-          "requirement": "encounter/require.firesworn_3",
-          "target": "map/site.firesworn_3"
-        },
-        {
-          "requirement": "encounter/require.firesworn_4",
-          "target": "map/site.firesworn_4"
-        },
-        {
-          "requirement": "encounter/require.firesworn_5",
-          "target": "map/site.firesworn_5"
-        },
-        {
-          "requirement": "encounter/require.firesworn_6",
-          "target": "map/site.firesworn_6"
-        },
-        {
-          "requirement": "encounter/require.firesworn_7",
-          "target": "map/site.firesworn_7"
-        },
-        {
-          "requirement": "encounter/require.firesworn_8",
-          "target": "map/site.firesworn_8"
-        },
-        {
-          "requirement": "encounter/require.object_banish",
-          "target": "map/site.object_banish"
-        },
-        {
-          "requirement": "encounter/require.object_clear_shackles",
-          "target": "map/site.object_clear_shackles"
-        },
-        {
-          "requirement": "encounter/require.object_practice_focus",
-          "target": "map/site.object_practice_focus"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_north",
-          "target": "map/site.anchor_north"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-lucifron",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.lucifron",
-      "map": "classicwow_moltencore/map.lucifron",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.lucifron",
-          "target": "map/site.lucifron"
-        },
-        {
-          "requirement": "encounter/require.protector_left",
-          "target": "map/site.protector_left"
-        },
-        {
-          "requirement": "encounter/require.protector_right",
-          "target": "map/site.protector_right"
-        },
-        {
-          "requirement": "encounter/require.lucifron_proxy",
-          "target": "map/site.lucifron_proxy"
-        },
-        {
-          "requirement": "encounter/require.object_dispel_magic",
-          "target": "map/site.object_dispel_magic"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_remove_curse",
-          "target": "map/site.object_remove_curse"
-        },
-        {
-          "requirement": "encounter/require.dominate_destination",
-          "target": "map/site.dominate_destination"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-magmadar",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.magmadar",
-      "map": "classicwow_moltencore/map.magmadar",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.magmadar",
-          "target": "map/site.magmadar"
-        },
-        {
-          "requirement": "encounter/require.magmadar_proxy",
-          "target": "map/site.magmadar_proxy"
-        },
-        {
-          "requirement": "encounter/require.object_fear_break",
-          "target": "map/site.object_fear_break"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_tranquilize",
-          "target": "map/site.object_tranquilize"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_north",
-          "target": "map/site.anchor_north"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-gehennas",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.gehennas",
-      "map": "classicwow_moltencore/map.gehennas",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.gehennas",
-          "target": "map/site.gehennas"
-        },
-        {
-          "requirement": "encounter/require.guard_left",
-          "target": "map/site.guard_left"
-        },
-        {
-          "requirement": "encounter/require.guard_right",
-          "target": "map/site.guard_right"
-        },
-        {
-          "requirement": "encounter/require.gehennas_proxy",
-          "target": "map/site.gehennas_proxy"
-        },
-        {
-          "requirement": "encounter/require.object_field_recovery",
-          "target": "map/site.object_field_recovery"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_remove_curse",
-          "target": "map/site.object_remove_curse"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_north",
-          "target": "map/site.anchor_north"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-sulfuron",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.sulfuron",
-      "map": "classicwow_moltencore/map.sulfuron",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.sulfuron",
-          "target": "map/site.sulfuron"
-        },
-        {
-          "requirement": "encounter/require.priest_west",
-          "target": "map/site.priest_west"
-        },
-        {
-          "requirement": "encounter/require.priest_east",
-          "target": "map/site.priest_east"
-        },
-        {
-          "requirement": "encounter/require.priest_northwest",
-          "target": "map/site.priest_northwest"
-        },
-        {
-          "requirement": "encounter/require.priest_northeast",
-          "target": "map/site.priest_northeast"
-        },
-        {
-          "requirement": "encounter/require.object_dispel_magic",
-          "target": "map/site.object_dispel_magic"
-        },
-        {
-          "requirement": "encounter/require.object_interrupt",
-          "target": "map/site.object_interrupt"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_north",
-          "target": "map/site.anchor_north"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-golemagg",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.golemagg",
-      "map": "classicwow_moltencore/map.golemagg",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.golemagg",
-          "target": "map/site.golemagg"
-        },
-        {
-          "requirement": "encounter/require.rager_left",
-          "target": "map/site.rager_left"
-        },
-        {
-          "requirement": "encounter/require.rager_right",
-          "target": "map/site.rager_right"
-        },
-        {
-          "requirement": "encounter/require.object_field_recovery",
-          "target": "map/site.object_field_recovery"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-shazzrah",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.shazzrah",
-      "map": "classicwow_moltencore/map.shazzrah",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.shazzrah",
-          "target": "map/site.shazzrah"
-        },
-        {
-          "requirement": "encounter/require.shazzrah_proxy",
-          "target": "map/site.shazzrah_proxy"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_purge",
-          "target": "map/site.object_purge"
-        },
-        {
-          "requirement": "encounter/require.object_remove_curse",
-          "target": "map/site.object_remove_curse"
-        },
-        {
-          "requirement": "encounter/require.anchor_empty_side",
-          "target": "map/site.anchor_empty_side"
-        },
-        {
-          "requirement": "encounter/require.anchor_southeast",
-          "target": "map/site.anchor_southeast"
-        },
-        {
-          "requirement": "encounter/require.anchor_southwest",
-          "target": "map/site.anchor_southwest"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-majordomo",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.majordomo",
-      "map": "classicwow_moltencore/map.majordomo",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.majordomo_steward",
-          "target": "map/site.majordomo_steward"
-        },
-        {
-          "requirement": "encounter/require.elite_west",
-          "target": "map/site.elite_west"
-        },
-        {
-          "requirement": "encounter/require.healer_west",
-          "target": "map/site.healer_west"
-        },
-        {
-          "requirement": "encounter/require.elite_east",
-          "target": "map/site.elite_east"
-        },
-        {
-          "requirement": "encounter/require.healer_east",
-          "target": "map/site.healer_east"
-        },
-        {
-          "requirement": "encounter/require.elite_center",
-          "target": "map/site.elite_center"
-        },
-        {
-          "requirement": "encounter/require.healer_center",
-          "target": "map/site.healer_center"
-        },
-        {
-          "requirement": "encounter/require.elite_north",
-          "target": "map/site.elite_north"
-        },
-        {
-          "requirement": "encounter/require.healer_north",
-          "target": "map/site.healer_north"
-        },
-        {
-          "requirement": "encounter/require.object_interrupt",
-          "target": "map/site.object_interrupt"
-        },
-        {
-          "requirement": "encounter/require.object_polymorph",
-          "target": "map/site.object_polymorph"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.anchor_coals",
-          "target": "map/site.anchor_coals"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        },
-        {
-          "requirement": "encounter/require.field_sites",
-          "target": "map/site_set.field_sites"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-geddon",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.geddon",
-      "map": "classicwow_moltencore/map.geddon",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.geddon",
-          "target": "map/site.geddon"
-        },
-        {
-          "requirement": "encounter/require.west_proxy",
-          "target": "map/site.west_proxy"
-        },
-        {
-          "requirement": "encounter/require.east_proxy",
-          "target": "map/site.east_proxy"
-        },
-        {
-          "requirement": "encounter/require.object_dispel_magic",
-          "target": "map/site.object_dispel_magic"
-        },
-        {
-          "requirement": "encounter/require.object_field_recovery",
-          "target": "map/site.object_field_recovery"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_north",
-          "target": "map/site.anchor_north"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "classicwow-moltencore-ragnaros",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_moltencore/encounter.ragnaros",
-      "map": "classicwow_moltencore/map.ragnaros",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.ragnaros",
-          "target": "map/site.ragnaros"
-        },
-        {
-          "requirement": "encounter/require.cinder_proxy",
-          "target": "map/site.cinder_proxy"
-        },
-        {
-          "requirement": "encounter/require.son_1",
-          "target": "map/site.son_1"
-        },
-        {
-          "requirement": "encounter/require.son_2",
-          "target": "map/site.son_2"
-        },
-        {
-          "requirement": "encounter/require.son_3",
-          "target": "map/site.son_3"
-        },
-        {
-          "requirement": "encounter/require.son_4",
-          "target": "map/site.son_4"
-        },
-        {
-          "requirement": "encounter/require.son_5",
-          "target": "map/site.son_5"
-        },
-        {
-          "requirement": "encounter/require.son_6",
-          "target": "map/site.son_6"
-        },
-        {
-          "requirement": "encounter/require.son_7",
-          "target": "map/site.son_7"
-        },
-        {
-          "requirement": "encounter/require.son_8",
-          "target": "map/site.son_8"
-        },
-        {
-          "requirement": "encounter/require.object_bind",
-          "target": "map/site.object_bind"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_release_bind",
-          "target": "map/site.object_release_bind"
-        },
-        {
-          "requirement": "encounter/require.object_tempering_chill",
-          "target": "map/site.object_tempering_chill"
-        },
-        {
-          "requirement": "encounter/require.floor_center",
-          "target": "map/site.floor_center"
-        }
       ]
     },
     {
       "name": "resonance-trial",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "resonance_discipline/encounter.resonance_trial",
-      "map": "resonance_discipline/map.resonance_trial",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.resonator",
-          "target": "map/site.resonator"
-        },
-        {
-          "requirement": "encounter/require.object_lifting_chord",
-          "target": "map/site.object_lifting_chord"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_standing_wave",
-          "target": "map/site.object_standing_wave"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     },
     {
       "name": "antiphonal-trial",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "resonance_discipline/encounter.antiphonal_trial",
-      "map": "resonance_discipline/map.antiphonal_trial",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.resonator",
-          "target": "map/site.resonator"
-        },
-        {
-          "requirement": "encounter/require.answer",
-          "target": "map/site.answer"
-        },
-        {
-          "requirement": "encounter/require.countervoice",
-          "target": "map/site.countervoice"
-        },
-        {
-          "requirement": "encounter/require.object_lifting_chord",
-          "target": "map/site.object_lifting_chord"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        }
       ]
     },
     {
       "name": "classicwow-onyxia",
       "player": "resonance_discipline/class.wavebinder",
       "encounter": "classicwow_onyxia/encounter.onyxia",
-      "map": "classicwow_onyxia/map.onyxia",
       "additional_classes": [
         "basic_classes/class.ranged"
-      ],
-      "context_bindings": [
-        {
-          "requirement": "encounter/require.onyxia",
-          "target": "map/site.onyxia"
-        },
-        {
-          "requirement": "encounter/require.west_outer",
-          "target": "map/site.west_outer"
-        },
-        {
-          "requirement": "encounter/require.west_inner",
-          "target": "map/site.west_inner"
-        },
-        {
-          "requirement": "encounter/require.east_inner",
-          "target": "map/site.east_inner"
-        },
-        {
-          "requirement": "encounter/require.east_outer",
-          "target": "map/site.east_outer"
-        },
-        {
-          "requirement": "encounter/require.spacing_proxy",
-          "target": "map/site.spacing_proxy"
-        },
-        {
-          "requirement": "encounter/require.flight_north_center",
-          "target": "map/site.flight_north_center"
-        },
-        {
-          "requirement": "encounter/require.flight_east_inner",
-          "target": "map/site.flight_east_inner"
-        },
-        {
-          "requirement": "encounter/require.flight_west_inner",
-          "target": "map/site.flight_west_inner"
-        },
-        {
-          "requirement": "encounter/require.flight_north_west",
-          "target": "map/site.flight_north_west"
-        },
-        {
-          "requirement": "encounter/require.flight_east_center",
-          "target": "map/site.flight_east_center"
-        },
-        {
-          "requirement": "encounter/require.flight_west_center",
-          "target": "map/site.flight_west_center"
-        },
-        {
-          "requirement": "encounter/require.flight_north_east",
-          "target": "map/site.flight_north_east"
-        },
-        {
-          "requirement": "encounter/require.flight_east_outer",
-          "target": "map/site.flight_east_outer"
-        },
-        {
-          "requirement": "encounter/require.flight_west_outer",
-          "target": "map/site.flight_west_outer"
-        },
-        {
-          "requirement": "encounter/require.flight_north_far",
-          "target": "map/site.flight_north_far"
-        },
-        {
-          "requirement": "encounter/require.object_pull",
-          "target": "map/site.object_pull"
-        },
-        {
-          "requirement": "encounter/require.object_steady_footing",
-          "target": "map/site.object_steady_footing"
-        },
-        {
-          "requirement": "encounter/require.anchor_east",
-          "target": "map/site.anchor_east"
-        },
-        {
-          "requirement": "encounter/require.anchor_north",
-          "target": "map/site.anchor_north"
-        },
-        {
-          "requirement": "encounter/require.anchor_south",
-          "target": "map/site.anchor_south"
-        },
-        {
-          "requirement": "encounter/require.anchor_west",
-          "target": "map/site.anchor_west"
-        },
-        {
-          "requirement": "encounter/require.floor_center",
-          "target": "map/site.floor_center"
-        },
-        {
-          "requirement": "encounter/require.floor_second_center",
-          "target": "map/site.floor_second_center"
-        },
-        {
-          "requirement": "encounter/require.flight_ground",
-          "target": "map/site.flight_ground"
-        },
-        {
-          "requirement": "encounter/require.flight_air",
-          "target": "map/site.flight_air"
-        },
-        {
-          "requirement": "encounter/require.flight_near",
-          "target": "map/site.flight_near"
-        },
-        {
-          "requirement": "encounter/require.flight_far",
-          "target": "map/site.flight_far"
-        },
-        {
-          "requirement": "encounter/require.flight_landing",
-          "target": "map/site.flight_landing"
-        },
-        {
-          "requirement": "encounter/require.contact_east_minimum",
-          "target": "map/site.contact_east_minimum"
-        },
-        {
-          "requirement": "encounter/require.contact_east_maximum",
-          "target": "map/site.contact_east_maximum"
-        },
-        {
-          "requirement": "encounter/require.contact_west_minimum",
-          "target": "map/site.contact_west_minimum"
-        },
-        {
-          "requirement": "encounter/require.contact_west_maximum",
-          "target": "map/site.contact_west_maximum"
-        },
-        {
-          "requirement": "encounter/require.escape_routes",
-          "target": "map/site_set.escape_routes"
-        }
       ]
     }
   ]

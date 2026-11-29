@@ -1,5 +1,5 @@
 npc dummy
-behavior = behavior.stationary
+behavior = stationary
 radius_mm = 500
 height_mm = 1800
 health = 60000

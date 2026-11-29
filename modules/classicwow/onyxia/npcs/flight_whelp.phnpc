@@ -1,6 +1,6 @@
 npc flight_whelp
-behavior = behavior.whelp
+behavior = whelp
 radius_mm = 350
 height_mm = 1200
 health = 140
-kit = class.whelp
+class = whelp

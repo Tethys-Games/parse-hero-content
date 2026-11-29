@@ -18,16 +18,16 @@ range_mm = 12000
 amount = 120
 
 [payload/apply_effect]
-effect = effect.pyroblast_burn
+effect = pyroblast_burn
 
 [calculation]
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.fire]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
 
 [presentation]
 windup = beam

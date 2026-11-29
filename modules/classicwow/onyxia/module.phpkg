@@ -1,4 +1,3 @@
 module classicwow_onyxia
-edition = workshop_2
-dependencies = [taxonomy]
-exports = [encounter.onyxia, map.onyxia]
+edition = workshop_3
+exports = [encounter.onyxia]

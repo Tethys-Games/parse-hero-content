@@ -1,135 +1,63 @@
 encounter majordomo
+map = majordomo
 player_health = 1000
 
-[require/point majordomo_steward]
-
 [role majordomo_steward]
-site = require.majordomo_steward
-npc = npc.majordomo_steward
-stable_actor_key = actor.majordomo_steward
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
+site = majordomo_steward
+npc = majordomo_steward
 required_for_victory = false
-alliance = enemy
-
-[require/point elite_west]
 
 [role elite_west]
-site = require.elite_west
-npc = npc.flamewaker_elite
-stable_actor_key = actor.elite_west
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
-minimum_humans = 1
-maximum_humans = 100
+site = elite_west
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point healer_west]
 
 [role healer_west]
-site = require.healer_west
-npc = npc.flamewaker_healer
-stable_actor_key = actor.healer_west
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
-minimum_humans = 1
-maximum_humans = 100
+site = healer_west
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point elite_east]
 
 [role elite_east]
-site = require.elite_east
-npc = npc.flamewaker_elite
-stable_actor_key = actor.elite_east
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
-minimum_humans = 1
-maximum_humans = 100
+site = elite_east
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point healer_east]
 
 [role healer_east]
-site = require.healer_east
-npc = npc.flamewaker_healer
-stable_actor_key = actor.healer_east
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
-minimum_humans = 1
-maximum_humans = 100
+site = healer_east
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point elite_center]
 
 [role elite_center]
-site = require.elite_center
-npc = npc.flamewaker_elite
-stable_actor_key = actor.elite_center
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
+site = elite_center
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 minimum_humans = 2
-maximum_humans = 100
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point healer_center]
 
 [role healer_center]
-site = require.healer_center
-npc = npc.flamewaker_healer
-stable_actor_key = actor.healer_center
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
+site = healer_center
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 minimum_humans = 2
-maximum_humans = 100
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point elite_north]
 
 [role elite_north]
-site = require.elite_north
-npc = npc.flamewaker_elite
-stable_actor_key = actor.elite_north
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
+site = elite_north
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 minimum_humans = 3
-maximum_humans = 100
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/point healer_north]
 
 [role healer_north]
-site = require.healer_north
-npc = npc.flamewaker_healer
-stable_actor_key = actor.healer_north
-cast_pools = [{ parameter = require.dangerous, value = cast_pool.dangerous }]
+site = healer_north
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
 minimum_humans = 3
-maximum_humans = 100
 health_per_additional_human = 150
-required_for_victory = true
-alliance = enemy
-
-[require/surface_point object_interrupt]
-
-[require/surface_point object_polymorph]
-
-[require/surface_point object_pull]
-
-[require/surface_point anchor_coals]
-
-[require/surface_point anchor_east]
-
-[require/surface_point anchor_south]
-
-[require/surface_point anchor_west]
 
 [composition/pull]
 roles = [role.majordomo_steward, role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
@@ -144,14 +72,14 @@ members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east,
 members = [role.healer_west, role.healer_east, role.healer_center, role.healer_north]
 
 [grant/interaction polymorph]
-definition = ability.polymorph
+definition = polymorph
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction interrupt]
-definition = ability.interrupt
+definition = interrupt
 slot = 2
 retirement = cancel_now
 placement = supplemental
@@ -161,55 +89,54 @@ cooldown_owner = entitlement
 maximum_slots = 3
 reuse_interval_ms = 750
 
-[schedule aegis_setup]
-clock = final_arming
-request = { role = role.majordomo_steward, member = member.personal_aegis }
+[schedules aegis]
+defaults = { request = { role = majordomo_steward, member = personal_aegis } }
+members = [
+    { id = aegis_setup, clock = final_arming },
+    {
+        id = aegis_first,
+        clock = combat_start,
+        first_after_ms = 55000,
+        until_ms = 59000,
+        retain_result = false,
+    },
+    {
+        id = aegis_second,
+        clock = combat_start,
+        first_after_ms = 110000,
+        until_ms = 114000,
+        retain_result = false,
+    },
+]
 
-[schedule aegis_first]
-clock = combat_start
-request = { role = role.majordomo_steward, member = member.personal_aegis }
-first_after_ms = 55000
-until_ms = 59000
-retain_result = false
-
-[schedule aegis_second]
-clock = combat_start
-request = { role = role.majordomo_steward, member = member.personal_aegis }
-first_after_ms = 110000
-until_ms = 114000
-retain_result = false
-
-[schedule coal_first]
-clock = combat_start
-request = { role = role.majordomo_steward, member = member.coal_teleport }
-first_after_ms = 32000
-until_ms = 33000
-retain_result = false
-
-[schedule coal_second]
-clock = combat_start
-request = { role = role.majordomo_steward, member = member.coal_teleport }
-first_after_ms = 72000
-until_ms = 73000
-retain_result = false
+[schedules coal]
+defaults = {
+    clock = combat_start,
+    request = { role = majordomo_steward, member = coal_teleport },
+    retain_result = false,
+}
+members = [
+    { id = coal_first, first_after_ms = 32000, until_ms = 33000 },
+    { id = coal_second, first_after_ms = 72000, until_ms = 73000 },
+]
 
 [schedule damage_shield_first]
 clock = combat_start
-request = { role = role.majordomo_steward, member = member.damage_shield }
+request = { role = majordomo_steward, member = damage_shield }
 first_after_ms = 17000
 until_ms = 18000
 retain_result = false
 
 [schedule magic_reflection]
 clock = combat_start
-request = { role = role.majordomo_steward, member = member.magic_reflection }
+request = { role = majordomo_steward, member = magic_reflection }
 first_after_ms = 47000
 until_ms = 48000
 retain_result = false
 
 [schedule damage_shield_second]
 clock = combat_start
-request = { role = role.majordomo_steward, member = member.damage_shield }
+request = { role = majordomo_steward, member = damage_shield }
 first_after_ms = 77000
 until_ms = 78000
 retain_result = false
@@ -230,48 +157,29 @@ effect = effect.magic_reflection
 parameter = require.affected_roles
 value = role_set.magic_reflection_targets
 
-[require/site_set escape_routes]
-
 [bind/member_sites]
-class = class.majordomo_steward
-member = member.coals
-parameter = require.escape_routes
-value = require.escape_routes
-
-[require/site_set field_sites]
-
-[bind/member_sites]
-class = class.majordomo_steward
+class = majordomo_steward
 member = member.coals
 parameter = require.field_sites
-value = require.field_sites
+value = field_sites
 
 [anchor coals]
-site = require.anchor_coals
-
-[anchor east]
-site = require.anchor_east
-
-[anchor west]
-site = require.anchor_west
-
-[anchor south]
-site = require.anchor_south
+site = anchor_coals
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant polymorph]
-site = require.object_polymorph
+site = object_polymorph
 range_mm = 2500
 grant = grant.polymorph
 
 [interaction/grant interrupt]
-site = require.object_interrupt
+site = object_interrupt
 range_mm = 2500
 grant = grant.interrupt
 
 [bind/class]
-class = class.majordomo_steward
+class = majordomo_steward
 anchor = anchor.coals

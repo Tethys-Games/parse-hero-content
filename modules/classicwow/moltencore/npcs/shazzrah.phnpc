@@ -1,6 +1,6 @@
 npc shazzrah
-behavior = behavior.shazzrah
+behavior = shazzrah
 radius_mm = 400
 height_mm = 1800
 health = 560
-kit = class.shazzrah
+class = shazzrah

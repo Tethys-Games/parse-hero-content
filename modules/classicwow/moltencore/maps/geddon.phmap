@@ -1,48 +1,33 @@
 map geddon
+
 [ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
-[obstacle west_alcove]
-position_xz_mm = (-5100, 7200)
-half_extents_xz_mm = (2000, 2000)
-underside_mm = 1600
-[obstacle east_alcove]
-position_xz_mm = (5100, 7200)
-half_extents_xz_mm = (2000, 2000)
-underside_mm = 1600
-[spawn player_one]
-position_xyz_mm = (-600, 0, 7000)
-yaw_centi_deg = 0
-[spawn player_two]
-position_xyz_mm = (600, 0, 7000)
-yaw_centi_deg = 0
-[site/point geddon]
-position_xyz_mm = (0, 0, 0)
-[site/point west_proxy]
-position_xyz_mm = (-3000, 0, 0)
-[site/point east_proxy]
-position_xyz_mm = (3000, 0, 0)
 
-[site/surface_point anchor_east]
-position_xz_mm = (7500, 0)
+[obstacles]
+defaults = { half_extents_xz_mm = (2000, 2000), underside_mm = 1600 }
+members = [
+    { id = west_alcove, position_xz_mm = (-5100, 7200) },
+    { id = east_alcove, position_xz_mm = (5100, 7200) },
+]
 
-[site/surface_point anchor_north]
-position_xz_mm = (0, -7500)
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
 
-[site/surface_point anchor_south]
-position_xz_mm = (0, 7500)
+[sites/point]
+members = [
+    { id = geddon, position_xyz_mm = (0, 0, 0) },
+    { id = west_proxy, position_xyz_mm = (-3000, 0, 0) },
+    { id = east_proxy, position_xyz_mm = (3000, 0, 0) },
+]
 
-[site/surface_point anchor_west]
-position_xz_mm = (-7500, 0)
-
-[site/surface_point object_dispel_magic]
-position_xz_mm = (-1800, 7000)
-
-[site/surface_point object_field_recovery]
-position_xz_mm = (1800, 7000)
-
-[site/surface_point object_pull]
-position_xz_mm = (0, 7000)
-
-[site_set escape_routes]
-members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]
+[sites/surface_point]
+members = [
+    { id = object_dispel_magic, position_xz_mm = (-1800, 7000) },
+    { id = object_field_recovery, position_xz_mm = (1800, 7000) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]

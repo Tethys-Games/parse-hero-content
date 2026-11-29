@@ -1,6 +1,6 @@
 npc melee_opponent
-behavior = behavior.melee_opponent
+behavior = melee_opponent
 radius_mm = 400
 height_mm = 1800
 health = 1000
-kit = class.melee_opponent
+class = melee_opponent

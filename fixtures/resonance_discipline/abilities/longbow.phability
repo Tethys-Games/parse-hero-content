@@ -20,10 +20,10 @@ amount = 23
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.melee]
-ability_form = [taxonomy/label.weapon]
-damage_category = [taxonomy/label.physical]
-damage_contact = [taxonomy/label.non_contact]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

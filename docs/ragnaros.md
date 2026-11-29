@@ -12,4 +12,4 @@ The first installed Melee run defeated the original 120-health wave by the end o
 
 Each live Son drains 5 resource per second from each human within its moving 3 m aura. Overlapping Sons contribute independently. Bind holds an eligible Elemental for eight seconds and has a ten-second cooldown. Its caster can separately acquire Release Bind to end that exact hold. Slow is also optional. A held Son keeps its aura and can take damage. There is no empty-melee Magma Blast. Every player can use the same encounter from any range.
 
-The candidate uses compiler 63. The application workshop record identifies the numeric, native, shipping-browser and party observations as each is performed.
+The S16 gameplay observations used compiler63. The application workshop record identifies the numeric, native, shipping-browser and party observations as each is performed.

@@ -1,6 +1,6 @@
 npc resonator
-behavior = behavior.resonator
+behavior = resonator
 radius_mm = 350
 height_mm = 1600
 health = 900
-kit = class.resonator
+class = resonator

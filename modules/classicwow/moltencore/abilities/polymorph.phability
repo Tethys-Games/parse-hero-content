@@ -16,15 +16,15 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.polymorph
+effect = polymorph
 
 [calculation]
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
 
 [presentation]
 windup = beam

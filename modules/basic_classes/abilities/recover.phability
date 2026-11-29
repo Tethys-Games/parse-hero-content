@@ -16,9 +16,9 @@ amount = 40
 source_modifiers = capture_at_commit
 
 [classification]
-activation = [taxonomy/label.utility]
-ability_form = [taxonomy/label.utility]
-damage_contact = [taxonomy/label.non_contact]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

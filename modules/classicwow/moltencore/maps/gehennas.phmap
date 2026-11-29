@@ -4,46 +4,25 @@ map gehennas
 top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
-[spawn player_one]
-position_xyz_mm = (-700, 0, 8000)
-yaw_centi_deg = 0
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
 
-[spawn player_two]
-position_xyz_mm = (700, 0, 8000)
-yaw_centi_deg = 0
+[sites/point]
+members = [
+    { id = gehennas, position_xyz_mm = (0, 0, 0) },
+    { id = guard_left, position_xyz_mm = (-2500, 0, 1500) },
+    { id = guard_right, position_xyz_mm = (2500, 0, 1500) },
+    { id = gehennas_proxy, position_xyz_mm = (-3500, 0, 3500) },
+]
 
-[site/point gehennas]
-position_xyz_mm = (0, 0, 0)
-
-[site/point guard_left]
-position_xyz_mm = (-2500, 0, 1500)
-
-[site/point guard_right]
-position_xyz_mm = (2500, 0, 1500)
-
-[site/point gehennas_proxy]
-position_xyz_mm = (-3500, 0, 3500)
-
-[site/surface_point anchor_east]
-position_xz_mm = (12500, 0)
-
-[site/surface_point anchor_north]
-position_xz_mm = (0, -12500)
-
-[site/surface_point anchor_south]
-position_xz_mm = (0, 12500)
-
-[site/surface_point anchor_west]
-position_xz_mm = (-12500, 0)
-
-[site/surface_point object_field_recovery]
-position_xz_mm = (1800, 8500)
-
-[site/surface_point object_pull]
-position_xz_mm = (0, 7000)
-
-[site/surface_point object_remove_curse]
-position_xz_mm = (-1800, 8500)
-
-[site_set escape_routes]
-members = [site.anchor_east, site.anchor_north, site.anchor_south, site.anchor_west]
+[sites/surface_point]
+members = [
+    { id = anchor_south, position_xz_mm = (0, 12500) },
+    { id = object_field_recovery, position_xz_mm = (1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_remove_curse, position_xz_mm = (-1800, 8500) },
+]

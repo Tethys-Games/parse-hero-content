@@ -1,69 +1,38 @@
 encounter antiphonal_trial
+map = antiphonal_trial
 player_health = 1000
 
-[require/point resonator]
-
-[role resonator]
-site = require.resonator
-npc = npc.resonator
-stable_actor_key = actor.resonator
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
-required_for_victory = true
-alliance = enemy
-
-[require/point answer]
-
-[role answer]
-site = require.answer
-npc = npc.resonator
-stable_actor_key = actor.answer
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
-required_for_victory = true
-alliance = enemy
-
-[require/point countervoice]
-
-[role countervoice]
-site = require.countervoice
-npc = npc.resonator
-stable_actor_key = actor.countervoice
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 0
-required_for_victory = false
-alliance = enemy
-
-[require/surface_point object_lifting_chord]
-
-[require/surface_point object_pull]
+[roles resonator]
+defaults = { npc = resonator }
+members = [
+    { id = resonator, site = resonator },
+    { id = answer, site = answer },
+    { id = countervoice, site = countervoice, required_for_victory = false },
+]
 
 [composition/pull]
-roles = [role.resonator, role.answer, role.countervoice]
+roles = [group.resonator]
 deadline_ms = 24000
 
 [intermission]
 clock = combat_start
 after_ms = 3000
 duration_ms = 3000
-guarded = [role.resonator]
-late = [role.answer]
+guarded = [resonator]
+late = [answer]
 
 [grant/interaction lifting_chord]
-definition = ability.lifting_chord
+definition = lifting_chord
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant lifting_chord]
-site = require.object_lifting_chord
+site = object_lifting_chord
 range_mm = 2500
 grant = grant.lifting_chord

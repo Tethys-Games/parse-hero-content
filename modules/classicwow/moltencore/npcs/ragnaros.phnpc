@@ -1,9 +1,9 @@
 npc ragnaros
-behavior = behavior.ragnaros
+behavior = ragnaros
 radius_mm = 600
 height_mm = 1800
 health = 600
-kit = class.ragnaros
+class = ragnaros
 
 [classification]
-actor = [taxonomy/label.elemental]
+actor = [elemental]

@@ -1,142 +1,38 @@
 encounter ragnaros
+map = ragnaros
 player_health = 1000
 
-[require/point ragnaros]
-
 [role ragnaros]
-site = require.ragnaros
-npc = npc.ragnaros
-stable_actor_key = actor.ragnaros
-minimum_humans = 1
-maximum_humans = 100
+site = ragnaros
+npc = ragnaros
 health_per_additional_human = 600
-required_for_victory = true
-alliance = enemy
-
-[require/point cinder_proxy]
 
 [role cinder_proxy]
-site = require.cinder_proxy
-npc = npc.geddon_proxy
-stable_actor_key = actor.cinder_proxy
-minimum_humans = 1
+site = cinder_proxy
+npc = geddon_proxy
 maximum_humans = 1
-health_per_additional_human = 0
 required_for_victory = false
 alliance = party
 
-[require/point son_1]
-
-[role son_1]
-site = require.son_1
-npc = npc.son_of_flame
-stable_actor_key = actor.son_1
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_2]
-
-[role son_2]
-site = require.son_2
-npc = npc.son_of_flame
-stable_actor_key = actor.son_2
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_3]
-
-[role son_3]
-site = require.son_3
-npc = npc.son_of_flame
-stable_actor_key = actor.son_3
-minimum_humans = 1
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_4]
-
-[role son_4]
-site = require.son_4
-npc = npc.son_of_flame
-stable_actor_key = actor.son_4
-minimum_humans = 2
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_5]
-
-[role son_5]
-site = require.son_5
-npc = npc.son_of_flame
-stable_actor_key = actor.son_5
-minimum_humans = 3
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_6]
-
-[role son_6]
-site = require.son_6
-npc = npc.son_of_flame
-stable_actor_key = actor.son_6
-minimum_humans = 4
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_7]
-
-[role son_7]
-site = require.son_7
-npc = npc.son_of_flame
-stable_actor_key = actor.son_7
-minimum_humans = 5
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/point son_8]
-
-[role son_8]
-site = require.son_8
-npc = npc.son_of_flame
-stable_actor_key = actor.son_8
-minimum_humans = 6
-maximum_humans = 100
-health_per_additional_human = 20
-required_for_victory = true
-alliance = enemy
-
-[require/surface_point object_bind]
-
-[require/surface_point object_pull]
-
-[require/surface_point object_release_bind]
-
-[require/surface_point object_tempering_chill]
-
-[require/point floor_center]
+[roles son_of_flame]
+defaults = { npc = son_of_flame, health_per_additional_human = 20 }
+members = [
+    { id = son_1, site = son_1 },
+    { id = son_2, site = son_2 },
+    { id = son_3, site = son_3 },
+    { id = son_4, site = son_4, minimum_humans = 2 },
+    { id = son_5, site = son_5, minimum_humans = 3 },
+    { id = son_6, site = son_6, minimum_humans = 4 },
+    { id = son_7, site = son_7, minimum_humans = 5 },
+    { id = son_8, site = son_8, minimum_humans = 6 },
+]
 
 [composition/pull]
-roles = [role.ragnaros, role.cinder_proxy, role.son_1, role.son_2, role.son_3, role.son_4, role.son_5, role.son_6, role.son_7, role.son_8]
+roles = [ragnaros, cinder_proxy, group.son_of_flame]
 deadline_ms = 150000
 
 [role_set aura_sources]
-members = [role.son_1, role.son_2, role.son_3, role.son_4, role.son_5, role.son_6, role.son_7, role.son_8]
+members = [group.son_of_flame]
 
 [aura/following]
 sources = role_set.aura_sources
@@ -146,55 +42,55 @@ interval_ms = 1000
 drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
 
 [floor/encounter_active]
-center = require.floor_center
+center = floor_center
 half_extents_xz_mm = (12000, 4000)
 interval_ms = 1000
 damage = 20
-classification = { damage_category = [taxonomy/label.fire], damage_contact = [taxonomy/label.non_contact] }
+classification = { damage_category = [magical.fire], damage_contact = [non_contact] }
 
 [intermission]
 clock = combat_start
 after_ms = 45000
 duration_ms = 30000
-guarded = [role.ragnaros]
-late = [role.son_1, role.son_2, role.son_3, role.son_4, role.son_5, role.son_6, role.son_7, role.son_8]
+guarded = [ragnaros]
+late = [group.son_of_flame]
 
 [grant/interaction bind]
-definition = ability.bind
+definition = bind
 slot = 1
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction release_bind]
-definition = ability.release_bind
+definition = release_bind
 slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tempering_chill]
-definition = ability.tempering_chill
+definition = tempering_chill
 slot = 3
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [interaction/pull pull]
-site = require.object_pull
+site = object_pull
 range_mm = 2500
 
 [interaction/grant bind]
-site = require.object_bind
+site = object_bind
 range_mm = 2500
 grant = grant.bind
 
 [interaction/grant release_bind]
-site = require.object_release_bind
+site = object_release_bind
 range_mm = 2500
 grant = grant.release_bind
 
 [interaction/grant tempering_chill]
-site = require.object_tempering_chill
+site = object_tempering_chill
 range_mm = 2500
 grant = grant.tempering_chill

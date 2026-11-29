@@ -18,7 +18,7 @@ escape_policy = none
 [delivery/direct]
 
 [payload/apply_effect]
-effect = effect.roar_fear
+effect = roar_fear
 
 [calculation]
 source_modifiers = definition_only

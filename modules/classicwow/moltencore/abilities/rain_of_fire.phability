@@ -1,7 +1,5 @@
 ability rain_of_fire
 
-[require/site_set escape_routes]
-
 [activation/cast]
 category = spell
 cast_ms = 2000
@@ -15,8 +13,6 @@ range_mm = 12000
 separation_mm = 4800
 offsets_xz_mm = [(0, 0), (3500, 0), (-3500, 0), (0, 3500), (0, -3500)]
 escape_policy = required
-exit_set = require.escape_routes
-corridor_step_mm = 250
 
 [delivery/ground_cylinder]
 lifetime = cast_commit_until_expiry_or_reset

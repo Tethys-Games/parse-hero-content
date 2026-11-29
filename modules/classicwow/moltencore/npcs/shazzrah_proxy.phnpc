@@ -1,4 +1,4 @@
 npc shazzrah_proxy
-behavior = behavior.shazzrah_proxy
+behavior = shazzrah_proxy
 radius_mm = 350
 height_mm = 1800

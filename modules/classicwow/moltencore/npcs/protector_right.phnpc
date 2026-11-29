@@ -1,6 +1,6 @@
 npc protector_right
-behavior = behavior.protector_right
+behavior = protector_right
 radius_mm = 400
 height_mm = 2000
 health = 450
-kit = class.lucifron_enemy
+class = lucifron_enemy

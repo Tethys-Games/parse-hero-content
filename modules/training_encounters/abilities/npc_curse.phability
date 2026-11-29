@@ -12,7 +12,7 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/apply_effect]
-effect = basics/effect.curse
+effect = basics/curse
 
 [calculation]
 source_modifiers = capture_at_commit

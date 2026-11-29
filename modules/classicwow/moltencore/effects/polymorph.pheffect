@@ -3,7 +3,7 @@ disposition = harmful
 dispel_category = magic
 
 [classification]
-effect = [taxonomy/label.magic]
+effect = [magic]
 
 [lifetime]
 duration_ms = 20000

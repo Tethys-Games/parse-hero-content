@@ -1,7 +1,5 @@
 ability hand_of_ragnaros
 
-[require/site_set escape_routes]
-
 [activation/cast]
 category = spell
 cast_ms = 2200
@@ -14,9 +12,7 @@ relation = hostile
 range_mm = 5000
 facing_degrees = 360
 maximum_targets = 512
-corridor_step_mm = 250
 escape_policy = required
-exit_set = require.escape_routes
 
 [delivery/direct]
 
@@ -24,7 +20,7 @@ exit_set = require.escape_routes
 amount = 40
 
 [payload/apply_effect]
-effect = effect.hand_stun
+effect = hand_stun
 
 [payload/recipient_planar_impulse]
 amount = 180
@@ -33,10 +29,10 @@ amount = 180
 source_modifiers = definition_only
 
 [classification]
-activation = [taxonomy/label.spell]
-ability_form = [taxonomy/label.spell]
-damage_category = [taxonomy/label.fire]
-damage_contact = [taxonomy/label.non_contact]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
 
 [presentation]
 windup = cone_sector

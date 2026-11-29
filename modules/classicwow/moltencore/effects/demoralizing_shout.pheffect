@@ -10,7 +10,7 @@ refresh = replace_exact_source_definition
 [modifier/scale]
 quantity = outgoing_magnitude
 factor = 65%
-filter = { subject = ability_form, all = [taxonomy/label.weapon] }
+filter = { subject = ability_form, all = [weapon] }
 
 [presentation]
 persistent = ring

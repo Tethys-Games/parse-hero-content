@@ -8,16 +8,18 @@ Do not enter generated IDs, hashes or a revision argument, or commit `release.js
 
 Start a definition with its kind and local name, for example `ability channel`.
 Use schema-defined named sections, such as `[resource/bounded_int focus]` and `[ability channel]`.
-A `module` manifest declares `edition = workshop_2`, exports and dependency slots. Recognized files below
+A `module` manifest declares `edition = workshop_3`, exports and dependency slots. Recognized files below
 its directory belong to that module unless a child module starts a new boundary.
 Private unused definitions are still checked and retained; do not hide invalid work by
 omitting an export. Duplicate names in the same scope reject. Class-local names, typed
 artifact references, action bindings and stable actor keys keep their separate meanings.
 
-Public exports may expose class, encounter, map, ability, effect, NPC and behavior definitions.
-Use `alias/kind.export_name` only in a typed consumer that admits that kind. Exports must
-be owned locally; dependencies cannot be re-exported. A public NPC or behavior library
-needs no default play. Class `player_selectable` and encounter grants are separate permissions.
+Export Class and Encounter roots with `exports = [class.melee]` or
+`exports = [encounter.garr]`. A helper-only library declares `exports = []`.
+In a typed field, a direct dependency alias resolves a helper by its owning
+name. For example, `effect = basics/curse` applies the Basic Classes effect.
+An imported helper resolves its own dependencies where it was defined.
+Class `player_selectable` and encounter grants determine play eligibility.
 
 Write reusable abilities in `.phability` files. A class binds a callable
 definition with an `abilities` record and places its `member.name` on the bar.
@@ -29,21 +31,25 @@ contribution under one lifetime. Its module resolves private support.
 Each actor can have one named resource pool. Choose a resource or the typed
 `resource.primary` alias at the consumer.
 
-An encounter declares named roles, requirements, role sets and operations.
-The map owns its physical sites. Bind an encounter requirement to a map site
-or set in the play’s `context_bindings` list. Inspect a selected play to see
-its resolved bindings, effective values, classifications and memberships.
+Set `map = garr` on the encounter and name the selected map's sites in roles
+and interactions. The workspace selects the encounter. Group repeated roles,
+schedule declarations and simple map elements with `defaults` and named
+`members`. Use explicit Pull order for independent role lifetimes.
+Use exact percentages in ratio fields, including map movement multipliers.
+Assigned labels and query terms share meaning by domain and literal spelling.
+Use `is_a` for a lexical ancestor query. Inspect a play to see its installed
+memberships, classifications and resolved map bindings.
 
 Grant practices use direct encounter ability grants, interaction-only acquisition,
 entitlement cooldowns, explicit friendly/self targeting, held protection, Interrupt,
 Dispel and reactive NPC priorities. The public compiler41 release supports that practice
-contract; this branch's shared mechanics and Molten Core entries require the candidate compiler49 reader.
+contract; this Draft's modules require candidate compiler69.
 Each play admits both Basic roots. Practice / Your class / Start practice selects a
 personal initial class without changing the shared Session identity; only its exact
 validated player and additional-class roots are offered.
 
 A play selects explicit exported roots, for example `basic_classes/class.melee`,
-`training_encounters/encounter.training_dummy` and `training_encounters/map.training_dummy`. Two distinct eligible classes
+and `training_encounters/encounter.training_dummy`. The encounter selects its map. Two distinct eligible classes
 from one module may participate; repeated aliases resolving to the same root reject.
 See the [Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
 for the grammar, fixed encounter policy omissions and executable examples.
@@ -160,7 +166,6 @@ repeat traffic but do not guarantee cold-start availability. Wait for a reported
 limit to reset or use an explicitly selected compatible known-good/bundled payload.
 An assigned authority must acquire its exact pin or fail; it cannot use fallback.
 
-Use `dependencies = [basics]` to declare the exact module alias. An external name such as
-`basics/effect.curse` always includes the exported kind. A class declares Boolean
-`player_selectable`. Encounter and map can both export `practice`. Edit
-`modules/training_encounters/encounters/melee_practice.phenc` and explicitly restage the `grant-practice-melee` play.
+To change Melee Opponent Practice, edit
+`modules/training_encounters/encounters/melee_practice.phenc` and restage
+the `grant-practice-melee` play with the matching compiler69 application.

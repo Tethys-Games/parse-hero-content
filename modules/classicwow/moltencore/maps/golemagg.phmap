@@ -1,22 +1,25 @@
 map golemagg
+
 [ground_region chamber]
 top_height_mm = 0
 points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
-[spawn player_one]
-position_xyz_mm = (-600, 0, 7000)
-yaw_centi_deg = 0
-[spawn player_two]
-position_xyz_mm = (600, 0, 7000)
-yaw_centi_deg = 0
-[site/point golemagg]
-position_xyz_mm = (0, 0, 0)
-[site/point rager_left]
-position_xyz_mm = (-3500, 0, -1000)
-[site/point rager_right]
-position_xyz_mm = (3500, 0, -1000)
 
-[site/surface_point object_field_recovery]
-position_xz_mm = (1800, 6500)
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
 
-[site/surface_point object_pull]
-position_xz_mm = (0, 6500)
+[sites/point]
+members = [
+    { id = golemagg, position_xyz_mm = (0, 0, 0) },
+    { id = rager_left, position_xyz_mm = (-3500, 0, -1000) },
+    { id = rager_right, position_xyz_mm = (3500, 0, -1000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = object_field_recovery, position_xz_mm = (1800, 6500) },
+    { id = object_pull, position_xz_mm = (0, 6500) },
+]
