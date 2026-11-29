@@ -56,7 +56,7 @@ through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes
 Each module declares `edition = workshop_3` once. Definitions use a kind and a
 local name, such as `class melee`. A named typed section places the variant
 before the name, as in `[resource/bounded_int energy]`. Callable and passive
-memberships belong in the actor’s `abilities` list. The training module imports
+memberships belong in the actorâ€™s `abilities` list. The training module imports
 the Basic Classes Curse as `basics/curse`. Molten Core and Onyxia own
 their encounters, maps and NPC definitions. A label such as `physical` has the same meaning across modules in its damage domain. Each play resolves its own exact dictionary.
 
