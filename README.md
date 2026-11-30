@@ -6,7 +6,7 @@ The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
 The candidate uses compiler75 and `workshop_3` for all seven definition families.
-The 15 plays in `workspace.json` select a named Encounter and eligible Class roots.
+The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
 
@@ -116,7 +116,7 @@ contains the language reference.
 The compiler68 migration compared the previous editable tree `f9f4015b` using
 the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
 application `d8234976` and content `0735d30f`. The Draft uses the local
-compiler74 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
+compiler75 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
