@@ -23,6 +23,15 @@ sets the shared requirement to 1,200 per human frozen at Pull. The station's
 pool. The two phase durations are 60 and 15 seconds. Qualification of the
 installed trial is in progress. [Encounter source](modules/classicwow/naxxramas/encounters/patchwerk.phenc)
 
+The same Basic attacks apply to a training target, a hostile encounter life
+and the work station. Melee Attack deals 44 for 8 resource. Cleave deals 51
+per target for 16 and can fit inside Attack's two-second cooldown. Ranged
+Attack deals 47 for 10 after its cast and projectile travel. Curse costs 3,
+can switch targets every 100 ms and deals 10 every two seconds for eight
+seconds on each target. Refreshing the same caster's Curse preserves its
+pulse clock. Recover restores up to 40 for either class. Tune these numbers
+in the shared Basic definitions. [Basic abilities](modules/basic_classes/abilities)
+
 From the matching application checkout, inspect Lucifron with
 `python tools/workshop.py author inspect --input ../parse-hero-content/workspace.json --play classicwow-moltencore-lucifron`.
 Use `author check` with the same workspace to validate edits. The local release
