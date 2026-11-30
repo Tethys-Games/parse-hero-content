@@ -2,10 +2,7 @@ npc razorgore
 radius_mm = 400
 height_mm = 1800
 health = 500
-abilities = [
-    { id = destroy_egg, definition = ability.destroy_egg },
-    { id = calm_dragonkin, definition = ability.calm_dragonkin },
-]
+class = orb_dragon
 
 [classification]
 actor = [dragonkin]

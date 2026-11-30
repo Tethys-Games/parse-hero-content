@@ -1,0 +1,7 @@
+class orb_dragon
+player_selectable = false
+abilities = [
+    { id = destroy_egg, definition = ability.destroy_egg },
+    { id = calm_dragonkin, definition = ability.calm_dragonkin },
+]
+bar = [member.destroy_egg, member.calm_dragonkin]
