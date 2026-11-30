@@ -36,6 +36,14 @@ roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore]
 entry_sites = human_entries
 deadline_ms = 180000
 
+[phase opening]
+initial = true
+defeated_roles = [role.grethok, role.guard_south, role.guard_north]
+next = phase.egg_work
+
+[phase egg_work]
+until = encounter_end
+
 [objective_group eggs]
 sites = eggs
 counts = [6, 8, 12]

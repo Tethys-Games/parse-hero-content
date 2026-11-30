@@ -20,7 +20,8 @@ The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
 four opening spells, the frozen Guardsmen and the protected Razorgore body.
 The `protected_strength` count factor caps at four. Razorgore starts with
 500 integrity solo and gains 100 for each additional human up to 800.
-His defeat while allied loses the attempt. Arcane Missiles has a half-second
+His defeat while allied loses the attempt. Egg Work starts after Grethok and
+every Guardsman selected at Pull have actually died. Arcane Missiles has a half-second
 windup and three 25-damage pulses. Grethok offers it twice in each 20-second
 cycle. Slow, Dominate Mind and Greater Polymorph each have one opportunity.
 Dominate Mind casts for two seconds. At one frozen human the controlled home walks toward
