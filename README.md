@@ -99,9 +99,13 @@ compiler73 reader and identity algorithm 4. [Workshop record](https://github.com
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
 key 3 now recovers 40 resource with a six-second cooldown, including from depletion.
-Melee Attack/Cleave cost 8/16; Ranged Attack/Curse cost 12/12. Key 4 stays empty.
-Basic Curse retains its eight-second, four-pulse Magic DoT. The imported NPC Curse
-still uses that exact shared effect; private training attacks and utility grants stay free.
+Melee Attack deals 44 for 8 resource every two seconds. Cleave deals 54 per
+target in its four-metre cone for 16 resource on an 8.5-second cooldown.
+Ranged Attack deals 47 for 10 resource after a two-second cast and projectile
+travel. Curse costs 6 per target and can deal four 10-point ticks over eight
+seconds. A Ranged player can keep Curse ticking on several separated targets
+within twelve metres. Key 4 stays empty. The NPC practice Curse uses the
+same periodic effect. Private training attacks and utility grants cost zero.
 Melee grants Slow (50% for five seconds; 12-second cooldown) and held Defend
 (one second, rooted and immune; 30-second cooldown). Ranged grants Interrupt
 (2,500 mm; six-second cooldown) and friendly/self Dispel (12,000 mm; eight-second cooldown).

@@ -2,7 +2,7 @@ ability curse
 
 [activation/instant]
 category = spell
-cost = 12
+cost = 6
 cooldown_ms = 1000
 
 [target/actor]

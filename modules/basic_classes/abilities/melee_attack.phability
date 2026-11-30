@@ -13,7 +13,7 @@ facing_degrees = 90
 [delivery/direct]
 
 [payload/damage]
-amount = 50
+amount = 44
 
 [calculation]
 source_modifiers = capture_at_commit
