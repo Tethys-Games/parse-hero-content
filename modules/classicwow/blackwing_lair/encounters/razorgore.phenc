@@ -22,6 +22,10 @@ health_per_additional_human = 80
 divisor = 1
 maximum = 4
 
+[count_factor wave_strength]
+divisor = 4
+maximum = 25
+
 [role razorgore]
 npc = razorgore
 site = center
@@ -30,6 +34,7 @@ required_for_victory = false
 protect_while_allied = true
 health_factor = protected_strength
 health_per_additional_factor = 100
+possessed_damage_factor = wave_strength
 
 [composition/pull]
 roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore]

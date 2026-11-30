@@ -7,7 +7,7 @@ movement_slow_immune = true
 abilities = [{ id = heavy_strike, definition = ability.heavy_strike }]
 
 [classification]
-actor = [dragonkin]
+actor = [dragonkin, wave_attacker]
 
 [response/control]
 allow = { subject = incoming_control, facts_all = [sleep] }

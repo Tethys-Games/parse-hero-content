@@ -39,7 +39,7 @@ members = [
 ]
 
 [obstacles]
-defaults = { half_extents_xz_mm = (1000, 1000), height_mm = 4000, navigation_impact = carve_when_stationary }
+defaults = { half_extents_xz_mm = (1000, 1000), height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
 members = [
     { id = pillar_south_west, position_xz_mm = (-7000, -4000) },
     { id = pillar_south_east, position_xz_mm = (7000, -4000) },

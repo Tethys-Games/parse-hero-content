@@ -42,6 +42,12 @@ cast breaks on voluntary movement. Committing the removal starts an eight-second
 cooldown on Razorgore. Destruction counts when the world applies it and credits
 the player who started the cast. A new controller inherits the remaining
 cooldown and can select any remaining egg. Calm Dragonkin uses the same Sleep effect as the rack.
+Razorgore also carries Cleave and Fireball Volley. Cleave takes one second
+and strikes wave attackers in a four-metre, 90-degree cone. Volley takes two
+seconds and samples wave attackers within twelve metres when it releases.
+The four stone pillars block that line of sight. The base hits are 60
+physical and 70 fire. Both multiply by the party size divided by four,
+rounded up. Their six- and eight-second cooldowns belong to Razorgore.
 Waves and final combat are in development.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
