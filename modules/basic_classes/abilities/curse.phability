@@ -3,7 +3,7 @@ ability curse
 [activation/instant]
 category = spell
 cost = 3
-cooldown_ms = 300
+cooldown_ms = 100
 
 [target/actor]
 range_metric = body_midpoint_3d
