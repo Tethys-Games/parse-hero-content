@@ -221,6 +221,12 @@ members = [
     { id = control_destination, position_xz_mm = (-14000, 0) },
 ]
 
+[site_set eggs]
+members = [
+    site.egg_01, site.egg_02, site.egg_03, site.egg_04, site.egg_05, site.egg_06,
+    site.egg_07, site.egg_08, site.egg_09, site.egg_10, site.egg_11, site.egg_12,
+]
+
 [site_set human_entries]
 members = [
     site.entry_001, site.entry_002, site.entry_003, site.entry_004, site.entry_005,

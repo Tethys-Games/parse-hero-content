@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler76 and `workshop_3` for all seven definition families.
+The candidate uses compiler77 and `workshop_3` for all seven definition families.
 The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -28,8 +28,10 @@ Grethok's floor position for two seconds. Group Dominate lasts four seconds
 and shares a one-victim limit with Greater Polymorph. The Dragon Sleep,
 Interrupt and Cleanse Magic racks accept voluntary claims. Dragon Sleep and
 Calm Dragonkin use the same damage-breaking effect. The Death Talon Dragonspawn
-accepts Sleep and rejects movement Slow. The orb, eggs, waves and final combat
-are still in development.
+accepts Sleep and rejects movement Slow. The `objective_group eggs` declaration
+binds the ordered `eggs` site set. Its counts select six, eight or twelve
+stationary world objects at Pull for one, two, or three or more humans.
+The orb, Destroy Egg, waves and final combat are in development.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
 Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
