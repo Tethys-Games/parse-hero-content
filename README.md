@@ -111,7 +111,7 @@ contains the language reference.
 The compiler68 migration compared the previous editable tree `f9f4015b` using
 the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
 application `d8234976` and content `0735d30f`. The Draft uses the local
-compiler73 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
+compiler74 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
@@ -119,7 +119,7 @@ key 3 now recovers 40 resource with a six-second cooldown, including from deplet
 Melee Attack deals 44 for 8 resource every two seconds. Cleave deals 51 per
 target in its four-metre cone for 16 resource on an 8.5-second cooldown.
 Ranged Attack deals 47 for 10 resource after a two-second cast and projectile
-travel. Curse costs 3 per target, has a 0.3-second cooldown and can deal four 10-point ticks over eight
+travel. Curse costs 3 per target, has a 0.1-second cooldown and can deal four 10-point ticks over eight
 seconds. A Ranged player can keep Curse ticking on several separated targets
 within twelve metres. Key 4 stays empty. The NPC practice Curse uses the
 same periodic effect. Private training attacks and utility grants cost zero.
