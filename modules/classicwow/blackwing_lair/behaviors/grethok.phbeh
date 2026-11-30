@@ -1,0 +1,27 @@
+behavior grethok
+policies = [policy.slow, policy.dominate]
+observe_arrival = navigation.opening
+
+[navigation/point opening]
+target_xz_mm = (-14000, 0)
+stop_distance_mm = 160
+
+[policy/fixed slow]
+invoke = invoke.slow
+clock = combat_start
+first_after_ms = 4500
+repeat_ms = 20000
+
+[invoke slow]
+member = member.slow
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+
+[policy/fixed dominate]
+invoke = invoke.dominate
+clock = combat_start
+first_after_ms = 7000
+repeat_ms = 20000
+
+[invoke dominate]
+member = member.dominate
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

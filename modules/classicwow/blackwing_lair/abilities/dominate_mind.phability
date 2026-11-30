@@ -1,0 +1,31 @@
+ability dominate_mind
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = dominate_mind
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = violet

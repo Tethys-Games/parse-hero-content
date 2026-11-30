@@ -1,0 +1,64 @@
+encounter razorgore
+map = blackwing_hall
+player_health = 1000
+
+[role grethok]
+npc = grethok
+site = grethok
+health_per_additional_human = 300
+
+[role guard_south]
+npc = blackwing_guardsman
+site = guard_south
+health_per_additional_human = 80
+
+[role guard_north]
+npc = blackwing_guardsman
+site = guard_north
+minimum_humans = 2
+health_per_additional_human = 80
+
+[composition/pull]
+roles = [role.grethok, role.guard_south, role.guard_north]
+entry_sites = human_entries
+deadline_ms = 180000
+
+[control_navigation/human_home dominate]
+destination = control_destination
+duration_ms = 2000
+
+[control_policy dominate]
+maximum_concurrent = 1
+humans_per_slot = 2
+solo_navigation = control_navigation.dominate
+
+[bind/effect_control]
+effect = effect.dominate_mind
+parameter = require.controller
+value = control_policy.dominate
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_magic]
+definition = cleanse_magic
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant interrupt]
+site = interrupt_rack
+range_mm = 2500
+grant = grant.interrupt
+
+[interaction/grant cleanse_magic]
+site = cleanse_rack
+range_mm = 2500
+grant = grant.cleanse_magic

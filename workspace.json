@@ -151,6 +151,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-razorgore",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.razorgore",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }

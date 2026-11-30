@@ -1,0 +1,9 @@
+npc grethok
+behavior = grethok
+radius_mm = 400
+height_mm = 1800
+health = 300
+abilities = [
+    { id = slow, definition = ability.slow },
+    { id = dominate, definition = ability.dominate_mind },
+]

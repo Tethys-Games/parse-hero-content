@@ -218,6 +218,7 @@ members = [
     { id = egg_10, position_xz_mm = (3000, 9000) },
     { id = egg_11, position_xz_mm = (13000, -9000) },
     { id = egg_12, position_xz_mm = (13000, 9000) },
+    { id = control_destination, position_xz_mm = (-14000, 0) },
 ]
 
 [site_set human_entries]

@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler73 and `workshop_3` for all seven definition families.
+The candidate uses compiler74 and `workshop_3` for all seven definition families.
 The 15 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -15,6 +15,14 @@ Slice 1 work. Edit the map's `human_entries` set to change the ordered positions
 bound by a Pull's `entry_sites`. The first Blackwing attack and control definitions
 are private to its module. War Stomp combines 70 damage and one second of Stun
 for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) · [Naxxramas](modules/classicwow/naxxramas)
+
+The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
+Grethok's opening control and the selected Guardsmen. Dominate Mind casts
+for two seconds. At one frozen human the controlled home walks toward
+Grethok's floor position for two seconds. Group Dominate lasts four seconds
+and requires another free human. The Interrupt and Cleanse Magic racks accept
+voluntary claims. Egg work, the orb, waves and final combat are still in development.
+[Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
 Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
 the Construct Quarter trial with the Melee or Ranged Basic class. The encounter
