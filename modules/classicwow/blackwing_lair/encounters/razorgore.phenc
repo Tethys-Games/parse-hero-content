@@ -35,6 +35,9 @@ protect_while_allied = true
 health_factor = protected_strength
 health_per_additional_factor = 100
 possessed_damage_factor = wave_strength
+hostile_after_group = objective_group.eggs
+hostile_health_per_human = 1100
+hostile_health_cap = 65000
 
 [composition/pull]
 roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore]
@@ -47,6 +50,10 @@ defeated_roles = [role.grethok, role.guard_south, role.guard_north]
 next = phase.egg_work
 
 [phase egg_work]
+completed_group = objective_group.eggs
+next = phase.final_combat
+
+[phase final_combat]
 until = encounter_end
 
 [objective_group eggs]
