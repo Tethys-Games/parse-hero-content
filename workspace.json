@@ -143,6 +143,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-naxxramas-patchwerk",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.patchwerk",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }
