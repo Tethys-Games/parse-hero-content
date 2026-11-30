@@ -1,0 +1,14 @@
+behavior cleave_pursuit
+policies = [policy.ready]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready ready]
+candidates = [invoke.cleave]
+
+[invoke cleave]
+member = member.cleave
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

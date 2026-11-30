@@ -43,7 +43,7 @@ memberships, classifications and resolved map bindings.
 Grant practices use direct encounter ability grants, interaction-only acquisition,
 entitlement cooldowns, explicit friendly/self targeting, held protection, Interrupt,
 Dispel and reactive NPC priorities. The public compiler41 release supports that practice
-contract; this Draft's modules require candidate compiler70.
+contract; this Draft's modules require candidate compiler71.
 Each play admits both Basic roots. Practice / Your class / Start practice selects a
 personal initial class without changing the shared Session identity; only its exact
 validated player and additional-class roots are offered.
@@ -168,4 +168,4 @@ An assigned authority must acquire its exact pin or fail; it cannot use fallback
 
 To change Melee Opponent Practice, edit
 `modules/training_encounters/encounters/melee_practice.phenc` and restage
-the `grant-practice-melee` play with the matching compiler70 application.
+the `grant-practice-melee` play with the matching compiler71 application.

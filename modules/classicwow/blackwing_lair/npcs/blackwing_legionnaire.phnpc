@@ -1,0 +1,6 @@
+npc blackwing_legionnaire
+behavior = cleave_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 110
+abilities = [{ id = cleave, definition = ability.blackwing_cleave }]

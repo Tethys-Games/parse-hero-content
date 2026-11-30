@@ -1,0 +1,18 @@
+behavior mage_pursuit
+policies = [policy.ready]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready ready]
+candidates = [invoke.explosion, invoke.fireball]
+
+[invoke explosion]
+member = member.explosion
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 4000 }
+
+[invoke fireball]
+member = member.fireball
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

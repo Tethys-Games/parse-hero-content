@@ -1,0 +1,6 @@
+npc blackwing_mage
+behavior = mage_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 70
+abilities = [{ id = explosion, definition = ability.arcane_explosion }, { id = fireball, definition = ability.mage_fireball }]
