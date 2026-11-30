@@ -37,6 +37,12 @@ effect = effect.dominate_mind
 parameter = require.controller
 value = control_policy.dominate
 
+[grant/interaction dragon_sleep]
+definition = dragon_sleep
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
 [grant/interaction interrupt]
 definition = interrupt
 slot = 2
@@ -52,6 +58,11 @@ cooldown_owner = entitlement
 [interaction/pull start]
 site = start
 range_mm = 2500
+
+[interaction/grant dragon_sleep]
+site = sleep_rack
+range_mm = 2500
+grant = grant.dragon_sleep
 
 [interaction/grant interrupt]
 site = interrupt_rack

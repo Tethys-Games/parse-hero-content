@@ -4,6 +4,8 @@ radius_mm = 400
 height_mm = 1800
 health = 300
 abilities = [
+    { id = missiles, definition = ability.arcane_missiles },
     { id = slow, definition = ability.slow },
     { id = dominate, definition = ability.dominate_mind },
+    { id = polymorph, definition = ability.greater_polymorph },
 ]

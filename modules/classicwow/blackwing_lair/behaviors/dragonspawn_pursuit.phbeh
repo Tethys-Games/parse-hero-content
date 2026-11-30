@@ -1,0 +1,14 @@
+behavior dragonspawn_pursuit
+policies = [policy.ready]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready ready]
+candidates = [invoke.heavy_strike]
+
+[invoke heavy_strike]
+member = member.heavy_strike
+recipient = { cohort = named_role, movement = approach, role = role.razorgore }
