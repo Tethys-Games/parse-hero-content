@@ -92,6 +92,7 @@ phase = phase.egg_work
 role = role.razorgore
 duration_ms = 18000
 exhaustion_ms = 16000
+objective_group = objective_group.eggs
 
 [interaction/grant dragon_sleep]
 site = sleep_rack

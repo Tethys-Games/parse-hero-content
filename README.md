@@ -36,7 +36,11 @@ During Egg Work, right-click the orb from within 2.5 metres to claim Razorgore
 for up to 18 seconds. Your home stays where you left it and can take damage.
 Release control to return early. Mind Exhaustion lasts 16 seconds from the
 actual return and applies to the player who held the orb. Another player in
-range can claim it. Destroy Egg, waves and final combat are in development.
+range can claim it. While controlling Razorgore, right-click a remaining egg
+to select it, then use Destroy Egg from within 2.5 metres. The three-second
+cast breaks on voluntary movement. An applied destruction starts an eight-second
+cooldown from commitment. Calm Dragonkin uses the same Sleep effect as the rack.
+Waves and final combat are in development.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
 Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
