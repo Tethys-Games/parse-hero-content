@@ -85,6 +85,14 @@ cooldown_owner = entitlement
 site = start
 range_mm = 2500
 
+[interaction/possession orb]
+site = orb
+range_mm = 2500
+phase = phase.egg_work
+role = role.razorgore
+duration_ms = 18000
+exhaustion_ms = 16000
+
 [interaction/grant dragon_sleep]
 site = sleep_rack
 range_mm = 2500

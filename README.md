@@ -32,7 +32,11 @@ Calm Dragonkin use the same damage-breaking effect. The Death Talon Dragonspawn
 accepts Sleep and rejects movement Slow. The `objective_group eggs` declaration
 binds the ordered `eggs` site set. Its counts select six, eight or twelve
 stationary world objects at Pull for one, two, or three or more humans.
-The orb, Destroy Egg, waves and final combat are in development.
+During Egg Work, right-click the orb from within 2.5 metres to claim Razorgore
+for up to 18 seconds. Your home stays where you left it and can take damage.
+Release control to return early. Mind Exhaustion lasts 16 seconds from the
+actual return and applies to the player who held the orb. Another player in
+range can claim it. Destroy Egg, waves and final combat are in development.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
 Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
