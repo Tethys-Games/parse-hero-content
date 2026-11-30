@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler83 and `workshop_3` for all seven definition families.
+The candidate uses compiler84 and `workshop_3` for all seven definition families.
 The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -48,7 +48,7 @@ seconds and samples wave attackers within twelve metres when it releases.
 The four stone pillars block that line of sight. The base hits are 60
 physical and 70 fire. Both multiply by the party size divided by four,
 rounded up. Their six- and eight-second cooldowns belong to Razorgore.
-The last applied egg closes Egg Work when the protected body survives and a human remains before the deadline. The same life becomes hostile with 1,100 health per frozen human up to 65,000. The same body walks back to the center. Cleave, War Stomp and Fireball Volley start one, four and seven seconds after its arrival and repeat every 26 seconds. Wave pressure and Conflagration are in development.
+The last applied egg closes Egg Work when the protected body survives and a human remains before the deadline. The same life becomes hostile with 1,100 health per frozen human up to 65,000. The same body walks back to the center. Cleave, War Stomp and Fireball Volley start one, four and seven seconds after its arrival and repeat every 26 seconds. At 11.5 seconds the boss warns the living human closest to a point five metres ahead. Conflagration holds that human for six seconds. Each second it deals 20 fire damage to the bearer and nearby humans. Watch the three-second turn warning after application and give the bearer room. Wave pressure is in development.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
 Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect

@@ -43,7 +43,7 @@ memberships, classifications and resolved map bindings.
 Grant practices use direct encounter ability grants, interaction-only acquisition,
 entitlement cooldowns, explicit friendly/self targeting, held protection, Interrupt,
 Dispel and reactive NPC priorities. The public compiler41 release supports that practice
-contract. This Draft's modules require candidate compiler83. For the Blackwing
+contract. This Draft's modules require candidate compiler84. For the Blackwing
 orb, bind `objective_group = objective_group.eggs` on the possession
 interaction. The body kit's selected-objective cast accepts an exact instance
 of that group. A phase can name its closing group with `completed_group`. On the protected role, bind `hostile_after_group` to that same group and supply `hostile_health_per_human` and `hostile_health_cap`. The final hold uses a public NPC state command with `after_ms = 0`. Start the attack calendar from the approach state's actual `navigation.arrived` transition. Keep the private NPC kit off the workspace's player roster.
@@ -172,3 +172,12 @@ An assigned authority must acquire its exact pin or fail; it cannot use fallback
 To change Melee Opponent Practice, edit
 `modules/training_encounters/encounters/melee_practice.phenc` and restage
 the `grant-practice-melee` play with the matching compiler71 application.
+
+A state invocation can select an enrolled human with
+`order = nearest_forward_point`. Give the held invocation its `forward_mm` and
+`reacquire_after_ms` together. Its direct cast uses `range_metric = frozen_membership`.
+The exact non-dispellable attachment combines `[constraint/stun]` and one
+`[periodic]` invocation under `refresh = reject_active`. The pulse entry
+selects `cohort = frozen_humans` around the living bearer. Each pulse
+samples the current positions. The bearer and its neighbours each take
+one hit. [Razorgore source](modules/classicwow/blackwing_lair/behaviors/razorgore.phbeh)

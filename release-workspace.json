@@ -72,6 +72,11 @@
       "play": "classicwow-onyxia"
     },
     {
+      "id": "classicwow-blackwing-lair-razorgore",
+      "workspace": "workspace.json",
+      "play": "classicwow-blackwing-lair-razorgore"
+    },
+    {
       "id": "classicwow-naxxramas-patchwerk",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-patchwerk"
