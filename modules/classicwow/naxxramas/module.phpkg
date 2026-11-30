@@ -1,0 +1,3 @@
+module classic_naxxramas
+edition = workshop_3
+exports = []

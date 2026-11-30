@@ -1,0 +1,3 @@
+module classic_blackwing_lair
+edition = workshop_3
+exports = []
