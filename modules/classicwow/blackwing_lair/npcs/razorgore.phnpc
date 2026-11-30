@@ -1,0 +1,7 @@
+npc razorgore
+radius_mm = 400
+height_mm = 1800
+health = 500
+
+[classification]
+actor = [dragonkin]

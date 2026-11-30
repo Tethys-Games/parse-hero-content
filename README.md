@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler75 and `workshop_3` for all seven definition families.
+The candidate uses compiler76 and `workshop_3` for all seven definition families.
 The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -17,7 +17,10 @@ are private to its module. War Stomp combines 70 damage and one second of Stun
 for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) · [Naxxramas](modules/classicwow/naxxramas)
 
 The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
-four opening spells and the frozen Guardsmen. Arcane Missiles has a half-second
+four opening spells, the frozen Guardsmen and the protected Razorgore body.
+The `protected_strength` count factor caps at four. Razorgore starts with
+500 integrity solo and gains 100 for each additional human up to 800.
+His defeat while allied loses the attempt. Arcane Missiles has a half-second
 windup and three 25-damage pulses. Grethok offers it twice in each 20-second
 cycle. Slow, Dominate Mind and Greater Polymorph each have one opportunity.
 Dominate Mind casts for two seconds. At one frozen human the controlled home walks toward
