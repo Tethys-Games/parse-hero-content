@@ -43,7 +43,10 @@ memberships, classifications and resolved map bindings.
 Grant practices use direct encounter ability grants, interaction-only acquisition,
 entitlement cooldowns, explicit friendly/self targeting, held protection, Interrupt,
 Dispel and reactive NPC priorities. The public compiler41 release supports that practice
-contract; this Draft's modules require candidate compiler71.
+contract. This Draft's modules require candidate compiler80. For the Blackwing
+orb, bind `objective_group = objective_group.eggs` on the possession
+interaction. The body kit's selected-objective cast accepts an exact instance
+of that group. Keep the private NPC kit off the workspace's player roster.
 Each play admits both Basic roots. Practice / Your class / Start practice selects a
 personal initial class without changing the shared Session identity; only its exact
 validated player and additional-class roots are offered.

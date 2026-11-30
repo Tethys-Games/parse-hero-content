@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler77 and `workshop_3` for all seven definition families.
+The candidate uses compiler80 and `workshop_3` for all seven definition families.
 The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -38,8 +38,10 @@ Release control to return early. Mind Exhaustion lasts 16 seconds from the
 actual return and applies to the player who held the orb. Another player in
 range can claim it. While controlling Razorgore, right-click a remaining egg
 to select it, then use Destroy Egg from within 2.5 metres. The three-second
-cast breaks on voluntary movement. An applied destruction starts an eight-second
-cooldown from commitment. Calm Dragonkin uses the same Sleep effect as the rack.
+cast breaks on voluntary movement. Committing the removal starts an eight-second
+cooldown on Razorgore. Destruction counts when the world applies it and credits
+the player who started the cast. A new controller inherits the remaining
+cooldown and can select any remaining egg. Calm Dragonkin uses the same Sleep effect as the rack.
 Waves and final combat are in development.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
@@ -47,8 +49,9 @@ Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
 the Construct Quarter trial with the Melee or Ranged Basic class. The encounter
 sets the shared requirement to 1,200 per human frozen at Pull. The station's
 `receiver = work` declaration gives it an offensive target without a health
-pool. The two phase durations are 60 and 15 seconds. Qualification of the
-installed trial is in progress. [Encounter source](modules/classicwow/naxxramas/encounters/patchwerk.phenc)
+pool. The two phase durations are 60 and 15 seconds. Keep attacking after
+reaching the requirement. The result shows the party total, individual work,
+last-segment contributions and resources. [Encounter source](modules/classicwow/naxxramas/encounters/patchwerk.phenc)
 
 The same Basic attacks apply to a training target, a hostile encounter life
 and the work station. Melee Attack deals 44 for 8 resource. Cleave deals 51
