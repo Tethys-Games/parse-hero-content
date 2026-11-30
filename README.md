@@ -102,7 +102,7 @@ key 3 now recovers 40 resource with a six-second cooldown, including from deplet
 Melee Attack deals 44 for 8 resource every two seconds. Cleave deals 51 per
 target in its four-metre cone for 16 resource on an 8.5-second cooldown.
 Ranged Attack deals 47 for 10 resource after a two-second cast and projectile
-travel. Curse costs 6 per target and can deal four 10-point ticks over eight
+travel. Curse costs 3 per target, has a 0.3-second cooldown and can deal four 10-point ticks over eight
 seconds. A Ranged player can keep Curse ticking on several separated targets
 within twelve metres. Key 4 stays empty. The NPC practice Curse uses the
 same periodic effect. Private training attacks and utility grants cost zero.
