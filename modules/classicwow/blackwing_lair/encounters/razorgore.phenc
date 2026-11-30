@@ -56,6 +56,13 @@ next = phase.final_combat
 [phase final_combat]
 until = encounter_end
 
+[command/state]
+phase = phase.final_combat
+role = role.razorgore
+behavior = behavior.razorgore
+state = state.return_to_center
+after_ms = 0
+
 [objective_group eggs]
 sites = eggs
 counts = [6, 8, 12]

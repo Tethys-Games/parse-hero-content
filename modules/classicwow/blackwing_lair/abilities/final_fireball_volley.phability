@@ -1,4 +1,5 @@
 ability final_fireball_volley
+controllers = [ai]
 
 [activation/cast]
 category = spell

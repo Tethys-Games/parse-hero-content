@@ -3,6 +3,12 @@ radius_mm = 400
 height_mm = 1800
 health = 500
 class = orb_dragon
+behavior = razorgore
+abilities = [
+    { id = final_cleave, definition = ability.final_cleave },
+    { id = war_stomp, definition = ability.war_stomp },
+    { id = final_fireball_volley, definition = ability.final_fireball_volley },
+]
 
 [classification]
 actor = [dragonkin]

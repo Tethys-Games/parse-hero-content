@@ -1,4 +1,5 @@
 ability war_stomp
+controllers = [ai]
 
 [activation/cast]
 category = melee
