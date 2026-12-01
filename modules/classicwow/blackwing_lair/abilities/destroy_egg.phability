@@ -2,7 +2,7 @@ ability destroy_egg
 controllers = [player]
 
 [activation/cast]
-cast_ms = 3000
+cast_ms = 2500
 cost = 0
 cooldown_ms = 6000
 locomotion = interrupt_voluntary

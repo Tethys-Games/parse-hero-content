@@ -17,7 +17,7 @@ escape_policy = none
 [delivery/direct]
 
 [payload/damage]
-amount = 35
+amount = 25
 
 [calculation]
 source_modifiers = definition_only

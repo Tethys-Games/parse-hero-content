@@ -37,7 +37,7 @@ for up to 18 seconds. Your home stays where you left it and can take damage.
 Release control to return early. Mind Exhaustion lasts 16 seconds from the
 actual return and applies to the player who held the orb. Another player in
 range can claim it. While controlling Razorgore, right-click a remaining egg
-to select it, then use Destroy Egg from within 2.5 metres. The three-second
+to select it, then use Destroy Egg from within 2.5 metres. The 2.5-second
 cast breaks on voluntary movement. Committing the removal starts a six-second
 cooldown on Razorgore. Destruction counts when the world applies it and credits
 the player who started the cast. A new controller inherits the remaining
@@ -55,7 +55,8 @@ two per human, up to eight. A full room delays arrivals. In solo play a
 due Mage waits while you actually hold the orb. A later non-Mage can enter
 before it. Entrants are targetable for 1.5 seconds before they attack.
 
-Legionnaires and Mages pressure human homes. Dragonspawn pressure the
+Guardsmen and Legionnaires deal 25 physical damage with their frontal
+Cleave. Legionnaires and Mages pressure human homes. Dragonspawn pressure the
 protected boss and switch to humans in Final Combat. Sleep can hold a
 Dragonspawn until positive damage wakes it. An attached Curse can wake it
 on its next damaging pulse. End the attempt by defeating the final boss
