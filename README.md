@@ -51,7 +51,9 @@ rounded up. Their six- and eight-second cooldowns belong to Razorgore.
 The last applied egg closes Egg Work when the protected body survives and a human remains before the deadline. The same life becomes hostile with 250 health per frozen human up to 65,000. The same body walks back to the center. Cleave, War Stomp and Fireball Volley start one, four and seven seconds after its arrival and repeat every 26 seconds. At 11.5 seconds the boss warns the living human closest to a point five metres ahead. Conflagration holds that human for six seconds. Each second it deals 20 fire damage to the bearer and nearby humans. Watch the three-second turn warning after application and give the bearer room. The first reinforcements are due six seconds into Egg Work. Seven more
 batches follow at twelve-second intervals. The Pull selects one attacker per
 human per batch, up to four. Living and arriving attackers share a cap of
-two per human, up to eight. A full room delays arrivals. In solo play a
+two per human, up to eight. At one human a Legionnaire has 65 health, a Mage
+has 70 and a Dragonspawn has 85. One Ranged Attack and all four ordinary Curse
+pulses can finish any of them. A full room delays arrivals. In solo play a
 due Mage waits while you actually hold the orb. A later non-Mage can enter
 before it. Entrants are targetable for 1.5 seconds before they attack.
 

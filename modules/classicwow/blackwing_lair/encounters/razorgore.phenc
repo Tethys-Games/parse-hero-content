@@ -43,7 +43,7 @@ hostile_health_cap = 65000
 npc = blackwing_legionnaire
 site = lane_1
 health_factor = wave_strength
-health_per_additional_factor = 110
+health_per_additional_factor = 65
 
 [role mage]
 npc = blackwing_mage
@@ -55,7 +55,7 @@ health_per_additional_factor = 70
 npc = death_talon_dragonspawn
 site = lane_3
 health_factor = wave_strength
-health_per_additional_factor = 160
+health_per_additional_factor = 85
 
 [count_factor batch_width]
 divisor = 1

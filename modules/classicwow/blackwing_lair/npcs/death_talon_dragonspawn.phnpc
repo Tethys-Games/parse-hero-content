@@ -2,7 +2,7 @@ npc death_talon_dragonspawn
 behavior = dragonspawn_pursuit
 radius_mm = 400
 height_mm = 1800
-health = 160
+health = 85
 movement_slow_immune = true
 abilities = [{ id = heavy_strike, definition = ability.heavy_strike }]
 
