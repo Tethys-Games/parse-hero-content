@@ -56,8 +56,9 @@ due Mage waits while you actually hold the orb. A later non-Mage can enter
 before it. Entrants are targetable for 1.5 seconds before they attack.
 
 Guardsmen and Legionnaires deal 25 physical damage with their frontal
-Cleave. Legionnaires and Mages pressure human homes. Dragonspawn pressure the
-protected boss and switch to humans in Final Combat. Sleep can hold a
+Cleave. Mages cast a 20-damage Fireball at a human home. Dragonspawn deal
+35 physical damage with Heavy Strike to the protected boss and switch to
+humans in Final Combat. Sleep can hold a
 Dragonspawn until positive damage wakes it. An attached Curse can wake it
 on its next damaging pulse. End the attempt by defeating the final boss
 and every surviving attacker before the deadline.

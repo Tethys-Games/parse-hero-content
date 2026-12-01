@@ -15,7 +15,7 @@ range_mm = 10000
 [delivery/direct]
 
 [payload/damage]
-amount = 35
+amount = 20
 
 [calculation]
 source_modifiers = definition_only
