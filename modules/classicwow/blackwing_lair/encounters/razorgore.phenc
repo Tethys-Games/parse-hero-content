@@ -1,11 +1,11 @@
 encounter razorgore
 map = blackwing_hall
-player_health = 1000
+player_health = 1200
 
 [role grethok]
 npc = grethok
 site = grethok
-health_per_additional_human = 300
+health_per_additional_human = 220
 
 [role guard_south]
 npc = blackwing_guardsman

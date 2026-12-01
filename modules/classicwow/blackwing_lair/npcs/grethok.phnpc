@@ -2,7 +2,7 @@ npc grethok
 behavior = grethok
 radius_mm = 400
 height_mm = 1800
-health = 300
+health = 220
 abilities = [
     { id = missiles, definition = ability.arcane_missiles },
     { id = slow, definition = ability.slow },

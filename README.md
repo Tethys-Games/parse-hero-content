@@ -18,6 +18,7 @@ for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing
 
 The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
 four opening spells, the frozen Guardsmen and the protected Razorgore body.
+Each human home starts with 1,200 health. Grethok has 220 health per frozen human.
 The `protected_strength` count factor caps at four. Razorgore starts with
 500 integrity solo and gains 100 for each additional human up to 800.
 His defeat while allied loses the attempt. Egg Work starts after Grethok and
