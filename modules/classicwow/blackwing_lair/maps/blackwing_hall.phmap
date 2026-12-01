@@ -221,6 +221,9 @@ members = [
     { id = control_destination, position_xz_mm = (-14000, 0) },
 ]
 
+[site_set wave_lanes]
+members = [site.lane_1, site.lane_2, site.lane_3, site.lane_4]
+
 [site_set eggs]
 members = [
     site.egg_01, site.egg_02, site.egg_03, site.egg_04, site.egg_05, site.egg_06,

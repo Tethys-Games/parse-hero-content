@@ -39,8 +39,43 @@ hostile_after_group = objective_group.eggs
 hostile_health_per_human = 1100
 hostile_health_cap = 65000
 
+[role legionnaire]
+npc = blackwing_legionnaire
+site = lane_1
+health_factor = wave_strength
+health_per_additional_factor = 110
+
+[role mage]
+npc = blackwing_mage
+site = lane_2
+health_factor = wave_strength
+health_per_additional_factor = 70
+
+[role dragonspawn]
+npc = death_talon_dragonspawn
+site = lane_3
+health_factor = wave_strength
+health_per_additional_factor = 160
+
+[count_factor batch_width]
+divisor = 1
+maximum = 4
+
+[wave_schedule reinforcements]
+phase = phase.egg_work
+roles = [role.legionnaire, role.mage, role.dragonspawn]
+lanes = wave_lanes
+first_after_ms = 6000
+repeat_ms = 12000
+count = 8
+batch_size = batch_width
+active_per_human = 2
+maximum_active = 8
+entry_ms = 1500
+solo_possession_gate = mage
+
 [composition/pull]
-roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore]
+roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore, role.legionnaire, role.mage, role.dragonspawn]
 entry_sites = human_entries
 deadline_ms = 180000
 
@@ -61,6 +96,13 @@ phase = phase.final_combat
 role = role.razorgore
 behavior = behavior.razorgore
 state = state.return_to_center
+after_ms = 0
+
+[command/state]
+phase = phase.final_combat
+role = role.dragonspawn
+behavior = behavior.dragonspawn_pursuit
+state = state.final
 after_ms = 0
 
 [objective_group eggs]
