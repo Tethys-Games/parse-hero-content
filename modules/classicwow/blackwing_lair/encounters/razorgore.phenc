@@ -36,7 +36,7 @@ health_factor = protected_strength
 health_per_additional_factor = 100
 possessed_damage_factor = wave_strength
 hostile_after_group = objective_group.eggs
-hostile_health_per_human = 400
+hostile_health_per_human = 250
 hostile_health_cap = 65000
 
 [role legionnaire]
