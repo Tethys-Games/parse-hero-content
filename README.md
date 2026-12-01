@@ -38,7 +38,7 @@ Release control to return early. Mind Exhaustion lasts 16 seconds from the
 actual return and applies to the player who held the orb. Another player in
 range can claim it. While controlling Razorgore, right-click a remaining egg
 to select it, then use Destroy Egg from within 2.5 metres. The three-second
-cast breaks on voluntary movement. Committing the removal starts an eight-second
+cast breaks on voluntary movement. Committing the removal starts a six-second
 cooldown on Razorgore. Destruction counts when the world applies it and credits
 the player who started the cast. A new controller inherits the remaining
 cooldown and can select any remaining egg. Calm Dragonkin uses the same Sleep effect as the rack.
