@@ -48,7 +48,18 @@ seconds and samples wave attackers within twelve metres when it releases.
 The four stone pillars block that line of sight. The base hits are 60
 physical and 70 fire. Both multiply by the party size divided by four,
 rounded up. Their six- and eight-second cooldowns belong to Razorgore.
-The last applied egg closes Egg Work when the protected body survives and a human remains before the deadline. The same life becomes hostile with 1,100 health per frozen human up to 65,000. The same body walks back to the center. Cleave, War Stomp and Fireball Volley start one, four and seven seconds after its arrival and repeat every 26 seconds. At 11.5 seconds the boss warns the living human closest to a point five metres ahead. Conflagration holds that human for six seconds. Each second it deals 20 fire damage to the bearer and nearby humans. Watch the three-second turn warning after application and give the bearer room. Wave pressure is in development.
+The last applied egg closes Egg Work when the protected body survives and a human remains before the deadline. The same life becomes hostile with 1,100 health per frozen human up to 65,000. The same body walks back to the center. Cleave, War Stomp and Fireball Volley start one, four and seven seconds after its arrival and repeat every 26 seconds. At 11.5 seconds the boss warns the living human closest to a point five metres ahead. Conflagration holds that human for six seconds. Each second it deals 20 fire damage to the bearer and nearby humans. Watch the three-second turn warning after application and give the bearer room. The first reinforcements are due six seconds into Egg Work. Seven more
+batches follow at twelve-second intervals. The Pull selects one attacker per
+human per batch, up to four. Living and arriving attackers share a cap of
+two per human, up to eight. A full room delays arrivals. In solo play a
+due Mage waits while you actually hold the orb. A later non-Mage can enter
+before it. Entrants are targetable for 1.5 seconds before they attack.
+
+Legionnaires and Mages pressure human homes. Dragonspawn pressure the
+protected boss and switch to humans in Final Combat. Sleep can hold a
+Dragonspawn until positive damage wakes it. An attached Curse can wake it
+on its next damaging pulse. End the attempt by defeating the final boss
+and every surviving attacker before the deadline.
 [Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
 
 Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
