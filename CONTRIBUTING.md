@@ -181,3 +181,21 @@ The exact non-dispellable attachment combines `[constraint/stun]` and one
 selects `cohort = frozen_humans` around the living bearer. Each pulse
 samples the current positions. The bearer and its neighbours each take
 one hit. [Razorgore source](modules/classicwow/blackwing_lair/behaviors/razorgore.phbeh)
+### Frozen Pull values and voluntary control
+
+A quoted expression can use nonnegative integers, the original Pull count
+`N`, parentheses, addition, multiplication by a literal, `min(a, b)` and
+`ceil_div(a, positive_literal)`. Role health can also use `base_health`
+from its installed NPC template. Declare a reusable expression in
+`[value/health name]`, `[value/count name]` or `[value/multiplier name]`
+and refer to it as `value.name` in an expression of the same unit. Write a
+constant as an ordinary integer. Preparation checks every frozen population.
+Inspect reports each equation and the populations where its slope changes.
+
+A possession interaction supplies a site, range and local capability. The
+capability names its phase and frozen recipient, and supplies its duration
+and personal exhaustion. An eligible participant grant can invoke the same
+capability through its ordinary `acquire_control` completion. A positioned
+objective action names its phase, source role, player-operated member and
+objective group. Crediting the action requires the applied world result.
+[Razorgore source](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)

@@ -5,26 +5,24 @@ player_health = 1200
 [role grethok]
 npc = grethok
 site = grethok
-health_per_additional_human = 220
+health = "220 * N"
 
 [role guard_south]
 npc = blackwing_guardsman
 site = guard_south
-health_per_additional_human = 80
+health = "value.guard_health"
 
 [role guard_north]
 npc = blackwing_guardsman
 site = guard_north
 minimum_humans = 2
-health_per_additional_human = 80
+health = "value.guard_health"
 
-[count_factor protected_strength]
-divisor = 1
-maximum = 4
+[value/health guard_health]
+expression = "80 * N"
 
-[count_factor wave_strength]
-divisor = 4
-maximum = 25
+[value/multiplier wave_strength]
+expression = "ceil_div(N, 4)"
 
 [role razorgore]
 npc = razorgore
@@ -32,34 +30,28 @@ site = center
 alliance = party
 required_for_victory = false
 protect_while_allied = true
-health_factor = protected_strength
-health_per_additional_factor = 100
-possessed_damage_factor = wave_strength
+health = "400 + 100 * min(N, 4)"
+possessed_damage_multiplier = "value.wave_strength"
 hostile_after_group = objective_group.eggs
-hostile_health_per_human = 250
-hostile_health_cap = 65000
+hostile_health = "min(250 * N, 65000)"
 
 [role legionnaire]
 npc = blackwing_legionnaire
 site = lane_1
-health_factor = wave_strength
-health_per_additional_factor = 65
+health = "65 * ceil_div(N, 4)"
 
 [role mage]
 npc = blackwing_mage
 site = lane_2
-health_factor = wave_strength
-health_per_additional_factor = 70
+health = "70 * ceil_div(N, 4)"
 
 [role dragonspawn]
 npc = death_talon_dragonspawn
 site = lane_3
-health_factor = wave_strength
-health_per_additional_factor = 85
+health = "85 * ceil_div(N, 4)"
 
-[count_factor batch_width]
-divisor = 1
-maximum = 4
+[value/count batch_width]
+expression = "min(N, 4)"
 
 [wave_schedule reinforcements]
 phase = phase.egg_work
@@ -68,9 +60,8 @@ lanes = wave_lanes
 first_after_ms = 6000
 repeat_ms = 12000
 count = 8
-batch_size = batch_width
-active_per_human = 2
-maximum_active = 8
+batch_size = "value.batch_width"
+active_limit = "min(2 * N, 8)"
 entry_ms = 1500
 defer = { role = mage, frozen_humans_equal = 1, while_controlled = razorgore }
 
@@ -155,8 +146,16 @@ range_mm = 2500
 [interaction/possession orb]
 site = orb
 range_mm = 2500
+capability = voluntary_control.orb_turn
+
+[voluntary_control orb_turn]
 phase = phase.egg_work
 role = role.razorgore
 duration_ms = 18000
 exhaustion_ms = 16000
+
+[objective_action]
+phase = phase.egg_work
+role = role.razorgore
+member = member.destroy_egg
 objective_group = objective_group.eggs

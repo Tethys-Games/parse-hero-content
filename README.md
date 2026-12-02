@@ -19,7 +19,7 @@ for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing
 The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
 four opening spells, the frozen Guardsmen and the protected Razorgore body.
 Each human home starts with 1,200 health. Grethok has 220 health per frozen human.
-The `protected_strength` count factor caps at four. Razorgore starts with
+The integrity expression uses `400 + 100 * min(N, 4)`. Razorgore starts with
 500 integrity solo and gains 100 for each additional human up to 800.
 His defeat while allied loses the attempt. Egg Work starts after Grethok and
 every Guardsman selected at Pull have actually died. Arcane Missiles has a half-second
@@ -43,6 +43,11 @@ cast breaks on voluntary movement. Committing the removal starts a six-second
 cooldown on Razorgore. Destruction counts when the world applies it and credits
 the player who started the cast. A new controller inherits the remaining
 cooldown and can select any remaining egg. Calm Dragonkin uses the same Sleep effect as the rack.
+
+The orb binds `voluntary_control.orb_turn`. That policy selects the frozen
+recipient, phase, duration and personal exhaustion. The separate
+`objective_action` binds `member.destroy_egg` on the Razorgore role to the
+eggs group in Egg Work. Each cast selects one actual remaining egg.
 Razorgore also carries Cleave and Fireball Volley. Cleave takes one second
 and strikes wave attackers in a four-metre, 90-degree cone. Volley takes two
 seconds and samples wave attackers within twelve metres when it releases.
