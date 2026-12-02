@@ -6,7 +6,7 @@ player_health = 1000
 site = gehennas
 npc = gehennas
 role_references = [{ parameter = proxy_rain, value = gehennas_proxy }]
-anchors = [{ parameter = face_rain, value = south }]
+anchors = [{ parameter = face_rain, value = site.anchor_south }]
 health_per_additional_human = 500
 
 [role guard_left]
@@ -54,9 +54,6 @@ members = [role.gehennas_proxy]
 effect = effect.fist_stun
 parameter = require.affected_roles
 value = role_set.fist_stun_targets
-
-[anchor south]
-site = anchor_south
 
 [interaction/pull pull]
 site = object_pull

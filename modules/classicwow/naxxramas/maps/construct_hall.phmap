@@ -10,134 +10,6 @@ yaw_centi_deg = 0
 
 [sites/point]
 members = [
-    { id = entry_001, position_xyz_mm = (-600, 0, -1800) },
-    { id = entry_002, position_xyz_mm = (600, 0, -1800) },
-    { id = entry_003, position_xyz_mm = (-600, 0, 1800) },
-    { id = entry_004, position_xyz_mm = (600, 0, 1800) },
-    { id = entry_005, position_xyz_mm = (-1800, 0, -1800) },
-    { id = entry_006, position_xyz_mm = (1800, 0, -1800) },
-    { id = entry_007, position_xyz_mm = (-1800, 0, 1800) },
-    { id = entry_008, position_xyz_mm = (1800, 0, 1800) },
-    { id = entry_009, position_xyz_mm = (-600, 0, -3000) },
-    { id = entry_010, position_xyz_mm = (600, 0, -3000) },
-    { id = entry_011, position_xyz_mm = (-600, 0, 3000) },
-    { id = entry_012, position_xyz_mm = (600, 0, 3000) },
-    { id = entry_013, position_xyz_mm = (-1800, 0, -3000) },
-    { id = entry_014, position_xyz_mm = (1800, 0, -3000) },
-    { id = entry_015, position_xyz_mm = (-3000, 0, -1800) },
-    { id = entry_016, position_xyz_mm = (3000, 0, -1800) },
-]
-
-[sites/point]
-members = [
-    { id = entry_017, position_xyz_mm = (-3000, 0, 1800) },
-    { id = entry_018, position_xyz_mm = (3000, 0, 1800) },
-    { id = entry_019, position_xyz_mm = (-1800, 0, 3000) },
-    { id = entry_020, position_xyz_mm = (1800, 0, 3000) },
-    { id = entry_021, position_xyz_mm = (-600, 0, -4200) },
-    { id = entry_022, position_xyz_mm = (600, 0, -4200) },
-    { id = entry_023, position_xyz_mm = (-3000, 0, -3000) },
-    { id = entry_024, position_xyz_mm = (3000, 0, -3000) },
-    { id = entry_025, position_xyz_mm = (-3000, 0, 3000) },
-    { id = entry_026, position_xyz_mm = (3000, 0, 3000) },
-    { id = entry_027, position_xyz_mm = (-600, 0, 4200) },
-    { id = entry_028, position_xyz_mm = (600, 0, 4200) },
-    { id = entry_029, position_xyz_mm = (-1800, 0, -4200) },
-    { id = entry_030, position_xyz_mm = (1800, 0, -4200) },
-    { id = entry_031, position_xyz_mm = (-4200, 0, -1800) },
-    { id = entry_032, position_xyz_mm = (4200, 0, -1800) },
-]
-
-[sites/point]
-members = [
-    { id = entry_033, position_xyz_mm = (-4200, 0, 1800) },
-    { id = entry_034, position_xyz_mm = (4200, 0, 1800) },
-    { id = entry_035, position_xyz_mm = (-1800, 0, 4200) },
-    { id = entry_036, position_xyz_mm = (1800, 0, 4200) },
-    { id = entry_037, position_xyz_mm = (-3000, 0, -4200) },
-    { id = entry_038, position_xyz_mm = (3000, 0, -4200) },
-    { id = entry_039, position_xyz_mm = (-4200, 0, -3000) },
-    { id = entry_040, position_xyz_mm = (4200, 0, -3000) },
-    { id = entry_041, position_xyz_mm = (-4200, 0, 3000) },
-    { id = entry_042, position_xyz_mm = (4200, 0, 3000) },
-    { id = entry_043, position_xyz_mm = (-3000, 0, 4200) },
-    { id = entry_044, position_xyz_mm = (3000, 0, 4200) },
-    { id = entry_045, position_xyz_mm = (-600, 0, -5400) },
-    { id = entry_046, position_xyz_mm = (600, 0, -5400) },
-    { id = entry_047, position_xyz_mm = (-600, 0, 5400) },
-    { id = entry_048, position_xyz_mm = (600, 0, 5400) },
-]
-
-[sites/point]
-members = [
-    { id = entry_049, position_xyz_mm = (-1800, 0, -5400) },
-    { id = entry_050, position_xyz_mm = (1800, 0, -5400) },
-    { id = entry_051, position_xyz_mm = (-5400, 0, -1800) },
-    { id = entry_052, position_xyz_mm = (5400, 0, -1800) },
-    { id = entry_053, position_xyz_mm = (-5400, 0, 1800) },
-    { id = entry_054, position_xyz_mm = (5400, 0, 1800) },
-    { id = entry_055, position_xyz_mm = (-1800, 0, 5400) },
-    { id = entry_056, position_xyz_mm = (1800, 0, 5400) },
-    { id = entry_057, position_xyz_mm = (-4200, 0, -4200) },
-    { id = entry_058, position_xyz_mm = (4200, 0, -4200) },
-    { id = entry_059, position_xyz_mm = (-4200, 0, 4200) },
-    { id = entry_060, position_xyz_mm = (4200, 0, 4200) },
-    { id = entry_061, position_xyz_mm = (-3000, 0, -5400) },
-    { id = entry_062, position_xyz_mm = (3000, 0, -5400) },
-    { id = entry_063, position_xyz_mm = (-5400, 0, -3000) },
-    { id = entry_064, position_xyz_mm = (5400, 0, -3000) },
-]
-
-[sites/point]
-members = [
-    { id = entry_065, position_xyz_mm = (-5400, 0, 3000) },
-    { id = entry_066, position_xyz_mm = (5400, 0, 3000) },
-    { id = entry_067, position_xyz_mm = (-3000, 0, 5400) },
-    { id = entry_068, position_xyz_mm = (3000, 0, 5400) },
-    { id = entry_069, position_xyz_mm = (-600, 0, -6600) },
-    { id = entry_070, position_xyz_mm = (600, 0, -6600) },
-    { id = entry_071, position_xyz_mm = (-600, 0, 6600) },
-    { id = entry_072, position_xyz_mm = (600, 0, 6600) },
-    { id = entry_073, position_xyz_mm = (-1800, 0, -6600) },
-    { id = entry_074, position_xyz_mm = (1800, 0, -6600) },
-    { id = entry_075, position_xyz_mm = (-4200, 0, -5400) },
-    { id = entry_076, position_xyz_mm = (4200, 0, -5400) },
-    { id = entry_077, position_xyz_mm = (-5400, 0, -4200) },
-    { id = entry_078, position_xyz_mm = (5400, 0, -4200) },
-    { id = entry_079, position_xyz_mm = (-5400, 0, 4200) },
-    { id = entry_080, position_xyz_mm = (5400, 0, 4200) },
-]
-
-[sites/point]
-members = [
-    { id = entry_081, position_xyz_mm = (-4200, 0, 5400) },
-    { id = entry_082, position_xyz_mm = (4200, 0, 5400) },
-    { id = entry_083, position_xyz_mm = (-1800, 0, 6600) },
-    { id = entry_084, position_xyz_mm = (1800, 0, 6600) },
-    { id = entry_085, position_xyz_mm = (-3000, 0, -6600) },
-    { id = entry_086, position_xyz_mm = (3000, 0, -6600) },
-    { id = entry_087, position_xyz_mm = (-3000, 0, 6600) },
-    { id = entry_088, position_xyz_mm = (3000, 0, 6600) },
-    { id = entry_089, position_xyz_mm = (-5400, 0, -5400) },
-    { id = entry_090, position_xyz_mm = (5400, 0, -5400) },
-    { id = entry_091, position_xyz_mm = (-5400, 0, 5400) },
-    { id = entry_092, position_xyz_mm = (5400, 0, 5400) },
-    { id = entry_093, position_xyz_mm = (-4200, 0, -6600) },
-    { id = entry_094, position_xyz_mm = (4200, 0, -6600) },
-    { id = entry_095, position_xyz_mm = (-4200, 0, 6600) },
-    { id = entry_096, position_xyz_mm = (4200, 0, 6600) },
-]
-
-[sites/point]
-members = [
-    { id = entry_097, position_xyz_mm = (-5400, 0, -6600) },
-    { id = entry_098, position_xyz_mm = (5400, 0, -6600) },
-    { id = entry_099, position_xyz_mm = (-5400, 0, 6600) },
-    { id = entry_100, position_xyz_mm = (5400, 0, 6600) },
-]
-
-[sites/point]
-members = [
     { id = work_station, position_xyz_mm = (0, 0, 0) },
 ]
 
@@ -147,25 +19,9 @@ members = [
 ]
 
 [site_set human_entries]
-members = [
-    site.entry_001, site.entry_002, site.entry_003, site.entry_004, site.entry_005,
-    site.entry_006, site.entry_007, site.entry_008, site.entry_009, site.entry_010,
-    site.entry_011, site.entry_012, site.entry_013, site.entry_014, site.entry_015,
-    site.entry_016, site.entry_017, site.entry_018, site.entry_019, site.entry_020,
-    site.entry_021, site.entry_022, site.entry_023, site.entry_024, site.entry_025,
-    site.entry_026, site.entry_027, site.entry_028, site.entry_029, site.entry_030,
-    site.entry_031, site.entry_032, site.entry_033, site.entry_034, site.entry_035,
-    site.entry_036, site.entry_037, site.entry_038, site.entry_039, site.entry_040,
-    site.entry_041, site.entry_042, site.entry_043, site.entry_044, site.entry_045,
-    site.entry_046, site.entry_047, site.entry_048, site.entry_049, site.entry_050,
-    site.entry_051, site.entry_052, site.entry_053, site.entry_054, site.entry_055,
-    site.entry_056, site.entry_057, site.entry_058, site.entry_059, site.entry_060,
-    site.entry_061, site.entry_062, site.entry_063, site.entry_064, site.entry_065,
-    site.entry_066, site.entry_067, site.entry_068, site.entry_069, site.entry_070,
-    site.entry_071, site.entry_072, site.entry_073, site.entry_074, site.entry_075,
-    site.entry_076, site.entry_077, site.entry_078, site.entry_079, site.entry_080,
-    site.entry_081, site.entry_082, site.entry_083, site.entry_084, site.entry_085,
-    site.entry_086, site.entry_087, site.entry_088, site.entry_089, site.entry_090,
-    site.entry_091, site.entry_092, site.entry_093, site.entry_094, site.entry_095,
-    site.entry_096, site.entry_097, site.entry_098, site.entry_099, site.entry_100,
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (-7200, -1200, 5), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (1200, 7200, 5), y_mm = 0 },
 ]
+distance_from_xz_mm = (0, 0)

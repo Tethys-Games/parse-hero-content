@@ -3,7 +3,7 @@ ability ranged_attack
 [activation/cast]
 category = spell
 cast_ms = 2000
-cost = 10
+cost = 12
 cooldown_ms = 0
 locomotion = interrupt_voluntary
 
@@ -18,7 +18,7 @@ radius_mm = 100
 lifetime_ms = 10000
 
 [payload/damage]
-amount = 47
+amount = 40
 
 [calculation]
 source_modifiers = capture_at_commit

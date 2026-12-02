@@ -4,4 +4,3 @@ radius_mm = 400
 height_mm = 1800
 health = 650
 class = golemagg
-abilities = [{ id = magma_splash_response, definition = ability.magma_splash_response, install = passive }]

@@ -163,9 +163,6 @@ member = member.coals
 parameter = require.field_sites
 value = field_sites
 
-[anchor coals]
-site = anchor_coals
-
 [interaction/pull pull]
 site = object_pull
 range_mm = 2500
@@ -182,4 +179,4 @@ grant = grant.interrupt
 
 [bind/class]
 class = majordomo_steward
-anchor = anchor.coals
+anchor = site.anchor_coals

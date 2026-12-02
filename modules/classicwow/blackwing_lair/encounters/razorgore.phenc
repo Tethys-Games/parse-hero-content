@@ -72,7 +72,7 @@ batch_size = batch_width
 active_per_human = 2
 maximum_active = 8
 entry_ms = 1500
-solo_possession_gate = mage
+defer = { role = mage, frozen_humans_equal = 1, while_controlled = razorgore }
 
 [composition/pull]
 roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore, role.legionnaire, role.mage, role.dragonspawn]
@@ -129,18 +129,24 @@ definition = dragon_sleep
 slot = 1
 placement = supplemental
 cooldown_owner = entitlement
+site = sleep_rack
+range_mm = 2500
 
 [grant/interaction interrupt]
 definition = interrupt
 slot = 2
 placement = supplemental
 cooldown_owner = entitlement
+site = interrupt_rack
+range_mm = 2500
 
 [grant/interaction cleanse_magic]
 definition = cleanse_magic
 slot = 3
 placement = supplemental
 cooldown_owner = entitlement
+site = cleanse_rack
+range_mm = 2500
 
 [interaction/pull start]
 site = start
@@ -154,18 +160,3 @@ role = role.razorgore
 duration_ms = 18000
 exhaustion_ms = 16000
 objective_group = objective_group.eggs
-
-[interaction/grant dragon_sleep]
-site = sleep_rack
-range_mm = 2500
-grant = grant.dragon_sleep
-
-[interaction/grant interrupt]
-site = interrupt_rack
-range_mm = 2500
-grant = grant.interrupt
-
-[interaction/grant cleanse_magic]
-site = cleanse_rack
-range_mm = 2500
-grant = grant.cleanse_magic

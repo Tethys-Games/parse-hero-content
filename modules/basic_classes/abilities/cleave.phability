@@ -15,7 +15,7 @@ maximum_targets = 16
 [delivery/direct]
 
 [payload/damage]
-amount = 51
+amount = 75
 
 [calculation]
 source_modifiers = capture_at_commit

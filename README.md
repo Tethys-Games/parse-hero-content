@@ -53,8 +53,8 @@ The last applied egg closes Egg Work when the protected body survives and a huma
 batches follow at twelve-second intervals. The Pull selects one attacker per
 human per batch, up to four. Living and arriving attackers share a cap of
 two per human, up to eight. At one human a Legionnaire has 65 health, a Mage
-has 70 and a Dragonspawn has 85. One Ranged Attack and all four ordinary Curse
-pulses can finish any of them. A full room delays arrivals. In solo play a
+has 70 and a Dragonspawn has 85. A Ranged Attack plus four ordinary Curse
+pulses deals 80 damage. A solo Dragonspawn needs another five damage. A full room delays arrivals. In solo play a
 due Mage waits while you actually hold the orb. A later non-Mage can enter
 before it. Entrants are targetable for 1.5 seconds before they attack.
 
@@ -76,10 +76,10 @@ reaching the requirement. The result shows the party total, individual work,
 last-segment contributions and resources. [Encounter source](modules/classicwow/naxxramas/encounters/patchwerk.phenc)
 
 The same Basic attacks apply to a training target, a hostile encounter life
-and the work station. Melee Attack deals 44 for 8 resource. Cleave deals 51
+and the work station. Melee Attack deals 50 for 8 resource. Cleave deals 75
 per target for 16 and can fit inside Attack's two-second cooldown. Ranged
-Attack deals 47 for 10 after its cast and projectile travel. Curse costs 3,
-can switch targets every 100 ms and deals 10 every two seconds for eight
+Attack deals 40 for 12 after its cast and projectile travel. Curse costs 12,
+can switch targets every second and deals 10 every two seconds for eight
 seconds on each target. Refreshing the same caster's Curse preserves its
 pulse clock. Recover restores up to 40 for either class. Tune these numbers
 in the shared Basic definitions. [Basic abilities](modules/basic_classes/abilities)
@@ -160,10 +160,10 @@ compiler85 reader and identity algorithm 4. [Workshop record](https://github.com
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
 key 3 now recovers 40 resource with a six-second cooldown, including from depletion.
-Melee Attack deals 44 for 8 resource every two seconds. Cleave deals 51 per
+Melee Attack deals 50 for 8 resource every two seconds. Cleave deals 75 per
 target in its four-metre cone for 16 resource on an 8.5-second cooldown.
-Ranged Attack deals 47 for 10 resource after a two-second cast and projectile
-travel. Curse costs 3 per target, has a 0.1-second cooldown and can deal four 10-point ticks over eight
+Ranged Attack deals 40 for 12 resource after a two-second cast and projectile
+travel. Curse costs 12 per target, has a one-second cooldown and can deal four 10-point ticks over eight
 seconds. A Ranged player can keep Curse ticking on several separated targets
 within twelve metres. Key 4 stays empty. The NPC practice Curse uses the
 same periodic effect. Private training attacks and utility grants cost zero.

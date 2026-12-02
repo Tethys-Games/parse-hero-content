@@ -6,7 +6,7 @@ player_health = 1000
 site = garr
 npc = garr
 conditions = [{ parameter = strengthening, value = garr_strengthening }]
-anchors = [{ parameter = face_pressure, value = east }]
+anchors = [{ parameter = face_pressure, value = site.anchor_east }]
 health_per_additional_human = 600
 
 [roles firesworn]
@@ -74,9 +74,6 @@ invoke = { ability = ability.eruption_discharge, entry = event.discharge }
 [cast_pool immolate]
 maximum_slots = 3
 reuse_interval_ms = 7000
-
-[anchor east]
-site = anchor_east
 
 [interaction/pull pull]
 site = object_pull

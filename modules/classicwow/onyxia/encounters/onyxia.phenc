@@ -5,7 +5,7 @@ player_health = 1000
 [role onyxia]
 site = onyxia
 npc = onyxia
-anchors = [{ parameter = face_flame, value = south }]
+anchors = [{ parameter = face_flame, value = site.anchor_south }]
 health_per_additional_human = 600
 
 [roles egg_whelp]
@@ -106,9 +106,6 @@ roles = [role.east_inner, role.east_outer]
 minimum = contact_west_minimum
 maximum = contact_west_maximum
 roles = [role.west_outer, role.west_inner]
-
-[anchor south]
-site = anchor_south
 
 [interaction/pull pull]
 site = object_pull

@@ -5,7 +5,7 @@ player_health = 1000
 [role shazzrah]
 site = shazzrah
 npc = shazzrah
-anchors = [{ parameter = turn_frontal, value = empty_side }]
+anchors = [{ parameter = turn_frontal, value = site.anchor_empty_side }]
 health_per_additional_human = 560
 
 [role shazzrah_proxy]
@@ -64,9 +64,6 @@ members = [
     { id = deaden_magic_2, first_after_ms = 35000, until_ms = 36000 },
     { id = deaden_magic_3, first_after_ms = 60000, until_ms = 61000 },
 ]
-
-[anchor empty_side]
-site = anchor_empty_side
 
 [interaction/pull pull]
 site = object_pull

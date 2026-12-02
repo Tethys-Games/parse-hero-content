@@ -6,7 +6,7 @@ player_health = 1000
 site = magmadar
 npc = magmadar
 role_references = [{ parameter = proxy_bomb, value = magmadar_proxy }]
-anchors = [{ parameter = face_bomb, value = south }, { parameter = turn_breath, value = north }]
+anchors = [{ parameter = face_bomb, value = site.anchor_south }, { parameter = turn_breath, value = site.anchor_north }]
 health_per_additional_human = 600
 
 [role magmadar_proxy]
@@ -34,12 +34,6 @@ slot = 2
 retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
-
-[anchor north]
-site = anchor_north
-
-[anchor south]
-site = anchor_south
 
 [interaction/pull pull]
 site = object_pull

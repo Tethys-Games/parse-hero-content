@@ -5,14 +5,14 @@ player_health = 1000
 [role sulfuron]
 site = sulfuron
 npc = sulfuron
-anchors = [{ parameter = face_pressure, value = south }]
+anchors = [{ parameter = face_pressure, value = site.anchor_south }]
 health_per_additional_human = 500
 
 [roles flamewaker_priest]
 defaults = {
     npc = flamewaker_priest,
     cast_pools = [{ parameter = dark_mending, value = dark_mending }],
-    anchors = [{ parameter = face_pressure, value = south }],
+    anchors = [{ parameter = face_pressure, value = site.anchor_south }],
     health_per_additional_human = 100,
 }
 members = [
@@ -89,9 +89,6 @@ cooldown_owner = entitlement
 [cast_pool dark_mending]
 maximum_slots = 3
 reuse_interval_ms = 8000
-
-[anchor south]
-site = anchor_south
 
 [interaction/pull pull]
 site = object_pull
