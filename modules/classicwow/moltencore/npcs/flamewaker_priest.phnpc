@@ -1,0 +1,6 @@
+npc flamewaker_priest
+behavior = flamewaker_priest
+radius_mm = 450
+height_mm = 2400
+health = 450
+class = flamewaker_priest

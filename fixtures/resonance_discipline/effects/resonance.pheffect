@@ -1,0 +1,20 @@
+effect resonance
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6500
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

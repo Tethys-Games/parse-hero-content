@@ -1,0 +1,13 @@
+effect dragon_sleep
+disposition = harmful
+
+[lifetime]
+duration_ms = 18000
+
+[constraint/polymorph]
+recipient = susceptible_npc
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

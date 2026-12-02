@@ -1,20 +1,13 @@
 class ranged
-
 player_selectable = true
+abilities = [
+    { id = ranged_attack, definition = ability.ranged_attack, resource = resource.energy },
+    { id = curse, definition = ability.curse, resource = resource.energy },
+    { id = recover, definition = ability.recover, resource = resource.energy },
+]
+bar = [member.ranged_attack, member.curse, member.recover]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.ranged_attack]
-definition = ability.ranged_attack
-
-[action.curse]
-definition = ability.curse
-
-[binding.1]
-action = ranged_attack
-
-[binding.2]
-action = curse
+primary = true

@@ -1,0 +1,16 @@
+effect living_bomb
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 8000
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.living_bomb_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red

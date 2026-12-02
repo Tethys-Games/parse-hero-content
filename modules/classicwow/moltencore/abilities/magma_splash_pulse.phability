@@ -1,0 +1,17 @@
+ability magma_splash_pulse
+
+[entry/pulse tick]
+context = effect_bearer
+payment = none
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 4

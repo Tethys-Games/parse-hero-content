@@ -1,0 +1,27 @@
+map magmadar
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = magmadar, position_xyz_mm = (0, 0, 0) },
+    { id = magmadar_proxy, position_xyz_mm = (-3500, 0, 3500) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_north, position_xz_mm = (0, -12500) },
+    { id = anchor_south, position_xz_mm = (0, 12500) },
+    { id = object_fear_break, position_xz_mm = (-1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_tranquilize, position_xz_mm = (1800, 8500) },
+]

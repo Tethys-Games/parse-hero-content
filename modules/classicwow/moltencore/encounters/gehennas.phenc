@@ -1,0 +1,70 @@
+encounter gehennas
+map = gehennas
+player_health = 1000
+
+[role gehennas]
+site = gehennas
+npc = gehennas
+role_references = [{ parameter = proxy_rain, value = gehennas_proxy }]
+anchors = [{ parameter = face_rain, value = site.anchor_south }]
+health_per_additional_human = 500
+
+[role guard_left]
+site = guard_left
+npc = flamewaker_guard
+health_per_additional_human = 150
+
+[role guard_right]
+site = guard_right
+npc = flamewaker_guard_right
+minimum_humans = 2
+health_per_additional_human = 150
+
+[role gehennas_proxy]
+site = gehennas_proxy
+npc = gehennas_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[composition/pull]
+roles = [role.gehennas, role.guard_left, role.guard_right, role.gehennas_proxy]
+deadline_ms = 150000
+choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[role_set fist_stun_targets]
+members = [role.gehennas_proxy]
+
+[bind/effect_roles]
+effect = effect.fist_stun
+parameter = require.affected_roles
+value = role_set.fist_stun_targets
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant remove_curse]
+site = object_remove_curse
+range_mm = 2500
+grant = grant.remove_curse
+
+[interaction/grant field_recovery]
+site = object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery

@@ -1,28 +1,30 @@
 ability cleave
 
-[program]
-execution = staged
+[activation/cast]
 category = melee
-
-[activation]
-kind = cast
 cast_ms = 1000
-cost = 0
+cost = 16
 cooldown_ms = 8500
 locomotion = root_translation
 
-[target]
-kind = facing_cone
+[target/facing_cone]
 range_mm = 4000
 facing_degrees = 90
 maximum_targets = 16
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 75
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
 
 [presentation]
 windup = cone_sector

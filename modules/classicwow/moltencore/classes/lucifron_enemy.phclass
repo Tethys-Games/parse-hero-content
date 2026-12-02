@@ -1,0 +1,15 @@
+class lucifron_enemy
+player_selectable = false
+abilities = [
+    { id = cost_curse, definition = ability.cost_curse, resource = resource.energy },
+    { id = impending_doom, definition = ability.impending_doom, resource = resource.energy },
+    { id = shadow_shock, definition = ability.shadow_shock, resource = resource.energy },
+    { id = lucifron_cleave, definition = ability.lucifron_cleave, resource = resource.energy },
+    { id = protector_cleave, definition = ability.protector_cleave, resource = resource.energy },
+    { id = dominate, definition = ability.dominate, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

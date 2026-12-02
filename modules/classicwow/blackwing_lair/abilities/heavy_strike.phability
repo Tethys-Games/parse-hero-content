@@ -1,0 +1,32 @@
+ability heavy_strike
+
+[activation/cast]
+category = melee
+cast_ms = 1500
+cost = 0
+cooldown_ms = 3000
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 35
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber

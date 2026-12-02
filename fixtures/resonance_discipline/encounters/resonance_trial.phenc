@@ -1,0 +1,39 @@
+encounter resonance_trial
+map = resonance_trial
+player_health = 1000
+
+[role resonator]
+site = resonator
+npc = resonator
+
+[composition/pull]
+roles = [role.resonator]
+deadline_ms = 120000
+
+[grant/interaction lifting_chord]
+definition = lifting_chord
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction standing_wave]
+definition = standing_wave
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant lifting_chord]
+site = object_lifting_chord
+range_mm = 2500
+grant = grant.lifting_chord
+
+[interaction/grant standing_wave]
+site = object_standing_wave
+range_mm = 2500
+grant = grant.standing_wave

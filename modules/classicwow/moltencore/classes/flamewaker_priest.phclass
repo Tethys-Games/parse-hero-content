@@ -1,0 +1,13 @@
+class flamewaker_priest
+player_selectable = false
+abilities = [
+    { id = dark_mending, definition = ability.dark_mending, resource = resource.energy },
+    { id = immolate, definition = ability.immolate, resource = resource.energy },
+    { id = shadow_word_pain, definition = ability.shadow_word_pain, resource = resource.energy },
+    { id = priest_strike, definition = ability.priest_strike, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

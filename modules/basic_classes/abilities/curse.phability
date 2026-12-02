@@ -1,25 +1,27 @@
 ability curse
 
-[program]
-execution = staged
+[activation/instant]
 category = spell
-
-[activation]
-kind = instant
-cost = 0
+cost = 12
 cooldown_ms = 1000
 
-[target]
-kind = actor
+[target/actor]
 range_metric = body_midpoint_3d
 range_mm = 12000
 
-[delivery]
-kind = direct
+[delivery/direct]
 
-[payload]
-operation = apply_effect
-effect = effect.curse
+[payload/apply_effect]
+effect = curse
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
 
 [presentation]
 impact = flash

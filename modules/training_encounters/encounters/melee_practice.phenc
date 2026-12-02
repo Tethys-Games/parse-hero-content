@@ -1,53 +1,32 @@
 encounter melee_practice
+map = melee_practice
 player_health = 1000
 
-[spawn]
-placement = encounter_placement.opponent
-npc_template = melee_opponent
+[role opponent]
+site = opponent
+npc = melee_opponent
 stable_actor_key = actor.practice_opponent
 
-[grant.slow]
-definition = ability.slow
-scope = participant
+[grant/interaction slow]
+definition = slow
 slot = 1
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
 
-[object.slow]
-grant = slow
-position_xz_mm = (-1500, 8500)
-range_mm = 2500
-after_ms = 0
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
-
-[grant.defend]
-definition = ability.defend
-scope = participant
+[grant/interaction defend]
+definition = defend
 slot = 2
-placement = supplemental
-acquisition = interaction
-cooldown_owner = entitlement
-eligibility = avatar_only
 retirement = cancel_now
-resource_owner = actor_class
-context_access = none
-lifetime = encounter
-initial = false
+placement = supplemental
+cooldown_owner = entitlement
 
-[object.defend]
-grant = defend
-position_xz_mm = (1500, 8500)
+[interaction/grant slow]
+site = object_slow
 range_mm = 2500
-after_ms = 0
-access = public_interaction
-eligibility = live_avatar_in_range
-link_lifetime = exact_owned_generation
+grant = grant.slow
+
+[interaction/grant defend]
+site = object_defend
+range_mm = 2500
+grant = grant.defend

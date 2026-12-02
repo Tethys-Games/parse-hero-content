@@ -1,0 +1,7 @@
+npc core_rager
+behavior = core_rager
+radius_mm = 400
+height_mm = 1800
+health = 300
+class = core_rager
+abilities = [{ id = core_rager_trust_scale, definition = ability.core_rager_trust_scale, install = passive }]

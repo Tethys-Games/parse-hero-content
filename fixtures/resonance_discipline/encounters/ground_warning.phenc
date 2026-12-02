@@ -1,0 +1,32 @@
+encounter ground_warning
+map = ground_warning
+player_health = 1000
+
+[role conductor]
+site = conductor
+npc = conductor
+
+[role answer]
+site = answer
+npc = resonator
+required_for_victory = false
+
+[composition/pull]
+roles = [role.conductor, role.answer]
+deadline_ms = 24000
+
+[floor/pull_warning]
+center = floor_center
+second_center = floor_second_center
+half_extents_xz_mm = (480, 3600)
+interval_ms = 500
+damage = 17
+warning_after_ms = 1000
+height_mm = 1100
+delay_ms = 1500
+pulses = 3
+classification = { damage_category = [magical.fire], damage_contact = [non_contact] }
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500

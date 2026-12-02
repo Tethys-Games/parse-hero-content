@@ -1,0 +1,13 @@
+effect panic
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[constraint/fear]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

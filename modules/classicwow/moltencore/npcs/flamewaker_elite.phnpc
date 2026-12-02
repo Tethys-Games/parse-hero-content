@@ -1,0 +1,6 @@
+npc flamewaker_elite
+behavior = flamewaker_elite
+radius_mm = 400
+height_mm = 2000
+health = 350
+class = flamewaker_guardian

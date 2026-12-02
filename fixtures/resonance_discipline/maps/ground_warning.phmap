@@ -1,0 +1,20 @@
+map ground_warning
+
+[ground_region studio]
+top_height_mm = 0
+points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
+
+[spawn performer]
+position_xyz_mm = (0, 0, 2200)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = conductor, position_xyz_mm = (1500, 0, -1000) },
+    { id = answer, position_xyz_mm = (5400, 0, -4100) },
+    { id = floor_center, position_xyz_mm = (0, 0, 0) },
+    { id = floor_second_center, position_xyz_mm = (3200, 0, 0) },
+]
+
+[site/surface_point object_pull]
+position_xz_mm = (0, 2200)

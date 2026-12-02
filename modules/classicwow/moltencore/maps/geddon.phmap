@@ -1,0 +1,33 @@
+map geddon
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
+
+[obstacles]
+defaults = { half_extents_xz_mm = (2000, 2000), underside_mm = 1600 }
+members = [
+    { id = west_alcove, position_xz_mm = (-5100, 7200) },
+    { id = east_alcove, position_xz_mm = (5100, 7200) },
+]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = geddon, position_xyz_mm = (0, 0, 0) },
+    { id = west_proxy, position_xyz_mm = (-3000, 0, 0) },
+    { id = east_proxy, position_xyz_mm = (3000, 0, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = object_dispel_magic, position_xz_mm = (-1800, 7000) },
+    { id = object_field_recovery, position_xz_mm = (1800, 7000) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]

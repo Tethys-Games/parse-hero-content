@@ -5,6 +5,106 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
+The candidate uses compiler85 and `workshop_3` for all seven definition families.
+The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
+Each encounter owns its map. Roles, floor geometry and interactions refer to named
+sites on that map. The prepared Session records their exact owners.
+
+The Blackwing Lair and Naxxramas modules contain the halls for the current
+Slice 1 work. Edit the map's `human_entries` set to change the ordered positions
+bound by a Pull's `entry_sites`. The first Blackwing attack and control definitions
+are private to its module. War Stomp combines 70 damage and one second of Stun
+for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) · [Naxxramas](modules/classicwow/naxxramas)
+
+The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
+four opening spells, the frozen Guardsmen and the protected Razorgore body.
+Each human home starts with 1,200 health. Grethok has 220 health per frozen human.
+The integrity expression uses `400 + 100 * min(N, 4)`. Razorgore starts with
+500 integrity solo and gains 100 for each additional human up to 800.
+His defeat while allied loses the attempt. Egg Work starts after Grethok and
+every Guardsman selected at Pull have actually died. Arcane Missiles has a half-second
+windup and three 25-damage pulses. Grethok offers it twice in each 20-second
+cycle. Slow, Dominate Mind and Greater Polymorph each have one opportunity.
+Dominate Mind casts for two seconds. At one frozen human the controlled home walks toward
+Grethok's floor position for two seconds. Group Dominate lasts four seconds
+and shares a one-victim limit with Greater Polymorph. The Dragon Sleep,
+Interrupt and Cleanse Magic racks accept voluntary claims. Dragon Sleep and
+Calm Dragonkin use the same damage-breaking effect. The Death Talon Dragonspawn
+accepts Sleep and rejects movement Slow. The `objective_group eggs` declaration
+binds the ordered `eggs` site set. Its counts select six, eight or twelve
+stationary world objects at Pull for one, two, or three or more humans.
+During Egg Work, right-click the orb from within 2.5 metres to claim Razorgore
+for up to 18 seconds. Your home stays where you left it and can take damage.
+Release control to return early. Mind Exhaustion lasts 16 seconds from the
+actual return and applies to the player who held the orb. Another player in
+range can claim it. While controlling Razorgore, right-click a remaining egg
+to select it, then use Destroy Egg from within 2.5 metres. The 2.5-second
+cast breaks on voluntary movement. Committing the removal starts a six-second
+cooldown on Razorgore. Destruction counts when the world applies it and credits
+the player who started the cast. A new controller inherits the remaining
+cooldown and can select any remaining egg. Calm Dragonkin uses the same Sleep effect as the rack.
+
+The orb binds `voluntary_control.orb_turn`. That policy selects the frozen
+recipient, phase, duration and personal exhaustion. The separate
+`objective_action` binds `member.destroy_egg` on the Razorgore role to the
+eggs group in Egg Work. Each cast selects one actual remaining egg.
+Razorgore also carries Cleave and Fireball Volley. Cleave takes one second
+and strikes wave attackers in a four-metre, 90-degree cone. Volley takes two
+seconds and samples wave attackers within twelve metres when it releases.
+The four stone pillars block that line of sight. The base hits are 60
+physical and 70 fire. Both multiply by the party size divided by four,
+rounded up. Their six- and eight-second cooldowns belong to Razorgore.
+The last applied egg closes Egg Work when the protected body survives and a human remains before the deadline. The same life becomes hostile with 250 health per frozen human up to 65,000. The same body walks back to the center. Cleave, War Stomp and Fireball Volley start one, four and seven seconds after its arrival and repeat every 26 seconds. At 11.5 seconds the boss warns the living human closest to a point five metres ahead. Conflagration holds that human for six seconds. Each second it deals 20 fire damage to the bearer and nearby humans. Watch the three-second turn warning after application and give the bearer room. The first reinforcements are due six seconds into Egg Work. Seven more
+batches follow at twelve-second intervals. The Pull selects one attacker per
+human per batch, up to four. Living and arriving attackers share a cap of
+two per human, up to eight. At one human a Legionnaire has 65 health, a Mage
+has 70 and a Dragonspawn has 85. A Ranged Attack plus four ordinary Curse
+pulses deals 80 damage. A solo Dragonspawn needs another five damage. A full room delays arrivals. In solo play a
+due Mage waits while you actually hold the orb. A later non-Mage can enter
+before it. Entrants are targetable for 1.5 seconds before they attack.
+
+Guardsmen and Legionnaires deal 25 physical damage with their frontal
+Cleave. Mages cast a 20-damage Fireball at a human home. Dragonspawn deal
+35 physical damage with Heavy Strike to the protected boss and switch to
+humans in Final Combat. Sleep can hold a
+Dragonspawn until positive damage wakes it. An attached Curse can wake it
+on its next damaging pulse. End the attempt by defeating the final boss
+and every surviving attacker before the deadline.
+[Opening](modules/classicwow/blackwing_lair/encounters/razorgore.phenc)
+
+Select `classicwow-naxxramas-patchwerk` in the authoring workshop to inspect
+the Construct Quarter trial with the Melee or Ranged Basic class. The encounter
+sets the shared requirement to 1,200 per human frozen at Pull. The station's
+`receiver = work` declaration gives it an offensive target without a health
+pool. The two phase durations are 60 and 15 seconds. Keep attacking after
+reaching the requirement. The result shows the party total, individual work,
+last-segment contributions and resources. [Encounter source](modules/classicwow/naxxramas/encounters/patchwerk.phenc)
+
+The same Basic attacks apply to a training target, a hostile encounter life
+and the work station. Melee Attack deals 50 for 8 resource. Cleave deals 75
+per target for 16 and can fit inside Attack's two-second cooldown. Ranged
+Attack deals 40 for 12 after its cast and projectile travel. Curse costs 12,
+can switch targets every second and deals 10 every two seconds for eight
+seconds on each target. Refreshing the same caster's Curse preserves its
+pulse clock. Recover restores up to 40 for either class. Tune these numbers
+in the shared Basic definitions. [Basic abilities](modules/basic_classes/abilities)
+
+From the matching application checkout, inspect Lucifron with
+`python tools/workshop.py author inspect --input ../parse-hero-content/workspace.json --play classicwow-moltencore-lucifron`.
+Use `author check` with the same workspace to validate edits. The local release
+catalog is `release-workspace.json`. The three training plays also use
+`practice-workspace.json` and `practice-release-workspace.json`. For a
+class-only check, `class-library-workspace.json` validates the complete Basic Classes library. [Editable classes](modules/basic_classes/module.phpkg)
+
+The four Resonance qualification plays share `resonance-workspace.json`. Run
+`python tools/workshop.py author inspect --input ../parse-hero-content/resonance-workspace.json --play resonance-trial`
+from the matching application checkout. Standing Wave binds its field centers at its grant and proves escape from the active geometry. Antiphonal Trial selects the guarded and late roles at Pull. Hover Trial follows its five map points and Ground Warning uses its two strip centers. [Resonance source](fixtures/resonance_discipline/module.phpkg)
+
+The three plays in `flight-workspace.json` use the same editable
+Onyxia and Resonance modules. To inspect the boss's four ground states and
+flight ownership, run `python tools/workshop.py author inspect --input ../parse-hero-content/flight-workspace.json --play classicwow-onyxia`
+from the matching application checkout. [Onyxia practice](docs/onyxia.md)
+
 Edit source and open one PR. Trusted CI validates that original candidate read-only.
 On Windows, `ph-content.cmd check` is the optional local convenience command using
 the same pinned managed preparer. Native M5 accepts these same authored modules and
@@ -16,43 +116,62 @@ It validates the complete original candidate inventory without querying a moving
 Safe path moves preserve identity; excessive selected metadata or ancestor depth fails
 with a source diagnostic before public acceptance. Rate-limit availability is separate.
 
-This content revision requires compiler/capability41. Each `module` manifest declares
-`edition = workshop_1` exactly once. Definitions use declarations such as `class trainee`,
-named sections such as `[action.channel]`, and short policy names. Qualified current
-spellings assert the edition's contract and cannot override it. Adding a
-definition needs no source-list edit. Exactly two production modules remain:
-`basic_classes` owns Melee/Ranged, their four reusable player abilities and shared Curse;
-`training_encounters` owns the dummy and both opponent practices, private NPC kits and
-variants, grant utilities and shared Slow. NPC Curse imports `basics/effect.curse`.
-The three workspace plays and public entries are `training-dummy` (Training Dummy),
+Public distribution uses compiler41. The local Draft catalog also contains the Molten Core and Onyxia practices.
+[Play Garr locally](docs/garr.md) or
+[play the Lucifron control candidate](docs/lucifron.md), [play the Magmadar fear/Frenzy candidate](docs/magmadar.md), [play the Gehennas healing/Stun candidate](docs/gehennas.md), [work on Sulfuron's heal coverage](docs/sulfuron.md), [inspect Golemagg](docs/golemagg.md), [work on Shazzrah](docs/shazzrah.md), [inspect Majordomo](docs/majordomo.md), [play Geddon](docs/geddon.md), or [play Ragnaros](docs/ragnaros.md).
+
+For class composition tests, select a named play from
+`composition-workspace.json` with the workshop author command. Each release encounter in this workspace pairs
+Wavebinder and Ranged with the release play's encounter and map. Wavebinder's
+four bindings spend resonance on split Physical bolts, a Magical contact strike
+and a three-installment seeking Spell, then recover resource and remove its own
+resonance modifier. Its fifth declared action removes the applying life's ringing
+effect from a selected target. The release workspace continues to select both Basics.
+The separate `resonance-trial` selects its own practice floor and moving
+resonator. A player can acquire Lifting Chord and Standing Wave there. These
+context actions exercise a following expiry and a finite escalating channel
+through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes availability of the same resonator on a three-second interval. Its exact clocks expose paid windups, attached modifiers and resource pulses across both boundaries.
+
+Each module declares `edition = workshop_3` once. Definitions use a kind and a
+local name, such as `class melee`. A named typed section places the variant
+before the name, as in `[resource/bounded_int energy]`. Callable and passive
+memberships belong in the actor’s `abilities` list. The training module imports
+the Basic Classes Curse as `basics/curse`. Molten Core and Onyxia own
+their encounters, maps and NPC definitions. A label such as `physical` has the same meaning across modules in its damage domain. Each play resolves its own exact dictionary.
+
+The three retained public entries are `training-dummy` (Training Dummy),
 `grant-practice-melee` (Melee Opponent Practice) and `grant-practice-ranged` (Ranged
 Opponent Practice). Each retains both Basics in one immutable Session. A participant's
-personal choice does not change that Session's identity.
+personal choice does not change that Session's identity. The candidate entries
+`classicwow-moltencore-garr`, `classicwow-moltencore-lucifron`, `classicwow-moltencore-magmadar`, `classicwow-moltencore-gehennas`, `classicwow-moltencore-sulfuron`, `classicwow-moltencore-golemagg`, `classicwow-moltencore-shazzrah`, `classicwow-moltencore-majordomo`,
+`classicwow-moltencore-geddon`, `classicwow-moltencore-ragnaros` and
+`classicwow-onyxia` also admit both Basics in one Session.
+Lucifron selects both Basics, one shared enemy kit and one solo-proxy kit; retained Garr
+definitions validate without occupying another active kit.
 The production dummy retains 60,000 health and a three-second respawn. Older Training,
 Context/Mobile Scout, Visitor/Frost and quick-dummy source now belongs to maintained
 application development fixtures, outside this production repository.
-All seven admitted definition kinds can be public exports: class, encounter, map,
-ability, effect, NPC and behavior. Exporting a definition does not grant play eligibility,
-activate it or authorize execution.
+Class and Encounter exports populate the chooser. A declared dependency alias also
+permits typed references to helpers owned by that exact module. Private helper
+definitions are validated even when the current play leaves them unused.
 The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
-is the maintained language reference.
+contains the language reference.
 
-Use an application and validator compatible with compiler/capability41, semantic
-contract41 and identity algorithm4. Transport compatibility is owned by the application.
-`tools/validator.json` identifies this revision's exact compatible validator distribution.
-Its presence does not establish publication or activation; the external workflow remains
-the required gate. Local checks do not replace that gate.
-The selected content PR records review and candidate status for the coordinated
-validator, trusted-workflow and content transition.
-The externally selected workflow remains the required validation gate; candidate YAML
-and local validation cannot replace it. Completed activation receipts belong in the
-[application workshop runbook](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md).
-Application deployment and workshop freeze remain separate. See the
-[maintainer availability guidance](docs/maintainers.md) for the local-workshop and
-anonymous shared-NAT limits.
+The compiler68 migration compared the previous editable tree `f9f4015b` using
+the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
+application `d8234976` and content `0735d30f`. The Draft uses the local
+compiler85 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
-pedestal to learn its utility on keys 5 and 6. Basic base actions remain on keys 1 and 2; keys 3 and 4 stay empty.
+pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
+key 3 now recovers 40 resource with a six-second cooldown, including from depletion.
+Melee Attack deals 50 for 8 resource every two seconds. Cleave deals 75 per
+target in its four-metre cone for 16 resource on an 8.5-second cooldown.
+Ranged Attack deals 40 for 12 resource after a two-second cast and projectile
+travel. Curse costs 12 per target, has a one-second cooldown and can deal four 10-point ticks over eight
+seconds. A Ranged player can keep Curse ticking on several separated targets
+within twelve metres. Key 4 stays empty. The NPC practice Curse uses the
+same periodic effect. Private training attacks and utility grants cost zero.
 Melee grants Slow (50% for five seconds; 12-second cooldown) and held Defend
 (one second, rooted and immune; 30-second cooldown). Ranged grants Interrupt
 (2,500 mm; six-second cooldown) and friendly/self Dispel (12,000 mm; eight-second cooldown).
@@ -63,7 +182,7 @@ Curse cools down for twelve. It retains a three-metre retreat goal only while bo
 actions cool down. Invalid or stalled goals exhaust five candidates and hold.
 The selected opponent and two Basics occupy three installed kits; the sibling opponent
 remains fully validated source but is inactive. The independent application fixture
-imports `practice/effect.slow` for its alternate delivery; no effect copy is required.
+imports `practice/slow` for its alternate delivery; no effect copy is required.
 
 The supported closure is at most 256 canonical source records and 384 KiB, including
 all private definitions, module manifests and the selected descriptor. Inspect each
@@ -78,7 +197,6 @@ Authored definitions, generated representations, documentation and helpers retai
 Parse Hero is permitted. Validator binaries retain their scoped free-use terms in
 [NOTICE.md](NOTICE.md). Application implementation and branding remain separate.
 
-Use `dependencies = [basics]` to declare the exact module alias. An external name such as
-`basics/effect.curse` includes its exported kind. A class declares Boolean
+Use `dependencies = [basics]` to declare the exact module alias. In a typed effect field, `basics/curse` resolves the effect owned by Basic Classes. A class declares Boolean
 `player_selectable`. Edit `modules/training_encounters/encounters/melee_practice.phenc`
 and explicitly restage the `grant-practice-melee` play.

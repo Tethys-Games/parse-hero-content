@@ -1,22 +1,21 @@
 map melee_practice
 
-[ground_region.practice]
+[ground_region practice]
 top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
-[spawn.player_one]
-position_xyz_mm = (-600, 0, 8000)
-yaw_centi_deg = 0
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
 
-[spawn.player_two]
-position_xyz_mm = (600, 0, 8000)
-yaw_centi_deg = 0
-
-[encounter_placement.opponent]
-encounter_id = melee_practice
+[site/point opponent]
 position_xyz_mm = (0, 0, -7000)
-yaw_centi_deg = 18000
-trigger = trigger.practice
 
-[trigger.practice]
-kind = encounter_start
+[sites/surface_point]
+members = [
+    { id = object_defend, position_xz_mm = (1500, 8500) },
+    { id = object_slow, position_xz_mm = (-1500, 8500) },
+]

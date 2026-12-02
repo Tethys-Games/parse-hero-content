@@ -1,0 +1,29 @@
+encounter patchwerk
+map = construct_hall
+player_health = 1000
+
+[role station]
+npc = patchwerk
+site = work_station
+required_for_victory = false
+
+[composition/pull]
+roles = [role.station]
+entry_sites = human_entries
+deadline_ms = 75000
+completion = work_window
+work_target = role.station
+work_per_human = 1200
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[phase work]
+initial = true
+duration_ms = 60000
+next = phase.final_segment
+
+[phase final_segment]
+duration_ms = 15000
+next = phase.final_segment

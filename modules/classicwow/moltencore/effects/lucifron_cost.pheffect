@@ -1,0 +1,18 @@
+effect lucifron_cost
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = activation_cost
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

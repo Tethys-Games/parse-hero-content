@@ -1,0 +1,18 @@
+behavior protector_left
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.dominate, invoke.protector_cleave]
+
+[invoke dominate]
+member = member.dominate
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.dominate, range_mm = 12000, first_after_ms = 9000 }
+
+[invoke protector_cleave]
+member = member.protector_cleave
+recipient = { cohort = enrolled_humans, movement = approach, first_after_ms = 1000 }

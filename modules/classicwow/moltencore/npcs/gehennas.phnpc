@@ -1,0 +1,6 @@
+npc gehennas
+behavior = gehennas
+radius_mm = 600
+height_mm = 2400
+health = 1250
+class = gehennas

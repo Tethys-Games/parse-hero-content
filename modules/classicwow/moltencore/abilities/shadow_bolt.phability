@@ -1,0 +1,25 @@
+ability shadow_bolt
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet

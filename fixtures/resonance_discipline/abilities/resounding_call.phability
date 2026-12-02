@@ -1,0 +1,29 @@
+ability resounding_call
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6000
+height_band_mm = 2100
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = resounding_fear
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet

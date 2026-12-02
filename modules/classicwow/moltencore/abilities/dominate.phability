@@ -1,0 +1,23 @@
+ability dominate
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 30000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = dominate
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet

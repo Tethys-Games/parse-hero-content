@@ -1,0 +1,28 @@
+ability magic_reflection
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = magic_reflection
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = violet

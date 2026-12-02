@@ -1,0 +1,105 @@
+encounter sulfuron
+map = sulfuron
+player_health = 1000
+
+[role sulfuron]
+site = sulfuron
+npc = sulfuron
+anchors = [{ parameter = face_pressure, value = site.anchor_south }]
+health_per_additional_human = 500
+
+[roles flamewaker_priest]
+defaults = {
+    npc = flamewaker_priest,
+    cast_pools = [{ parameter = dark_mending, value = dark_mending }],
+    anchors = [{ parameter = face_pressure, value = site.anchor_south }],
+    health_per_additional_human = 100,
+}
+members = [
+    {
+        id = priest_west,
+        site = priest_west,
+        conditions = [{ parameter = inspire, value = priest_west_inspire }],
+    },
+    {
+        id = priest_east,
+        site = priest_east,
+        conditions = [{ parameter = inspire, value = priest_east_inspire }],
+    },
+    {
+        id = priest_northwest,
+        site = priest_northwest,
+        conditions = [{ parameter = inspire, value = priest_northwest_inspire }],
+        minimum_humans = 2,
+    },
+    {
+        id = priest_northeast,
+        site = priest_northeast,
+        conditions = [{ parameter = inspire, value = priest_northeast_inspire }],
+        minimum_humans = 3,
+    },
+]
+
+[condition/proximity priest_east_inspire]
+subject = priest_east
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_northeast_inspire]
+subject = priest_northeast
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_northwest_inspire]
+subject = priest_northwest
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_west_inspire]
+subject = priest_west
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[composition/pull]
+roles = [sulfuron, group.flamewaker_priest]
+deadline_ms = 180000
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction dispel_magic]
+definition = dispel_magic
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[cast_pool dark_mending]
+maximum_slots = 3
+reuse_interval_ms = 8000
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant interrupt]
+site = object_interrupt
+range_mm = 2500
+grant = grant.interrupt
+
+[interaction/grant dispel_magic]
+site = object_dispel_magic
+range_mm = 2500
+grant = grant.dispel_magic

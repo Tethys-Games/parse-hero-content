@@ -1,0 +1,18 @@
+behavior magmadar_proxy
+initial_state = state.cross_route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (3500, 3500)
+stop_distance_mm = 150
+
+[state cross_route]
+navigation = { profile = navigation.destination }
+
+[state wait]
+
+[transition/condition]
+from = state.cross_route
+to = state.wait
+after_ms = 100
+condition = navigation.arrived

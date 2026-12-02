@@ -1,0 +1,30 @@
+behavior whelp
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-500, 0), (500, 0)]
+terminal = loop
+tether_radius_mm = 24000
+pursuit_radius_mm = 20000
+stall_ms = 1000
+speed_mm_per_second = 1200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.patrol }
+policies = [policy.pursue]
+
+[policy/fixed pursue]
+invoke = invoke.pursue
+first_after_ms = 600
+repeat_ms = 1500
+
+[invoke pursue]
+member = member.whelp_bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }

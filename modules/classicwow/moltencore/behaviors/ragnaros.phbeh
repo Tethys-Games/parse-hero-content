@@ -1,0 +1,114 @@
+behavior ragnaros
+initial_state = state.hold
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state erupting_flame]
+policies = [policy.erupting_flame]
+
+[policy/fixed erupting_flame]
+invoke = invoke.erupting_flame
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke erupting_flame]
+member = member.erupting_flame
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.erupting_flame, range_mm = 12000 }
+
+[state fire]
+policies = [policy.fire]
+
+[policy/fixed fire]
+invoke = invoke.fire
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke fire]
+member = member.elemental_fire
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+[state hold]
+
+[state wrath]
+policies = [policy.wrath]
+
+[policy/fixed wrath]
+invoke = invoke.wrath
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke wrath]
+member = member.wrath
+
+[transition/elapsed]
+from = state.erupting_flame
+to = state.hold
+after_ms = 1000
+
+[transition/window]
+from = state.fire
+to = state.wrath
+after_ms = 1
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.fire
+to = state.wrath
+after_ms = 1
+clock = combat_start
+first_after_ms = 90000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.hold
+to = state.fire
+after_ms = 1
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.hold
+to = state.fire
+after_ms = 1
+clock = combat_start
+first_after_ms = 86000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.hold
+to = state.erupting_flame
+after_ms = 1
+clock = combat_start
+first_after_ms = 22000
+repeat_ms = 1000
+width_ms = 500
+count = 1
+
+[transition/window]
+from = state.hold
+to = state.erupting_flame
+after_ms = 1
+clock = combat_start
+first_after_ms = 98000
+repeat_ms = 28000
+width_ms = 500
+count = 2
+
+[transition/elapsed]
+from = state.wrath
+to = state.hold
+after_ms = 2000

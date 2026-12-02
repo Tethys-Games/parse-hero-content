@@ -1,0 +1,80 @@
+encounter shazzrah
+map = shazzrah
+player_health = 1000
+
+[role shazzrah]
+site = shazzrah
+npc = shazzrah
+anchors = [{ parameter = turn_frontal, value = site.anchor_empty_side }]
+health_per_additional_human = 560
+
+[role shazzrah_proxy]
+site = shazzrah_proxy
+npc = shazzrah_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[composition/pull]
+roles = [role.shazzrah, role.shazzrah_proxy]
+deadline_ms = 100000
+choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction purge]
+definition = purge
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[schedules durability]
+defaults = { request = { role = shazzrah, member = practice_durability } }
+members = [
+    { id = durability_setup, clock = final_arming },
+    { id = durability_renewal, clock = combat_start, first_after_ms = 55000, until_ms = 59000 },
+]
+
+[schedules blink]
+defaults = {
+    clock = combat_start,
+    request = { role = shazzrah, member = blink },
+    retain_result = false,
+}
+members = [
+    { id = blink_1, first_after_ms = 20000, until_ms = 21000 },
+    { id = blink_2, first_after_ms = 45000, until_ms = 46000 },
+    { id = blink_3, first_after_ms = 70000, until_ms = 71000 },
+]
+
+[schedules deaden]
+defaults = {
+    clock = combat_start,
+    request = { role = shazzrah, member = deaden_magic },
+    retain_result = false,
+}
+members = [
+    { id = deaden_magic_1, first_after_ms = 10000, until_ms = 11000 },
+    { id = deaden_magic_2, first_after_ms = 35000, until_ms = 36000 },
+    { id = deaden_magic_3, first_after_ms = 60000, until_ms = 61000 },
+]
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant remove_curse]
+site = object_remove_curse
+range_mm = 2500
+grant = grant.remove_curse
+
+[interaction/grant purge]
+site = object_purge
+range_mm = 2500
+grant = grant.purge

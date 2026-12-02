@@ -1,0 +1,27 @@
+ability lucifron_cleave
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 4000
+locomotion = root_translation
+
+[target/facing_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber

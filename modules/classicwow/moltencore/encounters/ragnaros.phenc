@@ -1,0 +1,96 @@
+encounter ragnaros
+map = ragnaros
+player_health = 1000
+
+[role ragnaros]
+site = ragnaros
+npc = ragnaros
+health_per_additional_human = 600
+
+[role cinder_proxy]
+site = cinder_proxy
+npc = geddon_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[roles son_of_flame]
+defaults = { npc = son_of_flame, health_per_additional_human = 20 }
+members = [
+    { id = son_1, site = son_1 },
+    { id = son_2, site = son_2 },
+    { id = son_3, site = son_3 },
+    { id = son_4, site = son_4, minimum_humans = 2 },
+    { id = son_5, site = son_5, minimum_humans = 3 },
+    { id = son_6, site = son_6, minimum_humans = 4 },
+    { id = son_7, site = son_7, minimum_humans = 5 },
+    { id = son_8, site = son_8, minimum_humans = 6 },
+]
+
+[composition/pull]
+roles = [ragnaros, cinder_proxy, group.son_of_flame]
+deadline_ms = 150000
+
+[role_set aura_sources]
+members = [group.son_of_flame]
+
+[aura/following]
+sources = role_set.aura_sources
+radius_mm = 3000
+height_mm = 4000
+interval_ms = 1000
+drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
+
+[floor/encounter_active]
+center = floor_center
+half_extents_xz_mm = (12000, 4000)
+interval_ms = 1000
+damage = 20
+classification = { damage_category = [magical.fire], damage_contact = [non_contact] }
+
+[intermission]
+clock = combat_start
+after_ms = 45000
+duration_ms = 30000
+guarded = [ragnaros]
+late = [group.son_of_flame]
+
+[grant/interaction bind]
+definition = bind
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction release_bind]
+definition = release_bind
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction tempering_chill]
+definition = tempering_chill
+slot = 3
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant bind]
+site = object_bind
+range_mm = 2500
+grant = grant.bind
+
+[interaction/grant release_bind]
+site = object_release_bind
+range_mm = 2500
+grant = grant.release_bind
+
+[interaction/grant tempering_chill]
+site = object_tempering_chill
+range_mm = 2500
+grant = grant.tempering_chill

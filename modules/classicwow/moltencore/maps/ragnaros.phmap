@@ -1,0 +1,43 @@
+map ragnaros
+
+[ground_region basin]
+top_height_mm = -160
+points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 12000)]
+
+[ground_region northern_step]
+top_height_mm = -80
+points_xz_mm = [(-12000, -5000), (12000, -5000), (12000, -3800), (-12000, -3800)]
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-12000, -4000), (12000, -4000), (12000, 12000), (-12000, 12000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 7000) },
+    { id = player_two, position_xyz_mm = (700, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = ragnaros, position_xyz_mm = (0, 0, 0) },
+    { id = cinder_proxy, position_xyz_mm = (-3000, 0, 0) },
+    { id = son_1, position_xyz_mm = (-3300, 0, -3100) },
+    { id = son_2, position_xyz_mm = (0, 0, -3500) },
+    { id = son_3, position_xyz_mm = (3300, 0, -3100) },
+    { id = son_4, position_xyz_mm = (4200, 0, 0) },
+    { id = son_5, position_xyz_mm = (3300, 0, 3100) },
+    { id = son_6, position_xyz_mm = (0, 0, 4200) },
+    { id = son_7, position_xyz_mm = (-3300, 0, 3100) },
+    { id = son_8, position_xyz_mm = (-4200, 0, 0) },
+    { id = floor_center, position_xyz_mm = (0, -160, -8000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = object_bind, position_xz_mm = (-1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_release_bind, position_xz_mm = (1800, 8500) },
+    { id = object_tempering_chill, position_xz_mm = (0, 8500) },
+]

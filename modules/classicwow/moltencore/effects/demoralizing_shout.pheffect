@@ -1,0 +1,18 @@
+effect demoralizing_shout
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 8000
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 65%
+filter = { subject = ability_form, all = [weapon] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber

@@ -1,0 +1,95 @@
+encounter garr
+map = garr
+player_health = 1000
+
+[role garr]
+site = garr
+npc = garr
+conditions = [{ parameter = strengthening, value = garr_strengthening }]
+anchors = [{ parameter = face_pressure, value = site.anchor_east }]
+health_per_additional_human = 600
+
+[roles firesworn]
+defaults = {
+    npc = firesworn,
+    conditions = [{ parameter = anxiety, value = separation }],
+    cast_pools = [{ parameter = immolate, value = immolate }],
+    health_per_additional_human = 180,
+}
+members = [
+    { id = firesworn_1, site = firesworn_1 },
+    { id = firesworn_2, site = firesworn_2 },
+    { id = firesworn_3, site = firesworn_3 },
+    { id = firesworn_4, site = firesworn_4, minimum_humans = 2 },
+    { id = firesworn_5, site = firesworn_5, minimum_humans = 3 },
+    { id = firesworn_6, site = firesworn_6, minimum_humans = 4 },
+    { id = firesworn_7, site = firesworn_7, minimum_humans = 5 },
+    { id = firesworn_8, site = firesworn_8, minimum_humans = 6 },
+]
+
+[condition/proximity separation]
+subject = self
+reference = garr
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/defeated_roles garr_strengthening]
+subject = garr
+roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+
+[composition/pull]
+roles = [garr, group.firesworn]
+deadline_ms = 120000
+
+[condition/health_crossed firesworn_health]
+subjects = [group.firesworn]
+threshold = 25%
+
+[grant/interaction banish]
+definition = banish
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction clear_shackles]
+definition = clear_shackles
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction practice_focus]
+definition = practice_focus
+slot = 3
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[on/defeated eruption]
+roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+invoke = { ability = ability.eruption_discharge, entry = event.discharge }
+
+[cast_pool immolate]
+maximum_slots = 3
+reuse_interval_ms = 7000
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant banish]
+site = object_banish
+range_mm = 2500
+grant = grant.banish
+
+[interaction/grant clear_shackles]
+site = object_clear_shackles
+range_mm = 2500
+grant = grant.clear_shackles
+
+[interaction/grant practice_focus]
+site = object_practice_focus
+range_mm = 2500
+grant = grant.practice_focus

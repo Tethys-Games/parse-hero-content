@@ -1,0 +1,40 @@
+ability hand_of_ragnaros
+
+[activation/cast]
+category = spell
+cast_ms = 2200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 5000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[payload/apply_effect]
+effect = hand_stun
+
+[payload/recipient_planar_impulse]
+amount = 180
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber

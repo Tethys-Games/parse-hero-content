@@ -1,0 +1,10 @@
+ability core_rager_trust_scale
+
+[passive/contribution]
+quantity = outgoing_magnitude
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+state = state.mangle
+policy = policy.mangle
+condition = require.trust

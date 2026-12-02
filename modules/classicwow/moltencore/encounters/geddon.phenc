@@ -1,0 +1,56 @@
+encounter geddon
+map = geddon
+player_health = 1000
+
+[role geddon]
+site = geddon
+npc = geddon
+health_per_additional_human = 600
+
+[roles geddon_proxy]
+defaults = { npc = geddon_proxy, required_for_victory = false, alliance = party }
+members = [
+    { id = west_proxy, site = west_proxy, maximum_humans = 2 },
+    { id = east_proxy, site = east_proxy, maximum_humans = 1 },
+]
+
+[composition/pull]
+roles = [geddon, group.geddon_proxy]
+deadline_ms = 120000
+
+[condition/health_crossed geddon_health]
+role = geddon
+threshold = 10%
+
+[finish_window]
+start = geddon_health
+duration_ms = 8000
+
+[grant/interaction dispel_magic]
+definition = dispel_magic
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant dispel_magic]
+site = object_dispel_magic
+range_mm = 2500
+grant = grant.dispel_magic
+
+[interaction/grant field_recovery]
+site = object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery

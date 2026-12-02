@@ -1,0 +1,29 @@
+ability reground
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 5500
+
+[target/self]
+
+[delivery/direct]
+
+[payload/remove_effect]
+effect = resonance
+
+[payload/recover_resource]
+amount = 32
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan

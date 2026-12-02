@@ -1,0 +1,32 @@
+ability conflagration
+controllers = [ai]
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile_humans
+range_metric = frozen_membership
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = conflagration
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red

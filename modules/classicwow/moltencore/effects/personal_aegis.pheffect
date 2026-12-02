@@ -1,0 +1,15 @@
+effect personal_aegis
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

@@ -1,0 +1,24 @@
+ability tempering_chill
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = mangle_slow
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan

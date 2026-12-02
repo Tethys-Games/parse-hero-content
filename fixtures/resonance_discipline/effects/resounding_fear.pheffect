@@ -1,0 +1,13 @@
+effect resounding_fear
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1000
+
+[constraint/fear]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

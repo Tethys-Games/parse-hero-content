@@ -1,0 +1,12 @@
+npc firesworn
+behavior = firesworn
+radius_mm = 400
+height_mm = 1800
+health = 300
+class = firesworn
+
+[classification]
+actor = [elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [banish] }

@@ -1,0 +1,13 @@
+class sulfuron
+player_selectable = false
+abilities = [
+    { id = hand_of_ragnaros, definition = ability.hand_of_ragnaros, resource = resource.energy },
+    { id = demoralizing_shout, definition = ability.demoralizing_shout, resource = resource.energy },
+    { id = flame_spear, definition = ability.flame_spear, resource = resource.energy },
+    { id = sulfuron_strike, definition = ability.sulfuron_strike, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

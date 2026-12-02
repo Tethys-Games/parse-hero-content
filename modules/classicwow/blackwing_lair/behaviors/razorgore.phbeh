@@ -1,0 +1,56 @@
+behavior razorgore
+initial_state = state.protected
+observe_arrival = navigation.center
+
+[navigation/point center]
+target_xz_mm = (0, 0)
+stop_distance_mm = 250
+
+[state protected]
+
+[state return_to_center]
+public_entry = true
+navigation = { profile = navigation.center }
+
+[transition/condition]
+from = state.return_to_center
+to = state.final_combat
+after_ms = 1
+condition = navigation.arrived
+
+[state final_combat]
+facing = { kind = stable, heading_128 = 0 }
+policies = [policy.cleave, policy.stomp, policy.volley, policy.conflagration]
+
+[policy/fixed cleave]
+invoke = invoke.cleave
+first_after_ms = 1000
+repeat_ms = 26000
+
+[invoke cleave]
+member = member.final_cleave
+
+[policy/fixed stomp]
+invoke = invoke.stomp
+first_after_ms = 4000
+repeat_ms = 26000
+
+[invoke stomp]
+member = member.war_stomp
+
+[policy/fixed volley]
+invoke = invoke.volley
+first_after_ms = 7000
+repeat_ms = 26000
+
+[invoke volley]
+member = member.final_fireball_volley
+
+[policy/fixed conflagration]
+invoke = invoke.conflagration
+first_after_ms = 11500
+repeat_ms = 26000
+
+[invoke conflagration]
+member = member.conflagration
+recipient = { cohort = enrolled_humans, order = nearest_forward_point, forward_mm = 5000, movement = hold, reacquire_after_ms = 3000 }

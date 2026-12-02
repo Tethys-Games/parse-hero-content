@@ -1,20 +1,13 @@
 class melee
-
 player_selectable = true
+abilities = [
+    { id = melee_attack, definition = ability.melee_attack, resource = resource.energy },
+    { id = cleave, definition = ability.cleave, resource = resource.energy },
+    { id = recover, definition = ability.recover, resource = resource.energy },
+]
+bar = [member.melee_attack, member.cleave, member.recover]
 
-[resource.energy/bounded_int]
+[resource/bounded_int energy]
 maximum = 100
 initial = 100
-reset = initial
-
-[action.melee_attack]
-definition = ability.melee_attack
-
-[action.cleave]
-definition = ability.cleave
-
-[binding.1]
-action = melee_attack
-
-[binding.2]
-action = cleave
+primary = true

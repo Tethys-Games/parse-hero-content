@@ -1,0 +1,6 @@
+npc protector_left
+behavior = protector_left
+radius_mm = 400
+height_mm = 2000
+health = 450
+class = lucifron_enemy

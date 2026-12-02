@@ -1,0 +1,75 @@
+behavior garr
+initial_state = state.shackles
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-500, -500), (500, 500)]
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 7000
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/anchor face_pressure]
+
+[require/defeated_roles strengthening]
+
+[state pressure]
+facing = { kind = anchor, anchor = require.face_pressure }
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/rate pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+condition = require.strengthening
+per_defeat = 15%
+maximum_count = 8
+repeat_ms = 3000
+
+[invoke pressure]
+member = member.garr_strike
+
+[state purge]
+navigation = { profile = navigation.patrol }
+policies = [policy.purge]
+
+[policy/fixed purge]
+invoke = invoke.purge
+first_after_ms = 1800
+repeat_ms = 30000
+
+[invoke purge]
+member = member.antimagic_pulse
+
+[state shackles]
+navigation = { profile = navigation.patrol }
+policies = [policy.shackles]
+
+[policy/fixed shackles]
+invoke = invoke.shackles
+first_after_ms = 1200
+repeat_ms = 30000
+
+[invoke shackles]
+member = member.magma_shackles
+
+[transition/elapsed]
+from = state.pressure
+to = state.purge
+after_ms = 14000
+
+[transition/elapsed]
+from = state.purge
+to = state.shackles
+after_ms = 3500
+
+[transition/elapsed]
+from = state.shackles
+to = state.pressure
+after_ms = 3500

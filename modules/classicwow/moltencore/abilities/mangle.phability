@@ -1,0 +1,38 @@
+ability mangle
+
+[activation/cast]
+category = spell
+cast_ms = 500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 30
+
+[payload/apply_effect]
+effect = mangle_bleed
+
+[payload/apply_effect]
+effect = mangle_slow
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red

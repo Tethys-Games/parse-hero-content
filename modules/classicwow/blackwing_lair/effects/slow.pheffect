@@ -1,0 +1,18 @@
+effect slow
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 70%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

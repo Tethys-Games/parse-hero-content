@@ -1,0 +1,6 @@
+npc sulfuron
+behavior = sulfuron
+radius_mm = 650
+height_mm = 2400
+health = 500
+class = sulfuron

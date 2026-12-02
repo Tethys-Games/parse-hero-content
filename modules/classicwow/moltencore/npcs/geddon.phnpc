@@ -1,0 +1,6 @@
+npc geddon
+behavior = geddon
+radius_mm = 400
+height_mm = 1800
+health = 600
+class = geddon

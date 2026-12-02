@@ -1,0 +1,13 @@
+class magmadar
+player_selectable = false
+abilities = [
+    { id = lava_bomb, definition = ability.lava_bomb, resource = resource.energy },
+    { id = lava_breath, definition = ability.lava_breath, resource = resource.energy },
+    { id = panic, definition = ability.panic, resource = resource.energy },
+    { id = frenzy, definition = ability.frenzy, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

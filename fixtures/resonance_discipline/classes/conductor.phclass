@@ -1,0 +1,12 @@
+class conductor
+player_selectable = false
+abilities = [
+    { id = signal_flash, definition = ability.signal_flash, resource = resource.energy },
+    { id = sounding_line, definition = ability.sounding_line, resource = resource.energy },
+    { id = resounding_call, definition = ability.resounding_call, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

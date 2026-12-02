@@ -1,0 +1,14 @@
+behavior elemental
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.strike]
+
+[invoke strike]
+member = member.strike
+recipient = { cohort = eligible_actors }

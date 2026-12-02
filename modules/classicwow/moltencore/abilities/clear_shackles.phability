@@ -1,0 +1,25 @@
+ability clear_shackles
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 3000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, facts_all = [movement_slow] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan

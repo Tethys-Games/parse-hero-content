@@ -1,0 +1,36 @@
+ability deep_breath
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = source_floor
+range_mm = 12000
+escape_policy = required
+
+[delivery/ground_lane]
+lifetime = paid_at_lock
+height_mm = 3000
+width_mm = 6000
+length_mm = 18000
+duration_ms = 33
+pulse_ms = 33
+warning_ms = 3000
+
+[payload/damage]
+amount = 180
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber

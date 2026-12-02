@@ -1,0 +1,10 @@
+class elemental
+player_selectable = false
+abilities = [
+    { id = strike, definition = ability.elemental_strike, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

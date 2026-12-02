@@ -1,0 +1,39 @@
+encounter hover_trial
+map = hover_trial
+player_health = 1000
+
+[role conductor]
+site = conductor
+npc = conductor
+
+[role answer]
+site = answer
+npc = resonator
+required_for_victory = false
+
+[composition/pull]
+roles = [role.conductor, role.answer]
+deadline_ms = 24000
+
+[flight]
+owner = role.conductor
+ground = flight_ground
+air = flight_air
+near = flight_near
+far = flight_far
+landing = flight_landing
+announce_ms = 500
+takeoff_ms = 1000
+ascend_ms = 1000
+approach_after_ms = 1000
+approach_ms = 1000
+traverse_after_ms = 3500
+traverse_ms = 1000
+minimum_air_ms = 6500
+descend_ms = 1000
+maximum_speed_mm_per_second = 6000
+recovery_ms = 500
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500

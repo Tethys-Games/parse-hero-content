@@ -1,0 +1,39 @@
+ability coals
+
+[require/site_set field_sites]
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/ground_sites]
+placement = single_anchor
+range_mm = 12000
+anchor_set = require.field_sites
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = cast_commit_until_expiry_or_reset
+radius_mm = 2000
+height_mm = 2000
+duration_ms = 15000
+pulse_ms = 1000
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber

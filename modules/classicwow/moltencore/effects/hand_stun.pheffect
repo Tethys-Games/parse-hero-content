@@ -1,0 +1,13 @@
+effect hand_stun
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1500
+
+[constraint/stun]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber

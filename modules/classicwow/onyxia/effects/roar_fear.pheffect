@@ -1,0 +1,13 @@
+effect roar_fear
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+
+[constraint/fear]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

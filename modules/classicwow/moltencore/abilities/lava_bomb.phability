@@ -1,0 +1,32 @@
+ability lava_bomb
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/ground_sites]
+placement = bounded_floor_sites
+range_mm = 12000
+separation_mm = 4800
+offsets_xz_mm = [(0, 0), (3500, 0), (-3500, 0), (0, 3500), (0, -3500)]
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = cast_commit_until_expiry_or_reset
+radius_mm = 2200
+height_mm = 2500
+duration_ms = 10000
+pulse_ms = 1000
+
+[payload/damage]
+amount = 50
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = amber

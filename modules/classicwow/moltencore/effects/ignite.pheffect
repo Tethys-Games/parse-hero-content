@@ -1,0 +1,21 @@
+effect ignite
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 20
+drain = { target = recipient, resource = resource.primary, amount = 10, no_resource = skip }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
