@@ -12,10 +12,9 @@ range_metric = body_midpoint_3d
 range_mm = 12000
 facing_degrees = 90
 
-[delivery/seeking]
+[delivery/pegged_delay]
 speed_mm_per_second = 3000
-radius_mm = 100
-lifetime_ms = 10000
+target_loss = cancel
 
 [payload/damage]
 amount = 40
