@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler85 and `workshop_3` for all seven definition families.
+The candidate uses compiler89 and `workshop_3` for all seven definition families.
 The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -14,7 +14,7 @@ The Blackwing Lair and Naxxramas modules contain the halls for the current
 Slice 1 work. Edit the map's `human_entries` set to change the ordered positions
 bound by a Pull's `entry_sites`. The first Blackwing attack and control definitions
 are private to its module. War Stomp combines 70 damage and one second of Stun
-for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) · [Naxxramas](modules/classicwow/naxxramas)
+for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) Â· [Naxxramas](modules/classicwow/naxxramas)
 
 The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
 four opening spells, the frozen Guardsmen and the protected Razorgore body.
@@ -135,7 +135,7 @@ through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes
 Each module declares `edition = workshop_3` once. Definitions use a kind and a
 local name, such as `class melee`. A named typed section places the variant
 before the name, as in `[resource/bounded_int energy]`. Callable and passive
-memberships belong in the actor’s `abilities` list. The training module imports
+memberships belong in the actorâ€™s `abilities` list. The training module imports
 the Basic Classes Curse as `basics/curse`. Molten Core and Onyxia own
 their encounters, maps and NPC definitions. A label such as `physical` has the same meaning across modules in its damage domain. Each play resolves its own exact dictionary.
 
@@ -160,7 +160,7 @@ contains the language reference.
 The compiler68 migration compared the previous editable tree `f9f4015b` using
 the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
 application `d8234976` and content `0735d30f`. The Draft uses the local
-compiler85 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
+compiler89 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
