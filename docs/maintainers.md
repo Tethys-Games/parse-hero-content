@@ -14,7 +14,8 @@ The local candidate uses compiler89, semantic89, identity4, package26,
 workspace7, catalog2, capture/archive4 and the workshop_3 edition.
 Use the exact archive named by the candidate pin for offline validation.
 The configured source defaults to training-dummy. Its committed catalog
-selects 16 entries. The owner paused exploratory authoring on December 10.
+selects 16 entries. Validate all owned definitions, including unused source,
+and review the cold acquisition plan for each entry. The owner paused exploratory authoring on December 10.
 
 The public implementation requires compiler/capability41, semantic41, identity4,
 package23/class19/ability9/effect2/NPC5/behavior6/encounter18/map5 and `workshop_1`.

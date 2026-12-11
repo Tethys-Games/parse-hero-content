@@ -151,8 +151,8 @@ definitions validate without occupying another active kit.
 The production dummy retains 60,000 health and a three-second respawn. Older Training,
 Context/Mobile Scout, Visitor/Frost and quick-dummy source now belongs to maintained
 application development fixtures, outside this production repository.
-Class and Encounter exports populate the chooser. A declared dependency alias also
-permits typed references to helpers owned by that exact module. Private helper
+Only locally owned classes and encounters can be exported for the chooser.
+A declared direct dependency alias permits typed references to helpers owned by that exact module. Private helper
 definitions are validated even when the current play leaves them unused.
 The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
 contains the language reference.
@@ -163,8 +163,8 @@ application `d8234976` and content `0735d30f`. The Draft uses the local
 compiler89 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
-pedestal to learn its utility on keys 5 and 6. Basic offense remains on keys 1 and 2;
-key 3 now recovers 40 resource with a six-second cooldown, including from depletion.
+pedestal to learn its utility on keys 5 and 6. Basic offense occupies keys 1 and 2.
+Recover on key 3 restores 40 resource with a six-second cooldown, including from depletion. Key 4 is empty.
 Melee Attack deals 50 for 8 resource every two seconds. Cleave deals 75 per
 target in its four-metre cone for 16 resource on an 8.5-second cooldown.
 Ranged Attack deals 40 for 12 resource after a two-second cast and projectile

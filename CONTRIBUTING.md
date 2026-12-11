@@ -6,15 +6,21 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, hashes or a revision argument, or commit `release.json`.
 
-Start a definition with its kind and local name, for example `ability channel`.
-Use schema-defined named sections, such as `[resource/bounded_int focus]` and `[ability channel]`.
+Start a definition with its kind and local name, for example `ability recover`.
+Both Basic classes declare `[resource/bounded_int energy]`. Each includes this
+binding in its `abilities` list and places `member.recover` third in its `bar`.
+
+```text
+{ id = recover, definition = ability.recover, resource = resource.energy },
+```
+
 A `module` manifest declares `edition = workshop_3`, exports and dependency slots. Recognized files below
 its directory belong to that module unless a child module starts a new boundary.
 Private unused definitions are still checked and retained; do not hide invalid work by
 omitting an export. Duplicate names in the same scope reject. Class-local names, typed
 artifact references, action bindings and stable actor keys keep their separate meanings.
 
-Export Class and Encounter roots with `exports = [class.melee]` or
+Export locally owned Class and Encounter roots with `exports = [class.melee]` or
 `exports = [encounter.garr]`. A helper-only library declares `exports = []`.
 In a typed field, a direct dependency alias resolves a helper by its owning
 name. For example, `effect = basics/curse` applies the Basic Classes effect.
@@ -51,8 +57,9 @@ Each play admits both Basic roots. Practice / Your class / Start practice select
 personal initial class without changing the shared Session identity; only its exact
 validated player and additional-class roots are offered.
 
-A play selects explicit exported roots, for example `basic_classes/class.melee`,
-and `training_encounters/encounter.training_dummy`. The encounter selects its map. Two distinct eligible classes
+The `training-dummy` play selects `basic_classes/class.melee`,
+`training_encounters/encounter.training_dummy` and the additional class `basic_classes/class.ranged`.
+The encounter owns its map. Two distinct eligible classes
 from one module may participate; repeated aliases resolving to the same root reject.
 See the [Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
 for the grammar, fixed encounter policy omissions and executable examples.
