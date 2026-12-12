@@ -1,0 +1,21 @@
+effect ringing
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 4500
+
+[periodic]
+interval_ms = 1500
+operation = damage
+amount = 4
+drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = cyan

@@ -1,0 +1,28 @@
+ability damp_echo
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+effect = ringing
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet

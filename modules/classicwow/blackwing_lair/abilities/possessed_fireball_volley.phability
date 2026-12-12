@@ -1,0 +1,34 @@
+ability possessed_fireball_volley
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 8000
+locomotion = root_translation
+
+[target/volley_radius]
+query = { subject = recipient, all = [wave_attacker] }
+relation = hostile
+range_mm = 12000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber

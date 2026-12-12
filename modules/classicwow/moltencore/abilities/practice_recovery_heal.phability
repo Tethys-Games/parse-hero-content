@@ -1,0 +1,12 @@
+ability practice_recovery_heal
+
+[entry/event heal]
+context = frozen_humans
+payment = none
+
+[target/bound_cohort]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 250

@@ -1,0 +1,47 @@
+{
+  "schema_version": 7,
+  "modules": [
+    {
+      "name": "basic_classes",
+      "path": "modules/basic_classes/module.phpkg"
+    },
+    {
+      "name": "resonance_discipline",
+      "path": "fixtures/resonance_discipline/module.phpkg"
+    }
+  ],
+  "plays": [
+    {
+      "name": "resonance-trial",
+      "player": "resonance_discipline/class.wavebinder",
+      "encounter": "resonance_discipline/encounter.resonance_trial",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "antiphonal-trial",
+      "player": "resonance_discipline/class.wavebinder",
+      "encounter": "resonance_discipline/encounter.antiphonal_trial",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "hover-trial",
+      "player": "resonance_discipline/class.rangefinder",
+      "encounter": "resonance_discipline/encounter.hover_trial",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "ground-warning",
+      "player": "resonance_discipline/class.rangefinder",
+      "encounter": "resonance_discipline/encounter.ground_warning",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    }
+  ]
+}

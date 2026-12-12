@@ -1,0 +1,16 @@
+effect mangle_bleed
+disposition = harmful
+
+[lifetime]
+duration_ms = 8000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 12
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red

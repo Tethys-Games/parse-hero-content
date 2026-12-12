@@ -1,0 +1,24 @@
+ability living_bomb_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_base_alliance
+radius_mm = 3000
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 80
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 7500
+landing = { safe_speed_mm_per_s = 3000, mm_per_s_per_health = 100, maximum_damage = 150 }
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]

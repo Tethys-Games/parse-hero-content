@@ -1,0 +1,20 @@
+effect shazzrah_curse
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 200%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

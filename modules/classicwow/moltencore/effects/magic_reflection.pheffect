@@ -1,0 +1,17 @@
+effect magic_reflection
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 10000
+
+[require/role_set affected_roles]
+
+[shield/initial_packet]
+roles = require.affected_roles
+filter = { subject = ability_form, all = [spell] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

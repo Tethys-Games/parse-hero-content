@@ -1,0 +1,16 @@
+effect polymorph
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 20000
+
+[constraint/polymorph]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

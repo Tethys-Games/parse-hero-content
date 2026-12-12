@@ -1,0 +1,18 @@
+behavior lucifron_proxy
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.proxy_strike, invoke.proxy_recover]
+
+[invoke proxy_strike]
+member = member.proxy_strike
+recipient = { cohort = named_role, movement = approach, role = role.lucifron }
+
+[invoke proxy_recover]
+member = member.proxy_recover
+recipient = { cohort = self, exclude_self = false }

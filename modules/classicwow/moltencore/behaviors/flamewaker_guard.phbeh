@@ -1,0 +1,19 @@
+behavior flamewaker_guard
+initial_state = state.fist
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+
+[state fist]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.fist]
+
+[policy/fixed fist]
+invoke = invoke.fist
+first_after_ms = 4500
+repeat_ms = 12000
+
+[invoke fist]
+member = member.fist_of_ragnaros

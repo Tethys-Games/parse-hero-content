@@ -1,0 +1,6 @@
+npc onyxia
+behavior = ground_watch
+radius_mm = 1500
+height_mm = 2400
+health = 900
+class = broodmother

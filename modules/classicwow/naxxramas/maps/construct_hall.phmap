@@ -1,0 +1,27 @@
+map construct_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 12000)]
+
+[spawn arrival]
+position_xyz_mm = (-600, 0, -1800)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = work_station, position_xyz_mm = (0, 0, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (-600, -1800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (-7200, -1200, 5), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (1200, 7200, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 0)

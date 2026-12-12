@@ -1,0 +1,6 @@
+npc golemagg
+behavior = golemagg
+radius_mm = 400
+height_mm = 1800
+health = 650
+class = golemagg

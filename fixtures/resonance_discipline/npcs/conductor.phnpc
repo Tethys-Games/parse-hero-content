@@ -1,0 +1,6 @@
+npc conductor
+behavior = hold_tone
+radius_mm = 350
+height_mm = 1600
+health = 900
+class = conductor

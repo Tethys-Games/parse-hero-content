@@ -1,0 +1,12 @@
+class ragnaros
+player_selectable = false
+abilities = [
+    { id = elemental_fire, definition = ability.elemental_fire, resource = resource.energy },
+    { id = wrath, definition = ability.wrath, resource = resource.energy },
+    { id = erupting_flame, definition = ability.erupting_flame, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

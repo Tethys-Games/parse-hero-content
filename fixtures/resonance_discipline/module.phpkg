@@ -1,0 +1,3 @@
+module resonance_discipline
+edition = workshop_3
+exports = [class.rangefinder, class.wavebinder, encounter.antiphonal_trial, encounter.ground_warning, encounter.hover_trial, encounter.resonance_trial]

@@ -1,0 +1,19 @@
+behavior spacing_proxy
+initial_state = state.wait
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 1000
+pursuit_radius_mm = 0
+stall_ms = 1000
+stop_distance_mm = 100
+
+[state wait]
+navigation = { profile = navigation.patrol }

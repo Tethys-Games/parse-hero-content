@@ -1,0 +1,28 @@
+behavior dragonspawn_pursuit
+initial_state = state.protect
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state protect]
+policies = [policy.approach_protected]
+
+[state final]
+public_entry = true
+policies = [policy.approach_human]
+
+[policy/ready approach_protected]
+candidates = [invoke.strike_protected]
+
+[policy/ready approach_human]
+candidates = [invoke.strike_human]
+
+[invoke strike_human]
+member = member.heavy_strike
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+
+[invoke strike_protected]
+member = member.heavy_strike
+recipient = { cohort = named_role, movement = approach, role = role.razorgore }

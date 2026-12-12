@@ -1,0 +1,13 @@
+effect banish
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 10000
+
+[constraint/banish]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

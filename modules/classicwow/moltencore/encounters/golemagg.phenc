@@ -1,0 +1,68 @@
+encounter golemagg
+map = golemagg
+player_health = 1000
+
+[role golemagg]
+site = golemagg
+npc = golemagg
+conditions = [{ parameter = first_crossing, value = golemagg_health }]
+health_per_additional_human = 650
+
+[roles core_rager]
+defaults = {
+    npc = core_rager,
+    conditions = [{ parameter = trust, value = core_rager_proximity }],
+    linked_to = golemagg,
+    required_for_victory = false,
+}
+members = [
+    { id = rager_left, site = rager_left },
+    { id = rager_right, site = rager_right, minimum_humans = 2 },
+]
+
+[condition/proximity core_rager_proximity]
+subject = self
+reference = golemagg
+radius_mm = 4000
+boundary = within
+reference_life = living
+
+[composition/pull]
+roles = [golemagg, group.core_rager]
+deadline_ms = 100000
+choices = { seed = 18108, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
+
+[condition/health_crossed golemagg_health]
+role = golemagg
+threshold = 10%
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[schedule practice_recovery]
+clock = combat_start
+first_after_ms = 30000
+alternate_delay_ms = 6000
+target = frozen_humans
+invoke = { ability = ability.practice_recovery_heal, entry = event.heal }
+
+[schedules durability]
+defaults = { request = { role = golemagg, member = practice_durability } }
+members = [
+    { id = durability_setup, clock = final_arming },
+    { id = durability_renewal, clock = combat_start, first_after_ms = 55000, until_ms = 59000 },
+]
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant field_recovery]
+site = object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery

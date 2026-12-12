@@ -1,0 +1,27 @@
+ability lava_breath
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+range_mm = 6500
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red

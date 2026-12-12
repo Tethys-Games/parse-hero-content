@@ -1,0 +1,19 @@
+ability eruption_discharge
+
+[entry/event discharge]
+context = defeated_life
+payment = none
+
+[target/captured_radius]
+cohort = frozen_humans
+escape_policy = none
+radius_mm = 4000
+
+[delivery/delayed]
+delay_ms = 3000
+
+[payload/damage]
+amount = 200
+
+[payload/recipient_planar_impulse]
+amount = 1800

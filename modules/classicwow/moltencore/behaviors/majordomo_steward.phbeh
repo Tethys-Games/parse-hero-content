@@ -1,0 +1,35 @@
+behavior majordomo_steward
+initial_state = state.observe
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state coals]
+policies = [policy.coals]
+
+[policy/fixed coals]
+invoke = invoke.coals
+first_after_ms = 1
+repeat_ms = 40000
+
+[invoke coals]
+member = member.coals
+
+[state observe]
+
+[transition/elapsed]
+from = state.coals
+to = state.observe
+after_ms = 2000
+
+[transition/window]
+from = state.observe
+to = state.coals
+after_ms = 1
+clock = combat_start
+first_after_ms = 29000
+repeat_ms = 40000
+width_ms = 1000
+count = 2

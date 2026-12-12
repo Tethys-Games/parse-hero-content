@@ -1,0 +1,12 @@
+ability blink
+
+[activation/instant]
+cost = 0
+cooldown_ms = 0
+
+[target/frozen_reference]
+
+[delivery/direct]
+
+[payload/teleport_target]
+placement_height_band_mm = 6000

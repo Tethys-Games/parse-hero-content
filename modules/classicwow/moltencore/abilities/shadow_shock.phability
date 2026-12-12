@@ -1,0 +1,27 @@
+ability shadow_shock
+
+[activation/cast]
+category = spell
+cast_ms = 700
+cost = 0
+cooldown_ms = 6000
+locomotion = root_translation
+
+[target/facing_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet

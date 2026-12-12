@@ -1,0 +1,182 @@
+encounter majordomo
+map = majordomo
+player_health = 1000
+
+[role majordomo_steward]
+site = majordomo_steward
+npc = majordomo_steward
+required_for_victory = false
+
+[role elite_west]
+site = elite_west
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role healer_west]
+site = healer_west
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role elite_east]
+site = elite_east
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role healer_east]
+site = healer_east
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role elite_center]
+site = elite_center
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 2
+health_per_additional_human = 150
+
+[role healer_center]
+site = healer_center
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 2
+health_per_additional_human = 150
+
+[role elite_north]
+site = elite_north
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 3
+health_per_additional_human = 150
+
+[role healer_north]
+site = healer_north
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 3
+health_per_additional_human = 150
+
+[composition/pull]
+roles = [role.majordomo_steward, role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+deadline_ms = 150000
+defeat_cohort = role_set.defeat_cohort
+polymorph_before_half = role_set.susceptible
+
+[role_set defeat_cohort]
+members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+
+[role_set susceptible]
+members = [role.healer_west, role.healer_east, role.healer_center, role.healer_north]
+
+[grant/interaction polymorph]
+definition = polymorph
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[cast_pool dangerous]
+maximum_slots = 3
+reuse_interval_ms = 750
+
+[schedules aegis]
+defaults = { request = { role = majordomo_steward, member = personal_aegis } }
+members = [
+    { id = aegis_setup, clock = final_arming },
+    {
+        id = aegis_first,
+        clock = combat_start,
+        first_after_ms = 55000,
+        until_ms = 59000,
+        retain_result = false,
+    },
+    {
+        id = aegis_second,
+        clock = combat_start,
+        first_after_ms = 110000,
+        until_ms = 114000,
+        retain_result = false,
+    },
+]
+
+[schedules coal]
+defaults = {
+    clock = combat_start,
+    request = { role = majordomo_steward, member = coal_teleport },
+    retain_result = false,
+}
+members = [
+    { id = coal_first, first_after_ms = 32000, until_ms = 33000 },
+    { id = coal_second, first_after_ms = 72000, until_ms = 73000 },
+]
+
+[schedule damage_shield_first]
+clock = combat_start
+request = { role = majordomo_steward, member = damage_shield }
+first_after_ms = 17000
+until_ms = 18000
+retain_result = false
+
+[schedule magic_reflection]
+clock = combat_start
+request = { role = majordomo_steward, member = magic_reflection }
+first_after_ms = 47000
+until_ms = 48000
+retain_result = false
+
+[schedule damage_shield_second]
+clock = combat_start
+request = { role = majordomo_steward, member = damage_shield }
+first_after_ms = 77000
+until_ms = 78000
+retain_result = false
+
+[role_set damage_shield_targets]
+members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+
+[bind/effect_roles]
+effect = effect.damage_shield
+parameter = require.affected_roles
+value = role_set.damage_shield_targets
+
+[role_set magic_reflection_targets]
+members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+
+[bind/effect_roles]
+effect = effect.magic_reflection
+parameter = require.affected_roles
+value = role_set.magic_reflection_targets
+
+[bind/member_sites]
+class = majordomo_steward
+member = member.coals
+parameter = require.field_sites
+value = field_sites
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant polymorph]
+site = object_polymorph
+range_mm = 2500
+grant = grant.polymorph
+
+[interaction/grant interrupt]
+site = object_interrupt
+range_mm = 2500
+grant = grant.interrupt
+
+[bind/class]
+class = majordomo_steward
+anchor = site.anchor_coals

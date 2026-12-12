@@ -1,0 +1,20 @@
+effect magma_shackles
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[movement/scale]
+factor = 55%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "platform": "win-x64",
-  "url": "https://github.com/Tethys-Games/parse-hero-content/releases/download/content-validator-f6194afc5e05/ph-content-win-x64.zip",
-  "sha256": "74bac325da7ea6b12497dd0b42c938aec0f10291a857fd5b47ad9bffecd4d254",
-  "bytes": 38237759,
-  "kit_manifest_sha256": "be50bb6a20d857dad543f82f2313ab9d2ad231c3d20403e50e38a6b29da37daf",
-  "producer": "f6194afc5e0563f5ae9119de38a9487da844ce06",
-  "producer_source_files_sha256": "2fdd952ce79a9ce7517b5dec64e9b6e73d8dfe73385f72e0faca9d8325a04ec8",
+  "url": "https://github.com/Tethys-Games/parse-hero-content/releases/download/content-validator-35c0fe0c0df2/ph-content-win-x64.zip",
+  "sha256": "bc7061a53ee81b17c8d9dc9c2ccede8d6af6db63f0eb5ff0631aeedb74ffaab6",
+  "bytes": 40096313,
+  "kit_manifest_sha256": "93bca05ba8e549d8e4177e5ef338628bce2f99521ee9970be58acd5dc066691e",
+  "producer": "35c0fe0c0df2f5fc876eed9331a1a8d0c23e5026",
+  "producer_source_files_sha256": "63cea9bc81ecf8217437cc1f186f3e0cab9a6c4635ea06be40a3ca1f3a587475",
   "prerequisites": [
     "Python >=3.11",
     "Git for Windows"

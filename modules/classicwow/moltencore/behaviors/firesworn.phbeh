@@ -1,0 +1,60 @@
+behavior firesworn
+initial_state = state.immolate
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-1000, -2500), (1000, 2500)]
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 7500
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/proximity anxiety]
+
+[require/cast_pool immolate]
+
+[state immolate]
+navigation = { profile = navigation.patrol }
+policies = [policy.immolate]
+
+[policy/fixed immolate]
+invoke = invoke.immolate
+first_after_ms = 2000
+repeat_ms = 30000
+admission_window_ms = 12000
+cast_pool = require.immolate
+
+[invoke immolate]
+member = member.firesworn_immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+
+[state pressure]
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/rate pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+condition = require.anxiety
+factor = 175%
+repeat_ms = 4000
+
+[invoke pressure]
+member = member.firesworn_strike
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }
+
+[transition/elapsed]
+from = state.immolate
+to = state.pressure
+after_ms = 17000
+
+[transition/elapsed]
+from = state.pressure
+to = state.immolate
+after_ms = 10000

@@ -1,0 +1,44 @@
+ability overtone
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+payment_interval_ms = 500
+locomotion = interrupt_voluntary
+cost = 18
+cooldown_ms = 500
+
+[target/actor]
+range_metric = body_midpoint_3d
+range_mm = 12000
+facing_degrees = 120
+
+[delivery/seeking]
+speed_mm_per_second = 3200
+radius_mm = 125
+lifetime_ms = 6000
+
+[payload/apply_effect]
+effect = resonance
+
+[payload/damage]
+amount = 25
+
+[payload/apply_effect]
+effect = ringing
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+flight = orb
+impact = flash
+tint = cyan

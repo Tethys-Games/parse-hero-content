@@ -1,0 +1,18 @@
+effect greater_polymorph
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6000
+
+[constraint/polymorph]
+recipient = enrolled_human
+solo_duration_ms = 2000
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

@@ -1,0 +1,20 @@
+effect deaden_magic
+disposition = beneficial
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

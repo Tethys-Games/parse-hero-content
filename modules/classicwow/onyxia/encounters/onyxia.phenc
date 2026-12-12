@@ -1,0 +1,117 @@
+encounter onyxia
+map = onyxia
+player_health = 1000
+
+[role onyxia]
+site = onyxia
+npc = onyxia
+anchors = [{ parameter = face_flame, value = site.anchor_south }]
+health_per_additional_human = 600
+
+[roles egg_whelp]
+defaults = { npc = egg_whelp, health_per_additional_human = 8, required_for_victory = false }
+members = [
+    { id = west_outer, site = west_outer },
+    { id = west_inner, site = west_inner },
+    { id = east_inner, site = east_inner },
+    { id = east_outer, site = east_outer },
+]
+
+[role spacing_proxy]
+site = spacing_proxy
+npc = spacing_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[roles flight_whelp]
+defaults = { npc = flight_whelp, health_per_additional_human = 12 }
+members = [
+    { id = flight_north_center, site = flight_north_center },
+    { id = flight_east_inner, site = flight_east_inner },
+    { id = flight_west_inner, site = flight_west_inner },
+    { id = flight_north_west, site = flight_north_west, minimum_humans = 2 },
+    { id = flight_east_center, site = flight_east_center, minimum_humans = 3 },
+    { id = flight_west_center, site = flight_west_center, minimum_humans = 4 },
+    { id = flight_north_east, site = flight_north_east, minimum_humans = 5 },
+    { id = flight_east_outer, site = flight_east_outer, minimum_humans = 6 },
+    { id = flight_west_outer, site = flight_west_outer, minimum_humans = 7 },
+    { id = flight_north_far, site = flight_north_far, minimum_humans = 8 },
+]
+
+[composition/pull]
+roles = [onyxia, group.egg_whelp, spacing_proxy, group.flight_whelp]
+deadline_ms = 150000
+
+[floor/following_warning]
+center = floor_center
+second_center = floor_second_center
+half_extents_xz_mm = (600, 9000)
+interval_ms = 1000
+damage = 70
+height_mm = 2000
+delay_ms = 6100
+pulses = 3
+classification = { damage_category = [magical.fire], damage_contact = [non_contact] }
+
+[grant/interaction steady_footing]
+definition = steady_footing
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[flight]
+owner = role.onyxia
+ground = flight_ground
+air = flight_air
+near = flight_near
+far = flight_far
+landing = flight_landing
+announce_ms = 32000
+takeoff_ms = 35000
+ascend_ms = 3000
+approach_after_ms = 18000
+approach_ms = 3000
+traverse_after_ms = 22000
+traverse_ms = 3000
+minimum_air_ms = 35000
+descend_ms = 3000
+maximum_speed_mm_per_second = 6000
+recovery_ms = 2000
+
+[flight_milestones]
+wave_roles = [role.flight_north_center, role.flight_east_inner, role.flight_west_inner, role.flight_north_west, role.flight_east_center, role.flight_west_center, role.flight_north_east, role.flight_east_outer, role.flight_west_outer, role.flight_north_far]
+protect_health_until_supported = true
+require_support_for_victory = true
+
+[flight_event/airborne]
+member = member.fireball
+offsets_ms = [5000, 13000, 31000]
+repeat_ms = 8000
+
+[flight_event/before_traversal]
+member = member.deep_breath
+
+[flight_event/supported]
+member = member.bellowing_roar
+offsets_ms = [10000, 32000]
+
+[contact_group east]
+minimum = contact_east_minimum
+maximum = contact_east_maximum
+roles = [role.east_inner, role.east_outer]
+
+[contact_group west]
+minimum = contact_west_minimum
+maximum = contact_west_maximum
+roles = [role.west_outer, role.west_inner]
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant steady_footing]
+site = object_steady_footing
+range_mm = 2500
+grant = grant.steady_footing

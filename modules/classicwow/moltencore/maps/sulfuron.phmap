@@ -1,0 +1,29 @@
+map sulfuron
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = sulfuron, position_xyz_mm = (0, 0, 0) },
+    { id = priest_west, position_xyz_mm = (-4500, 0, 2000) },
+    { id = priest_east, position_xyz_mm = (4500, 0, 2000) },
+    { id = priest_northwest, position_xyz_mm = (-4500, 0, -2000) },
+    { id = priest_northeast, position_xyz_mm = (4500, 0, -2000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_south, position_xz_mm = (0, 12500) },
+    { id = object_dispel_magic, position_xz_mm = (1800, 8500) },
+    { id = object_interrupt, position_xz_mm = (-1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]

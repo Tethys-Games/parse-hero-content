@@ -1,0 +1,13 @@
+npc death_talon_dragonspawn
+behavior = dragonspawn_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 85
+movement_slow_immune = true
+abilities = [{ id = heavy_strike, definition = ability.heavy_strike }]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [sleep] }

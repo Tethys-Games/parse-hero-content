@@ -1,0 +1,6 @@
+npc flamewaker_guard
+behavior = flamewaker_guard
+radius_mm = 450
+height_mm = 2000
+health = 250
+class = flamewaker_guard

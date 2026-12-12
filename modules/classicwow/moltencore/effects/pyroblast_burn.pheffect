@@ -1,0 +1,16 @@
+effect pyroblast_burn
+disposition = harmful
+
+[lifetime]
+duration_ms = 12000
+
+[periodic]
+interval_ms = 3000
+operation = damage
+amount = 15
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red

@@ -1,0 +1,84 @@
+behavior magmadar
+initial_state = state.bomb
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+
+[require/role proxy_bomb]
+
+[require/anchor turn_breath]
+
+[require/anchor face_bomb]
+
+[state bomb]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.bomb]
+
+[policy/fixed bomb]
+invoke = invoke.bomb
+first_after_ms = 1000
+repeat_ms = 30000
+
+[invoke bomb]
+member = member.lava_bomb
+variation = { kind = proxy_offset, role = require.proxy_bomb, offset_slot = 3 }
+
+[state breath]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.breath]
+
+[policy/rate breath]
+invoke = invoke.breath
+first_after_ms = 4000
+attachment = member.frenzy
+repeat_ms = 6000
+
+[invoke breath]
+member = member.lava_breath
+variation = { kind = reference_turn, anchor = require.turn_breath }
+
+[state frenzy]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.frenzy]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke frenzy]
+member = member.frenzy
+
+[state panic]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.panic]
+
+[policy/fixed panic]
+invoke = invoke.panic
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke panic]
+member = member.panic
+
+[transition/elapsed]
+from = state.bomb
+to = state.panic
+after_ms = 4000
+
+[transition/elapsed]
+from = state.breath
+to = state.bomb
+after_ms = 20500
+
+[transition/elapsed]
+from = state.frenzy
+to = state.breath
+after_ms = 2000
+
+[transition/elapsed]
+from = state.panic
+to = state.frenzy
+after_ms = 3500

@@ -1,0 +1,7 @@
+ability magma_splash_response
+
+[on/positive_damage]
+subject = self
+origin = root
+filter = { subject = damage_contact, all = [weapon_contact] }
+invoke = { ability = ability.magma_splash_apply, entry = event.apply }

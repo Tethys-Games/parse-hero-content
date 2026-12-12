@@ -1,0 +1,98 @@
+behavior flamewaker_priest
+initial_state = state.mending
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-2000, 0), (2000, 0)]
+terminal = loop
+tether_radius_mm = 8000
+pursuit_radius_mm = 0
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/anchor face_pressure]
+
+[require/proximity inspire]
+
+[require/cast_pool dark_mending]
+
+[state immolate]
+navigation = { profile = navigation.patrol }
+policies = [policy.immolate]
+
+[policy/fixed immolate]
+invoke = invoke.immolate
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke immolate]
+member = member.immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+
+[state mending]
+navigation = { profile = navigation.patrol }
+policies = [policy.mending]
+
+[policy/fixed mending]
+invoke = invoke.mending
+first_after_ms = 5000
+repeat_ms = 30000
+admission_window_ms = 14000
+cast_pool = require.dark_mending
+
+[invoke mending]
+member = member.dark_mending
+recipient = { cohort = eligible_actors, order = lowest_health_fraction, movement = hold, range_mm = 12000, exclude_self = false }
+
+[state pain]
+navigation = { profile = navigation.patrol }
+policies = [policy.pain]
+
+[policy/fixed pain]
+invoke = invoke.pain
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke pain]
+member = member.shadow_word_pain
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.shadow_word_pain, range_mm = 12000 }
+
+[state pressure]
+facing = { kind = anchor, anchor = require.face_pressure }
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/rate pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+condition = require.inspire
+factor = 175%
+repeat_ms = 4000
+
+[invoke pressure]
+member = member.priest_strike
+
+[transition/elapsed]
+from = state.immolate
+to = state.pain
+after_ms = 2500
+
+[transition/elapsed]
+from = state.mending
+to = state.immolate
+after_ms = 21000
+
+[transition/elapsed]
+from = state.pain
+to = state.pressure
+after_ms = 2500
+
+[transition/elapsed]
+from = state.pressure
+to = state.mending
+after_ms = 10000

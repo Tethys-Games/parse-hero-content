@@ -2,14 +2,16 @@ effect curse
 disposition = harmful
 dispel_category = magic
 
-[periodic]
+[classification]
+effect = [magic]
+
+[lifetime]
 duration_ms = 8000
-pulse_ms = 2000
-pulse_amount = 10
-grouping = source_target_definition
-refresh = preserve_cadence_capture
-source_lifetime = target_owned
-periodic_cost = application_paid
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 10
 
 [presentation]
 persistent = ring

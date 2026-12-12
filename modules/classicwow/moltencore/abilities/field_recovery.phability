@@ -1,0 +1,26 @@
+ability field_recovery
+controllers = [player]
+
+[activation/cast]
+category = utility
+cast_ms = 1500
+cost = 0
+cooldown_ms = 12000
+locomotion = root_translation
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/heal]
+amount = 400
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green

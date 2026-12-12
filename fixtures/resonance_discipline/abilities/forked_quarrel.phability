@@ -1,0 +1,32 @@
+ability forked_quarrel
+controllers = [player]
+
+[activation/instant]
+category = melee
+cost = 9
+cooldown_ms = 1000
+
+[target/facing_trajectory]
+
+[delivery/linear]
+speed_mm_per_second = 9000
+radius_mm = 180
+lifetime_ms = 2400
+shared_impact = { mutation = damage, radius_mm = 2500, maximum_targets = 3 }
+
+[payload/damage]
+amount = 36
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[presentation]
+flight = orb
+impact = flash
+tint = amber

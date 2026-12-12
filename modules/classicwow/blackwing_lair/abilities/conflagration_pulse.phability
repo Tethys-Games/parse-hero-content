@@ -1,0 +1,20 @@
+ability conflagration_pulse
+
+[entry/pulse burn]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = frozen_humans
+radius_mm = 3000
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]

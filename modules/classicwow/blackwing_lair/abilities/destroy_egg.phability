@@ -1,0 +1,19 @@
+ability destroy_egg
+controllers = [player]
+
+[activation/cast]
+cast_ms = 2500
+cost = 0
+cooldown_ms = 6000
+locomotion = interrupt_voluntary
+
+[target/selected_objective]
+
+[delivery/direct]
+
+[payload/interact_selected_objective]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber

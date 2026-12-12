@@ -1,0 +1,19 @@
+effect conflagration
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 6000
+refresh = reject_active
+
+[periodic]
+interval_ms = 1000
+invoke = { ability = ability.conflagration_pulse, entry = pulse.burn }
+
+[constraint/stun]
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red

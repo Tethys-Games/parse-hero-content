@@ -8,9 +8,16 @@ external-pin, protected-integration and public-acquisition receipts belong in th
 [application workshop runbook](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md).
 Neither these generated docs nor candidate YAML establish what is currently active.
 
-## Compiler41 compatibility
+## Candidate and public compatibility
 
-The selected implementation requires compiler/capability41, semantic41, identity4,
+The local candidate uses compiler89, semantic89, identity4, package26,
+workspace7, catalog2, capture/archive4 and the workshop_3 edition.
+Use the exact archive named by the candidate pin for offline validation.
+The configured source defaults to training-dummy. Its committed catalog
+selects 16 entries. Validate all owned definitions, including unused source,
+and review the cold acquisition plan for each entry. The owner paused exploratory authoring on December 10.
+
+The public implementation requires compiler/capability41, semantic41, identity4,
 package23/class19/ability9/effect2/NPC5/behavior6/encounter18/map5 and `workshop_1`.
 Workspace5, catalog2 and capture/archive4 retain their contracts. The application
 manual owns the language and transport compatibility remains application-owned.

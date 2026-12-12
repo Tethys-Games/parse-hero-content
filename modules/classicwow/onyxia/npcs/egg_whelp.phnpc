@@ -1,0 +1,6 @@
+npc egg_whelp
+behavior = whelp
+radius_mm = 350
+height_mm = 1200
+health = 100
+class = whelp

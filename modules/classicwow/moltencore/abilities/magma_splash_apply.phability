@@ -1,0 +1,12 @@
+ability magma_splash_apply
+
+[entry/event apply]
+context = damage_source
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = magma_splash

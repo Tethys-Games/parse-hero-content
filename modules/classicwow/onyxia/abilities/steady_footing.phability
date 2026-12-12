@@ -1,0 +1,20 @@
+ability steady_footing
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 35000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/fear_break]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan

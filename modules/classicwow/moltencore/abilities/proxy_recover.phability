@@ -1,0 +1,20 @@
+ability proxy_recover
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/recover_resource]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan

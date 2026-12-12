@@ -1,0 +1,23 @@
+ability interrupt
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 10000
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan

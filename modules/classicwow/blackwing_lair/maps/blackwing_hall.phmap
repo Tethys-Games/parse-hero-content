@@ -1,0 +1,113 @@
+map blackwing_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-24000, -16000), (24000, -16000), (24000, 16000), (-24000, 16000)]
+
+[ground_region platform]
+top_height_mm = 2000
+points_xz_mm = [(-23000, -4000), (-17000, -4000), (-17000, 4000), (-23000, 4000)]
+
+# Both approaches rise 100 mm per 200 mm of travel to the raised ground region.
+[obstacles]
+defaults = { position_xz_mm = (-22000, 0) }
+members = [
+    { id = approach_01, half_extents_xz_mm = (1000, 8000), height_mm = 100 },
+    { id = approach_02, half_extents_xz_mm = (1000, 7800), height_mm = 200 },
+    { id = approach_03, half_extents_xz_mm = (1000, 7600), height_mm = 300 },
+    { id = approach_04, half_extents_xz_mm = (1000, 7400), height_mm = 400 },
+    { id = approach_05, half_extents_xz_mm = (1000, 7200), height_mm = 500 },
+    { id = approach_06, half_extents_xz_mm = (1000, 7000), height_mm = 600 },
+    { id = approach_07, half_extents_xz_mm = (1000, 6800), height_mm = 700 },
+    { id = approach_08, half_extents_xz_mm = (1000, 6600), height_mm = 800 },
+    { id = approach_09, half_extents_xz_mm = (1000, 6400), height_mm = 900 },
+    { id = approach_10, half_extents_xz_mm = (1000, 6200), height_mm = 1000 },
+    { id = approach_11, half_extents_xz_mm = (1000, 6000), height_mm = 1100 },
+    { id = approach_12, half_extents_xz_mm = (1000, 5800), height_mm = 1200 },
+    { id = approach_13, half_extents_xz_mm = (1000, 5600), height_mm = 1300 },
+    { id = approach_14, half_extents_xz_mm = (1000, 5400), height_mm = 1400 },
+    { id = approach_15, half_extents_xz_mm = (1000, 5200), height_mm = 1500 },
+    { id = approach_16, half_extents_xz_mm = (1000, 5000), height_mm = 1600 },
+]
+
+[obstacles]
+defaults = { position_xz_mm = (-22000, 0) }
+members = [
+    { id = approach_17, half_extents_xz_mm = (1000, 4800), height_mm = 1700 },
+    { id = approach_18, half_extents_xz_mm = (1000, 4600), height_mm = 1800 },
+    { id = approach_19, half_extents_xz_mm = (1000, 4400), height_mm = 1900 },
+]
+
+[obstacles]
+defaults = { half_extents_xz_mm = (1000, 1000), height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = pillar_south_west, position_xz_mm = (-7000, -4000) },
+    { id = pillar_south_east, position_xz_mm = (7000, -4000) },
+    { id = pillar_north_west, position_xz_mm = (-7000, 4000) },
+    { id = pillar_north_east, position_xz_mm = (7000, 4000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (-21000, 2000, -2000)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = grethok, position_xyz_mm = (-14000, 0, 0) },
+    { id = guard_south, position_xyz_mm = (-14000, 0, -3000) },
+    { id = guard_north, position_xyz_mm = (-14000, 0, 3000) },
+    { id = lane_1, position_xyz_mm = (-20000, 0, -12000) },
+    { id = lane_2, position_xyz_mm = (20000, 0, -12000) },
+    { id = lane_3, position_xyz_mm = (20000, 0, 12000) },
+    { id = lane_4, position_xyz_mm = (-20000, 0, 12000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = orb, position_xz_mm = (-20000, 0) },
+    { id = start, position_xz_mm = (-21000, -2000) },
+    { id = sleep_rack, position_xz_mm = (-22000, -1000) },
+    { id = interrupt_rack, position_xz_mm = (-22000, 0) },
+    { id = cleanse_rack, position_xz_mm = (-22000, 1000) },
+    { id = face_north, position_xz_mm = (0, 8000) },
+    { id = face_east, position_xz_mm = (8000, 0) },
+    { id = face_south, position_xz_mm = (0, -8000) },
+    { id = face_west, position_xz_mm = (-8000, 0) },
+    { id = egg_01, position_xz_mm = (-12000, -9000) },
+    { id = egg_02, position_xz_mm = (-12000, 9000) },
+    { id = egg_03, position_xz_mm = (-2000, -9000) },
+    { id = egg_04, position_xz_mm = (-2000, 9000) },
+    { id = egg_05, position_xz_mm = (8000, -9000) },
+    { id = egg_06, position_xz_mm = (8000, 9000) },
+    { id = egg_07, position_xz_mm = (-7000, -9000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = egg_08, position_xz_mm = (-7000, 9000) },
+    { id = egg_09, position_xz_mm = (3000, -9000) },
+    { id = egg_10, position_xz_mm = (3000, 9000) },
+    { id = egg_11, position_xz_mm = (13000, -9000) },
+    { id = egg_12, position_xz_mm = (13000, 9000) },
+    { id = control_destination, position_xz_mm = (-14000, 0) },
+]
+
+[site_set wave_lanes]
+members = [site.lane_1, site.lane_2, site.lane_3, site.lane_4]
+
+[site_set eggs]
+members = [
+    site.egg_01, site.egg_02, site.egg_03, site.egg_04, site.egg_05, site.egg_06,
+    site.egg_07, site.egg_08, site.egg_09, site.egg_10, site.egg_11, site.egg_12,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-21500, -17500, 4), z_mm = (-3500, -1500, 2), y_mm = 2000 },
+    { x_mm = (-21500, -17500, 4), z_mm = (1500, 3500, 2), y_mm = 2000 },
+    { x_mm = (-20500, -14500, 6), z_mm = (-11500, -4500, 7), y_mm = 0 },
+    { x_mm = (-20500, -14500, 6), z_mm = (4500, 11500, 7), y_mm = 0 },
+]
+priority_xyz_mm = [(-21000, 2000, -2000)]

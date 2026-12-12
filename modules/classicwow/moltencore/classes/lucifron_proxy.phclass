@@ -1,0 +1,11 @@
+class lucifron_proxy
+player_selectable = false
+abilities = [
+    { id = proxy_strike, definition = ability.proxy_strike, resource = resource.energy },
+    { id = proxy_recover, definition = ability.proxy_recover, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

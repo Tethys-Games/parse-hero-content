@@ -1,0 +1,4 @@
+npc patchwerk
+radius_mm = 600
+height_mm = 2000
+receiver = work

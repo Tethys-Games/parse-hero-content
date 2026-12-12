@@ -1,0 +1,14 @@
+effect mangle_slow
+disposition = harmful
+
+[lifetime]
+duration_ms = 8000
+
+[movement/scale]
+factor = 75%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber

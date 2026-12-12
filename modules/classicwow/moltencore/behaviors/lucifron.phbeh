@@ -1,0 +1,26 @@
+behavior lucifron
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.cost_curse, invoke.impending_doom, invoke.shadow_shock, invoke.lucifron_cleave]
+
+[invoke cost_curse]
+member = member.cost_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.lucifron_cost, range_mm = 12000, first_after_ms = 6000 }
+
+[invoke impending_doom]
+member = member.impending_doom
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.lucifron_doom, range_mm = 12000, first_after_ms = 14000 }
+
+[invoke shadow_shock]
+member = member.shadow_shock
+recipient = { cohort = base_party, movement = hold, first_after_ms = 4000 }
+
+[invoke lucifron_cleave]
+member = member.lucifron_cleave
+recipient = { cohort = enrolled_humans, movement = hold, first_after_ms = 2000 }

@@ -1,0 +1,18 @@
+effect gehennas_curse
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_healing
+factor = 25%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet

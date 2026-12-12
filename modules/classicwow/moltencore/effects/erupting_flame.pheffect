@@ -1,0 +1,16 @@
+effect erupting_flame
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1500
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.erupting_flame_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red

@@ -1,0 +1,9 @@
+behavior resonator
+initial_state = state.moving
+
+[state moving]
+navigation = { profile = navigation.destination }
+
+[navigation/point destination]
+target_xz_mm = (900, 0)
+stop_distance_mm = 200

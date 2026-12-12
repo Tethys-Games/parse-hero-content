@@ -1,0 +1,35 @@
+ability possessed_cleave
+controllers = [player]
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 6000
+locomotion = root_translation
+
+[target/facing_cone]
+query = { subject = recipient, all = [wave_attacker] }
+relation = hostile
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber

@@ -1,33 +1,27 @@
-# Ordinary NPC timing and AI eligibility variant.
 ability npc_ranged_attack
 
-[program]
-execution = staged
-ai_eligible = true
+[activation/cast]
 category = spell
-
-[activation]
-kind = cast
 cast_ms = 3000
 cost = 0
 cooldown_ms = 4000
 locomotion = interrupt_voluntary
 
-[target]
-kind = actor
+[target/actor]
 range_metric = body_midpoint_3d
 range_mm = 12000
 facing_degrees = 90
 
-[delivery]
-kind = seeking
+[delivery/seeking]
 speed_mm_per_second = 3000
 radius_mm = 100
 lifetime_ms = 10000
 
-[payload]
-operation = damage
+[payload/damage]
 amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
 
 [presentation]
 windup = beam

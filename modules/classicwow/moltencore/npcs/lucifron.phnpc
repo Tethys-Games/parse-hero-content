@@ -1,0 +1,6 @@
+npc lucifron
+behavior = lucifron
+radius_mm = 600
+height_mm = 2400
+health = 1600
+class = lucifron_enemy

@@ -1,0 +1,46 @@
+behavior flamewaker_elite
+initial_state = state.blast
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[require/cast_pool dangerous]
+
+[state blast]
+policies = [policy.blast]
+
+[policy/fixed blast]
+invoke = invoke.blast
+first_after_ms = 1500
+repeat_ms = 14000
+admission_window_ms = 1500
+cast_pool = require.dangerous
+
+[invoke blast]
+member = member.fire_blast
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+[state wave]
+policies = [policy.wave]
+
+[policy/fixed wave]
+invoke = invoke.wave
+first_after_ms = 1500
+repeat_ms = 14000
+admission_window_ms = 1500
+cast_pool = require.dangerous
+
+[invoke wave]
+member = member.blast_wave
+
+[transition/elapsed]
+from = state.blast
+to = state.wave
+after_ms = 7000
+
+[transition/elapsed]
+from = state.wave
+to = state.blast
+after_ms = 7000

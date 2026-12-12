@@ -1,0 +1,16 @@
+effect lifting_chord
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 2000
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.lifting_chord_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = cyan
