@@ -1,0 +1,32 @@
+map chamber
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-20000, -20000), (20000, -20000), (20000, 20000), (-20000, 20000)]
+
+[spawn arrival]
+position_xyz_mm = (-600, 0, -1800)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = calibration_target, position_xyz_mm = (0, 0, 0) },
+    { id = emitter, position_xyz_mm = (0, 0, 1800) },
+]
+
+[sites/surface_point]
+members = [
+    { id = pull, position_xz_mm = (800, -2600) },
+    { id = tool_rack, position_xz_mm = (-1200, -1800) },
+    { id = east, position_xz_mm = (8000, 1800) },
+    { id = north, position_xz_mm = (0, -6200) },
+    { id = west, position_xz_mm = (-8000, 1800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (-7200, -1200, 5), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (3000, 9000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 0)
