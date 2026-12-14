@@ -1,0 +1,3 @@
+module signal_chamber
+edition = workshop_3
+exports = [encounter.signal_chamber]
