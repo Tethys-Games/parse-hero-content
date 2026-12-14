@@ -3,7 +3,7 @@ initial_state = state.east
 
 [require/anchor east]
 
-[require/anchor north]
+[require/anchor south]
 
 [require/anchor west]
 
@@ -11,9 +11,9 @@ initial_state = state.east
 facing = { kind = anchor, anchor = require.east }
 policies = [policy.strike, policy.burst]
 
-[state north]
+[state south]
 public_entry = true
-facing = { kind = anchor, anchor = require.north }
+facing = { kind = anchor, anchor = require.south }
 policies = [policy.strike, policy.burst]
 
 [state west]
