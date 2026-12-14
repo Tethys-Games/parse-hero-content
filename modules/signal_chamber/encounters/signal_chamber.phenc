@@ -1,0 +1,69 @@
+encounter signal_chamber
+map = chamber
+player_health = 1000
+
+[role calibration_target]
+npc = calibration_target
+site = calibration_target
+required_for_victory = false
+
+[role emitter]
+npc = emitter
+site = emitter
+required_for_victory = false
+anchors = [
+    { parameter = east, value = site.east },
+    { parameter = north, value = site.north },
+    { parameter = west, value = site.west },
+]
+
+[composition/pull]
+roles = [role.calibration_target, role.emitter]
+entry_sites = human_entries
+deadline_ms = 75000
+completion = work_window
+work_target = role.calibration_target
+work_per_human = 600
+
+[grant/interaction disrupt]
+definition = disrupt
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull pull]
+site = pull
+range_mm = 2500
+
+[interaction/grant tool_rack]
+site = tool_rack
+range_mm = 2500
+grant = grant.disrupt
+
+[phase east]
+initial = true
+duration_ms = 25000
+next = phase.north
+
+[phase north]
+duration_ms = 25000
+next = phase.west
+
+[phase west]
+duration_ms = 25000
+next = phase.west
+
+[command/state]
+phase = phase.north
+role = role.emitter
+behavior = behavior.emitter
+state = state.north
+after_ms = 1
+
+[command/state]
+phase = phase.west
+role = role.emitter
+behavior = behavior.emitter
+state = state.west
+after_ms = 1
