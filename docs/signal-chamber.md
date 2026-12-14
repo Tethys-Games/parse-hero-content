@@ -6,7 +6,7 @@ Choose **Signal Chamber** and either starter. Interact with the tool rack to lea
 
 The short **Calibration Target** stands at the centre of the 40 m square floor. Only hits delivered to this target count. The taller **Emitter** stands 1.8 m south of it. It has 10,000 health. Hitting it wastes time and energy. The two starting attack positions are north of the target, within reach of the rack and Pull.
 
-Directions use the map axes, independent of your camera. East is +X, north is −Z, west is −X and south is +Z. The Emitter faces east, north and west in three consecutive 25-second stages. Each turn is commanded one simulation step into the new stage. Its casts use the captured facing.
+Directions use the map axes, independent of your camera. East is +X, north is −Z, west is −X and south is +Z. The Emitter faces east, south and west in three consecutive 25-second stages. Each turn is commanded one simulation step into the new stage. Its casts use the captured facing.
 
 | Warning | Starts after Pull enters Running | Response |
 | --- | --- | --- |

@@ -13,7 +13,7 @@ site = emitter
 required_for_victory = false
 anchors = [
     { parameter = east, value = site.east },
-    { parameter = north, value = site.north },
+    { parameter = south, value = site.south },
     { parameter = west, value = site.west },
 ]
 
@@ -44,9 +44,9 @@ grant = grant.disrupt
 [phase east]
 initial = true
 duration_ms = 25000
-next = phase.north
+next = phase.south
 
-[phase north]
+[phase south]
 duration_ms = 25000
 next = phase.west
 
@@ -55,10 +55,10 @@ duration_ms = 25000
 next = phase.west
 
 [command/state]
-phase = phase.north
+phase = phase.south
 role = role.emitter
 behavior = behavior.emitter
-state = state.north
+state = state.south
 after_ms = 1
 
 [command/state]
