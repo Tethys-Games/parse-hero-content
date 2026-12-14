@@ -1,0 +1,9 @@
+npc emitter
+behavior = emitter
+radius_mm = 500
+height_mm = 2600
+health = 10000
+abilities = [
+    { id = sector_strike, definition = ability.sector_strike },
+    { id = circular_burst, definition = ability.circular_burst },
+]
