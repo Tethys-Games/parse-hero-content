@@ -29,10 +29,6 @@
     {
       "name": "classic_naxxramas",
       "path": "modules/classicwow/naxxramas/module.phpkg"
-    },
-    {
-      "name": "signal_chamber",
-      "path": "modules/signal_chamber/module.phpkg"
     }
   ],
   "plays": [
@@ -109,9 +105,9 @@
       ]
     },
     {
-      "name": "signal-chamber",
+      "name": "classicwow-moltencore-shazzrah",
       "player": "basic_classes/class.melee",
-      "encounter": "signal_chamber/encounter.signal_chamber",
+      "encounter": "classicwow_moltencore/encounter.shazzrah",
       "additional_classes": [
         "basic_classes/class.ranged"
       ]

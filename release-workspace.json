@@ -47,9 +47,9 @@
       "play": "classicwow-moltencore-golemagg"
     },
     {
-      "id": "signal-chamber",
+      "id": "classicwow-moltencore-shazzrah",
       "workspace": "workspace.json",
-      "play": "signal-chamber"
+      "play": "classicwow-moltencore-shazzrah"
     },
     {
       "id": "classicwow-moltencore-majordomo",
