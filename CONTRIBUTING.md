@@ -71,14 +71,14 @@ memberships, classifications and resolved map bindings.
 
 Grant practices use direct encounter ability grants, interaction-only acquisition,
 entitlement cooldowns, explicit friendly/self targeting, held protection, Interrupt,
-Dispel and reactive NPC priorities. The public compiler41 release supports that practice
-contract. This Draft's modules require candidate compiler89. For the Blackwing
+Dispel and reactive NPC priorities. For the Blackwing
 orb, bind `objective_group = objective_group.eggs` on the possession
 interaction. The body kit's selected-objective cast accepts an exact instance
 of that group. A phase can name its closing group with `completed_group`. On the protected role, bind `hostile_after_group` to that same group and supply `hostile_health_per_human` and `hostile_health_cap`. The final hold uses a public NPC state command with `after_ms = 0`. Start the attack calendar from the approach state's actual `navigation.arrived` transition. Keep the private NPC kit off the workspace's player roster.
-Each play admits both Basic roots. Practice / Your class / Start practice selects a
-personal initial class without changing the shared Session identity; only its exact
-validated player and additional-class roots are offered.
+Both Basic classes work with every play. The Stage 2 practice chooser resolves a
+class and an encounter independently. A new public class needs an exported player
+root and a library entry. Do not create a play for every pairing. A shared match
+continues to require the exact classes in its assigned Session.
 
 The `training-dummy` play selects `basic_classes/class.melee`,
 `training_encounters/encounter.training_dummy` and the additional class `basic_classes/class.ranged`.
@@ -142,12 +142,18 @@ It incrementally builds the same shared validator and checks the configured cont
 Parser, semantic or supported-capacity changes require a compatible reader and coordinated
 public promotion. Keep the published historical kits for exact pins and rollback.
 
-A complete selected closure may contain at most 256 canonical source records and 384 KiB.
-Private definitions, module manifests and the generated descriptor all count. This is a
-combined count/byte limit, not permission for 256 maximum-sized files or new asset kinds.
-Inspect each play's complete closure and active gameplay limits before adding content.
-Public planning also checks 320 HTTP slots, 8 MiB charged I/O and
-a complete 896 KiB archive, including mandatory inventory.
+The published compiler89 kit admits 256 canonical records and 384 KiB per selection.
+Its public plan checks 320 HTTP slots, 8 MiB charged I/O and a complete 896 KiB
+archive including mandatory inventory. Keep published changes within that profile
+until the validator changes.
+
+The local compiler90 candidate admits 4,095 canonical records, 8 MiB canonical
+source and a generated Session up to 2 MiB. Each authored module still owns up
+to 255 definitions and a 128 KiB manifest. Selected raw inputs fit 4 MiB and the
+complete archive fits 8 MiB. Check both byte and count limits on the complete
+selection, including private files and dependencies. Large selections still have
+320 HTTP slots and a 45-second operation limit. A packed module reduces request
+count without changing what the client validates.
 
 ## GitHub web editor or fork
 
@@ -182,15 +188,11 @@ permission or origin access. Verified cached bytes can be reused in both directi
 
 ## Availability
 
-This candidate requires compiler/capability/semantic89 from the candidate application.
-The candidate pin in `tools/validator.json` identifies the locally prepared compiler89 kit.
-Public main and its required workflow still use the compiler41 kit. The selected content PR records local candidate
-validation and installation; it does not authorize public activation. An externally
-selected older validator can reject newer content until its reviewed pin changes;
-keep that result visible and do not disable or bypass the gate. Local candidate
-validation is a separate result. Application integration, deployment and workshop
-freeze remain separate. The [maintainer guide](docs/maintainers.md) defines compatible
-preparation and rollback; the application workshop runbook records completed activation.
+The released compiler89 kit is pinned in `tools/validator.json`. The older
+compiler41 kit retains historical releases. A local compiler90 check does not
+change the trusted gate. A new compiler requires coordinated validation,
+promotion and rollback preparation. Keep failures visible while any of those
+steps are pending. See the [maintainer guide](docs/maintainers.md).
 
 Public M4 reads GitHub anonymously. The selected validator reports each play's cold
 metadata/raw/CORS request plan and mandatory archive reservation. REST is limited to
@@ -201,7 +203,7 @@ An assigned authority must acquire its exact pin or fail; it cannot use fallback
 
 To change Melee Opponent Practice, edit
 `modules/training_encounters/encounters/melee_practice.phenc` and restage
-the `grant-practice-melee` play with the matching compiler89 application.
+the `grant-practice-melee` play with the application matching the selected validator.
 
 A state invocation can select an enrolled human with
 `order = nearest_forward_point`. Give the held invocation its `forward_mm` and
