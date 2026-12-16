@@ -6,6 +6,29 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, hashes or a revision argument, or commit `release.json`.
 
+## Keeping a packed module current
+
+When a directory contains `module.pack`, update that file after any definition
+edit, including whitespace. For example, from the repository root run
+
+```
+python tools/module_pack.py --write modules/classicwow/moltencore
+python tools/module_pack.py --check modules/classicwow/moltencore
+```
+
+Commit the pack and the edited sources together. Each module still owns its
+manifest, typed files and direct imports. The pack simply concatenates the
+owned definitions in ordinal relative-path order. A nested module has its
+own boundary. The client checks the pack and each individual Git blob.
+The limit is 256 KiB. A module can omit the pack and use individual reads
+when the complete public acquisition fits the request and byte limits.
+
+The published validator remains compiler89. Use the matching local Stage 2
+application validator for compiler90 preflight, including pack freshness.
+Publication of that validator requires a separate release decision.
+
+## Writing definitions
+
 Start a definition with its kind and local name, for example `ability recover`.
 Both Basic classes declare `[resource/bounded_int energy]`. Each includes this
 binding in its `abilities` list and places `member.recover` third in its `bar`.

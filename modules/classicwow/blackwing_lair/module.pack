@@ -1,0 +1,1226 @@
+ability arcane_explosion
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 8000
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 65
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+ability arcane_missiles
+controllers = [ai]
+
+[activation/paid_channel]
+category = spell
+cost = 0
+cooldown_ms = 0
+windup_ms = 500
+duration_ms = 3533
+pulse_count = 3
+first_pulse_ms = 1500
+pulse_interval_ms = 1000
+
+[target/actor]
+range_mm = 10000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 25
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+ability blackwing_cleave
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 2000
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 25
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability calm_dragonkin
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 10000
+locomotion = root_translation
+
+[target/actor]
+query = { subject = recipient, all = [dragonkin] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = dragon_sleep
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+ability cleanse_magic
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 10000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability conflagration
+controllers = [ai]
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile_humans
+range_metric = frozen_membership
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = conflagration
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+ability conflagration_pulse
+
+[entry/pulse burn]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = frozen_humans
+radius_mm = 3000
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+ability destroy_egg
+controllers = [player]
+
+[activation/cast]
+cast_ms = 2500
+cost = 0
+cooldown_ms = 6000
+locomotion = interrupt_voluntary
+
+[target/selected_objective]
+
+[delivery/direct]
+
+[payload/interact_selected_objective]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+ability dominate_mind
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = dominate_mind
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = violet
+ability dragon_sleep
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 12000
+locomotion = root_translation
+
+[target/actor]
+query = { subject = recipient, all = [dragonkin] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = dragon_sleep
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+ability final_cleave
+controllers = [ai]
+
+[activation/cast]
+category = melee
+cast_ms = 1200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 5000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability final_fireball_volley
+controllers = [ai]
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+ability greater_polymorph
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = greater_polymorph
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = violet
+ability heavy_strike
+
+[activation/cast]
+category = melee
+cast_ms = 1500
+cost = 0
+cooldown_ms = 3000
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 35
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+ability interrupt
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 10000
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability mage_fireball
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 4000
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 10000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+ability possessed_cleave
+controllers = [player]
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 6000
+locomotion = root_translation
+
+[target/facing_cone]
+query = { subject = recipient, all = [wave_attacker] }
+relation = hostile
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability possessed_fireball_volley
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 8000
+locomotion = root_translation
+
+[target/volley_radius]
+query = { subject = recipient, all = [wave_attacker] }
+relation = hostile
+range_mm = 12000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+ability slow
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = slow
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+ability war_stomp
+controllers = [ai]
+
+[activation/cast]
+category = melee
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[payload/apply_effect]
+effect = war_stomp_stun
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+behavior cleave_pursuit
+policies = [policy.ready]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready ready]
+candidates = [invoke.cleave]
+
+[invoke cleave]
+member = member.cleave
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+behavior dragonspawn_pursuit
+initial_state = state.protect
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state protect]
+policies = [policy.approach_protected]
+
+[state final]
+public_entry = true
+policies = [policy.approach_human]
+
+[policy/ready approach_protected]
+candidates = [invoke.strike_protected]
+
+[policy/ready approach_human]
+candidates = [invoke.strike_human]
+
+[invoke strike_human]
+member = member.heavy_strike
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+
+[invoke strike_protected]
+member = member.heavy_strike
+recipient = { cohort = named_role, movement = approach, role = role.razorgore }
+behavior grethok
+policies = [policy.missiles, policy.slow, policy.dominate, policy.polymorph]
+observe_arrival = navigation.opening
+
+[navigation/point opening]
+target_xz_mm = (-14000, 0)
+stop_distance_mm = 160
+
+[policy/fixed missiles]
+invoke = invoke.missiles
+clock = combat_start
+first_after_ms = 250
+second_after_ms = 16500
+repeat_ms = 20000
+
+[invoke missiles]
+member = member.missiles
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+
+[policy/fixed slow]
+invoke = invoke.slow
+clock = combat_start
+first_after_ms = 4500
+repeat_ms = 20000
+
+[invoke slow]
+member = member.slow
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+
+[policy/fixed dominate]
+invoke = invoke.dominate
+clock = combat_start
+first_after_ms = 7000
+repeat_ms = 20000
+
+[invoke dominate]
+member = member.dominate
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+
+[policy/fixed polymorph]
+invoke = invoke.polymorph
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 20000
+
+[invoke polymorph]
+member = member.polymorph
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+behavior mage_pursuit
+policies = [policy.ready]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready ready]
+candidates = [invoke.explosion, invoke.fireball]
+
+[invoke explosion]
+member = member.explosion
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 4000 }
+
+[invoke fireball]
+member = member.fireball
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+behavior razorgore
+initial_state = state.protected
+observe_arrival = navigation.center
+
+[navigation/point center]
+target_xz_mm = (0, 0)
+stop_distance_mm = 250
+
+[state protected]
+
+[state return_to_center]
+public_entry = true
+navigation = { profile = navigation.center }
+
+[transition/condition]
+from = state.return_to_center
+to = state.final_combat
+after_ms = 1
+condition = navigation.arrived
+
+[state final_combat]
+facing = { kind = stable, heading_128 = 0 }
+policies = [policy.cleave, policy.stomp, policy.volley, policy.conflagration]
+
+[policy/fixed cleave]
+invoke = invoke.cleave
+first_after_ms = 1000
+repeat_ms = 26000
+
+[invoke cleave]
+member = member.final_cleave
+
+[policy/fixed stomp]
+invoke = invoke.stomp
+first_after_ms = 4000
+repeat_ms = 26000
+
+[invoke stomp]
+member = member.war_stomp
+
+[policy/fixed volley]
+invoke = invoke.volley
+first_after_ms = 7000
+repeat_ms = 26000
+
+[invoke volley]
+member = member.final_fireball_volley
+
+[policy/fixed conflagration]
+invoke = invoke.conflagration
+first_after_ms = 11500
+repeat_ms = 26000
+
+[invoke conflagration]
+member = member.conflagration
+recipient = { cohort = enrolled_humans, order = nearest_forward_point, forward_mm = 5000, movement = hold, reacquire_after_ms = 3000 }
+class orb_dragon
+player_selectable = false
+abilities = [
+    { id = destroy_egg, definition = ability.destroy_egg },
+    { id = calm_dragonkin, definition = ability.calm_dragonkin },
+    { id = possessed_cleave, definition = ability.possessed_cleave },
+    { id = possessed_fireball_volley, definition = ability.possessed_fireball_volley },
+]
+bar = [member.destroy_egg, member.calm_dragonkin, member.possessed_cleave, member.possessed_fireball_volley]
+effect conflagration
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 6000
+refresh = reject_active
+
+[periodic]
+interval_ms = 1000
+invoke = { ability = ability.conflagration_pulse, entry = pulse.burn }
+
+[constraint/stun]
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect dominate_mind
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 4000
+
+[require/control_policy controller]
+
+[control/transfer]
+policy = require.controller
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect dragon_sleep
+disposition = harmful
+
+[lifetime]
+duration_ms = 18000
+
+[constraint/polymorph]
+recipient = susceptible_npc
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect greater_polymorph
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6000
+
+[constraint/polymorph]
+recipient = enrolled_human
+solo_duration_ms = 2000
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect slow
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 70%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect war_stomp_stun
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1000
+
+[constraint/stun]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+encounter razorgore
+map = blackwing_hall
+player_health = 1200
+
+[role grethok]
+npc = grethok
+site = grethok
+health = "220 * N"
+
+[role guard_south]
+npc = blackwing_guardsman
+site = guard_south
+health = "value.guard_health"
+
+[role guard_north]
+npc = blackwing_guardsman
+site = guard_north
+minimum_humans = 2
+health = "value.guard_health"
+
+[value/health guard_health]
+expression = "80 * N"
+
+[value/multiplier wave_strength]
+expression = "ceil_div(N, 4)"
+
+[role razorgore]
+npc = razorgore
+site = center
+alliance = party
+required_for_victory = false
+protect_while_allied = true
+health = "400 + 100 * min(N, 4)"
+possessed_damage_multiplier = "value.wave_strength"
+hostile_after_group = objective_group.eggs
+hostile_health = "min(250 * N, 65000)"
+
+[role legionnaire]
+npc = blackwing_legionnaire
+site = lane_1
+health = "65 * ceil_div(N, 4)"
+
+[role mage]
+npc = blackwing_mage
+site = lane_2
+health = "70 * ceil_div(N, 4)"
+
+[role dragonspawn]
+npc = death_talon_dragonspawn
+site = lane_3
+health = "85 * ceil_div(N, 4)"
+
+[value/count batch_width]
+expression = "min(N, 4)"
+
+[wave_schedule reinforcements]
+phase = phase.egg_work
+roles = [role.legionnaire, role.mage, role.dragonspawn]
+lanes = wave_lanes
+first_after_ms = 6000
+repeat_ms = 12000
+count = 8
+batch_size = "value.batch_width"
+active_limit = "min(2 * N, 8)"
+entry_ms = 1500
+defer = { role = mage, frozen_humans_equal = 1, while_controlled = razorgore }
+
+[composition/pull]
+roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore, role.legionnaire, role.mage, role.dragonspawn]
+entry_sites = human_entries
+deadline_ms = 180000
+
+[phase opening]
+initial = true
+defeated_roles = [role.grethok, role.guard_south, role.guard_north]
+next = phase.egg_work
+
+[phase egg_work]
+completed_group = objective_group.eggs
+next = phase.final_combat
+
+[phase final_combat]
+until = encounter_end
+
+[command/state]
+phase = phase.final_combat
+role = role.razorgore
+behavior = behavior.razorgore
+state = state.return_to_center
+after_ms = 0
+
+[command/state]
+phase = phase.final_combat
+role = role.dragonspawn
+behavior = behavior.dragonspawn_pursuit
+state = state.final
+after_ms = 0
+
+[objective_group eggs]
+sites = eggs
+counts = [6, 8, 12]
+range_mm = 2500
+
+[control_navigation/human_home dominate]
+destination = control_destination
+duration_ms = 2000
+
+[control_policy dominate]
+maximum_concurrent = 1
+humans_per_slot = 2
+solo_navigation = control_navigation.dominate
+
+[bind/effect_control]
+effect = effect.dominate_mind
+parameter = require.controller
+value = control_policy.dominate
+
+[grant/interaction dragon_sleep]
+definition = dragon_sleep
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+site = sleep_rack
+range_mm = 2500
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+site = interrupt_rack
+range_mm = 2500
+
+[grant/interaction cleanse_magic]
+definition = cleanse_magic
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+site = cleanse_rack
+range_mm = 2500
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/possession orb]
+site = orb
+range_mm = 2500
+capability = voluntary_control.orb_turn
+
+[voluntary_control orb_turn]
+phase = phase.egg_work
+role = role.razorgore
+duration_ms = 18000
+exhaustion_ms = 16000
+
+[objective_action]
+phase = phase.egg_work
+role = role.razorgore
+member = member.destroy_egg
+objective_group = objective_group.eggs
+map blackwing_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-24000, -16000), (24000, -16000), (24000, 16000), (-24000, 16000)]
+
+[ground_region platform]
+top_height_mm = 2000
+points_xz_mm = [(-23000, -4000), (-17000, -4000), (-17000, 4000), (-23000, 4000)]
+
+# Both approaches rise 100 mm per 200 mm of travel to the raised ground region.
+[obstacles]
+defaults = { position_xz_mm = (-22000, 0) }
+members = [
+    { id = approach_01, half_extents_xz_mm = (1000, 8000), height_mm = 100 },
+    { id = approach_02, half_extents_xz_mm = (1000, 7800), height_mm = 200 },
+    { id = approach_03, half_extents_xz_mm = (1000, 7600), height_mm = 300 },
+    { id = approach_04, half_extents_xz_mm = (1000, 7400), height_mm = 400 },
+    { id = approach_05, half_extents_xz_mm = (1000, 7200), height_mm = 500 },
+    { id = approach_06, half_extents_xz_mm = (1000, 7000), height_mm = 600 },
+    { id = approach_07, half_extents_xz_mm = (1000, 6800), height_mm = 700 },
+    { id = approach_08, half_extents_xz_mm = (1000, 6600), height_mm = 800 },
+    { id = approach_09, half_extents_xz_mm = (1000, 6400), height_mm = 900 },
+    { id = approach_10, half_extents_xz_mm = (1000, 6200), height_mm = 1000 },
+    { id = approach_11, half_extents_xz_mm = (1000, 6000), height_mm = 1100 },
+    { id = approach_12, half_extents_xz_mm = (1000, 5800), height_mm = 1200 },
+    { id = approach_13, half_extents_xz_mm = (1000, 5600), height_mm = 1300 },
+    { id = approach_14, half_extents_xz_mm = (1000, 5400), height_mm = 1400 },
+    { id = approach_15, half_extents_xz_mm = (1000, 5200), height_mm = 1500 },
+    { id = approach_16, half_extents_xz_mm = (1000, 5000), height_mm = 1600 },
+]
+
+[obstacles]
+defaults = { position_xz_mm = (-22000, 0) }
+members = [
+    { id = approach_17, half_extents_xz_mm = (1000, 4800), height_mm = 1700 },
+    { id = approach_18, half_extents_xz_mm = (1000, 4600), height_mm = 1800 },
+    { id = approach_19, half_extents_xz_mm = (1000, 4400), height_mm = 1900 },
+]
+
+[obstacles]
+defaults = { half_extents_xz_mm = (1000, 1000), height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = pillar_south_west, position_xz_mm = (-7000, -4000) },
+    { id = pillar_south_east, position_xz_mm = (7000, -4000) },
+    { id = pillar_north_west, position_xz_mm = (-7000, 4000) },
+    { id = pillar_north_east, position_xz_mm = (7000, 4000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (-21000, 2000, -2000)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = grethok, position_xyz_mm = (-14000, 0, 0) },
+    { id = guard_south, position_xyz_mm = (-14000, 0, -3000) },
+    { id = guard_north, position_xyz_mm = (-14000, 0, 3000) },
+    { id = lane_1, position_xyz_mm = (-20000, 0, -12000) },
+    { id = lane_2, position_xyz_mm = (20000, 0, -12000) },
+    { id = lane_3, position_xyz_mm = (20000, 0, 12000) },
+    { id = lane_4, position_xyz_mm = (-20000, 0, 12000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = orb, position_xz_mm = (-20000, 0) },
+    { id = start, position_xz_mm = (-21000, -2000) },
+    { id = sleep_rack, position_xz_mm = (-22000, -1000) },
+    { id = interrupt_rack, position_xz_mm = (-22000, 0) },
+    { id = cleanse_rack, position_xz_mm = (-22000, 1000) },
+    { id = face_north, position_xz_mm = (0, 8000) },
+    { id = face_east, position_xz_mm = (8000, 0) },
+    { id = face_south, position_xz_mm = (0, -8000) },
+    { id = face_west, position_xz_mm = (-8000, 0) },
+    { id = egg_01, position_xz_mm = (-12000, -9000) },
+    { id = egg_02, position_xz_mm = (-12000, 9000) },
+    { id = egg_03, position_xz_mm = (-2000, -9000) },
+    { id = egg_04, position_xz_mm = (-2000, 9000) },
+    { id = egg_05, position_xz_mm = (8000, -9000) },
+    { id = egg_06, position_xz_mm = (8000, 9000) },
+    { id = egg_07, position_xz_mm = (-7000, -9000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = egg_08, position_xz_mm = (-7000, 9000) },
+    { id = egg_09, position_xz_mm = (3000, -9000) },
+    { id = egg_10, position_xz_mm = (3000, 9000) },
+    { id = egg_11, position_xz_mm = (13000, -9000) },
+    { id = egg_12, position_xz_mm = (13000, 9000) },
+    { id = control_destination, position_xz_mm = (-14000, 0) },
+]
+
+[site_set wave_lanes]
+members = [site.lane_1, site.lane_2, site.lane_3, site.lane_4]
+
+[site_set eggs]
+members = [
+    site.egg_01, site.egg_02, site.egg_03, site.egg_04, site.egg_05, site.egg_06,
+    site.egg_07, site.egg_08, site.egg_09, site.egg_10, site.egg_11, site.egg_12,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-21500, -17500, 4), z_mm = (-3500, -1500, 2), y_mm = 2000 },
+    { x_mm = (-21500, -17500, 4), z_mm = (1500, 3500, 2), y_mm = 2000 },
+    { x_mm = (-20500, -14500, 6), z_mm = (-11500, -4500, 7), y_mm = 0 },
+    { x_mm = (-20500, -14500, 6), z_mm = (4500, 11500, 7), y_mm = 0 },
+]
+priority_xyz_mm = [(-21000, 2000, -2000)]
+npc blackwing_guardsman
+behavior = cleave_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 80
+abilities = [{ id = cleave, definition = ability.blackwing_cleave }]
+npc blackwing_legionnaire
+behavior = cleave_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 65
+abilities = [{ id = cleave, definition = ability.blackwing_cleave }]
+
+[classification]
+actor = [wave_attacker]
+npc blackwing_mage
+behavior = mage_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 70
+abilities = [{ id = explosion, definition = ability.arcane_explosion }, { id = fireball, definition = ability.mage_fireball }]
+
+[classification]
+actor = [wave_attacker]
+npc death_talon_dragonspawn
+behavior = dragonspawn_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 85
+movement_slow_immune = true
+abilities = [{ id = heavy_strike, definition = ability.heavy_strike }]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [sleep] }
+npc grethok
+behavior = grethok
+radius_mm = 400
+height_mm = 1800
+health = 220
+abilities = [
+    { id = missiles, definition = ability.arcane_missiles },
+    { id = slow, definition = ability.slow },
+    { id = dominate, definition = ability.dominate_mind },
+    { id = polymorph, definition = ability.greater_polymorph },
+]
+npc razorgore
+radius_mm = 400
+height_mm = 1800
+health = 500
+class = orb_dragon
+behavior = razorgore
+abilities = [
+    { id = final_cleave, definition = ability.final_cleave },
+    { id = war_stomp, definition = ability.war_stomp },
+    { id = final_fireball_volley, definition = ability.final_fireball_volley },
+    { id = conflagration, definition = ability.conflagration },
+]
+
+[classification]
+actor = [dragonkin]

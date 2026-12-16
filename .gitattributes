@@ -7,4 +7,5 @@
 *.phbeh -text -ident !eol !filter !working-tree-encoding
 *.phenc -text -ident !eol !filter !working-tree-encoding
 *.phmap -text -ident !eol !filter !working-tree-encoding
+module.pack -text -ident !eol !filter !working-tree-encoding -diff
 *.json -text -ident !eol !filter !working-tree-encoding

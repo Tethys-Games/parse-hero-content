@@ -1,0 +1,5263 @@
+ability antimagic_pulse
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability arcane_explosion
+
+[activation/cast]
+category = spell
+cast_ms = 750
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 5000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 90
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+ability banish
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 800
+cost = 0
+cooldown_ms = 3500
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [elemental] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = banish
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+ability bind
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 500
+cost = 0
+cooldown_ms = 10000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [elemental] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = bind
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+ability blast_wave
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability blink
+
+[activation/instant]
+cost = 0
+cooldown_ms = 0
+
+[target/frozen_reference]
+
+[delivery/direct]
+
+[payload/teleport_target]
+placement_height_band_mm = 6000
+ability clear_shackles
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 3000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, facts_all = [movement_slow] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability coal_teleport
+
+[activation/instant]
+cost = 0
+cooldown_ms = 0
+
+[target/frozen_recipient]
+
+[delivery/direct]
+
+[payload/teleport_recipient_anchor]
+placement_height_band_mm = 6000
+ability coals
+
+[require/site_set field_sites]
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/ground_sites]
+placement = single_anchor
+range_mm = 12000
+anchor_set = require.field_sites
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = cast_commit_until_expiry_or_reset
+radius_mm = 2000
+height_mm = 2000
+duration_ms = 15000
+pulse_ms = 1000
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+ability core_rager_trust_scale
+
+[passive/contribution]
+quantity = outgoing_magnitude
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+state = state.mangle
+policy = policy.mangle
+condition = require.trust
+ability cost_curse
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 24000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = lucifron_cost
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+ability counterspell
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+ability damage_shield
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = damage_shield
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+ability dark_mending
+
+[activation/cast]
+category = spell
+cast_ms = 2500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/heal]
+amount = 175
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = green
+ability deaden_magic
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = deaden_magic
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+ability demoralizing_shout
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = demoralizing_shout
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability dispel_magic
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability dominate
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 30000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = dominate
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+ability earthquake
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 75
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability elemental_fire
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+windup = beam
+tint = amber
+ability elemental_strike
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 3000
+
+[target/actor]
+range_metric = body_midpoint_3d
+range_mm = 2500
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 10
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = amber
+ability erupting_flame
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = erupting_flame
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+ability erupting_flame_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_base_alliance
+radius_mm = 2500
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
+
+[payload/recipient_planar_impulse]
+amount = 100
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+ability eruption_discharge
+
+[entry/event discharge]
+context = defeated_life
+payment = none
+
+[target/captured_radius]
+cohort = frozen_humans
+escape_policy = none
+radius_mm = 4000
+
+[delivery/delayed]
+delay_ms = 3000
+
+[payload/damage]
+amount = 200
+
+[payload/recipient_planar_impulse]
+amount = 1800
+ability fear_break
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 60000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/fear_break]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability field_recovery
+controllers = [player]
+
+[activation/cast]
+category = utility
+cast_ms = 1500
+cost = 0
+cooldown_ms = 12000
+locomotion = root_translation
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/heal]
+amount = 400
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+ability fire_blast
+
+[activation/cast]
+category = spell
+cast_ms = 800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 35
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+windup = beam
+tint = amber
+ability firesworn_immolate
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = immolate
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+ability firesworn_strike
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3500
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 10
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+ability fist_of_ragnaros
+
+[activation/cast]
+category = spell
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = fist_stun
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability flame_spear
+
+[activation/cast]
+category = spell
+cost = 0
+cast_ms = 2000
+cooldown_ms = 0
+
+[target/actor]
+range_mm = 12000
+
+[delivery/track_then_lock]
+lock_ms = 1200
+radius_mm = 2000
+height_mm = 2400
+membership = complete_frozen_cohort
+
+[payload/damage]
+amount = 35
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+ability flamewaker_shadow_bolt
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+windup = beam
+tint = violet
+ability frenzy
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = frenzy
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+ability garr_strike
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+range_mm = 3500
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 18
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+ability gehennas_curse
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = gehennas_curse
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+ability hand_of_ragnaros
+
+[activation/cast]
+category = spell
+cast_ms = 2200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 5000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[payload/apply_effect]
+effect = hand_stun
+
+[payload/recipient_planar_impulse]
+amount = 180
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability ignite
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = ignite
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+ability immolate
+
+[activation/cast]
+category = spell
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = immolate
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+ability impending_doom
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 24000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = lucifron_doom
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+ability inferno
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/ground_sites]
+placement = source_floor
+range_mm = 12000
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = stationary_channel
+radius_mm = 4000
+height_mm = 4000
+duration_ms = 8000
+pulse_ms = 1000
+pulse_damage_step = 5
+
+[payload/damage]
+amount = 15
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+ability interrupt
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2500
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability lava_bomb
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/ground_sites]
+placement = bounded_floor_sites
+range_mm = 12000
+separation_mm = 4800
+offsets_xz_mm = [(0, 0), (3500, 0), (-3500, 0), (0, 3500), (0, -3500)]
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = cast_commit_until_expiry_or_reset
+radius_mm = 2200
+height_mm = 2500
+duration_ms = 10000
+pulse_ms = 1000
+
+[payload/damage]
+amount = 50
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = amber
+ability lava_breath
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+range_mm = 6500
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+ability living_bomb
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = living_bomb
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+ability living_bomb_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_base_alliance
+radius_mm = 3000
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 80
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 7500
+landing = { safe_speed_mm_per_s = 3000, mm_per_s_per_health = 100, maximum_damage = 150 }
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+ability lucifron_cleave
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 4000
+locomotion = root_translation
+
+[target/facing_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability magic_reflection
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = magic_reflection
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = violet
+ability magma_shackles
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = magma_shackles
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability magma_splash_apply
+
+[entry/event apply]
+context = damage_source
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = magma_splash
+ability magma_splash_pulse
+
+[entry/pulse tick]
+context = effect_bearer
+payment = none
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 4
+ability magma_splash_response
+
+[on/positive_damage]
+subject = self
+origin = root
+filter = { subject = damage_contact, all = [weapon_contact] }
+invoke = { ability = ability.magma_splash_apply, entry = event.apply }
+ability mangle
+
+[activation/cast]
+category = spell
+cast_ms = 500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 30
+
+[payload/apply_effect]
+effect = mangle_bleed
+
+[payload/apply_effect]
+effect = mangle_slow
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+ability panic
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = panic
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+ability personal_aegis
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = personal_aegis
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+ability polymorph
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 800
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = polymorph
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+ability practice_durability
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = practice_durability
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+ability practice_focus
+controllers = [player]
+
+[activation/cast]
+category = spell
+cast_ms = 800
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = practice_focus
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+ability practice_recovery_heal
+
+[entry/event heal]
+context = frozen_humans
+payment = none
+
+[target/bound_cohort]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 250
+ability priest_strike
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+range_mm = 3500
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 10
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+ability protector_cleave
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 5000
+locomotion = root_translation
+
+[target/facing_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 35
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+ability proxy_recover
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/recover_resource]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability proxy_strike
+
+[activation/instant]
+category = melee
+cost = 8
+cooldown_ms = 2000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2500
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = amber
+ability purge
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability pyroblast
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 120
+
+[payload/apply_effect]
+effect = pyroblast_burn
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+ability rain_of_fire
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/ground_sites]
+placement = bounded_floor_sites
+range_mm = 12000
+separation_mm = 4800
+offsets_xz_mm = [(0, 0), (3500, 0), (-3500, 0), (0, 3500), (0, -3500)]
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = cast_commit_until_expiry_or_reset
+radius_mm = 2200
+height_mm = 2500
+duration_ms = 8000
+pulse_ms = 1000
+
+[payload/damage]
+amount = 55
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = amber
+ability release_bind
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+effect = bind
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+ability remove_curse
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [curse] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability shadow_bolt
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+ability shadow_shock
+
+[activation/cast]
+category = spell
+cast_ms = 700
+cost = 0
+cooldown_ms = 6000
+locomotion = root_translation
+
+[target/facing_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+ability shadow_word_pain
+
+[activation/cast]
+category = spell
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = shadow_word_pain
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = violet
+ability shazzrah_curse
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = shazzrah_curse
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+ability sulfuron_strike
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+range_mm = 3500
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 15
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+ability tempering_chill
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = mangle_slow
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability tranquilize
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [enrage] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability wrath
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[payload/recipient_planar_impulse]
+amount = 150
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+behavior core_rager
+initial_state = state.mangle
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-1500, 0), (1500, 0)]
+terminal = loop
+tether_radius_mm = 2500
+pursuit_radius_mm = 2500
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/proximity trust]
+
+[state mangle]
+navigation = { profile = navigation.patrol }
+policies = [policy.mangle]
+
+[policy/rate mangle]
+invoke = invoke.mangle
+first_after_ms = 6000
+condition = require.trust
+factor = 150%
+repeat_ms = 10000
+
+[invoke mangle]
+member = member.mangle
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }
+behavior elemental
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.strike]
+
+[invoke strike]
+member = member.strike
+recipient = { cohort = eligible_actors }
+behavior firesworn
+initial_state = state.immolate
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-1000, -2500), (1000, 2500)]
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 7500
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/proximity anxiety]
+
+[require/cast_pool immolate]
+
+[state immolate]
+navigation = { profile = navigation.patrol }
+policies = [policy.immolate]
+
+[policy/fixed immolate]
+invoke = invoke.immolate
+first_after_ms = 2000
+repeat_ms = 30000
+admission_window_ms = 12000
+cast_pool = require.immolate
+
+[invoke immolate]
+member = member.firesworn_immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+
+[state pressure]
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/rate pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+condition = require.anxiety
+factor = 175%
+repeat_ms = 4000
+
+[invoke pressure]
+member = member.firesworn_strike
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }
+
+[transition/elapsed]
+from = state.immolate
+to = state.pressure
+after_ms = 17000
+
+[transition/elapsed]
+from = state.pressure
+to = state.immolate
+after_ms = 10000
+behavior flamewaker_elite
+initial_state = state.blast
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[require/cast_pool dangerous]
+
+[state blast]
+policies = [policy.blast]
+
+[policy/fixed blast]
+invoke = invoke.blast
+first_after_ms = 1500
+repeat_ms = 14000
+admission_window_ms = 1500
+cast_pool = require.dangerous
+
+[invoke blast]
+member = member.fire_blast
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+[state wave]
+policies = [policy.wave]
+
+[policy/fixed wave]
+invoke = invoke.wave
+first_after_ms = 1500
+repeat_ms = 14000
+admission_window_ms = 1500
+cast_pool = require.dangerous
+
+[invoke wave]
+member = member.blast_wave
+
+[transition/elapsed]
+from = state.blast
+to = state.wave
+after_ms = 7000
+
+[transition/elapsed]
+from = state.wave
+to = state.blast
+after_ms = 7000
+behavior flamewaker_guard
+initial_state = state.fist
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+
+[state fist]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.fist]
+
+[policy/fixed fist]
+invoke = invoke.fist
+first_after_ms = 4500
+repeat_ms = 12000
+
+[invoke fist]
+member = member.fist_of_ragnaros
+behavior flamewaker_guard_right
+initial_state = state.fist
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+
+[state fist]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.fist]
+
+[policy/fixed fist]
+invoke = invoke.fist
+first_after_ms = 7500
+repeat_ms = 12000
+
+[invoke fist]
+member = member.fist_of_ragnaros
+behavior flamewaker_healer
+initial_state = state.bolt
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[require/cast_pool dangerous]
+
+[state bolt]
+policies = [policy.bolt]
+
+[policy/fixed bolt]
+invoke = invoke.bolt
+first_after_ms = 4400
+repeat_ms = 12000
+admission_window_ms = 1500
+cast_pool = require.dangerous
+
+[invoke bolt]
+member = member.flamewaker_shadow_bolt
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+behavior flamewaker_priest
+initial_state = state.mending
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-2000, 0), (2000, 0)]
+terminal = loop
+tether_radius_mm = 8000
+pursuit_radius_mm = 0
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/anchor face_pressure]
+
+[require/proximity inspire]
+
+[require/cast_pool dark_mending]
+
+[state immolate]
+navigation = { profile = navigation.patrol }
+policies = [policy.immolate]
+
+[policy/fixed immolate]
+invoke = invoke.immolate
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke immolate]
+member = member.immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+
+[state mending]
+navigation = { profile = navigation.patrol }
+policies = [policy.mending]
+
+[policy/fixed mending]
+invoke = invoke.mending
+first_after_ms = 5000
+repeat_ms = 30000
+admission_window_ms = 14000
+cast_pool = require.dark_mending
+
+[invoke mending]
+member = member.dark_mending
+recipient = { cohort = eligible_actors, order = lowest_health_fraction, movement = hold, range_mm = 12000, exclude_self = false }
+
+[state pain]
+navigation = { profile = navigation.patrol }
+policies = [policy.pain]
+
+[policy/fixed pain]
+invoke = invoke.pain
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke pain]
+member = member.shadow_word_pain
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.shadow_word_pain, range_mm = 12000 }
+
+[state pressure]
+facing = { kind = anchor, anchor = require.face_pressure }
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/rate pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+condition = require.inspire
+factor = 175%
+repeat_ms = 4000
+
+[invoke pressure]
+member = member.priest_strike
+
+[transition/elapsed]
+from = state.immolate
+to = state.pain
+after_ms = 2500
+
+[transition/elapsed]
+from = state.mending
+to = state.immolate
+after_ms = 21000
+
+[transition/elapsed]
+from = state.pain
+to = state.pressure
+after_ms = 2500
+
+[transition/elapsed]
+from = state.pressure
+to = state.mending
+after_ms = 10000
+behavior garr
+initial_state = state.shackles
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-500, -500), (500, 500)]
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 7000
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/anchor face_pressure]
+
+[require/defeated_roles strengthening]
+
+[state pressure]
+facing = { kind = anchor, anchor = require.face_pressure }
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/rate pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+condition = require.strengthening
+per_defeat = 15%
+maximum_count = 8
+repeat_ms = 3000
+
+[invoke pressure]
+member = member.garr_strike
+
+[state purge]
+navigation = { profile = navigation.patrol }
+policies = [policy.purge]
+
+[policy/fixed purge]
+invoke = invoke.purge
+first_after_ms = 1800
+repeat_ms = 30000
+
+[invoke purge]
+member = member.antimagic_pulse
+
+[state shackles]
+navigation = { profile = navigation.patrol }
+policies = [policy.shackles]
+
+[policy/fixed shackles]
+invoke = invoke.shackles
+first_after_ms = 1200
+repeat_ms = 30000
+
+[invoke shackles]
+member = member.magma_shackles
+
+[transition/elapsed]
+from = state.pressure
+to = state.purge
+after_ms = 14000
+
+[transition/elapsed]
+from = state.purge
+to = state.shackles
+after_ms = 3500
+
+[transition/elapsed]
+from = state.shackles
+to = state.pressure
+after_ms = 3500
+behavior geddon
+initial_state = state.hold
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state bomb]
+policies = [policy.bomb]
+
+[policy/fixed bomb]
+invoke = invoke.bomb
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke bomb]
+member = member.living_bomb
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.living_bomb, range_mm = 12000 }
+
+[state hold]
+
+[state ignite]
+policies = [policy.ignite]
+
+[policy/fixed ignite]
+invoke = invoke.ignite
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke ignite]
+member = member.ignite
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 1, group_humans_per_recipient = 1 }
+
+[state inferno]
+policies = [policy.inferno]
+
+[policy/fixed inferno]
+invoke = invoke.inferno
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke inferno]
+member = member.inferno
+
+[transition/elapsed]
+from = state.bomb
+to = state.hold
+after_ms = 1000
+
+[transition/window]
+from = state.hold
+to = state.bomb
+after_ms = 1
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 28000
+width_ms = 500
+count = 3
+
+[transition/window]
+from = state.hold
+to = state.ignite
+after_ms = 1
+clock = combat_start
+first_after_ms = 22000
+repeat_ms = 24000
+width_ms = 500
+count = 5
+
+[transition/window]
+from = state.hold
+to = state.inferno
+after_ms = 1
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 71000
+width_ms = 500
+count = 2
+
+[transition/elapsed]
+from = state.ignite
+to = state.hold
+after_ms = 1000
+
+[transition/elapsed]
+from = state.inferno
+to = state.hold
+after_ms = 10500
+behavior geddon_proxy
+initial_state = state.route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-6000, -3500), (2500, 4500), (5000, -3500)]
+terminal = loop
+tether_radius_mm = 12000
+pursuit_radius_mm = 0
+stall_ms = 1000
+stop_distance_mm = 150
+
+[state route]
+navigation = { profile = navigation.patrol }
+behavior gehennas
+initial_state = state.rain
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+
+[require/role proxy_rain]
+
+[require/anchor face_rain]
+
+[state bolts]
+policies = [policy.bolts]
+
+[policy/fixed bolts]
+invoke = invoke.bolts
+first_after_ms = 1000
+repeat_ms = 6000
+
+[invoke bolts]
+member = member.shadow_bolt
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+[state curse]
+policies = [policy.curse]
+
+[policy/fixed curse]
+invoke = invoke.curse
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke curse]
+member = member.gehennas_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.gehennas_curse, range_mm = 12000 }
+
+[state rain]
+facing = { kind = anchor, anchor = require.face_rain }
+policies = [policy.rain]
+
+[policy/fixed rain]
+invoke = invoke.rain
+first_after_ms = 1000
+repeat_ms = 30000
+
+[invoke rain]
+member = member.rain_of_fire
+variation = { kind = proxy_offset, role = require.proxy_rain, offset_slot = 3 }
+
+[transition/elapsed]
+from = state.bolts
+to = state.rain
+after_ms = 23000
+
+[transition/elapsed]
+from = state.curse
+to = state.bolts
+after_ms = 3000
+
+[transition/elapsed]
+from = state.rain
+to = state.curse
+after_ms = 4000
+behavior gehennas_proxy
+initial_state = state.cross_route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (3500, 3500)
+stop_distance_mm = 150
+
+[state cross_route]
+navigation = { profile = navigation.destination }
+
+[state wait]
+
+[transition/condition]
+from = state.cross_route
+to = state.wait
+after_ms = 100
+condition = navigation.arrived
+behavior golemagg
+initial_state = state.pyroblast
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[require/health_crossed first_crossing]
+
+[state earthquake]
+policies = [policy.earthquake]
+
+[policy/fixed earthquake]
+invoke = invoke.earthquake
+first_after_ms = 1
+repeat_ms = 3000
+
+[invoke earthquake]
+member = member.earthquake
+
+[state pyroblast]
+policies = [policy.pyroblast]
+
+[policy/fixed pyroblast]
+invoke = invoke.pyroblast
+first_after_ms = 12000
+repeat_ms = 18000
+
+[invoke pyroblast]
+member = member.pyroblast
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+[transition/condition]
+from = state.pyroblast
+to = state.earthquake
+after_ms = 1
+condition = require.first_crossing
+behavior lucifron
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.cost_curse, invoke.impending_doom, invoke.shadow_shock, invoke.lucifron_cleave]
+
+[invoke cost_curse]
+member = member.cost_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.lucifron_cost, range_mm = 12000, first_after_ms = 6000 }
+
+[invoke impending_doom]
+member = member.impending_doom
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.lucifron_doom, range_mm = 12000, first_after_ms = 14000 }
+
+[invoke shadow_shock]
+member = member.shadow_shock
+recipient = { cohort = base_party, movement = hold, first_after_ms = 4000 }
+
+[invoke lucifron_cleave]
+member = member.lucifron_cleave
+recipient = { cohort = enrolled_humans, movement = hold, first_after_ms = 2000 }
+behavior lucifron_proxy
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.proxy_strike, invoke.proxy_recover]
+
+[invoke proxy_strike]
+member = member.proxy_strike
+recipient = { cohort = named_role, movement = approach, role = role.lucifron }
+
+[invoke proxy_recover]
+member = member.proxy_recover
+recipient = { cohort = self, exclude_self = false }
+behavior magmadar
+initial_state = state.bomb
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+
+[require/role proxy_bomb]
+
+[require/anchor turn_breath]
+
+[require/anchor face_bomb]
+
+[state bomb]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.bomb]
+
+[policy/fixed bomb]
+invoke = invoke.bomb
+first_after_ms = 1000
+repeat_ms = 30000
+
+[invoke bomb]
+member = member.lava_bomb
+variation = { kind = proxy_offset, role = require.proxy_bomb, offset_slot = 3 }
+
+[state breath]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.breath]
+
+[policy/rate breath]
+invoke = invoke.breath
+first_after_ms = 4000
+attachment = member.frenzy
+repeat_ms = 6000
+
+[invoke breath]
+member = member.lava_breath
+variation = { kind = reference_turn, anchor = require.turn_breath }
+
+[state frenzy]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.frenzy]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke frenzy]
+member = member.frenzy
+
+[state panic]
+facing = { kind = anchor, anchor = require.face_bomb }
+policies = [policy.panic]
+
+[policy/fixed panic]
+invoke = invoke.panic
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke panic]
+member = member.panic
+
+[transition/elapsed]
+from = state.bomb
+to = state.panic
+after_ms = 4000
+
+[transition/elapsed]
+from = state.breath
+to = state.bomb
+after_ms = 20500
+
+[transition/elapsed]
+from = state.frenzy
+to = state.breath
+after_ms = 2000
+
+[transition/elapsed]
+from = state.panic
+to = state.frenzy
+after_ms = 3500
+behavior magmadar_proxy
+initial_state = state.cross_route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (3500, 3500)
+stop_distance_mm = 150
+
+[state cross_route]
+navigation = { profile = navigation.destination }
+
+[state wait]
+
+[transition/condition]
+from = state.cross_route
+to = state.wait
+after_ms = 100
+condition = navigation.arrived
+behavior majordomo_steward
+initial_state = state.observe
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state coals]
+policies = [policy.coals]
+
+[policy/fixed coals]
+invoke = invoke.coals
+first_after_ms = 1
+repeat_ms = 40000
+
+[invoke coals]
+member = member.coals
+
+[state observe]
+
+[transition/elapsed]
+from = state.coals
+to = state.observe
+after_ms = 2000
+
+[transition/window]
+from = state.observe
+to = state.coals
+after_ms = 1
+clock = combat_start
+first_after_ms = 29000
+repeat_ms = 40000
+width_ms = 1000
+count = 2
+behavior protector_left
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.dominate, invoke.protector_cleave]
+
+[invoke dominate]
+member = member.dominate
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.dominate, range_mm = 12000, first_after_ms = 9000 }
+
+[invoke protector_cleave]
+member = member.protector_cleave
+recipient = { cohort = enrolled_humans, movement = approach, first_after_ms = 1000 }
+behavior protector_right
+policies = [policy.readiness]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 7000)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [invoke.dominate, invoke.protector_cleave]
+
+[invoke dominate]
+member = member.dominate
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.dominate, range_mm = 12000, first_after_ms = 21000 }
+
+[invoke protector_cleave]
+member = member.protector_cleave
+recipient = { cohort = enrolled_humans, movement = approach, first_after_ms = 3000 }
+behavior ragnaros
+initial_state = state.hold
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[state erupting_flame]
+policies = [policy.erupting_flame]
+
+[policy/fixed erupting_flame]
+invoke = invoke.erupting_flame
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke erupting_flame]
+member = member.erupting_flame
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.erupting_flame, range_mm = 12000 }
+
+[state fire]
+policies = [policy.fire]
+
+[policy/fixed fire]
+invoke = invoke.fire
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke fire]
+member = member.elemental_fire
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+[state hold]
+
+[state wrath]
+policies = [policy.wrath]
+
+[policy/fixed wrath]
+invoke = invoke.wrath
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke wrath]
+member = member.wrath
+
+[transition/elapsed]
+from = state.erupting_flame
+to = state.hold
+after_ms = 1000
+
+[transition/window]
+from = state.fire
+to = state.wrath
+after_ms = 1
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.fire
+to = state.wrath
+after_ms = 1
+clock = combat_start
+first_after_ms = 90000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.hold
+to = state.fire
+after_ms = 1
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.hold
+to = state.fire
+after_ms = 1
+clock = combat_start
+first_after_ms = 86000
+repeat_ms = 22000
+width_ms = 500
+count = 2
+
+[transition/window]
+from = state.hold
+to = state.erupting_flame
+after_ms = 1
+clock = combat_start
+first_after_ms = 22000
+repeat_ms = 1000
+width_ms = 500
+count = 1
+
+[transition/window]
+from = state.hold
+to = state.erupting_flame
+after_ms = 1
+clock = combat_start
+first_after_ms = 98000
+repeat_ms = 28000
+width_ms = 500
+count = 2
+
+[transition/elapsed]
+from = state.wrath
+to = state.hold
+after_ms = 2000
+behavior shazzrah
+initial_state = state.pulse
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[require/anchor turn_frontal]
+
+[state curse]
+policies = [policy.curse]
+
+[policy/fixed curse]
+invoke = invoke.curse
+first_after_ms = 1
+repeat_ms = 1000
+
+[invoke curse]
+member = member.shazzrah_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 3, group_humans_per_recipient = 2 }
+
+[state frontal]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.frontal]
+
+[policy/fixed frontal]
+invoke = invoke.frontal
+first_after_ms = 1
+repeat_ms = 600000
+
+[invoke frontal]
+member = member.counterspell
+variation = { kind = reference_turn, anchor = require.turn_frontal, after_ms = 44000, until_ms = 50000 }
+
+[state pulse]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.pulse]
+
+[policy/fixed pulse]
+invoke = invoke.pulse
+first_after_ms = 2000
+repeat_ms = 6000
+
+[invoke pulse]
+member = member.arcane_explosion
+
+[state recovery]
+
+[transition/condition]
+from = state.curse
+to = state.recovery
+after_ms = 1
+condition = relocation.applied
+
+[transition/elapsed]
+from = state.curse
+to = state.pulse
+after_ms = 3000
+
+[transition/condition]
+from = state.frontal
+to = state.recovery
+after_ms = 1
+condition = relocation.applied
+
+[transition/elapsed]
+from = state.frontal
+to = state.pulse
+after_ms = 1600
+
+[transition/condition]
+from = state.pulse
+to = state.recovery
+after_ms = 1
+condition = relocation.applied
+
+[transition/window]
+from = state.pulse
+to = state.frontal
+after_ms = 1
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 100000
+width_ms = 500
+count = 1
+
+[transition/window]
+from = state.pulse
+to = state.curse
+after_ms = 1
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 25000
+width_ms = 2500
+count = 3
+
+[transition/elapsed]
+from = state.recovery
+to = state.frontal
+after_ms = 2000
+behavior shazzrah_proxy
+initial_state = state.route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-5000, -3500), (2500, 4500), (5000, -3500)]
+terminal = loop
+tether_radius_mm = 12000
+pursuit_radius_mm = 0
+stall_ms = 1000
+stop_distance_mm = 150
+
+[state route]
+navigation = { profile = navigation.patrol }
+behavior son_of_flame
+initial_state = state.follow
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-500, 0), (500, 0)]
+terminal = loop
+tether_radius_mm = 16000
+pursuit_radius_mm = 12000
+stall_ms = 1000
+speed_mm_per_second = 1200
+stop_distance_mm = 150
+
+[state follow]
+navigation = { profile = navigation.patrol }
+behavior sulfuron
+initial_state = state.hand
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-1000, 0), (1000, 0)]
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 7000
+stall_ms = 1000
+stop_distance_mm = 150
+
+[require/anchor face_pressure]
+
+[state hand]
+navigation = { profile = navigation.patrol }
+policies = [policy.hand]
+
+[policy/fixed hand]
+invoke = invoke.hand
+first_after_ms = 1200
+repeat_ms = 30000
+
+[invoke hand]
+member = member.hand_of_ragnaros
+
+[state pressure]
+facing = { kind = anchor, anchor = require.face_pressure }
+navigation = { profile = navigation.patrol }
+policies = [policy.pressure]
+
+[policy/fixed pressure]
+invoke = invoke.pressure
+first_after_ms = 1000
+repeat_ms = 4000
+
+[invoke pressure]
+member = member.sulfuron_strike
+
+[state shout]
+navigation = { profile = navigation.patrol }
+policies = [policy.shout]
+
+[policy/fixed shout]
+invoke = invoke.shout
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke shout]
+member = member.demoralizing_shout
+
+[state spear]
+navigation = { profile = navigation.patrol }
+policies = [policy.spear]
+
+[policy/fixed spear]
+invoke = invoke.spear
+first_after_ms = 500
+repeat_ms = 30000
+
+[invoke spear]
+member = member.flame_spear
+
+[transition/elapsed]
+from = state.hand
+to = state.shout
+after_ms = 4000
+
+[transition/elapsed]
+from = state.pressure
+to = state.hand
+after_ms = 12000
+
+[transition/elapsed]
+from = state.shout
+to = state.spear
+after_ms = 2500
+
+[transition/elapsed]
+from = state.spear
+to = state.pressure
+after_ms = 3500
+class core_rager
+player_selectable = false
+abilities = [
+    { id = mangle, definition = ability.mangle, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class elemental
+player_selectable = false
+abilities = [
+    { id = strike, definition = ability.elemental_strike, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class firesworn
+player_selectable = false
+abilities = [
+    { id = firesworn_strike, definition = ability.firesworn_strike, resource = resource.energy },
+    { id = firesworn_immolate, definition = ability.firesworn_immolate, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class flamewaker_guard
+player_selectable = false
+abilities = [
+    { id = fist_of_ragnaros, definition = ability.fist_of_ragnaros, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class flamewaker_guardian
+player_selectable = false
+abilities = [
+    { id = fire_blast, definition = ability.fire_blast, resource = resource.energy },
+    { id = blast_wave, definition = ability.blast_wave, resource = resource.energy },
+    { id = flamewaker_shadow_bolt, definition = ability.flamewaker_shadow_bolt, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class flamewaker_priest
+player_selectable = false
+abilities = [
+    { id = dark_mending, definition = ability.dark_mending, resource = resource.energy },
+    { id = immolate, definition = ability.immolate, resource = resource.energy },
+    { id = shadow_word_pain, definition = ability.shadow_word_pain, resource = resource.energy },
+    { id = priest_strike, definition = ability.priest_strike, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class garr
+player_selectable = false
+abilities = [
+    { id = garr_strike, definition = ability.garr_strike, resource = resource.energy },
+    { id = magma_shackles, definition = ability.magma_shackles, resource = resource.energy },
+    { id = antimagic_pulse, definition = ability.antimagic_pulse, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class geddon
+player_selectable = false
+abilities = [
+    { id = ignite, definition = ability.ignite, resource = resource.energy },
+    { id = living_bomb, definition = ability.living_bomb, resource = resource.energy },
+    { id = inferno, definition = ability.inferno, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class gehennas
+player_selectable = false
+abilities = [
+    { id = rain_of_fire, definition = ability.rain_of_fire, resource = resource.energy },
+    { id = gehennas_curse, definition = ability.gehennas_curse, resource = resource.energy },
+    { id = shadow_bolt, definition = ability.shadow_bolt, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class golemagg
+player_selectable = false
+abilities = [
+    { id = pyroblast, definition = ability.pyroblast, resource = resource.energy },
+    { id = earthquake, definition = ability.earthquake, resource = resource.energy },
+    { id = practice_durability, definition = ability.practice_durability, resource = resource.energy },
+    { id = magma_splash_response, definition = ability.magma_splash_response, install = passive },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class lucifron_enemy
+player_selectable = false
+abilities = [
+    { id = cost_curse, definition = ability.cost_curse, resource = resource.energy },
+    { id = impending_doom, definition = ability.impending_doom, resource = resource.energy },
+    { id = shadow_shock, definition = ability.shadow_shock, resource = resource.energy },
+    { id = lucifron_cleave, definition = ability.lucifron_cleave, resource = resource.energy },
+    { id = protector_cleave, definition = ability.protector_cleave, resource = resource.energy },
+    { id = dominate, definition = ability.dominate, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class lucifron_proxy
+player_selectable = false
+abilities = [
+    { id = proxy_strike, definition = ability.proxy_strike, resource = resource.energy },
+    { id = proxy_recover, definition = ability.proxy_recover, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class magmadar
+player_selectable = false
+abilities = [
+    { id = lava_bomb, definition = ability.lava_bomb, resource = resource.energy },
+    { id = lava_breath, definition = ability.lava_breath, resource = resource.energy },
+    { id = panic, definition = ability.panic, resource = resource.energy },
+    { id = frenzy, definition = ability.frenzy, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class majordomo_steward
+player_selectable = false
+abilities = [
+    { id = personal_aegis, definition = ability.personal_aegis, resource = resource.energy },
+    { id = coals, definition = ability.coals, resource = resource.energy },
+    { id = coal_teleport, definition = ability.coal_teleport, resource = resource.energy },
+    { id = damage_shield, definition = ability.damage_shield, resource = resource.energy },
+    { id = magic_reflection, definition = ability.magic_reflection, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class ragnaros
+player_selectable = false
+abilities = [
+    { id = elemental_fire, definition = ability.elemental_fire, resource = resource.energy },
+    { id = wrath, definition = ability.wrath, resource = resource.energy },
+    { id = erupting_flame, definition = ability.erupting_flame, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class shazzrah
+player_selectable = false
+abilities = [
+    { id = arcane_explosion, definition = ability.arcane_explosion, resource = resource.energy },
+    { id = counterspell, definition = ability.counterspell, resource = resource.energy },
+    { id = shazzrah_curse, definition = ability.shazzrah_curse, resource = resource.energy },
+    { id = deaden_magic, definition = ability.deaden_magic, resource = resource.energy },
+    { id = practice_durability, definition = ability.practice_durability, resource = resource.energy },
+    { id = blink, definition = ability.blink, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class sulfuron
+player_selectable = false
+abilities = [
+    { id = hand_of_ragnaros, definition = ability.hand_of_ragnaros, resource = resource.energy },
+    { id = demoralizing_shout, definition = ability.demoralizing_shout, resource = resource.energy },
+    { id = flame_spear, definition = ability.flame_spear, resource = resource.energy },
+    { id = sulfuron_strike, definition = ability.sulfuron_strike, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+effect banish
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 10000
+
+[constraint/banish]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect bind
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 8000
+
+[constraint/bind]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect damage_shield
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 10000
+
+[require/role_set affected_roles]
+
+[shield/positive_damage]
+roles = require.affected_roles
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+amount = 40
+
+[return_labels]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+effect deaden_magic
+disposition = beneficial
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect demoralizing_shout
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 8000
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 65%
+filter = { subject = ability_form, all = [weapon] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+effect dominate
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6000
+
+[require/control_policy controller]
+
+[control/transfer]
+policy = require.controller
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect erupting_flame
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1500
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.erupting_flame_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect fist_stun
+disposition = harmful
+dispel_category = none
+
+[require/role_set affected_roles]
+
+[lifetime]
+duration_ms = 2000
+
+[constraint/stun]
+roles = require.affected_roles
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+effect frenzy
+disposition = beneficial
+dispel_category = enrage
+
+[classification]
+effect = [enrage]
+
+[lifetime]
+duration_ms = 14000
+
+[modifier/scale]
+quantity = schedule_progress
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+effect gehennas_curse
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_healing
+factor = 25%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect hand_stun
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1500
+
+[constraint/stun]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+effect ignite
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 20
+drain = { target = recipient, resource = resource.primary, amount = 10, no_resource = skip }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect immolate
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 10
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect living_bomb
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 8000
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.living_bomb_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect lucifron_cost
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = activation_cost
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect lucifron_doom
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+
+[periodic]
+interval_ms = 8000
+operation = damage
+amount = 600
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect magic_reflection
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 10000
+
+[require/role_set affected_roles]
+
+[shield/initial_packet]
+roles = require.affected_roles
+filter = { subject = ability_form, all = [spell] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect magma_shackles
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[movement/scale]
+factor = 55%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+effect magma_splash
+disposition = harmful
+
+[lifetime]
+duration_ms = 12000
+maximum_stacks = 8
+refresh = extend_keep_clock
+
+[modifier/scale]
+quantity = incoming_damage
+factor = { base = 100%, add_per_stack = 5% }
+after_priority = 2
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+
+[periodic]
+interval_ms = 3000
+invoke = { ability = ability.magma_splash_pulse, entry = pulse.tick }
+effect mangle_bleed
+disposition = harmful
+
+[lifetime]
+duration_ms = 8000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 12
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect mangle_slow
+disposition = harmful
+
+[lifetime]
+duration_ms = 8000
+
+[movement/scale]
+factor = 75%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+effect panic
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[constraint/fear]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+effect personal_aegis
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect polymorph
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 20000
+
+[constraint/polymorph]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect practice_durability
+disposition = beneficial
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 40%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect practice_focus
+disposition = beneficial
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 16000
+grouping = independent_self
+refresh = reject_active
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 150%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+effect pyroblast_burn
+disposition = harmful
+
+[lifetime]
+duration_ms = 12000
+
+[periodic]
+interval_ms = 3000
+operation = damage
+amount = 15
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+effect shadow_word_pain
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 8
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = violet
+effect shazzrah_curse
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 200%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+encounter garr
+map = garr
+player_health = 1000
+
+[role garr]
+site = garr
+npc = garr
+conditions = [{ parameter = strengthening, value = garr_strengthening }]
+anchors = [{ parameter = face_pressure, value = site.anchor_east }]
+health_per_additional_human = 600
+
+[roles firesworn]
+defaults = {
+    npc = firesworn,
+    conditions = [{ parameter = anxiety, value = separation }],
+    cast_pools = [{ parameter = immolate, value = immolate }],
+    health_per_additional_human = 180,
+}
+members = [
+    { id = firesworn_1, site = firesworn_1 },
+    { id = firesworn_2, site = firesworn_2 },
+    { id = firesworn_3, site = firesworn_3 },
+    { id = firesworn_4, site = firesworn_4, minimum_humans = 2 },
+    { id = firesworn_5, site = firesworn_5, minimum_humans = 3 },
+    { id = firesworn_6, site = firesworn_6, minimum_humans = 4 },
+    { id = firesworn_7, site = firesworn_7, minimum_humans = 5 },
+    { id = firesworn_8, site = firesworn_8, minimum_humans = 6 },
+]
+
+[condition/proximity separation]
+subject = self
+reference = garr
+radius_mm = 6000
+boundary = outside
+reference_life = retain_defeat_frame
+
+[condition/defeated_roles garr_strengthening]
+subject = garr
+roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+
+[composition/pull]
+roles = [garr, group.firesworn]
+deadline_ms = 120000
+
+[condition/health_crossed firesworn_health]
+subjects = [group.firesworn]
+threshold = 25%
+
+[grant/interaction banish]
+definition = banish
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction clear_shackles]
+definition = clear_shackles
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction practice_focus]
+definition = practice_focus
+slot = 3
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[on/defeated eruption]
+roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+invoke = { ability = ability.eruption_discharge, entry = event.discharge }
+
+[cast_pool immolate]
+maximum_slots = 3
+reuse_interval_ms = 7000
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant banish]
+site = object_banish
+range_mm = 2500
+grant = grant.banish
+
+[interaction/grant clear_shackles]
+site = object_clear_shackles
+range_mm = 2500
+grant = grant.clear_shackles
+
+[interaction/grant practice_focus]
+site = object_practice_focus
+range_mm = 2500
+grant = grant.practice_focus
+encounter geddon
+map = geddon
+player_health = 1000
+
+[role geddon]
+site = geddon
+npc = geddon
+health_per_additional_human = 600
+
+[roles geddon_proxy]
+defaults = { npc = geddon_proxy, required_for_victory = false, alliance = party }
+members = [
+    { id = west_proxy, site = west_proxy, maximum_humans = 2 },
+    { id = east_proxy, site = east_proxy, maximum_humans = 1 },
+]
+
+[composition/pull]
+roles = [geddon, group.geddon_proxy]
+deadline_ms = 120000
+
+[condition/health_crossed geddon_health]
+role = geddon
+threshold = 10%
+
+[finish_window]
+start = geddon_health
+duration_ms = 8000
+
+[grant/interaction dispel_magic]
+definition = dispel_magic
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant dispel_magic]
+site = object_dispel_magic
+range_mm = 2500
+grant = grant.dispel_magic
+
+[interaction/grant field_recovery]
+site = object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery
+encounter gehennas
+map = gehennas
+player_health = 1000
+
+[role gehennas]
+site = gehennas
+npc = gehennas
+role_references = [{ parameter = proxy_rain, value = gehennas_proxy }]
+anchors = [{ parameter = face_rain, value = site.anchor_south }]
+health_per_additional_human = 500
+
+[role guard_left]
+site = guard_left
+npc = flamewaker_guard
+health_per_additional_human = 150
+
+[role guard_right]
+site = guard_right
+npc = flamewaker_guard_right
+minimum_humans = 2
+health_per_additional_human = 150
+
+[role gehennas_proxy]
+site = gehennas_proxy
+npc = gehennas_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[composition/pull]
+roles = [role.gehennas, role.guard_left, role.guard_right, role.gehennas_proxy]
+deadline_ms = 150000
+choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[role_set fist_stun_targets]
+members = [role.gehennas_proxy]
+
+[bind/effect_roles]
+effect = effect.fist_stun
+parameter = require.affected_roles
+value = role_set.fist_stun_targets
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant remove_curse]
+site = object_remove_curse
+range_mm = 2500
+grant = grant.remove_curse
+
+[interaction/grant field_recovery]
+site = object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery
+encounter golemagg
+map = golemagg
+player_health = 1000
+
+[role golemagg]
+site = golemagg
+npc = golemagg
+conditions = [{ parameter = first_crossing, value = golemagg_health }]
+health_per_additional_human = 650
+
+[roles core_rager]
+defaults = {
+    npc = core_rager,
+    conditions = [{ parameter = trust, value = core_rager_proximity }],
+    linked_to = golemagg,
+    required_for_victory = false,
+}
+members = [
+    { id = rager_left, site = rager_left },
+    { id = rager_right, site = rager_right, minimum_humans = 2 },
+]
+
+[condition/proximity core_rager_proximity]
+subject = self
+reference = golemagg
+radius_mm = 4000
+boundary = within
+reference_life = living
+
+[composition/pull]
+roles = [golemagg, group.core_rager]
+deadline_ms = 100000
+choices = { seed = 18108, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
+
+[condition/health_crossed golemagg_health]
+role = golemagg
+threshold = 10%
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[schedule practice_recovery]
+clock = combat_start
+first_after_ms = 30000
+alternate_delay_ms = 6000
+target = frozen_humans
+invoke = { ability = ability.practice_recovery_heal, entry = event.heal }
+
+[schedules durability]
+defaults = { request = { role = golemagg, member = practice_durability } }
+members = [
+    { id = durability_setup, clock = final_arming },
+    { id = durability_renewal, clock = combat_start, first_after_ms = 55000, until_ms = 59000 },
+]
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant field_recovery]
+site = object_field_recovery
+range_mm = 2500
+grant = grant.field_recovery
+encounter lucifron
+map = lucifron
+player_health = 1000
+
+[role lucifron]
+site = lucifron
+npc = lucifron
+health_per_additional_human = 600
+
+[role protector_left]
+site = protector_left
+npc = protector_left
+health_per_additional_human = 400
+
+[role protector_right]
+site = protector_right
+npc = protector_right
+health_per_additional_human = 400
+
+[role lucifron_proxy]
+site = lucifron_proxy
+npc = lucifron_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[composition/pull]
+roles = [role.lucifron, role.protector_left, role.protector_right, role.lucifron_proxy]
+deadline_ms = 120000
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction dispel_magic]
+definition = dispel_magic
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[control_navigation/world_goal dominate]
+destination = dominate_destination
+stop_distance_mm = 160
+
+[control_policy dominate]
+maximum_concurrent = 2
+humans_per_slot = 2
+solo_navigation = control_navigation.dominate
+
+[bind/effect_control]
+effect = effect.dominate
+parameter = require.controller
+value = control_policy.dominate
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant remove_curse]
+site = object_remove_curse
+range_mm = 2500
+grant = grant.remove_curse
+
+[interaction/grant dispel_magic]
+site = object_dispel_magic
+range_mm = 2500
+grant = grant.dispel_magic
+encounter magmadar
+map = magmadar
+player_health = 1000
+
+[role magmadar]
+site = magmadar
+npc = magmadar
+role_references = [{ parameter = proxy_bomb, value = magmadar_proxy }]
+anchors = [{ parameter = face_bomb, value = site.anchor_south }, { parameter = turn_breath, value = site.anchor_north }]
+health_per_additional_human = 600
+
+[role magmadar_proxy]
+site = magmadar_proxy
+npc = magmadar_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[composition/pull]
+roles = [role.magmadar, role.magmadar_proxy]
+deadline_ms = 150000
+choices = { seed = 74327, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[grant/interaction fear_break]
+definition = fear_break
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction tranquilize]
+definition = tranquilize
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant fear_break]
+site = object_fear_break
+range_mm = 2500
+grant = grant.fear_break
+
+[interaction/grant tranquilize]
+site = object_tranquilize
+range_mm = 2500
+grant = grant.tranquilize
+encounter majordomo
+map = majordomo
+player_health = 1000
+
+[role majordomo_steward]
+site = majordomo_steward
+npc = majordomo_steward
+required_for_victory = false
+
+[role elite_west]
+site = elite_west
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role healer_west]
+site = healer_west
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role elite_east]
+site = elite_east
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role healer_east]
+site = healer_east
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+health_per_additional_human = 150
+
+[role elite_center]
+site = elite_center
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 2
+health_per_additional_human = 150
+
+[role healer_center]
+site = healer_center
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 2
+health_per_additional_human = 150
+
+[role elite_north]
+site = elite_north
+npc = flamewaker_elite
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 3
+health_per_additional_human = 150
+
+[role healer_north]
+site = healer_north
+npc = flamewaker_healer
+cast_pools = [{ parameter = dangerous, value = dangerous }]
+minimum_humans = 3
+health_per_additional_human = 150
+
+[composition/pull]
+roles = [role.majordomo_steward, role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+deadline_ms = 150000
+defeat_cohort = role_set.defeat_cohort
+polymorph_before_half = role_set.susceptible
+
+[role_set defeat_cohort]
+members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+
+[role_set susceptible]
+members = [role.healer_west, role.healer_east, role.healer_center, role.healer_north]
+
+[grant/interaction polymorph]
+definition = polymorph
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[cast_pool dangerous]
+maximum_slots = 3
+reuse_interval_ms = 750
+
+[schedules aegis]
+defaults = { request = { role = majordomo_steward, member = personal_aegis } }
+members = [
+    { id = aegis_setup, clock = final_arming },
+    {
+        id = aegis_first,
+        clock = combat_start,
+        first_after_ms = 55000,
+        until_ms = 59000,
+        retain_result = false,
+    },
+    {
+        id = aegis_second,
+        clock = combat_start,
+        first_after_ms = 110000,
+        until_ms = 114000,
+        retain_result = false,
+    },
+]
+
+[schedules coal]
+defaults = {
+    clock = combat_start,
+    request = { role = majordomo_steward, member = coal_teleport },
+    retain_result = false,
+}
+members = [
+    { id = coal_first, first_after_ms = 32000, until_ms = 33000 },
+    { id = coal_second, first_after_ms = 72000, until_ms = 73000 },
+]
+
+[schedule damage_shield_first]
+clock = combat_start
+request = { role = majordomo_steward, member = damage_shield }
+first_after_ms = 17000
+until_ms = 18000
+retain_result = false
+
+[schedule magic_reflection]
+clock = combat_start
+request = { role = majordomo_steward, member = magic_reflection }
+first_after_ms = 47000
+until_ms = 48000
+retain_result = false
+
+[schedule damage_shield_second]
+clock = combat_start
+request = { role = majordomo_steward, member = damage_shield }
+first_after_ms = 77000
+until_ms = 78000
+retain_result = false
+
+[role_set damage_shield_targets]
+members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+
+[bind/effect_roles]
+effect = effect.damage_shield
+parameter = require.affected_roles
+value = role_set.damage_shield_targets
+
+[role_set magic_reflection_targets]
+members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+
+[bind/effect_roles]
+effect = effect.magic_reflection
+parameter = require.affected_roles
+value = role_set.magic_reflection_targets
+
+[bind/member_sites]
+class = majordomo_steward
+member = member.coals
+parameter = require.field_sites
+value = field_sites
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant polymorph]
+site = object_polymorph
+range_mm = 2500
+grant = grant.polymorph
+
+[interaction/grant interrupt]
+site = object_interrupt
+range_mm = 2500
+grant = grant.interrupt
+
+[bind/class]
+class = majordomo_steward
+anchor = site.anchor_coals
+encounter ragnaros
+map = ragnaros
+player_health = 1000
+
+[role ragnaros]
+site = ragnaros
+npc = ragnaros
+health_per_additional_human = 600
+
+[role cinder_proxy]
+site = cinder_proxy
+npc = geddon_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[roles son_of_flame]
+defaults = { npc = son_of_flame, health_per_additional_human = 20 }
+members = [
+    { id = son_1, site = son_1 },
+    { id = son_2, site = son_2 },
+    { id = son_3, site = son_3 },
+    { id = son_4, site = son_4, minimum_humans = 2 },
+    { id = son_5, site = son_5, minimum_humans = 3 },
+    { id = son_6, site = son_6, minimum_humans = 4 },
+    { id = son_7, site = son_7, minimum_humans = 5 },
+    { id = son_8, site = son_8, minimum_humans = 6 },
+]
+
+[composition/pull]
+roles = [ragnaros, cinder_proxy, group.son_of_flame]
+deadline_ms = 150000
+
+[role_set aura_sources]
+members = [group.son_of_flame]
+
+[aura/following]
+sources = role_set.aura_sources
+radius_mm = 3000
+height_mm = 4000
+interval_ms = 1000
+drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
+
+[floor/encounter_active]
+center = floor_center
+half_extents_xz_mm = (12000, 4000)
+interval_ms = 1000
+damage = 20
+classification = { damage_category = [magical.fire], damage_contact = [non_contact] }
+
+[intermission]
+clock = combat_start
+after_ms = 45000
+duration_ms = 30000
+guarded = [ragnaros]
+late = [group.son_of_flame]
+
+[grant/interaction bind]
+definition = bind
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction release_bind]
+definition = release_bind
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction tempering_chill]
+definition = tempering_chill
+slot = 3
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant bind]
+site = object_bind
+range_mm = 2500
+grant = grant.bind
+
+[interaction/grant release_bind]
+site = object_release_bind
+range_mm = 2500
+grant = grant.release_bind
+
+[interaction/grant tempering_chill]
+site = object_tempering_chill
+range_mm = 2500
+grant = grant.tempering_chill
+encounter shazzrah
+map = shazzrah
+player_health = 1000
+
+[role shazzrah]
+site = shazzrah
+npc = shazzrah
+anchors = [{ parameter = turn_frontal, value = site.anchor_empty_side }]
+health_per_additional_human = 560
+
+[role shazzrah_proxy]
+site = shazzrah_proxy
+npc = shazzrah_proxy
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+
+[composition/pull]
+roles = [role.shazzrah, role.shazzrah_proxy]
+deadline_ms = 100000
+choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction purge]
+definition = purge
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[schedules durability]
+defaults = { request = { role = shazzrah, member = practice_durability } }
+members = [
+    { id = durability_setup, clock = final_arming },
+    { id = durability_renewal, clock = combat_start, first_after_ms = 55000, until_ms = 59000 },
+]
+
+[schedules blink]
+defaults = {
+    clock = combat_start,
+    request = { role = shazzrah, member = blink },
+    retain_result = false,
+}
+members = [
+    { id = blink_1, first_after_ms = 20000, until_ms = 21000 },
+    { id = blink_2, first_after_ms = 45000, until_ms = 46000 },
+    { id = blink_3, first_after_ms = 70000, until_ms = 71000 },
+]
+
+[schedules deaden]
+defaults = {
+    clock = combat_start,
+    request = { role = shazzrah, member = deaden_magic },
+    retain_result = false,
+}
+members = [
+    { id = deaden_magic_1, first_after_ms = 10000, until_ms = 11000 },
+    { id = deaden_magic_2, first_after_ms = 35000, until_ms = 36000 },
+    { id = deaden_magic_3, first_after_ms = 60000, until_ms = 61000 },
+]
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant remove_curse]
+site = object_remove_curse
+range_mm = 2500
+grant = grant.remove_curse
+
+[interaction/grant purge]
+site = object_purge
+range_mm = 2500
+grant = grant.purge
+encounter sulfuron
+map = sulfuron
+player_health = 1000
+
+[role sulfuron]
+site = sulfuron
+npc = sulfuron
+anchors = [{ parameter = face_pressure, value = site.anchor_south }]
+health_per_additional_human = 500
+
+[roles flamewaker_priest]
+defaults = {
+    npc = flamewaker_priest,
+    cast_pools = [{ parameter = dark_mending, value = dark_mending }],
+    anchors = [{ parameter = face_pressure, value = site.anchor_south }],
+    health_per_additional_human = 100,
+}
+members = [
+    {
+        id = priest_west,
+        site = priest_west,
+        conditions = [{ parameter = inspire, value = priest_west_inspire }],
+    },
+    {
+        id = priest_east,
+        site = priest_east,
+        conditions = [{ parameter = inspire, value = priest_east_inspire }],
+    },
+    {
+        id = priest_northwest,
+        site = priest_northwest,
+        conditions = [{ parameter = inspire, value = priest_northwest_inspire }],
+        minimum_humans = 2,
+    },
+    {
+        id = priest_northeast,
+        site = priest_northeast,
+        conditions = [{ parameter = inspire, value = priest_northeast_inspire }],
+        minimum_humans = 3,
+    },
+]
+
+[condition/proximity priest_east_inspire]
+subject = priest_east
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_northeast_inspire]
+subject = priest_northeast
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_northwest_inspire]
+subject = priest_northwest
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[condition/proximity priest_west_inspire]
+subject = priest_west
+reference = sulfuron
+radius_mm = 4500
+boundary = within
+reference_life = living
+
+[composition/pull]
+roles = [sulfuron, group.flamewaker_priest]
+deadline_ms = 180000
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 1
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction dispel_magic]
+definition = dispel_magic
+slot = 2
+retirement = cancel_now
+placement = supplemental
+cooldown_owner = entitlement
+
+[cast_pool dark_mending]
+maximum_slots = 3
+reuse_interval_ms = 8000
+
+[interaction/pull pull]
+site = object_pull
+range_mm = 2500
+
+[interaction/grant interrupt]
+site = object_interrupt
+range_mm = 2500
+grant = grant.interrupt
+
+[interaction/grant dispel_magic]
+site = object_dispel_magic
+range_mm = 2500
+grant = grant.dispel_magic
+map garr
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = garr, position_xyz_mm = (0, 0, -7000) },
+    { id = firesworn_1, position_xyz_mm = (-3500, 0, -4000) },
+    { id = firesworn_2, position_xyz_mm = (0, 0, -3500) },
+    { id = firesworn_3, position_xyz_mm = (3500, 0, -4000) },
+    { id = firesworn_4, position_xyz_mm = (-5000, 0, -6500) },
+    { id = firesworn_5, position_xyz_mm = (5000, 0, -6500) },
+    { id = firesworn_6, position_xyz_mm = (-3500, 0, -9000) },
+    { id = firesworn_7, position_xyz_mm = (3500, 0, -9000) },
+    { id = firesworn_8, position_xyz_mm = (0, 0, -11000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_east, position_xz_mm = (15000, 0) },
+    { id = object_banish, position_xz_mm = (-1800, 8500) },
+    { id = object_clear_shackles, position_xz_mm = (1800, 8500) },
+    { id = object_practice_focus, position_xz_mm = (0, 10000) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]
+map geddon
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
+
+[obstacles]
+defaults = { half_extents_xz_mm = (2000, 2000), underside_mm = 1600 }
+members = [
+    { id = west_alcove, position_xz_mm = (-5100, 7200) },
+    { id = east_alcove, position_xz_mm = (5100, 7200) },
+]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = geddon, position_xyz_mm = (0, 0, 0) },
+    { id = west_proxy, position_xyz_mm = (-3000, 0, 0) },
+    { id = east_proxy, position_xyz_mm = (3000, 0, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = object_dispel_magic, position_xz_mm = (-1800, 7000) },
+    { id = object_field_recovery, position_xz_mm = (1800, 7000) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]
+map gehennas
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = gehennas, position_xyz_mm = (0, 0, 0) },
+    { id = guard_left, position_xyz_mm = (-2500, 0, 1500) },
+    { id = guard_right, position_xyz_mm = (2500, 0, 1500) },
+    { id = gehennas_proxy, position_xyz_mm = (-3500, 0, 3500) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_south, position_xz_mm = (0, 12500) },
+    { id = object_field_recovery, position_xz_mm = (1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_remove_curse, position_xz_mm = (-1800, 8500) },
+]
+map golemagg
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = golemagg, position_xyz_mm = (0, 0, 0) },
+    { id = rager_left, position_xyz_mm = (-3500, 0, -1000) },
+    { id = rager_right, position_xyz_mm = (3500, 0, -1000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = object_field_recovery, position_xz_mm = (1800, 6500) },
+    { id = object_pull, position_xz_mm = (0, 6500) },
+]
+map lucifron
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = lucifron, position_xyz_mm = (0, 0, -3000) },
+    { id = protector_left, position_xyz_mm = (-2500, 0, -1000) },
+    { id = protector_right, position_xyz_mm = (2500, 0, -1000) },
+    { id = lucifron_proxy, position_xyz_mm = (0, 0, 1000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = dominate_destination, position_xz_mm = (0, 6500) },
+    { id = object_dispel_magic, position_xz_mm = (1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_remove_curse, position_xz_mm = (-1800, 8500) },
+]
+map magmadar
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = magmadar, position_xyz_mm = (0, 0, 0) },
+    { id = magmadar_proxy, position_xyz_mm = (-3500, 0, 3500) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_north, position_xz_mm = (0, -12500) },
+    { id = anchor_south, position_xz_mm = (0, 12500) },
+    { id = object_fear_break, position_xz_mm = (-1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_tranquilize, position_xz_mm = (1800, 8500) },
+]
+map majordomo
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = majordomo_steward, position_xyz_mm = (0, 0, -5000) },
+    { id = elite_west, position_xyz_mm = (-2000, 0, 0) },
+    { id = healer_west, position_xyz_mm = (-3500, 0, -1800) },
+    { id = elite_east, position_xyz_mm = (2000, 0, 0) },
+    { id = healer_east, position_xyz_mm = (3500, 0, -1800) },
+    { id = elite_center, position_xyz_mm = (0, 0, 1000) },
+    { id = healer_center, position_xyz_mm = (0, 0, -2300) },
+    { id = elite_north, position_xyz_mm = (-1200, 0, -3500) },
+    { id = healer_north, position_xyz_mm = (1200, 0, -3500) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_coals, position_xz_mm = (0, 2700) },
+    { id = object_interrupt, position_xz_mm = (-1800, 8500) },
+    { id = object_polymorph, position_xz_mm = (1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]
+
+[site_set field_sites]
+members = [anchor_coals]
+map ragnaros
+
+[ground_region basin]
+top_height_mm = -160
+points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 12000)]
+
+[ground_region northern_step]
+top_height_mm = -80
+points_xz_mm = [(-12000, -5000), (12000, -5000), (12000, -3800), (-12000, -3800)]
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-12000, -4000), (12000, -4000), (12000, 12000), (-12000, 12000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 7000) },
+    { id = player_two, position_xyz_mm = (700, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = ragnaros, position_xyz_mm = (0, 0, 0) },
+    { id = cinder_proxy, position_xyz_mm = (-3000, 0, 0) },
+    { id = son_1, position_xyz_mm = (-3300, 0, -3100) },
+    { id = son_2, position_xyz_mm = (0, 0, -3500) },
+    { id = son_3, position_xyz_mm = (3300, 0, -3100) },
+    { id = son_4, position_xyz_mm = (4200, 0, 0) },
+    { id = son_5, position_xyz_mm = (3300, 0, 3100) },
+    { id = son_6, position_xyz_mm = (0, 0, 4200) },
+    { id = son_7, position_xyz_mm = (-3300, 0, 3100) },
+    { id = son_8, position_xyz_mm = (-4200, 0, 0) },
+    { id = floor_center, position_xyz_mm = (0, -160, -8000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = object_bind, position_xz_mm = (-1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+    { id = object_release_bind, position_xz_mm = (1800, 8500) },
+    { id = object_tempering_chill, position_xz_mm = (0, 8500) },
+]
+map shazzrah
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 7000) },
+    { id = player_two, position_xyz_mm = (600, 0, 7000) },
+]
+
+[sites/point]
+members = [
+    { id = shazzrah, position_xyz_mm = (0, 0, 0) },
+    { id = shazzrah_proxy, position_xyz_mm = (0, 0, -1000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_empty_side, position_xz_mm = (7000, -7000) },
+    { id = object_pull, position_xz_mm = (0, 6500) },
+    { id = object_purge, position_xz_mm = (1800, 6500) },
+    { id = object_remove_curse, position_xz_mm = (-1800, 6500) },
+]
+map sulfuron
+
+[ground_region chamber]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_centi_deg = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-700, 0, 8000) },
+    { id = player_two, position_xyz_mm = (700, 0, 8000) },
+]
+
+[sites/point]
+members = [
+    { id = sulfuron, position_xyz_mm = (0, 0, 0) },
+    { id = priest_west, position_xyz_mm = (-4500, 0, 2000) },
+    { id = priest_east, position_xyz_mm = (4500, 0, 2000) },
+    { id = priest_northwest, position_xyz_mm = (-4500, 0, -2000) },
+    { id = priest_northeast, position_xyz_mm = (4500, 0, -2000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = anchor_south, position_xz_mm = (0, 12500) },
+    { id = object_dispel_magic, position_xz_mm = (1800, 8500) },
+    { id = object_interrupt, position_xz_mm = (-1800, 8500) },
+    { id = object_pull, position_xz_mm = (0, 7000) },
+]
+npc core_rager
+behavior = core_rager
+radius_mm = 400
+height_mm = 1800
+health = 300
+class = core_rager
+abilities = [{ id = core_rager_trust_scale, definition = ability.core_rager_trust_scale, install = passive }]
+npc firesworn
+behavior = firesworn
+radius_mm = 400
+height_mm = 1800
+health = 300
+class = firesworn
+
+[classification]
+actor = [elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [banish] }
+npc flamewaker_elite
+behavior = flamewaker_elite
+radius_mm = 400
+height_mm = 2000
+health = 350
+class = flamewaker_guardian
+npc flamewaker_guard
+behavior = flamewaker_guard
+radius_mm = 450
+height_mm = 2000
+health = 250
+class = flamewaker_guard
+npc flamewaker_guard_right
+behavior = flamewaker_guard_right
+radius_mm = 450
+height_mm = 2000
+health = 250
+class = flamewaker_guard
+npc flamewaker_healer
+behavior = flamewaker_healer
+radius_mm = 400
+height_mm = 2000
+health = 350
+class = flamewaker_guardian
+npc flamewaker_priest
+behavior = flamewaker_priest
+radius_mm = 450
+height_mm = 2400
+health = 450
+class = flamewaker_priest
+npc garr
+behavior = garr
+radius_mm = 600
+height_mm = 2400
+health = 1000
+class = garr
+
+[classification]
+actor = [elemental]
+npc geddon
+behavior = geddon
+radius_mm = 400
+height_mm = 1800
+health = 600
+class = geddon
+npc geddon_proxy
+behavior = geddon_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+npc gehennas
+behavior = gehennas
+radius_mm = 600
+height_mm = 2400
+health = 1250
+class = gehennas
+npc gehennas_proxy
+behavior = gehennas_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+class = gehennas
+npc golemagg
+behavior = golemagg
+radius_mm = 400
+height_mm = 1800
+health = 650
+class = golemagg
+npc lucifron
+behavior = lucifron
+radius_mm = 600
+height_mm = 2400
+health = 1600
+class = lucifron_enemy
+npc lucifron_proxy
+behavior = lucifron_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+class = lucifron_proxy
+npc magmadar
+behavior = magmadar
+radius_mm = 800
+height_mm = 2600
+health = 1800
+class = magmadar
+npc magmadar_proxy
+behavior = magmadar_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+class = magmadar
+npc majordomo_steward
+behavior = majordomo_steward
+radius_mm = 400
+height_mm = 2000
+health = 1000
+class = majordomo_steward
+npc protector_left
+behavior = protector_left
+radius_mm = 400
+height_mm = 2000
+health = 450
+class = lucifron_enemy
+npc protector_right
+behavior = protector_right
+radius_mm = 400
+height_mm = 2000
+health = 450
+class = lucifron_enemy
+npc ragnaros
+behavior = ragnaros
+radius_mm = 600
+height_mm = 1800
+health = 600
+class = ragnaros
+
+[classification]
+actor = [elemental]
+npc shazzrah
+behavior = shazzrah
+radius_mm = 400
+height_mm = 1800
+health = 560
+class = shazzrah
+npc shazzrah_proxy
+behavior = shazzrah_proxy
+radius_mm = 350
+height_mm = 1800
+npc son_of_flame
+behavior = son_of_flame
+radius_mm = 350
+height_mm = 1600
+health = 270
+
+[classification]
+actor = [elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }
+npc sulfuron
+behavior = sulfuron
+radius_mm = 650
+height_mm = 2400
+health = 500
+class = sulfuron
