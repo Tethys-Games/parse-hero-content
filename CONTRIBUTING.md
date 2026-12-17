@@ -4,7 +4,7 @@ Edit the descriptive files under `modules/`. `release-workspace.json` lists entr
 `workspace.json` names its modules, plays and exact dependency bindings. Shared modules
 have one physical owner. Keep local symbols and meaningful ordering. Paths, comments
 and whitespace do not change a revision; gameplay and exact dependency changes do.
-Do not enter generated IDs, hashes or a revision argument, or commit `release.json`.
+Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
 ## Keeping a packed module current
 
@@ -26,6 +26,33 @@ when the complete public acquisition fits the request and byte limits.
 The published validator remains compiler89. Use the matching local Stage 2
 application validator for compiler90 preflight, including pack freshness.
 Publication of that validator requires a separate release decision.
+
+## Local candidate images
+
+The Stage 7B candidate supports prepared images. The published compiler89 kit
+does not accept these declarations. Keep them on local development branches
+until a matching validator is published.
+
+Use the companion application's media preparation tool. Keep original art
+outside the module. Place the generated PNG in the owning module's
+`media/` directory with its lowercase SHA-256 filename. Copy the generated
+`[resource]` block into the module manifest. The preparation tool supplies
+the exact digest, length and format version. Give each image a unique local
+name. A standee uses 256 by 256 pixels. An icon uses 64 by 64 pixels.
+
+For example, after declaring a standee named `guardian`, add
+`standee = guardian`, `visual_scale = 100%` and `accent = "#dc8638"` to
+the top of the NPC definition. To use a declared icon named `ember`,
+put `icon = ember` and `description = "Launch a bolt at the selected target."`
+on an ability, class-local ability header or effect. Use `shared.ember`
+only when the direct dependency alias `shared` owns that icon. The owning
+definition supplies the same presentation when a class or grant uses it.
+
+Keep the PNGs out of `module.pack`. The pack tool checks file names and the
+prepared header. Run the matching application validator on the workspace
+to verify every declaration, resource body, ownership and kind. An optional
+image can be unavailable to a player even when the release was complete.
+Missing art falls back to a named miniature or icon during play.
 
 ## Writing definitions
 

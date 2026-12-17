@@ -1,11 +1,37 @@
 """Build the optional derived transport bytes of one authored module."""
 import argparse
+import hashlib
+import struct
 import os
 from pathlib import Path
 import tempfile
 
 EXTENSIONS = frozenset((".phclass", ".phability", ".pheffect", ".phnpc", ".phbeh", ".phenc", ".phmap"))
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def check_media(path):
+    """Keep prepared images separate from module.pack and check their transport identity.
+
+    The application validator owns declarations, exact sizes, PNG decoding and
+    cross-module references. This tool never interprets the manifest language.
+    """
+    media = path / "media"
+    if not media.exists():
+        return
+    if media.is_symlink() or media.is_junction() or not media.is_dir():
+        raise ValueError("Expected an ordinary media directory")
+    for image in media.iterdir():
+        if image.is_symlink() or image.is_junction() or not image.is_file():
+            raise ValueError("Expected a direct media file")
+        with image.open("rb") as source:
+            data = source.read(256 * 1024 + 1)
+        if not 57 <= len(data) <= 256 * 1024 or image.name != hashlib.sha256(data).hexdigest() + ".png":
+            raise ValueError("Expected a bounded PNG with its exact SHA-256 filename: " + image.name)
+        if (not data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") or
+                struct.unpack_from(">II", data, 16) not in ((64, 64), (256, 256)) or
+                data[24:29] != bytes([8, 6, 0, 0, 0])):
+            raise ValueError("Expected prepared RGBA8 media: " + image.name)
 
 
 def build(relative, check):
@@ -29,6 +55,7 @@ def build(relative, check):
             elif item.is_file() and item.suffix in EXTENSIONS: files.append(item)
             elif item.suffix.lower().startswith(".ph") and item.suffix != ".phpkg":
                 raise ValueError("Unknown authored extension " + item.name)
+    check_media(path)
     if not 1 <= len(files) <= 255: raise ValueError("Expected 1 to 255 definitions")
     data = bytearray()
     for file in sorted(files, key=lambda f: f.relative_to(path).as_posix().encode("utf-16-be")):
