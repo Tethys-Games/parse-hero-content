@@ -15,3 +15,5 @@ filter = { subject = ability_form, all = [spell] }
 persistent = ring
 removal = fade
 tint = violet
+paint = arcane
+paint_aura = guard

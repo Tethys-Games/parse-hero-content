@@ -32,6 +32,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = violet
+paint = arcane
 ability arcane_missiles
 controllers = [ai]
 
@@ -65,6 +66,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = violet
+paint = arcane
 ability blackwing_cleave
 
 [activation/cast]
@@ -99,6 +101,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability calm_dragonkin
 controllers = [player]
 
@@ -132,6 +135,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = cyan
+paint = nature
 ability cleanse_magic
 controllers = [player]
 
@@ -157,6 +161,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = holy
 ability conflagration
 controllers = [ai]
 
@@ -189,6 +194,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = red
+paint = fire
 ability conflagration_pulse
 
 [entry/pulse burn]
@@ -228,6 +234,7 @@ locomotion = interrupt_voluntary
 windup = beam
 impact = flash
 tint = amber
+paint = mechanical
 ability dominate_mind
 
 [activation/cast]
@@ -259,6 +266,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = violet
+paint = shadow
 ability dragon_sleep
 controllers = [player]
 
@@ -292,6 +300,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = cyan
+paint = nature
 ability final_cleave
 controllers = [ai]
 
@@ -327,6 +336,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability final_fireball_volley
 controllers = [ai]
 
@@ -359,6 +369,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability greater_polymorph
 
 [activation/cast]
@@ -390,6 +401,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = violet
+paint = arcane
 ability heavy_strike
 
 [activation/cast]
@@ -422,6 +434,7 @@ damage_contact = [weapon_contact]
 windup = beam
 impact = flash
 tint = amber
+paint = physical
 ability interrupt
 controllers = [player]
 
@@ -445,6 +458,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = lightning
 ability mage_fireball
 
 [activation/cast]
@@ -477,6 +491,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = amber
+paint = fire
 ability possessed_cleave
 controllers = [player]
 
@@ -512,6 +527,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability possessed_fireball_volley
 controllers = [player]
 
@@ -546,6 +562,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = amber
+paint = fire
 ability slow
 
 [activation/cast]
@@ -576,6 +593,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = cyan
+paint = ice
 ability war_stomp
 controllers = [ai]
 
@@ -614,6 +632,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = earth
 behavior cleave_pursuit
 policies = [policy.ready]
 observe_arrival = navigation.destination
@@ -806,6 +825,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire
 effect dominate_mind
 disposition = harmful
 dispel_category = magic
@@ -825,6 +845,7 @@ policy = require.controller
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow
 effect dragon_sleep
 disposition = harmful
 
@@ -838,6 +859,7 @@ recipient = susceptible_npc
 persistent = ring
 removal = fade
 tint = cyan
+paint = nature
 effect greater_polymorph
 disposition = harmful
 dispel_category = magic
@@ -856,6 +878,7 @@ solo_duration_ms = 2000
 persistent = ring
 removal = fade
 tint = violet
+paint = arcane
 effect slow
 disposition = harmful
 dispel_category = magic
@@ -874,6 +897,7 @@ group = 1
 persistent = ring
 removal = fade
 tint = cyan
+paint = ice
 effect war_stomp_stun
 disposition = harmful
 dispel_category = none
@@ -887,6 +911,7 @@ duration_ms = 1000
 persistent = ring
 removal = fade
 tint = amber
+paint = earth
 encounter razorgore
 map = blackwing_hall
 player_health = 1200

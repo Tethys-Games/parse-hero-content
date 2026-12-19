@@ -21,3 +21,5 @@ damage_contact = [non_contact]
 persistent = ring
 removal = fade
 tint = amber
+paint = arcane
+paint_aura = guard

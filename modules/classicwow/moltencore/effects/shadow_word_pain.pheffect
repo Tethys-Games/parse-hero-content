@@ -18,3 +18,4 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = violet
+paint = shadow

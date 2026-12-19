@@ -29,3 +29,4 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = violet
+paint = arcane

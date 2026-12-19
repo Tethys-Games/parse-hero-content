@@ -16,3 +16,4 @@ factor = 25%
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow

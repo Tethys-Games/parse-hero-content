@@ -25,3 +25,4 @@ source_modifiers = capture_at_commit
 windup = cone_sector
 impact = flash
 tint = violet
+paint = shadow

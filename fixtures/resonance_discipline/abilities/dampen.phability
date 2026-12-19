@@ -19,3 +19,4 @@ source_modifiers = capture_at_commit
 
 [presentation]
 tint = cyan
+paint = spirit

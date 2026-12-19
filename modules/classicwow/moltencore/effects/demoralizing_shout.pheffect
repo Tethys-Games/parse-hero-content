@@ -16,3 +16,4 @@ filter = { subject = ability_form, all = [weapon] }
 persistent = ring
 removal = fade
 tint = amber
+paint = physical

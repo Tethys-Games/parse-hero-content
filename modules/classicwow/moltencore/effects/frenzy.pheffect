@@ -16,3 +16,4 @@ factor = 200%
 persistent = ring
 removal = fade
 tint = red
+paint = blood

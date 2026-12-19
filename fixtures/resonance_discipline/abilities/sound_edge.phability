@@ -31,3 +31,4 @@ damage_contact = [weapon_contact]
 [presentation]
 impact = flash
 tint = violet
+paint = physical

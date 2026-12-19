@@ -11,3 +11,4 @@ duration_ms = 3000
 persistent = ring
 removal = fade
 tint = violet
+paint = wind

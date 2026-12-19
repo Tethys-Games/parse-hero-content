@@ -30,6 +30,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability curse
 
 [activation/instant]
@@ -58,6 +59,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability melee_attack
 
 [activation/instant]
@@ -87,6 +89,7 @@ damage_contact = [weapon_contact]
 [presentation]
 impact = flash
 tint = amber
+paint = physical
 ability ranged_attack
 
 [activation/cast]
@@ -122,6 +125,7 @@ windup = beam
 flight = orb
 impact = flash
 tint = cyan
+paint = arcane
 ability recover
 
 [activation/instant]
@@ -147,6 +151,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = cyan
+paint = neutral
 class melee
 player_selectable = true
 abilities = [
@@ -193,3 +198,4 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = violet
+paint = shadow

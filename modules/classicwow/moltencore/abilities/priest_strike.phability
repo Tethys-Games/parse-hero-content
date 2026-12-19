@@ -31,3 +31,4 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = red
+paint = physical

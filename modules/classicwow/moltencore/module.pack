@@ -32,6 +32,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = arcane
 ability arcane_explosion
 
 [activation/cast]
@@ -66,6 +67,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = violet
+paint = arcane
 ability banish
 controllers = [player]
 
@@ -94,6 +96,7 @@ source_modifiers = definition_only
 windup = beam
 impact = flash
 tint = cyan
+paint = arcane
 ability bind
 controllers = [player]
 
@@ -122,6 +125,7 @@ source_modifiers = definition_only
 windup = beam
 impact = flash
 tint = cyan
+paint = ice
 ability blast_wave
 
 [activation/cast]
@@ -156,6 +160,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = fire
 ability blink
 
 [activation/instant]
@@ -193,6 +198,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = neutral
 ability coal_teleport
 
 [activation/instant]
@@ -244,6 +250,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability core_rager_trust_scale
 
 [passive/contribution]
@@ -277,6 +284,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability counterspell
 
 [activation/cast]
@@ -309,6 +317,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = violet
+paint = arcane
 ability damage_shield
 
 [activation/cast]
@@ -337,6 +346,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = amber
+paint = arcane
 ability dark_mending
 
 [activation/cast]
@@ -367,6 +377,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = green
+paint = shadow
 ability deaden_magic
 
 [activation/instant]
@@ -394,6 +405,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = cyan
+paint = arcane
 ability demoralizing_shout
 
 [activation/cast]
@@ -427,6 +439,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability dispel_magic
 controllers = [player]
 
@@ -452,6 +465,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = holy
 ability dominate
 
 [activation/instant]
@@ -475,6 +489,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability earthquake
 
 [activation/cast]
@@ -509,6 +524,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = earth
 ability elemental_fire
 
 [activation/cast]
@@ -541,6 +557,7 @@ damage_contact = [non_contact]
 impact = flash
 windup = beam
 tint = amber
+paint = fire
 ability elemental_strike
 
 [activation/instant]
@@ -564,6 +581,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability erupting_flame
 
 [activation/instant]
@@ -595,6 +613,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = red
+paint = fire
 ability erupting_flame_expiry
 
 [entry/event settle]
@@ -657,6 +676,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = wind
 ability field_recovery
 controllers = [player]
 
@@ -683,6 +703,7 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = green
+paint = holy
 ability fire_blast
 
 [activation/cast]
@@ -715,6 +736,7 @@ damage_contact = [non_contact]
 impact = flash
 windup = beam
 tint = amber
+paint = fire
 ability firesworn_immolate
 
 [activation/cast]
@@ -747,6 +769,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = red
+paint = fire
 ability firesworn_strike
 
 [activation/cast]
@@ -780,6 +803,7 @@ damage_contact = [weapon_contact]
 windup = beam
 impact = flash
 tint = red
+paint = physical
 ability fist_of_ragnaros
 
 [activation/cast]
@@ -808,6 +832,7 @@ source_modifiers = definition_only
 windup = cone_sector
 impact = flash
 tint = amber
+paint = wind
 ability flame_spear
 
 [activation/cast]
@@ -833,6 +858,9 @@ activation = [spell]
 ability_form = [spell]
 damage_category = [magical.fire]
 damage_contact = [non_contact]
+
+[presentation]
+paint = fire
 ability flamewaker_shadow_bolt
 
 [activation/cast]
@@ -865,6 +893,7 @@ damage_contact = [non_contact]
 impact = flash
 windup = beam
 tint = violet
+paint = shadow
 ability frenzy
 
 [activation/instant]
@@ -885,6 +914,7 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = red
+paint = blood
 ability garr_strike
 
 [activation/cast]
@@ -918,6 +948,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = red
+paint = physical
 ability gehennas_curse
 
 [activation/cast]
@@ -943,6 +974,7 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability hand_of_ragnaros
 
 [activation/cast]
@@ -983,6 +1015,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = fire
 ability ignite
 
 [activation/instant]
@@ -1014,6 +1047,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = red
+paint = fire
 ability immolate
 
 [activation/cast]
@@ -1046,6 +1080,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = red
+paint = fire
 ability impending_doom
 
 [activation/instant]
@@ -1069,6 +1104,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability inferno
 
 [activation/cast]
@@ -1106,6 +1142,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability interrupt
 controllers = [player]
 
@@ -1129,6 +1166,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = lightning
 ability lava_bomb
 
 [activation/cast]
@@ -1161,6 +1199,7 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability lava_breath
 
 [activation/cast]
@@ -1188,6 +1227,7 @@ source_modifiers = definition_only
 windup = cone_sector
 impact = flash
 tint = red
+paint = fire
 ability living_bomb
 
 [activation/instant]
@@ -1219,6 +1259,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = red
+paint = fire
 ability living_bomb_expiry
 
 [entry/event settle]
@@ -1270,6 +1311,7 @@ source_modifiers = capture_at_commit
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability magic_reflection
 
 [activation/cast]
@@ -1298,6 +1340,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = violet
+paint = arcane
 ability magma_shackles
 
 [activation/cast]
@@ -1331,6 +1374,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = fire
 ability magma_splash_apply
 
 [entry/event apply]
@@ -1405,6 +1449,7 @@ damage_contact = [weapon_contact]
 windup = beam
 impact = flash
 tint = red
+paint = blood
 ability panic
 
 [activation/cast]
@@ -1433,6 +1478,7 @@ source_modifiers = definition_only
 windup = cone_sector
 impact = flash
 tint = violet
+paint = shadow
 ability personal_aegis
 
 [activation/instant]
@@ -1460,6 +1506,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = cyan
+paint = holy
 ability polymorph
 controllers = [player]
 
@@ -1492,6 +1539,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = cyan
+paint = arcane
 ability practice_durability
 
 [activation/instant]
@@ -1519,6 +1567,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = cyan
+paint = earth
 ability practice_focus
 controllers = [player]
 
@@ -1543,6 +1592,7 @@ source_modifiers = definition_only
 windup = beam
 impact = flash
 tint = cyan
+paint = arcane
 ability practice_recovery_heal
 
 [entry/event heal]
@@ -1588,6 +1638,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = red
+paint = physical
 ability protector_cleave
 
 [activation/cast]
@@ -1615,6 +1666,7 @@ source_modifiers = capture_at_commit
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability proxy_recover
 
 [activation/instant]
@@ -1635,6 +1687,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = neutral
 ability proxy_strike
 
 [activation/instant]
@@ -1659,6 +1712,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = amber
+paint = physical
 ability purge
 controllers = [player]
 
@@ -1684,6 +1738,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = wind
 ability pyroblast
 
 [activation/cast]
@@ -1719,6 +1774,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = red
+paint = fire
 ability rain_of_fire
 
 [activation/cast]
@@ -1751,6 +1807,8 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = amber
+paint = fire
+paint_area = rain
 ability release_bind
 controllers = [player]
 
@@ -1776,6 +1834,7 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = cyan
+paint = neutral
 ability remove_curse
 controllers = [player]
 
@@ -1801,6 +1860,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = water
 ability shadow_bolt
 
 [activation/cast]
@@ -1826,6 +1886,7 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability shadow_shock
 
 [activation/cast]
@@ -1853,6 +1914,7 @@ source_modifiers = capture_at_commit
 windup = cone_sector
 impact = flash
 tint = violet
+paint = shadow
 ability shadow_word_pain
 
 [activation/cast]
@@ -1885,6 +1947,7 @@ damage_contact = [non_contact]
 windup = beam
 impact = flash
 tint = violet
+paint = shadow
 ability shazzrah_curse
 
 [activation/instant]
@@ -1915,6 +1978,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = violet
+paint = arcane
 ability sulfuron_strike
 
 [activation/cast]
@@ -1948,6 +2012,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = red
+paint = physical
 ability tempering_chill
 controllers = [player]
 
@@ -1972,6 +2037,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = ice
 ability tranquilize
 controllers = [player]
 
@@ -1997,6 +2063,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = poison
 ability wrath
 
 [activation/cast]
@@ -2034,6 +2101,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = fire
 behavior core_rager
 initial_state = state.mangle
 observe_arrival = navigation.destination
@@ -3427,6 +3495,8 @@ duration_ms = 10000
 persistent = ring
 removal = fade
 tint = cyan
+paint = arcane
+paint_aura = guard
 effect bind
 disposition = harmful
 dispel_category = none
@@ -3440,6 +3510,7 @@ duration_ms = 8000
 persistent = ring
 removal = fade
 tint = cyan
+paint = ice
 effect damage_shield
 disposition = beneficial
 dispel_category = none
@@ -3463,6 +3534,8 @@ damage_contact = [non_contact]
 persistent = ring
 removal = fade
 tint = amber
+paint = arcane
+paint_aura = guard
 effect deaden_magic
 disposition = beneficial
 dispel_category = magic
@@ -3483,6 +3556,7 @@ filter = { subject = damage_category, all = [{ is_a = magical }] }
 persistent = ring
 removal = fade
 tint = cyan
+paint = arcane
 effect demoralizing_shout
 disposition = harmful
 dispel_category = none
@@ -3501,6 +3575,7 @@ filter = { subject = ability_form, all = [weapon] }
 persistent = ring
 removal = fade
 tint = amber
+paint = physical
 effect dominate
 disposition = harmful
 dispel_category = magic
@@ -3520,6 +3595,7 @@ policy = require.controller
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow
 effect erupting_flame
 disposition = harmful
 dispel_category = none
@@ -3536,6 +3612,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire
 effect fist_stun
 disposition = harmful
 dispel_category = none
@@ -3552,6 +3629,7 @@ roles = require.affected_roles
 persistent = ring
 removal = fade
 tint = amber
+paint = wind
 effect frenzy
 disposition = beneficial
 dispel_category = enrage
@@ -3570,6 +3648,7 @@ factor = 200%
 persistent = ring
 removal = fade
 tint = red
+paint = blood
 effect gehennas_curse
 disposition = harmful
 dispel_category = curse
@@ -3588,6 +3667,7 @@ factor = 25%
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow
 effect hand_stun
 disposition = harmful
 dispel_category = none
@@ -3601,6 +3681,7 @@ duration_ms = 1500
 persistent = ring
 removal = fade
 tint = amber
+paint = fire
 effect ignite
 disposition = harmful
 dispel_category = magic
@@ -3622,6 +3703,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire
 effect immolate
 disposition = harmful
 dispel_category = magic
@@ -3642,6 +3724,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire
 effect living_bomb
 disposition = harmful
 dispel_category = none
@@ -3658,6 +3741,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire
 effect lucifron_cost
 disposition = harmful
 dispel_category = curse
@@ -3676,6 +3760,7 @@ factor = 200%
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow
 effect lucifron_doom
 disposition = harmful
 dispel_category = magic
@@ -3696,6 +3781,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = shadow
 effect magic_reflection
 disposition = beneficial
 dispel_category = none
@@ -3713,6 +3799,8 @@ filter = { subject = ability_form, all = [spell] }
 persistent = ring
 removal = fade
 tint = violet
+paint = arcane
+paint_aura = guard
 effect magma_shackles
 disposition = harmful
 dispel_category = magic
@@ -3733,6 +3821,7 @@ group = 1
 persistent = ring
 removal = fade
 tint = amber
+paint = fire
 effect magma_splash
 disposition = harmful
 
@@ -3766,6 +3855,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = blood
 effect mangle_slow
 disposition = harmful
 
@@ -3780,6 +3870,7 @@ group = 1
 persistent = ring
 removal = fade
 tint = amber
+paint = ice
 effect panic
 disposition = harmful
 dispel_category = none
@@ -3793,6 +3884,7 @@ duration_ms = 4000
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow
 effect personal_aegis
 disposition = beneficial
 dispel_category = none
@@ -3808,6 +3900,7 @@ factor = 0%
 persistent = ring
 removal = fade
 tint = cyan
+paint = holy
 effect polymorph
 disposition = harmful
 dispel_category = magic
@@ -3824,6 +3917,7 @@ duration_ms = 20000
 persistent = ring
 removal = fade
 tint = cyan
+paint = arcane
 effect practice_durability
 disposition = beneficial
 
@@ -3838,6 +3932,7 @@ factor = 40%
 persistent = ring
 removal = fade
 tint = cyan
+paint = earth
 effect practice_focus
 disposition = beneficial
 dispel_category = magic
@@ -3858,6 +3953,7 @@ factor = 150%
 persistent = ring
 removal = fade
 tint = cyan
+paint = arcane
 effect pyroblast_burn
 disposition = harmful
 
@@ -3874,6 +3970,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire
 effect shadow_word_pain
 disposition = harmful
 dispel_category = magic
@@ -3894,6 +3991,7 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = violet
+paint = shadow
 effect shazzrah_curse
 disposition = harmful
 dispel_category = curse
@@ -3914,6 +4012,7 @@ filter = { subject = damage_category, all = [{ is_a = magical }] }
 persistent = ring
 removal = fade
 tint = violet
+paint = arcane
 encounter garr
 map = garr
 player_health = 1000

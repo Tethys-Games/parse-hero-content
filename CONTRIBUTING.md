@@ -23,9 +23,27 @@ own boundary. The client checks the pack and each individual Git blob.
 The limit is 256 KiB. A module can omit the pack and use individual reads
 when the complete public acquisition fits the request and byte limits.
 
-The published validator remains compiler89. Use the matching local Stage 2
-application validator for compiler90 preflight, including pack freshness.
+The published validator remains compiler89. Use the matching local Stage 7G
+application validator for compiler91 preflight, including pack freshness.
 Publication of that validator requires a separate release decision.
+
+## Local candidate paint
+
+Use the local compiler91 application reader to prepare this branch. Public
+compiler89 cannot read these additions. A published release, validator
+change or replacement for the protected workflow needs separate approval.
+
+Use the existing `[presentation]` section on the ability or effect.
+`paint = ice` selects the built-in Ice style. Keep the existing windup,
+flight, impact, persistent, pulse and removal roles. Omit paint to preserve
+automatic behavior or choose `paint = none` to suppress decoration alone.
+An orb flight can choose `paint_head = tip`, `paint_scale = 120%` or
+`paint_trail = none`. A fixed cylinder can choose `paint_area = rain`.
+See [Rain of Fire](modules/classicwow/moltencore/abilities/rain_of_fire.phability)
+and [Forked Quarrel](fixtures/resonance_discipline/abilities/forked_quarrel.phability).
+Consult the application Authoring Manual for the complete phase table.
+These choices never grant a new hit, displacement, control state or damage
+category. Rebuild each affected module pack and validate the complete selection.
 
 ## Local candidate images
 
@@ -174,7 +192,7 @@ Its public plan checks 320 HTTP slots, 8 MiB charged I/O and a complete 896 KiB
 archive including mandatory inventory. Keep published changes within that profile
 until the validator changes.
 
-The local compiler90 candidate admits 4,095 canonical records, 8 MiB canonical
+The local compiler91 candidate admits 4,095 canonical records, 8 MiB canonical
 source and a generated Session up to 2 MiB. Each authored module still owns up
 to 255 definitions and a 128 KiB manifest. Selected raw inputs fit 4 MiB and the
 complete archive fits 8 MiB. Check both byte and count limits on the complete
@@ -216,7 +234,7 @@ permission or origin access. Verified cached bytes can be reused in both directi
 ## Availability
 
 The released compiler89 kit is pinned in `tools/validator.json`. The older
-compiler41 kit retains historical releases. A local compiler90 check does not
+compiler41 kit retains historical releases. A local compiler91 check does not
 change the trusted gate. A new compiler requires coordinated validation,
 promotion and rollback preparation. Keep failures visible while any of those
 steps are pending. See the [maintainer guide](docs/maintainers.md).

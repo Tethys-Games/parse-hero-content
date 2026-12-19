@@ -11,3 +11,4 @@ duration_ms = 8000
 persistent = ring
 removal = fade
 tint = cyan
+paint = ice

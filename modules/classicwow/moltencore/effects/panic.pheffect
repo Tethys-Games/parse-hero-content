@@ -11,3 +11,4 @@ duration_ms = 4000
 persistent = ring
 removal = fade
 tint = violet
+paint = shadow

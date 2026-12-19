@@ -19,3 +19,4 @@ persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire

@@ -14,3 +14,4 @@ duration_ms = 20000
 persistent = ring
 removal = fade
 tint = cyan
+paint = arcane

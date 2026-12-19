@@ -22,3 +22,4 @@ source_modifiers = definition_only
 windup = beam
 impact = flash
 tint = cyan
+paint = arcane

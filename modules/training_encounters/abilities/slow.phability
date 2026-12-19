@@ -22,3 +22,4 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = ice

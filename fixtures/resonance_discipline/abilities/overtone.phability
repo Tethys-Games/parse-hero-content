@@ -42,3 +42,5 @@ windup = beam
 flight = orb
 impact = flash
 tint = cyan
+paint = arcane
+paint_auxiliary = none

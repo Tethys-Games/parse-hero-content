@@ -14,3 +14,4 @@ roles = require.affected_roles
 persistent = ring
 removal = fade
 tint = amber
+paint = wind

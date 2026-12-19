@@ -12,3 +12,4 @@ group = 1
 persistent = ring
 removal = fade
 tint = amber
+paint = ice

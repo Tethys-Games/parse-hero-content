@@ -27,6 +27,7 @@ source_modifiers = definition_only
 windup = cone_sector
 impact = flash
 tint = violet
+paint = wind
 ability cleave
 
 [activation/cast]
@@ -61,6 +62,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability deep_breath
 
 [activation/instant]
@@ -97,6 +99,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability fireball
 
 [activation/instant]
@@ -133,6 +136,7 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = amber
+paint = fire
 ability flame_breath
 
 [activation/cast]
@@ -167,6 +171,7 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = red
+paint = fire
 ability steady_footing
 controllers = [player]
 
@@ -187,6 +192,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = earth
 ability tail_sweep
 
 [activation/cast]
@@ -224,6 +230,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability whelp_bite
 
 [activation/cast]
@@ -257,6 +264,7 @@ damage_contact = [weapon_contact]
 windup = beam
 impact = flash
 tint = red
+paint = physical
 ability wing_buffet
 
 [activation/cast]
@@ -294,6 +302,7 @@ damage_contact = [weapon_contact]
 windup = cone_sector
 impact = flash
 tint = amber
+paint = wind
 behavior ground_watch
 initial_state = state.front
 observe_arrival = navigation.destination
@@ -484,6 +493,7 @@ duration_ms = 3000
 persistent = ring
 removal = fade
 tint = violet
+paint = wind
 encounter onyxia
 map = onyxia
 player_health = 1000

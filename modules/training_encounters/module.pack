@@ -19,6 +19,7 @@ source_modifiers = capture_at_commit
 
 [presentation]
 tint = cyan
+paint = neutral
 ability dispel
 controllers = [player]
 
@@ -44,6 +45,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = holy
 ability interrupt
 controllers = [player]
 
@@ -67,6 +69,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = lightning
 ability npc_cleave
 
 [activation/cast]
@@ -93,6 +96,7 @@ source_modifiers = capture_at_commit
 windup = cone_sector
 impact = flash
 tint = amber
+paint = physical
 ability npc_curse
 
 [activation/instant]
@@ -115,6 +119,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = violet
+paint = shadow
 ability npc_melee_attack
 
 [activation/instant]
@@ -138,6 +143,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = amber
+paint = physical
 ability npc_ranged_attack
 
 [activation/cast]
@@ -168,6 +174,7 @@ windup = beam
 flight = orb
 impact = flash
 tint = cyan
+paint = arcane
 ability slow
 controllers = [player]
 
@@ -192,6 +199,7 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+paint = ice
 behavior melee_opponent
 policies = [policy.readiness]
 observe_arrival = navigation.destination
@@ -278,6 +286,7 @@ group = 1
 persistent = ring
 removal = fade
 tint = cyan
+paint = ice
 encounter melee_practice
 map = melee_practice
 player_health = 1000

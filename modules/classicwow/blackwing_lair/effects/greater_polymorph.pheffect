@@ -16,3 +16,4 @@ solo_duration_ms = 2000
 persistent = ring
 removal = fade
 tint = violet
+paint = arcane

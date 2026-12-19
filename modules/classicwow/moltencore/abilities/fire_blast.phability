@@ -30,3 +30,4 @@ damage_contact = [non_contact]
 impact = flash
 windup = beam
 tint = amber
+paint = fire

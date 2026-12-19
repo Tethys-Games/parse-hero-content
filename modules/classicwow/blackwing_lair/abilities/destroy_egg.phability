@@ -17,3 +17,4 @@ locomotion = interrupt_voluntary
 windup = beam
 impact = flash
 tint = amber
+paint = mechanical

@@ -30,3 +30,4 @@ damage_contact = [non_contact]
 windup = cone_sector
 impact = flash
 tint = violet
+paint = arcane
