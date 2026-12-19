@@ -198,7 +198,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = neutral
 ability coal_teleport
 
 [activation/instant]
@@ -465,7 +464,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = holy
 ability dominate
 
 [activation/instant]
@@ -676,7 +674,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = wind
 ability field_recovery
 controllers = [player]
 
@@ -1166,7 +1163,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = lightning
 ability lava_bomb
 
 [activation/cast]
@@ -1738,7 +1734,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = wind
 ability pyroblast
 
 [activation/cast]
@@ -1834,7 +1829,6 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = cyan
-paint = neutral
 ability remove_curse
 controllers = [player]
 
@@ -1860,7 +1854,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = water
 ability shadow_bolt
 
 [activation/cast]
@@ -2063,7 +2056,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = poison
 ability wrath
 
 [activation/cast]

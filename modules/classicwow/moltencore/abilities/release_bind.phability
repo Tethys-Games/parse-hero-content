@@ -23,4 +23,3 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = cyan
-paint = neutral

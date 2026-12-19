@@ -161,7 +161,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = holy
 ability conflagration
 controllers = [ai]
 
@@ -458,7 +457,6 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
-paint = lightning
 ability mage_fireball
 
 [activation/cast]
