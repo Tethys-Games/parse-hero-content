@@ -29,18 +29,29 @@ does not spend or refill charges.
 
 **Solo route.** Start on Moam. Step beyond 3.4 metres during Trample.
 Try stopping the first eastern transfer, then weave Siphon between attacks.
+The first five transfers arrive at 7, 16, 24, 31 and 40 seconds. The lit
+pillar shows which one is next. Its ring shows where Interrupt Transfer works.
 At 100 energy a two-second warning precedes a 640-damage blast and launch.
+If Siphon is ready, start it within the first half-second of that warning.
 One blast leaves a full-health player alive. A second can end the attempt.
 
 At 42 seconds Moam turns to stone. Stop attacking him. Bind the eastern
 fiend and focus the western one. Watch for the narrow Counterspell cone.
 Finish a cast before it closes, move aside or delay starting your cast.
 When the western fiend falls, release the eastern one if still bound. You
-can also use Siphon during stone to prepare for Moam's return.
+can also use Siphon during stone to prepare for Moam's return. Drains,
+conduit transfers and the blast countdown pause while he is immune.
 
 Moam returns when the last fiend dies or after 30 seconds in stone.
 Any surviving fiends keep fighting. Even if Moam falls first, finish every
 remaining fiend before time runs out.
+
+**Ranged route.** Stop the first transfer from the eastern ring, then
+move to the far side of the northern conduit. From there you can reach
+both solo fiends while staying out of their explosions. Keep Curse on
+healthy targets. If the shots already flying will finish a fiend, switch
+to the other one. Stop sending shots at Moam a few seconds before stone
+so they arrive while he can still take damage.
 
 | Players at Pull | Fiends | Players selected at each drain |
 | ---: | ---: | ---: |
@@ -50,8 +61,11 @@ remaining fiend before time runs out.
 | 4 or more | 5 | 2, sharing the ten-energy request |
 
 **Group route.** Split conduit duty and Siphon casts to avoid spending
-two charges to empty a nearly empty pool. Assign different fiends to each
-holder. A missing player leaves that assignment open. No helper joins.
+two charges to empty a nearly empty pool. If one player handles Siphon,
+three full casts in the first 42 seconds remove 105 energy. That leaves
+at most 90 at stone even if all five transfers land. Assign different
+fiends to each holder. A missing player leaves that assignment open.
+No helper joins.
 
 [Encounter](../modules/classicwow/aq20/encounters/moam.phenc) · [Court](../modules/classicwow/aq20/maps/conduit_court.phmap)
 
@@ -69,6 +83,7 @@ stand-in. Shadow marks the current reference at 13, 40 and 67 seconds.
 Normally the handoff happens 1.5 seconds later, before the attack at
 2.4 seconds. The middle handoff takes 3.2 seconds. The attack can then
 hit the marked reference and restore up to 110 health to Ebonroc.
+If he turns to a player instead, the marked reference escapes that hit.
 Your own attacks never cause this heal. Stay productive through it.
 
 [Encounter](../modules/classicwow/blackwing_lair/encounters/ebonroc.phenc) · [Attack schedule](../modules/classicwow/blackwing_lair/behaviors/ebonroc.phbeh)

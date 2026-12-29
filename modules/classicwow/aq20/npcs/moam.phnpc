@@ -3,6 +3,6 @@ class = moam
 behavior = moam
 radius_mm = 800
 height_mm = 2400
-health = 1620
+health = 1500
 accent = "#d3a44c"
 visual_scale = 125%

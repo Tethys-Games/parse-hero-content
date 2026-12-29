@@ -50,6 +50,11 @@ Its six-second cooldown ends before the twelve-second hold, so test attempting
 a second bind while the first remains active. Check early release by the owner,
 rejection for another holder, and natural expiry.
 
+When tuning health, test both Basic classes with the same deadline. The
+solo player must deal 1,500 damage to Moam and 190 to each fiend. A ranged
+shot costs 12 energy and needs both casting time and flight time. Shots
+that reach Moam in stone spend the resource without earning damage.
+
 [Ebonroc](modules/classicwow/blackwing_lair/encounters/ebonroc.phenc) reuses
 the drake roost, Shadow Flame, Wing Buffet and Threat Release. The handoff
 uses the reference from `[reference_attention]`. The swap and attack times

@@ -5,7 +5,7 @@ player_health = 1000
 [role moam]
 site = center
 npc = moam
-health = "min(1620 * N, 65000)"
+health = "min(1500 * N, 65000)"
 
 [roles fiends]
 defaults = {

@@ -341,7 +341,7 @@ player_health = 1000
 [role moam]
 site = center
 npc = moam
-health = "min(1620 * N, 65000)"
+health = "min(1500 * N, 65000)"
 
 [roles fiends]
 defaults = {
@@ -513,6 +513,6 @@ class = moam
 behavior = moam
 radius_mm = 800
 height_mm = 2400
-health = 1620
+health = 1500
 accent = "#d3a44c"
 visual_scale = 125%
