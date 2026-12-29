@@ -2,7 +2,7 @@ behavior viscidus
 initial_state = state.active
 
 [state active]
-policies = [policy.toxin, policy.venom, policy.shock]
+policies = [policy.toxin, policy.shock]
 
 [policy/fixed toxin]
 invoke = invoke.toxin
@@ -13,11 +13,13 @@ repeat_ms = 13000
 [invoke toxin]
 member = member.toxin_cloud
 
+[state volley]
+policies = [policy.venom]
+
 [policy/fixed venom]
 invoke = invoke.venom
-clock = combat_start
-first_after_ms = 9000
-repeat_ms = 19000
+first_after_ms = 1
+repeat_ms = 200
 
 [invoke venom]
 member = member.venom_volley
@@ -38,3 +40,18 @@ repeat_ms = 14000
 
 [invoke shock]
 member = member.poison_shock
+
+[transition/window]
+from = state.active
+to = state.volley
+after_ms = 1
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 21000
+width_ms = 700
+count = 7
+
+[transition/elapsed]
+from = state.volley
+to = state.active
+after_ms = 700
