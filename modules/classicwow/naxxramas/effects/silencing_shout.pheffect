@@ -1,0 +1,16 @@
+effect silencing_shout
+description = "You cannot start spells for two seconds. Movement, weapons and utility actions remain available."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 2000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan

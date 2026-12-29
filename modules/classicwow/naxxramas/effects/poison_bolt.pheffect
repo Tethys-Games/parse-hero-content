@@ -1,0 +1,22 @@
+effect poison_bolt
+description = "Take 48 poison damage every two seconds for three pulses. Antidote removes one poison from you or an ally."
+disposition = harmful
+dispel_category = poison
+
+[classification]
+effect = [poison]
+
+[lifetime]
+duration_ms = 6500
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 48
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = green
+paint = poison

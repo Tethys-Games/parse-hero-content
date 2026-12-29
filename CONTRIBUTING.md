@@ -6,6 +6,14 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Faerlina
+
+Keep the two personal actions on one pickup. The two-target minimum applies
+to the available Worshippers, regardless of who operates them. Verify a
+short-range flank, a wasted early spend, poison already in flight and a
+second timely response. Keep the pursuit stop on the NPC behavior. Use the
+encounter for the useful action range. [Practice guide](docs/faerlina.md)
+
 ## Editing Maexxna
 
 Keep the first three [entry lanes](modules/classicwow/naxxramas/maps/web_chamber.phmap)

@@ -1,3 +1,29 @@
+ability antidote
+controllers = [player]
+description = "Remove one poison from yourself or an ally within 12 m. Choose carefully. Antidote needs 12 seconds to recover."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = poison
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
 ability bite
 controllers = [ai]
 description = "Bite the nearest player and add a stack of Infected Wound. Move out of reach."
@@ -22,6 +48,42 @@ amount = 12
 
 [payload/apply_effect]
 effect = infected_wound
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability charge
+controllers = [ai]
+description = "The Follower rushes the nearest player. Move beyond 2 m before the strike lands."
+
+[activation/cast]
+category = melee
+cast_ms = 400
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 45
 
 [calculation]
 source_modifiers = definition_only
@@ -242,6 +304,31 @@ damage_contact = [non_contact]
 impact = flash
 tint = amber
 paint = earth
+ability guide_worshipper
+controllers = [player]
+description = "Send one living Worshipper to Faerlina. Repeat on your Worshipper to switch between following you and approaching Faerlina."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+query = { subject = recipient, all = [worshipper] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/command]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
 ability mutating_injection
 controllers = [ai]
 description = "Carry the disease away from the route. It explodes and leaves poison after eight seconds or on removal."
@@ -297,6 +384,35 @@ source_modifiers = definition_only
 impact = flash
 tint = green
 paint = holy
+ability poison_bolt_volley
+controllers = [ai]
+description = "Poison up to three different players. A timely Embrace interrupts future volleys but leaves existing poison on its targets."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = poison_bolt
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = green
 ability poison_shock
 controllers = [ai]
 description = "Leave the 7 m cone before the two and a half second warning ends. Return on a flank after the rescue."
@@ -334,6 +450,45 @@ windup = cone_sector
 impact = flash
 tint = green
 paint = poison
+ability rain_of_fire
+controllers = [ai]
+description = "Fire strikes the marked ground three times. Leave the circle or redirect your Worshipper before it ignites."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = rotating_reference_floor
+range_mm = 12000
+nearby_xz_mm = (-3200, -1000)
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = paid_at_lock
+radius_mm = 1800
+height_mm = 3000
+duration_ms = 3000
+pulse_ms = 1200
+warning_ms = 1500
+
+[payload/damage]
+amount = 30
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire
 ability release_injection
 controllers = [player]
 description = "Detonate your disease or an ally's now. The blast and cloud land at the infected target's feet."
@@ -383,6 +538,35 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability silencing_shout
+controllers = [ai]
+description = "Silence the nearest player within 2.2 m for two seconds."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2200
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = silencing_shout
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = cyan
 ability spider_claw
 controllers = [ai]
 description = "Step beyond 2 m to dodge. A living spider can strike you for 16 damage even during Web Spray."
@@ -537,6 +721,31 @@ damage_contact = [weapon_contact]
 impact = flash
 tint = amber
 paint = physical
+ability widows_embrace
+controllers = [player]
+description = "Spend your Worshipper now. Only a sacrifice within 3 m of an enraged Faerlina calms her and stops new Poison Bolt Volleys for 12 seconds."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+query = { subject = recipient, all = [worshipper] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/command_action]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
 ability wound_expiry
 
 [entry/event burst]
@@ -574,6 +783,54 @@ stop_distance_mm = 100
 
 [state route]
 navigation = { profile = navigation.patrol }
+behavior faerlina
+initial_state = state.rain
+
+[state rain]
+policies = [policy.fire]
+
+[policy/fixed fire]
+invoke = invoke.fire
+clock = combat_start
+first_after_ms = 5500
+repeat_ms = 9000
+
+[invoke fire]
+member = member.rain_of_fire
+
+[state volley]
+policies = [policy.poison]
+
+[policy/fixed poison]
+invoke = invoke.poison
+first_after_ms = 1
+repeat_ms = 200
+
+[invoke poison]
+member = member.poison_bolt_volley
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[transition/window]
+from = state.rain
+to = state.volley
+after_ms = 1
+clock = combat_start
+first_after_ms = 7400
+repeat_ms = 9000
+width_ms = 700
+count = 12
+
+[transition/elapsed]
+from = state.volley
+to = state.rain
+after_ms = 700
 behavior fallout_slime
 initial_state = state.pursue
 observe_arrival = navigation.destination
@@ -604,6 +861,45 @@ repeat_ms = 1500
 [invoke touch]
 member = member.corrosive_touch
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
+behavior follower
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route charge]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 4800
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.charge }
+policies = [policy.charge, policy.shout]
+
+[policy/fixed charge]
+invoke = invoke.charge
+first_after_ms = 850
+repeat_ms = 2000
+
+[invoke charge]
+member = member.charge
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
+
+[policy/fixed shout]
+invoke = invoke.shout
+first_after_ms = 1600
+repeat_ms = 6000
+
+[invoke shout]
+member = member.silencing_shout
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2200 }
 behavior gluth
 initial_state = state.guard
 
@@ -791,6 +1087,26 @@ stop_distance_mm = 100
 
 [state route]
 navigation = { profile = navigation.patrol }
+behavior worshipper
+initial_state = state.wait
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 1700
+
+[navigation/route attend]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 1100
+stop_distance_mm = 1700
+
+[state wait]
+navigation = { profile = navigation.attend }
 behavior zombie_chow
 initial_state = state.pursue
 observe_arrival = navigation.destination
@@ -956,6 +1272,28 @@ persistent = ring
 removal = fade
 tint = green
 paint = nature
+effect poison_bolt
+description = "Take 48 poison damage every two seconds for three pulses. Antidote removes one poison from you or an ally."
+disposition = harmful
+dispel_category = poison
+
+[classification]
+effect = [poison]
+
+[lifetime]
+duration_ms = 6500
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 48
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = green
+paint = poison
 effect roar_fear
 disposition = harmful
 dispel_category = none
@@ -970,6 +1308,98 @@ persistent = ring
 removal = fade
 tint = violet
 paint = wind
+effect silencing_shout
+description = "You cannot start spells for two seconds. Movement, weapons and utility actions remain available."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 2000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+encounter faerlina
+map = venom_hall
+player_health = 1000
+
+[role widow]
+npc = faerlina
+site = widow
+health = "min(1000 * N, 65000)"
+
+[roles worshippers]
+defaults = { npc = worshipper, health = "min(100 + 20 * N, 300)", required_for_victory = false }
+members = [
+    { id = worshipper_one, site = worshipper_one },
+    { id = worshipper_two, site = worshipper_two },
+    { id = worshipper_three, site = worshipper_three },
+    { id = worshipper_four, site = worshipper_four, minimum_humans = 2 },
+]
+
+[roles followers]
+defaults = { npc = follower, health = "min(60 + 20 * N, 400)", required_for_victory = false }
+members = [
+    { id = follower_one, site = follower_one },
+    { id = follower_two, site = follower_two, minimum_humans = 2 },
+]
+
+[composition/pull]
+roles = [role.widow, group.worshippers, group.followers]
+entry_sites = human_entries
+deadline_ms = 110000
+attack_requires_sight = true
+
+[remote_command]
+role = role.widow
+subjects = [role.worshipper_one, role.worshipper_two, role.worshipper_three, role.worshipper_four]
+command_grant = grant.command
+action_grant = grant.embrace
+range_mm = 3000
+enrage_ms = [27000, 54000]
+escalation_ms = 90000
+pulse_ms = 3000
+damage = 90
+suppression_ms = 12000
+
+[onslaught]
+role = role.widow
+followers = [role.follower_one, role.follower_two]
+volley_slot = 1
+rain_slot = 2
+silence_slot = 2
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.command, grant.antidote]
+
+[grant/interaction command]
+definition = guide_worshipper
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction embrace]
+definition = widows_embrace
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction antidote]
+definition = antidote
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
 encounter gluth
 map = kennel
 player_health = 1000
@@ -1664,6 +2094,49 @@ rectangles = [
     { x_mm = (-7200, 7200, 12), z_mm = (4650, 13450, 8), y_mm = 0 },
 ]
 distance_from_xz_mm = (600, 2300)
+map venom_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7200), (9000, -7200), (9000, 11000), (-9000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -6700), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 1900), half_extents_xz_mm = (500, 8100) },
+    { id = east, position_xz_mm = (8500, 1900), half_extents_xz_mm = (500, 8100) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = supplies, position_xz_mm = (1000, 2000) },
+]
+
+[sites/point]
+members = [
+    { id = widow, position_xyz_mm = (0, 0, 0) },
+    { id = worshipper_one, position_xyz_mm = (-5200, 0, 1250) },
+    { id = worshipper_two, position_xyz_mm = (5100, 0, -3200) },
+    { id = worshipper_three, position_xyz_mm = (-7000, 0, -2500) },
+    { id = worshipper_four, position_xyz_mm = (4200, 0, 2600) },
+    { id = follower_one, position_xyz_mm = (-3000, 0, 2600) },
+    { id = follower_two, position_xyz_mm = (3000, 0, 2600) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1400, 9800, 7), y_mm = 0 },
+    { x_mm = (-1800, 1800, 3), z_mm = (-5400, -1800, 3), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)
 map web_chamber
 
 [ground_region floor]
@@ -1741,6 +2214,16 @@ accent = "#ffd574"
 
 [classification]
 actor = [cocoon]
+npc faerlina
+behavior = faerlina
+radius_mm = 850
+height_mm = 2100
+health = 1000
+accent = "#b5598f"
+abilities = [
+    { id = poison_bolt_volley, definition = ability.poison_bolt_volley },
+    { id = rain_of_fire, definition = ability.rain_of_fire },
+]
 npc fallout_slime
 behavior = fallout_slime
 radius_mm = 350
@@ -1748,6 +2231,16 @@ height_mm = 1300
 health = 80
 accent = "#beeb42"
 abilities = [{ id = corrosive_touch, definition = ability.corrosive_touch }]
+npc follower
+behavior = follower
+radius_mm = 350
+height_mm = 1800
+health = 80
+accent = "#e55e40"
+abilities = [
+    { id = charge, definition = ability.charge },
+    { id = silencing_shout, definition = ability.silencing_shout },
+]
 npc gluth
 behavior = gluth
 class = gluth
@@ -1815,6 +2308,15 @@ radius_mm = 350
 height_mm = 1500
 health = 40
 accent = "#efbf49"
+npc worshipper
+behavior = worshipper
+radius_mm = 350
+height_mm = 1800
+health = 120
+accent = "#b87ee3"
+
+[classification]
+actor = [worshipper]
 npc zombie_chow
 behavior = zombie_chow
 radius_mm = 350

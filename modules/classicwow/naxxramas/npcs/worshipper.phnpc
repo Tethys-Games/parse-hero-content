@@ -1,0 +1,9 @@
+npc worshipper
+behavior = worshipper
+radius_mm = 350
+height_mm = 1800
+health = 120
+accent = "#b87ee3"
+
+[classification]
+actor = [worshipper]

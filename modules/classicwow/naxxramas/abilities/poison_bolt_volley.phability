@@ -1,0 +1,29 @@
+ability poison_bolt_volley
+controllers = [ai]
+description = "Poison up to three different players. A timely Embrace interrupts future volleys but leaves existing poison on its targets."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = poison_bolt
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = green

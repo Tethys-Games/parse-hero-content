@@ -150,6 +150,11 @@
       "id": "classicwow-naxxramas-maexxna",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-maexxna"
+    },
+    {
+      "id": "classicwow-naxxramas-faerlina",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-faerlina"
     }
   ]
 }

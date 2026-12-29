@@ -1,0 +1,43 @@
+map venom_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7200), (9000, -7200), (9000, 11000), (-9000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -6700), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 1900), half_extents_xz_mm = (500, 8100) },
+    { id = east, position_xz_mm = (8500, 1900), half_extents_xz_mm = (500, 8100) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = supplies, position_xz_mm = (1000, 2000) },
+]
+
+[sites/point]
+members = [
+    { id = widow, position_xyz_mm = (0, 0, 0) },
+    { id = worshipper_one, position_xyz_mm = (-5200, 0, 1250) },
+    { id = worshipper_two, position_xyz_mm = (5100, 0, -3200) },
+    { id = worshipper_three, position_xyz_mm = (-7000, 0, -2500) },
+    { id = worshipper_four, position_xyz_mm = (4200, 0, 2600) },
+    { id = follower_one, position_xyz_mm = (-3000, 0, 2600) },
+    { id = follower_two, position_xyz_mm = (3000, 0, 2600) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1400, 9800, 7), y_mm = 0 },
+    { x_mm = (-1800, 1800, 3), z_mm = (-5400, -1800, 3), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)

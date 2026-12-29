@@ -1,0 +1,48 @@
+behavior faerlina
+initial_state = state.rain
+
+[state rain]
+policies = [policy.fire]
+
+[policy/fixed fire]
+invoke = invoke.fire
+clock = combat_start
+first_after_ms = 5500
+repeat_ms = 9000
+
+[invoke fire]
+member = member.rain_of_fire
+
+[state volley]
+policies = [policy.poison]
+
+[policy/fixed poison]
+invoke = invoke.poison
+first_after_ms = 1
+repeat_ms = 200
+
+[invoke poison]
+member = member.poison_bolt_volley
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[transition/window]
+from = state.rain
+to = state.volley
+after_ms = 1
+clock = combat_start
+first_after_ms = 7400
+repeat_ms = 9000
+width_ms = 700
+count = 12
+
+[transition/elapsed]
+from = state.volley
+to = state.rain
+after_ms = 700

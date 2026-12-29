@@ -15,6 +15,9 @@ Select `classicwow-naxxramas-maexxna` to practice rescues on the web wall.
 Break the right cocoon, clear the spiders before Web Spray and decide
 when to trigger enrage. [Maexxna practice guide](docs/maexxna.md)
 
+In `classicwow-naxxramas-faerlina`, preserve the countermeasures and direct a
+Worshipper while you continue playing. [Faerlina practice guide](docs/faerlina.md)
+
 Select `classicwow-zulgurub-jindo` to practice choosing targets.
 Free a teammate, keep a useful curse long enough to attack shades
 and escape the skeleton pit. [Jin'do practice guide](docs/jindo.md)
