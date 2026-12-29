@@ -92,6 +92,42 @@ source_modifiers = definition_only
 impact = flash
 tint = violet
 paint = ice
+ability corrosive_touch
+controllers = [ai]
+description = "Move beyond 2 m to avoid 20 Nature damage from the pursuing slime."
+
+[activation/cast]
+category = spell
+cast_ms = 400
+cost = 0
+cooldown_ms = 900
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = green
+paint = poison
 ability disrupting_shout
 controllers = [ai]
 description = "Take full cover behind a pillar before release to avoid damage, resource loss and a short stun."
@@ -183,6 +219,38 @@ damage_contact = [non_contact]
 impact = flash
 tint = amber
 paint = earth
+ability mutating_injection
+controllers = [ai]
+description = "Carry the disease away from the route. It explodes and leaves poison after eight seconds or on removal."
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = mutating_injection
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = green
+paint = nature
 ability personal_recovery
 controllers = [player]
 description = "Restore 350 of your own health. Save a use for each Decimate."
@@ -206,6 +274,32 @@ source_modifiers = definition_only
 impact = flash
 tint = green
 paint = holy
+ability release_injection
+controllers = [player]
+description = "Detonate your disease or an ally's now. The blast and cloud land at the infected target's feet."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [disease] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
 ability terrifying_roar
 controllers = [ai]
 description = "Get behind a pillar or beyond eight metres before the warning ends to avoid fear."
@@ -282,6 +376,36 @@ damage_contact = [non_contact]
 
 [payload/damage]
 amount = 24
+behavior fallout_slime
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.patrol }
+policies = [policy.touch]
+
+[policy/fixed touch]
+invoke = invoke.touch
+first_after_ms = 600
+repeat_ms = 1500
+
+[invoke touch]
+member = member.corrosive_touch
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
 behavior gluth
 initial_state = state.guard
 
@@ -314,6 +438,68 @@ repeat_ms = 25000
 
 [invoke roar]
 member = member.terrifying_roar
+behavior grobbulus
+initial_state = state.travel
+
+[require/path circuit]
+
+[navigation/route patrol]
+frame = arena
+path = require.circuit
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 0
+stop_distance_mm = 100
+stall_ms = 1200
+speed_mm_per_second = 270
+
+[state travel]
+navigation = { profile = navigation.patrol, enter = resume }
+policies = [policy.other]
+
+[policy/fixed other]
+invoke = invoke.other
+clock = combat_start
+first_after_ms = 26000
+
+[invoke other]
+member = member.mutating_injection
+recipient = { cohort = named_role, role = role.proxy, movement = hold, range_mm = 12000 }
+
+[state inject]
+navigation = { profile = navigation.patrol, enter = resume }
+policies = [policy.inject]
+
+[policy/fixed inject]
+invoke = invoke.inject
+first_after_ms = 1
+repeat_ms = 1500
+
+[invoke inject]
+member = member.mutating_injection
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 3
+}
+
+[transition/window]
+from = state.travel
+to = state.inject
+after_ms = 1
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 22000
+width_ms = 5000
+count = 4
+
+[transition/elapsed]
+from = state.inject
+to = state.travel
+after_ms = 5000
 behavior razuvious
 initial_state = state.instruct
 
@@ -365,6 +551,11 @@ abilities = [
     { id = frenzy, definition = ability.frenzy },
     { id = furious_stomp, definition = ability.furious_stomp },
     { id = terrifying_roar, definition = ability.terrifying_roar },
+]
+class grobbulus
+player_selectable = false
+abilities = [
+    { id = mutating_injection, definition = ability.mutating_injection },
 ]
 class instructor
 player_selectable = false
@@ -449,6 +640,26 @@ pulse = flash
 removal = fade
 tint = red
 paint = blood
+effect mutating_injection
+description = "Expiry or removal deals 70 damage within 2.5 m and leaves a growing cloud at your feet."
+disposition = harmful
+dispel_category = disease
+
+[classification]
+effect = [disease]
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature
 effect roar_fear
 disposition = harmful
 dispel_category = none
@@ -535,6 +746,89 @@ slot = 4
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2
+encounter grobbulus
+map = containment_hall
+player_health = 1000
+
+[role grobbulus]
+npc = grobbulus
+site = east
+health = "min(1800 * N, 65000)"
+paths = [{ parameter = circuit, value = circuit }]
+
+[role starter]
+npc = fallout_slime
+site = drain
+health = "80 * ceil_div(N, 3)"
+required_for_victory = false
+
+[role proxy]
+npc = injection_proxy
+site = west_flank
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[role fallout]
+npc = fallout_slime
+site = grate_one
+health = "80 * ceil_div(N, 3)"
+required_for_victory = false
+
+[composition/pull]
+roles = [role.grobbulus, role.starter, role.proxy, role.fallout]
+entry_sites = human_entries
+deadline_ms = 110000
+attack_requires_sight = true
+
+[deposition]
+role = role.grobbulus
+effect = effect.mutating_injection
+proxy = role.proxy
+release_grant = grant.release_injection
+route_interval_ms = 12000
+route_first_ms = 6000
+warning_ms = 1000
+duration_ms = 58000
+growth_ms = 12000
+pulse_ms = 1000
+radius_mm = 1000
+final_radius_mm = 3800
+height_mm = 4000
+poison_damage = 35
+blast_radius_mm = 2500
+blast_damage = 70
+return_radius_mm = 4000
+return_delay_ms = 6000
+spray_first_ms = 23000
+spray_interval_ms = 22000
+spray_warning_ms = 2000
+spray_radius_mm = 8000
+spray_damage = 140
+spray_turn = 3
+
+[wave_schedule fallout]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 6
+on_hit = role.fallout
+hit_windows = 4
+targets_per_window = 8
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant supplies]
+site = supplies
+range_mm = 2500
+grant = grant.release_injection
+
+[grant/interaction release_injection]
+definition = release_injection
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
 encounter patchwerk
 map = construct_hall
 player_health = 1000
@@ -627,6 +921,78 @@ rectangles = [
     { x_mm = (-6000, 6000, 10), z_mm = (1200, 7200, 5), y_mm = 0 },
 ]
 distance_from_xz_mm = (0, 0)
+map containment_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-8600, -8600), (8600, -8600), (8600, 8600), (-8600, 8600)]
+
+# Corner blocks keep both flanks within Injection range throughout the circuit.
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north_wall, position_xz_mm = (0, -8100), half_extents_xz_mm = (8600, 500) },
+    { id = south_wall, position_xz_mm = (0, 8100), half_extents_xz_mm = (8600, 500) },
+    { id = west_wall, position_xz_mm = (-8100, 0), half_extents_xz_mm = (500, 7600) },
+    { id = east_wall, position_xz_mm = (8100, 0), half_extents_xz_mm = (500, 7600) },
+    { id = north_west, position_xz_mm = (-6550, -6550), half_extents_xz_mm = (1050, 1050) },
+    { id = north_east, position_xz_mm = (6550, -6550), half_extents_xz_mm = (1050, 1050) },
+    { id = south_west, position_xz_mm = (-6550, 6550), half_extents_xz_mm = (1050, 1050) },
+    { id = south_east, position_xz_mm = (6550, 6550), half_extents_xz_mm = (1050, 1050) },
+]
+
+[spawn arrival]
+position_xyz_mm = (3850, 0, 1200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (3850, 1200) },
+    { id = supplies, position_xz_mm = (2350, 1200) },
+]
+
+[sites/point]
+members = [
+    { id = east, position_xyz_mm = (3300, 0, 0) },
+    { id = south_east_bend, position_xyz_mm = (2300, 0, 1650) },
+    { id = south, position_xyz_mm = (0, 0, 2200) },
+    { id = south_west_bend, position_xyz_mm = (-2300, 0, 1650) },
+    { id = west, position_xyz_mm = (-3300, 0, 0) },
+    { id = north_west_bend, position_xyz_mm = (-2300, 0, -1650) },
+    { id = north, position_xyz_mm = (0, 0, -2200) },
+    { id = north_east_bend, position_xyz_mm = (2300, 0, -1650) },
+    { id = drain, position_xyz_mm = (5100, 0, 0) },
+    { id = west_flank, position_xyz_mm = (-5250, 0, 0) },
+    { id = grate_one, position_xyz_mm = (6650, 0, 1200) },
+    { id = grate_two, position_xyz_mm = (-6650, 0, -1200) },
+    { id = grate_three, position_xyz_mm = (6650, 0, -1200) },
+    { id = grate_four, position_xyz_mm = (-6650, 0, 1200) },
+    { id = grate_five, position_xyz_mm = (6650, 0, 3600) },
+    { id = grate_six, position_xyz_mm = (-6650, 0, -3600) },
+    { id = grate_seven, position_xyz_mm = (6650, 0, -3600) },
+    { id = grate_eight, position_xyz_mm = (-6650, 0, 3600) },
+]
+
+[path circuit]
+members = [
+    south_east_bend, south, south_west_bend, west,
+    north_west_bend, north, north_east_bend, east,
+]
+
+[site_set wave_lanes]
+members = [
+    site.grate_one, site.grate_two, site.grate_three, site.grate_four,
+    site.grate_five, site.grate_six, site.grate_seven, site.grate_eight,
+]
+
+# Keep the central aisle free for the three starting bodies.
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 5500, 10), z_mm = (650, 6150, 5), y_mm = 0 },
+    { x_mm = (-5500, 5500, 10), z_mm = (-6150, -650, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (3850, 1200)
 map drill_hall
 
 [ground_region floor]
@@ -718,6 +1084,13 @@ members = [
 member_prefix = entry
 rectangles = [{ x_mm = (-5400, 5400, 10), z_mm = (2300, 13100, 10), y_mm = 0 }]
 distance_from_xz_mm = (600, 2300)
+npc fallout_slime
+behavior = fallout_slime
+radius_mm = 350
+height_mm = 1300
+health = 80
+accent = "#beeb42"
+abilities = [{ id = corrosive_touch, definition = ability.corrosive_touch }]
 npc gluth
 behavior = gluth
 class = gluth
@@ -729,6 +1102,19 @@ accent = "#cb7543"
 
 [classification]
 actor = [gluth]
+npc grobbulus
+behavior = grobbulus
+class = grobbulus
+radius_mm = 650
+height_mm = 2100
+health = 1800
+movement_slow_immune = true
+accent = "#8eae4d"
+npc injection_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#67c5df"
 npc patchwerk
 radius_mm = 600
 height_mm = 2000
