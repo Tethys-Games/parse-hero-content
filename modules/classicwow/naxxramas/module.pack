@@ -297,6 +297,43 @@ source_modifiers = definition_only
 impact = flash
 tint = green
 paint = holy
+ability poison_shock
+controllers = [ai]
+description = "Leave the 7 m cone before the two and a half second warning ends. Return on a flank after the rescue."
+
+[activation/cast]
+category = spell
+cast_ms = 2500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 7000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 110
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = green
+paint = poison
 ability release_injection
 controllers = [player]
 description = "Detonate your disease or an ally's now. The blast and cloud land at the infected target's feet."
@@ -346,6 +383,42 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability spider_claw
+controllers = [ai]
+description = "Step beyond 2 m to dodge. A living spider can strike you for 16 damage even during Web Spray."
+
+[activation/cast]
+category = melee
+cast_ms = 400
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
 ability terrifying_roar
 controllers = [ai]
 description = "Get behind a pillar or beyond eight metres before the warning ends to avoid fear."
@@ -431,6 +504,39 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+ability web_cutter
+controllers = [player]
+description = "Deal 80 damage to one cocoon within 4.5 m. Break the matching cocoon before the rescue timer runs out."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+query = { subject = recipient, all = [cocoon] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 4500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 80
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
 ability wound_expiry
 
 [entry/event burst]
@@ -606,6 +712,21 @@ repeat_ms = 10000
 
 [invoke remove_curse]
 member = member.remove_curse
+behavior maexxna
+initial_state = state.guard
+
+[state guard]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.shock]
+
+[policy/fixed shock]
+invoke = invoke.shock
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 16000
+
+[invoke shock]
+member = member.poison_shock
 behavior razuvious
 initial_state = state.instruct
 
@@ -620,6 +741,36 @@ repeat_ms = 20000
 
 [invoke shout]
 member = member.disrupting_shout
+behavior spider
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.hunt }
+policies = [policy.claw]
+
+[policy/fixed claw]
+invoke = invoke.claw
+first_after_ms = 650
+repeat_ms = 2000
+
+[invoke claw]
+member = member.claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
 behavior spore
 initial_state = state.route
 observe_arrival = navigation.destination
@@ -1073,6 +1224,127 @@ slot = 2
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2
+encounter maexxna
+map = web_chamber
+player_health = 1000
+
+[role keeper]
+npc = maexxna
+site = keeper
+health = "min(1200 * N, 65000)"
+
+[role ally]
+npc = rescue_proxy
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[roles cocoons]
+defaults = { npc = cocoon, required_for_victory = true }
+members = [
+    { id = cocoon_one, site = cocoon_one },
+    { id = cocoon_two, site = cocoon_two },
+    { id = cocoon_three, site = cocoon_three },
+]
+
+[roles spiders]
+defaults = { npc = spider, required_for_victory = true }
+members = [
+    { id = spider_one, site = spider_one },
+    { id = spider_two, site = spider_two },
+    { id = spider_three, site = spider_three },
+    { id = spider_four, site = spider_four },
+    { id = spider_five, site = spider_five },
+    { id = spider_six, site = spider_six },
+    { id = spider_seven, site = spider_seven },
+    { id = spider_eight, site = spider_eight },
+]
+
+[composition/pull]
+roles = [role.keeper, role.ally, group.cocoons, group.spiders]
+entry_sites = human_entries
+deadline_ms = 118000
+attack_requires_sight = true
+
+# Every packet begins at the west cocoon. Later cycles reuse sites and roles.
+[value/count wraps]
+expression = "min(3, 1 + remaining(N, 2))"
+
+[value/count brood]
+expression = "min(8, N + 2)"
+
+[wave_schedule webs]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 14
+required_packets = 2
+require_clear = false
+packets = [
+    {
+        after_ms = 6000,
+        size = "value.wraps",
+        members = [role.cocoon_one, role.cocoon_two, role.cocoon_three],
+    },
+    {
+        after_ms = 21000,
+        size = "value.brood",
+        members = [
+            role.spider_one, role.spider_two, role.spider_three, role.spider_four,
+            role.spider_five, role.spider_six, role.spider_seven, role.spider_eight,
+        ],
+    },
+    {
+        after_ms = 38000,
+        size = "value.wraps",
+        members = [role.cocoon_one, role.cocoon_two, role.cocoon_three],
+    },
+    {
+        after_ms = 53000,
+        size = "value.brood",
+        members = [
+            role.spider_one, role.spider_two, role.spider_three, role.spider_four,
+            role.spider_five, role.spider_six, role.spider_seven, role.spider_eight,
+        ],
+    },
+]
+
+[condition/health_crossed enraged]
+role = keeper
+threshold = 30%
+
+[rescue]
+role = role.keeper
+proxy = role.ally
+cocoons = [role.cocoon_one, role.cocoon_two, role.cocoon_three]
+spiders = [
+    role.spider_one, role.spider_two, role.spider_three, role.spider_four,
+    role.spider_five, role.spider_six, role.spider_seven, role.spider_eight,
+]
+ledges = [ledge_one, ledge_two, ledge_three]
+cutter_grant = grant.web_cutter
+rescue_ms = 9000
+extra_ms = 1500
+spray_ms = [29000, 61000]
+warning_ms = 3000
+lock_ms = 3000
+damage = 120
+enraged_damage = 300
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant supplies]
+site = supplies
+range_mm = 2500
+grant = grant.web_cutter
+
+[grant/interaction web_cutter]
+definition = web_cutter
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
 encounter patchwerk
 map = construct_hall
 player_health = 1000
@@ -1392,12 +1664,83 @@ rectangles = [
     { x_mm = (-7200, 7200, 12), z_mm = (4650, 13450, 8), y_mm = 0 },
 ]
 distance_from_xz_mm = (600, 2300)
+map web_chamber
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7200), (9000, -7200), (9000, 14500), (-9000, 14500)]
+
+# A single low step runs the length of the web wall.
+[ground_region ledge]
+top_height_mm = 80
+points_xz_mm = [(-9000, -7200), (9000, -7200), (9000, -4780), (-9000, -4780)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -6700), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 14000), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 3650), half_extents_xz_mm = (500, 9850) },
+    { id = east, position_xz_mm = (8500, 3650), half_extents_xz_mm = (500, 9850) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = supplies, position_xz_mm = (1000, 2000) },
+    { id = ledge_one, position_xz_mm = (-2700, -5450) },
+    { id = ledge_two, position_xz_mm = (0, -5450) },
+    { id = ledge_three, position_xz_mm = (2700, -5450) },
+]
+
+[sites/point]
+members = [
+    { id = keeper, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-3600, 0, 0) },
+    { id = cocoon_one, position_xyz_mm = (-2700, 0, -4100) },
+    { id = cocoon_two, position_xyz_mm = (0, 0, -4100) },
+    { id = cocoon_three, position_xyz_mm = (2700, 0, -4100) },
+    { id = spider_one, position_xyz_mm = (-4050, 0, -4100) },
+    { id = spider_two, position_xyz_mm = (-1350, 0, -4100) },
+    { id = spider_three, position_xyz_mm = (1350, 0, -4100) },
+    { id = spider_four, position_xyz_mm = (-5600, 0, -4100) },
+    { id = spider_five, position_xyz_mm = (5600, 0, -4100) },
+    { id = spider_six, position_xyz_mm = (-5600, 0, -2100) },
+    { id = spider_seven, position_xyz_mm = (5600, 0, -2100) },
+    { id = spider_eight, position_xyz_mm = (0, 0, -2200) },
+]
+
+[site_set wave_lanes]
+members = [
+    site.cocoon_one, site.cocoon_two, site.cocoon_three, site.spider_four,
+    site.spider_five, site.spider_six, site.spider_seven, site.spider_eight,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6600, 6600, 11), z_mm = (1400, 12200, 9), y_mm = 0 },
+    { x_mm = (-600, 600, 1), z_mm = (12200, 13400, 1), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)
 npc allocation_proxy
 behavior = allocation_proxy
 radius_mm = 350
 height_mm = 1800
 health = 1000
 accent = "#67c5df"
+npc cocoon
+radius_mm = 450
+height_mm = 1900
+health = 80
+accent = "#ffd574"
+
+[classification]
+actor = [cocoon]
 npc fallout_slime
 behavior = fallout_slime
 radius_mm = 350
@@ -1436,6 +1779,13 @@ radius_mm = 600
 height_mm = 2100
 health = 1800
 accent = "#88a340"
+npc maexxna
+behavior = maexxna
+radius_mm = 750
+height_mm = 2100
+health = 1200
+accent = "#8ac66b"
+abilities = [{ id = poison_shock, definition = ability.poison_shock }]
 npc patchwerk
 radius_mm = 600
 height_mm = 2000
@@ -1447,6 +1797,18 @@ receiver = work
 class = instructor
 behavior = razuvious
 accent = "#81bbdc"
+npc rescue_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#67c5df"
+npc spider
+behavior = spider
+radius_mm = 350
+height_mm = 1200
+health = 40
+accent = "#d876ab"
+abilities = [{ id = claw, definition = ability.spider_claw }]
 npc spore
 behavior = spore
 radius_mm = 350

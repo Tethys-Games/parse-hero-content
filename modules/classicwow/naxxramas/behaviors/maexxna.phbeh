@@ -1,0 +1,15 @@
+behavior maexxna
+initial_state = state.guard
+
+[state guard]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.shock]
+
+[policy/fixed shock]
+invoke = invoke.shock
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 16000
+
+[invoke shock]
+member = member.poison_shock

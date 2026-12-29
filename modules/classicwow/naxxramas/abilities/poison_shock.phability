@@ -1,0 +1,37 @@
+ability poison_shock
+controllers = [ai]
+description = "Leave the 7 m cone before the two and a half second warning ends. Return on a flank after the rescue."
+
+[activation/cast]
+category = spell
+cast_ms = 2500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 7000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 110
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = green
+paint = poison

@@ -1,0 +1,33 @@
+ability web_cutter
+controllers = [player]
+description = "Deal 80 damage to one cocoon within 4.5 m. Break the matching cocoon before the rescue timer runs out."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+query = { subject = recipient, all = [cocoon] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 4500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 80
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical

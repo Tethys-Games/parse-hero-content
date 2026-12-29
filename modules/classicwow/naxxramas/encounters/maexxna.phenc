@@ -1,0 +1,121 @@
+encounter maexxna
+map = web_chamber
+player_health = 1000
+
+[role keeper]
+npc = maexxna
+site = keeper
+health = "min(1200 * N, 65000)"
+
+[role ally]
+npc = rescue_proxy
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[roles cocoons]
+defaults = { npc = cocoon, required_for_victory = true }
+members = [
+    { id = cocoon_one, site = cocoon_one },
+    { id = cocoon_two, site = cocoon_two },
+    { id = cocoon_three, site = cocoon_three },
+]
+
+[roles spiders]
+defaults = { npc = spider, required_for_victory = true }
+members = [
+    { id = spider_one, site = spider_one },
+    { id = spider_two, site = spider_two },
+    { id = spider_three, site = spider_three },
+    { id = spider_four, site = spider_four },
+    { id = spider_five, site = spider_five },
+    { id = spider_six, site = spider_six },
+    { id = spider_seven, site = spider_seven },
+    { id = spider_eight, site = spider_eight },
+]
+
+[composition/pull]
+roles = [role.keeper, role.ally, group.cocoons, group.spiders]
+entry_sites = human_entries
+deadline_ms = 118000
+attack_requires_sight = true
+
+# Every packet begins at the west cocoon. Later cycles reuse sites and roles.
+[value/count wraps]
+expression = "min(3, 1 + remaining(N, 2))"
+
+[value/count brood]
+expression = "min(8, N + 2)"
+
+[wave_schedule webs]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 14
+required_packets = 2
+require_clear = false
+packets = [
+    {
+        after_ms = 6000,
+        size = "value.wraps",
+        members = [role.cocoon_one, role.cocoon_two, role.cocoon_three],
+    },
+    {
+        after_ms = 21000,
+        size = "value.brood",
+        members = [
+            role.spider_one, role.spider_two, role.spider_three, role.spider_four,
+            role.spider_five, role.spider_six, role.spider_seven, role.spider_eight,
+        ],
+    },
+    {
+        after_ms = 38000,
+        size = "value.wraps",
+        members = [role.cocoon_one, role.cocoon_two, role.cocoon_three],
+    },
+    {
+        after_ms = 53000,
+        size = "value.brood",
+        members = [
+            role.spider_one, role.spider_two, role.spider_three, role.spider_four,
+            role.spider_five, role.spider_six, role.spider_seven, role.spider_eight,
+        ],
+    },
+]
+
+[condition/health_crossed enraged]
+role = keeper
+threshold = 30%
+
+[rescue]
+role = role.keeper
+proxy = role.ally
+cocoons = [role.cocoon_one, role.cocoon_two, role.cocoon_three]
+spiders = [
+    role.spider_one, role.spider_two, role.spider_three, role.spider_four,
+    role.spider_five, role.spider_six, role.spider_seven, role.spider_eight,
+]
+ledges = [ledge_one, ledge_two, ledge_three]
+cutter_grant = grant.web_cutter
+rescue_ms = 9000
+extra_ms = 1500
+spray_ms = [29000, 61000]
+warning_ms = 3000
+lock_ms = 3000
+damage = 120
+enraged_damage = 300
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant supplies]
+site = supplies
+range_mm = 2500
+grant = grant.web_cutter
+
+[grant/interaction web_cutter]
+definition = web_cutter
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement

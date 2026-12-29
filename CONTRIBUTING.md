@@ -6,6 +6,22 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Maexxna
+
+Keep the first three [entry lanes](modules/classicwow/naxxramas/maps/web_chamber.phmap)
+in the same order as the cocoons and victim ledges in
+[Maexxna](modules/classicwow/naxxramas/encounters/maexxna.phenc).
+Each group starts at the west end. A later cocoon on the same spot
+has a fresh life. Check the low step on foot with both starters.
+Try a rescue with ordinary attacks, then try the optional
+[Web Cutter](modules/classicwow/naxxramas/abilities/web_cutter.phability).
+
+Check one, two, three and four players to cover the solo ally and each
+group size for Web Wrap. Six players reach eight spiders per wave.
+Keep some of the first wave alive until the next one arrives and check
+the delayed arrivals as places open. Compare a Spray above 30% boss
+health with one after enrage. [Practice guide](docs/maexxna.md)
+
 ## Editing Jin'do
 
 Keep the first two [shrine lanes](modules/classicwow/zulgurub/maps/shrine.phmap)

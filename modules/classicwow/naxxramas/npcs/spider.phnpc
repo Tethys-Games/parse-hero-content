@@ -1,0 +1,7 @@
+npc spider
+behavior = spider
+radius_mm = 350
+height_mm = 1200
+health = 40
+accent = "#d876ab"
+abilities = [{ id = claw, definition = ability.spider_claw }]

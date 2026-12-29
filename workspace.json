@@ -271,6 +271,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-naxxramas-maexxna",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.maexxna",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }
