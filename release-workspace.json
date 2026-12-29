@@ -125,6 +125,11 @@
       "id": "classicwow-naxxramas-gluth",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-gluth"
+    },
+    {
+      "id": "classicwow-zulgurub-gahzranka",
+      "workspace": "workspace.json",
+      "play": "classicwow-zulgurub-gahzranka"
     }
   ]
 }

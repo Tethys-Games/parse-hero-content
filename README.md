@@ -6,10 +6,14 @@ The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
 The local Classic candidate uses the matching application branch and `workshop_3`.
-The published compiler89 validator covers the frozen public content. The 25 local
+The published compiler89 validator covers the frozen public content. The 26 local
 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
+
+Select `classicwow-zulgurub-gahzranka` to practice choosing a landing.
+Reach the basin before Massive Geyser launches you, then find a safe
+flank for the next Breath. [Gahz'ranka practice guide](docs/gahzranka.md)
 
 Select `classicwow-naxxramas-gluth` to kite Zombie Chow while damaging
 Gluth. When Decimate lands, finish the wounded pack before it feeds him.

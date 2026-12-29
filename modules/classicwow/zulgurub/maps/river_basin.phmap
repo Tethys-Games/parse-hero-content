@@ -1,0 +1,44 @@
+map river_basin
+
+# The basin reaches from the narrow south bank to one metre behind the hydra.
+[ground_region north_bank]
+top_height_mm = 0
+points_xz_mm = [(-9400, -9400), (9400, -9400), (9400, -1000), (-9400, -1000)]
+
+[ground_region basin]
+top_height_mm = 0
+points_xz_mm = [(-9400, -1000), (9400, -1000), (9400, 7000), (-9400, 7000)]
+
+[ground_region south_bank]
+top_height_mm = 0
+points_xz_mm = [(-9400, 7000), (9400, 7000), (9400, 9400), (-9400, 9400)]
+
+[obstacles]
+defaults = { height_mm = 1500, navigation_impact = carve_when_stationary }
+members = [
+    { id = north_rocks, position_xz_mm = (0, -8900), half_extents_xz_mm = (9400, 500) },
+    { id = south_rocks, position_xz_mm = (0, 8900), half_extents_xz_mm = (9400, 500) },
+    { id = west_rocks, position_xz_mm = (-8900, 0), half_extents_xz_mm = (500, 8400) },
+    { id = east_rocks, position_xz_mm = (8900, 0), half_extents_xz_mm = (500, 8400) },
+]
+
+[spawn arrival]
+position_xyz_mm = (600, 0, 7800)
+yaw_centi_deg = 0
+
+[site/point pool_head]
+position_xyz_mm = (0, 0, 0)
+
+[sites/surface_point]
+members = [
+    { id = lure, position_xz_mm = (0, 7800) },
+    { id = east_shore, position_xz_mm = (7600, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (1200, 8400, 6), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (-6000, -1200, 4), y_mm = 0 },
+]
+distance_from_xz_mm = (600, 7800)

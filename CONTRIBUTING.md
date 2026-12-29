@@ -6,6 +6,20 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Gahz'ranka
+
+Keep the two bank edges in the [river map](modules/classicwow/zulgurub/maps/river_basin.phmap)
+aligned with the landing rectangle on [Geyser expiry](modules/classicwow/zulgurub/abilities/geyser_expiry.phability).
+The protected height is the support under the player's feet. Test just
+inside and outside both edges. The encounter credits the first landing
+from the hydra's mark. Avoid adding other sources of that mark.
+
+Each visit to the [Geyser state](modules/classicwow/zulgurub/behaviors/gahzranka.phbeh)
+offers several chances to mark different players. Keep the three-person
+limit on the invocation. Leave time for the last marked player to land
+before the hydra turns. Check the new front from both flanks, and keep
+the arena within the 12 m target range. [Practice guide](docs/gahzranka.md)
+
 ## Editing Gluth
 
 In [Gluth](modules/classicwow/naxxramas/encounters/gluth.phenc), each packet

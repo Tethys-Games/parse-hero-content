@@ -1,0 +1,33 @@
+ability geyser_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_only
+radius_mm = 1
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 9900
+landing = {
+    safe_speed_mm_per_s = 3000,
+    mm_per_s_per_health = 10,
+    maximum_damage = 560,
+    x_mm = 0,
+    z_mm = 3000,
+    half_extent_x_mm = 8400,
+    half_extent_z_mm = 4000,
+    support_y_mm = 0
+}
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]

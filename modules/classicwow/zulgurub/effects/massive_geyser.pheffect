@@ -1,0 +1,18 @@
+effect massive_geyser
+disposition = harmful
+dispel_category = none
+description = "Move into the basin before launch. Only your first landing counts."
+
+[lifetime]
+duration_ms = 4000
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.geyser_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = cyan
+paint = ice

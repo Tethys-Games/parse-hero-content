@@ -1,0 +1,88 @@
+behavior gahzranka
+initial_state = state.shore
+
+[require/anchor landing_stage]
+[require/anchor east_shore]
+
+[state shore]
+facing = { kind = anchor, anchor = require.landing_stage }
+policies = [policy.breath, policy.slam]
+
+[policy/fixed breath]
+invoke = invoke.breath
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 20000
+
+[invoke breath]
+member = member.frost_breath
+
+[policy/fixed slam]
+invoke = invoke.slam
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 20000
+
+[invoke slam]
+member = member.slam
+
+# Each visit offers a short sequence. Only accepted marks occupy a place.
+[state geyser]
+policies = [policy.mark]
+
+[policy/fixed mark]
+invoke = invoke.mark
+first_after_ms = 1
+repeat_ms = 100
+
+[invoke mark]
+member = member.massive_geyser
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[state return]
+facing = { kind = anchor, anchor = require.east_shore }
+policies = [policy.return]
+
+[policy/fixed return]
+invoke = invoke.return
+first_after_ms = 100
+
+[invoke return]
+member = member.frost_breath
+
+[transition/window]
+from = state.shore
+to = state.geyser
+after_ms = 1
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 20000
+width_ms = 250
+count = 2
+
+[transition/elapsed]
+from = state.geyser
+to = state.shore
+after_ms = 500
+
+[transition/window]
+from = state.shore
+to = state.return
+after_ms = 1
+clock = combat_start
+first_after_ms = 19000
+repeat_ms = 20000
+width_ms = 250
+count = 2
+
+[transition/elapsed]
+from = state.return
+to = state.shore
+after_ms = 3000

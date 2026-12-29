@@ -1,0 +1,7 @@
+class gahzranka
+player_selectable = false
+abilities = [
+    { id = frost_breath, definition = ability.frost_breath },
+    { id = slam, definition = ability.slam },
+    { id = massive_geyser, definition = ability.massive_geyser },
+]

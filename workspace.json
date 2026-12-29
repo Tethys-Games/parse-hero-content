@@ -33,6 +33,10 @@
     {
       "name": "classic_aq20",
       "path": "modules/classicwow/aq20/module.phpkg"
+    },
+    {
+      "name": "classic_zulgurub",
+      "path": "modules/classicwow/zulgurub/module.phpkg"
     }
   ],
   "plays": [
@@ -232,6 +236,14 @@
       "name": "classicwow-naxxramas-gluth",
       "player": "basic_classes/class.melee",
       "encounter": "classic_naxxramas/encounter.gluth",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-zulgurub-gahzranka",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_zulgurub/encounter.gahzranka",
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
