@@ -28,7 +28,7 @@ the pack catches you. In a group, watch which player is nearest.
 
 Each Bite deals 12 damage. Bites from the same Chow refresh a six-second
 Infected Wound, up to three stacks. Each stack costs 3 health every two
-seconds. At three stacks the wound deals another 24 when it expires.
+seconds. At three stacks the wound deals another 72 when it expires.
 Different Chow leave separate wounds.
 
 **Frenzy** starts at 8 seconds and repeats every 25. Tranquilize promptly.
