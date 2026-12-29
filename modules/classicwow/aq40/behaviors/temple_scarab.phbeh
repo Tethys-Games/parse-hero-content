@@ -1,0 +1,32 @@
+behavior temple_scarab
+initial_state = state.hunt
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3600
+stop_distance_mm = 1100
+
+# Clocks keep advancing while asleep. The route and bite become
+# available on positive damage or a transformation.
+[state hunt]
+navigation = { profile = navigation.hunt }
+policies = [policy.bite]
+
+[policy/fixed bite]
+invoke = invoke.bite
+first_after_ms = 1200
+repeat_ms = 2600
+
+[invoke bite]
+member = member.bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }

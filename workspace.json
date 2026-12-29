@@ -37,6 +37,10 @@
     {
       "name": "classic_zulgurub",
       "path": "modules/classicwow/zulgurub/module.phpkg"
+    },
+    {
+      "name": "classic_aq40",
+      "path": "modules/classicwow/aq40/module.phpkg"
     }
   ],
   "plays": [
@@ -308,6 +312,14 @@
       "name": "classicwow-zulgurub-thekal",
       "player": "basic_classes/class.melee",
       "encounter": "classic_zulgurub/encounter.thekal",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq40-twin-emperors",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq40/encounter.twin_emperors",
       "additional_classes": [
         "basic_classes/class.ranged"
       ]

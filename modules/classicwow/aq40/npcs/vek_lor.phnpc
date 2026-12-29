@@ -1,0 +1,14 @@
+npc vek_lor
+behavior = vek_lor
+radius_mm = 650
+height_mm = 2200
+health = 1400
+accent = "#9a78de"
+abilities = [
+    { id = arcane_burst, definition = ability.arcane_burst },
+    { id = blizzard, definition = ability.blizzard },
+    { id = shadow_bolt, definition = ability.shadow_bolt },
+]
+
+[classification]
+actor = [emperor]

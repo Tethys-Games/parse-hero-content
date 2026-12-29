@@ -170,6 +170,11 @@
       "id": "classicwow-zulgurub-thekal",
       "workspace": "workspace.json",
       "play": "classicwow-zulgurub-thekal"
+    },
+    {
+      "id": "classicwow-aq40-twin-emperors",
+      "workspace": "workspace.json",
+      "play": "classicwow-aq40-twin-emperors"
     }
   ]
 }

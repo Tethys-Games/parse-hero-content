@@ -1,0 +1,27 @@
+ability control_bug
+controllers = [player]
+description = "Slow one scarab to 10% speed for six seconds. Keep moving to avoid its bite. The explosion still goes off."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+query = { subject = recipient, all = [temple_insect] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = control_bug
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice

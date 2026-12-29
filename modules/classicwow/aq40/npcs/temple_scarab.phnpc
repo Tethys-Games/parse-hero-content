@@ -1,0 +1,10 @@
+npc temple_scarab
+behavior = temple_scarab
+radius_mm = 370
+height_mm = 1200
+health = 194
+accent = "#82b456"
+abilities = [{ id = bite, definition = ability.scarab_bite }]
+
+[classification]
+actor = [temple_insect]

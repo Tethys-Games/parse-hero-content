@@ -6,6 +6,15 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing the twin hall
+
+Keep the two named enemies and their daises aligned on a clear lane.
+Try both walking routes in the [twin hall](docs/twin-emperors.md).
+Keep real health maxima distinct through the cap. Check the shortest
+melee route and the range of each opt-in attack from the far side.
+A stationary scarab can obstruct the return. Leave both landings and
+alternate approaches open. Test a live mutant and a delayed explosion.
+
 ## Editing synchronized groups
 
 The two opening roles in [Thaddius](docs/thaddius.md) and the three

@@ -1,0 +1,576 @@
+ability arcane_burst
+controllers = [ai]
+description = "Arcane Burst punishes standing too close. Clear the three metre circle before the strike lands."
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 64
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = arcane
+ability arcane_strike
+controllers = [player]
+description = "Strike one target within 9 m for 33 arcane damage. Only the caster accepts it."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 2200
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 9000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 33
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane
+ability blizzard
+controllers = [ai]
+description = "Snow covers a crossing. Leave through the clear side before the first pulse."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = rotating_reference_floor
+range_mm = 12000
+nearby_xz_mm = (0, 2300)
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = paid_at_lock
+radius_mm = 2600
+height_mm = 3000
+duration_ms = 6000
+pulse_ms = 1200
+warning_ms = 2000
+
+[payload/damage]
+amount = 26
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability control_bug
+controllers = [player]
+description = "Slow one scarab to 10% speed for six seconds. Keep moving to avoid its bite. The explosion still goes off."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+query = { subject = recipient, all = [temple_insect] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = control_bug
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability physical_strike
+controllers = [player]
+description = "Strike one target within 9 m for 44 physical damage. Only the blade accepts it."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 2200
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 9000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability rebind
+controllers = [player]
+description = "After release, target the occupant within 9 m. Stand within 6 m of its dais and more than 3 m from the boss."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+query = { subject = recipient, all = [emperor] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 9000
+
+[delivery/direct]
+
+[payload/rebind]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+ability scarab_bite
+controllers = [ai]
+description = "The scarab bites a nearby player. Move beyond two metres before it lands. A mutant bites twice as hard."
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability shadow_bolt
+controllers = [ai]
+description = "The shared ward catches four Shadow Bolts. Later hits deal 38 damage."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 38
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability uppercut
+controllers = [ai]
+description = "Uppercut pushes nearby players away. Clear the three metre circle before the strike lands."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 64
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+behavior temple_scarab
+initial_state = state.hunt
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3600
+stop_distance_mm = 1100
+
+# Clocks keep advancing while asleep. The route and bite become
+# available on positive damage or a transformation.
+[state hunt]
+navigation = { profile = navigation.hunt }
+policies = [policy.bite]
+
+[policy/fixed bite]
+invoke = invoke.bite
+first_after_ms = 1200
+repeat_ms = 2600
+
+[invoke bite]
+member = member.bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
+behavior vek_lor
+initial_state = state.dais
+
+[state dais]
+policies = [policy.arcane_burst, policy.blizzard, policy.shadow_bolt]
+
+[policy/fixed arcane_burst]
+invoke = invoke.arcane_burst
+clock = combat_start
+first_after_ms = 3400
+repeat_ms = 10000
+
+[invoke arcane_burst]
+member = member.arcane_burst
+
+[policy/fixed blizzard]
+invoke = invoke.blizzard
+clock = combat_start
+first_after_ms = 6800
+repeat_ms = 15000
+
+[invoke blizzard]
+member = member.blizzard
+
+[policy/fixed shadow_bolt]
+invoke = invoke.shadow_bolt
+clock = combat_start
+first_after_ms = 2000
+repeat_ms = 8000
+
+[invoke shadow_bolt]
+member = member.shadow_bolt
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+behavior vek_nilash
+initial_state = state.dais
+
+[state dais]
+policies = [policy.uppercut]
+
+[policy/fixed uppercut]
+invoke = invoke.uppercut
+clock = combat_start
+first_after_ms = 5400
+repeat_ms = 10000
+
+[invoke uppercut]
+member = member.uppercut
+effect control_bug
+description = "This scarab moves at 10% speed. It can still bite or explode."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 10%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+encounter twin_emperors
+map = twin_hall
+player_health = 1000
+
+[role blade]
+npc = vek_nilash
+site = blade
+health = "min(1900 * N, 64000)"
+
+[role caster]
+npc = vek_lor
+site = caster
+health = "min(1400 * N, 50000)"
+
+[roles scarabs]
+defaults = { npc = temple_scarab, health = "180 + 14 * N", required_for_victory = false }
+members = [
+    { id = scarab_a, site = scarab_a },
+    { id = scarab_b, site = scarab_b },
+    { id = scarab_c, site = scarab_c },
+    { id = scarab_d, site = scarab_d },
+    { id = scarab_e, site = scarab_e, minimum_humans = 2 },
+    { id = scarab_f, site = scarab_f, minimum_humans = 3 },
+    { id = scarab_g, site = scarab_g, minimum_humans = 4 },
+    { id = scarab_h, site = scarab_h, minimum_humans = 5 },
+]
+
+[composition/pull]
+roles = [role.blade, role.caster, group.scarabs]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[shared_vitality]
+physical = role.blade
+magical = role.caster
+
+[daises]
+sites = [west_pad, east_pad]
+exchanges_ms = [24000, 70000]
+warning_ms = 3500
+release_ms = 2000
+grace_ms = 6000
+solo_extra_ms = 6000
+rebind_grant = grant.rebind
+healing = 55
+bolt_slot = 3
+ward_charges = 4
+
+[bugs]
+members = [role.scarab_a, role.scarab_b, role.scarab_c, role.scarab_d, role.scarab_e, role.scarab_f, role.scarab_g, role.scarab_h]
+mutation_ms = 17000
+fuse_ms = 47000
+warning_ms = 3000
+radius_mm = 6000
+damage = 220
+extra_ms = 78000
+control_grant = grant.control_bug
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+grants = [grant.physical_strike, grant.arcane_strike, grant.rebind, grant.control_bug]
+
+[grant/interaction physical_strike]
+definition = physical_strike
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction arcane_strike]
+definition = arcane_strike
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction rebind]
+definition = rebind
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction control_bug]
+definition = control_bug
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+map twin_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -13500), (19000, -13500), (19000, 13500), (-19000, 13500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -13000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 13000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 12500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 12500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 4200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 4200) },
+    { id = supply, position_xz_mm = (1100, 4200) },
+    { id = west_pad, position_xz_mm = (-8000, 0) },
+    { id = east_pad, position_xz_mm = (8000, 0) },
+]
+
+[sites/point]
+members = [
+    { id = blade, position_xyz_mm = (-8000, 0, 0) },
+    { id = caster, position_xyz_mm = (8000, 0, 0) },
+    { id = scarab_a, position_xyz_mm = (-4150, 0, 400) },
+    { id = scarab_b, position_xyz_mm = (4150, 0, 400) },
+    { id = scarab_c, position_xyz_mm = (-4800, 0, -5200) },
+    { id = scarab_d, position_xyz_mm = (4800, 0, -5200) },
+    { id = scarab_e, position_xyz_mm = (-11400, 0, -2100) },
+    { id = scarab_f, position_xyz_mm = (11400, 0, -2100) },
+    { id = scarab_g, position_xyz_mm = (-2000, 0, -7500) },
+    { id = scarab_h, position_xyz_mm = (2000, 0, -7500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-10000, 10000, 5), z_mm = (3600, 4800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (5100, 11100, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 4200)
+npc temple_scarab
+behavior = temple_scarab
+radius_mm = 370
+height_mm = 1200
+health = 194
+accent = "#82b456"
+abilities = [{ id = bite, definition = ability.scarab_bite }]
+
+[classification]
+actor = [temple_insect]
+npc vek_lor
+behavior = vek_lor
+radius_mm = 650
+height_mm = 2200
+health = 1400
+accent = "#9a78de"
+abilities = [
+    { id = arcane_burst, definition = ability.arcane_burst },
+    { id = blizzard, definition = ability.blizzard },
+    { id = shadow_bolt, definition = ability.shadow_bolt },
+]
+
+[classification]
+actor = [emperor]
+npc vek_nilash
+behavior = vek_nilash
+radius_mm = 650
+height_mm = 2200
+health = 1900
+accent = "#ed9e55"
+abilities = [
+    { id = uppercut, definition = ability.uppercut },
+]
+
+[classification]
+actor = [emperor]

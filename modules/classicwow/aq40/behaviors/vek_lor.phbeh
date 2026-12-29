@@ -1,0 +1,33 @@
+behavior vek_lor
+initial_state = state.dais
+
+[state dais]
+policies = [policy.arcane_burst, policy.blizzard, policy.shadow_bolt]
+
+[policy/fixed arcane_burst]
+invoke = invoke.arcane_burst
+clock = combat_start
+first_after_ms = 3400
+repeat_ms = 10000
+
+[invoke arcane_burst]
+member = member.arcane_burst
+
+[policy/fixed blizzard]
+invoke = invoke.blizzard
+clock = combat_start
+first_after_ms = 6800
+repeat_ms = 15000
+
+[invoke blizzard]
+member = member.blizzard
+
+[policy/fixed shadow_bolt]
+invoke = invoke.shadow_bolt
+clock = combat_start
+first_after_ms = 2000
+repeat_ms = 8000
+
+[invoke shadow_bolt]
+member = member.shadow_bolt
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
