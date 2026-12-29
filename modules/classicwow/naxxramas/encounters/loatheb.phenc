@@ -1,0 +1,99 @@
+encounter loatheb
+map = spore_garden
+player_health = 1000
+
+[role keeper]
+npc = loatheb
+site = keeper
+health = "min(1800 * N, 65000)"
+
+[role ally]
+npc = allocation_proxy
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[roles west_spores]
+defaults = { npc = spore, required_for_victory = true }
+members = [
+    { id = west_one, site = west_one },
+    { id = west_two, site = west_two },
+    { id = west_three, site = west_three },
+    { id = west_four, site = west_four },
+    { id = west_five, site = west_five },
+    { id = west_six, site = west_six },
+    { id = west_seven, site = west_seven },
+]
+
+[roles east_spores]
+defaults = { npc = spore, required_for_victory = true }
+members = [
+    { id = east_one, site = east_one },
+    { id = east_two, site = east_two },
+    { id = east_three, site = east_three },
+    { id = east_four, site = east_four },
+    { id = east_five, site = east_five },
+    { id = east_six, site = east_six },
+    { id = east_seven, site = east_seven },
+]
+
+[composition/pull]
+roles = [role.keeper, role.ally, group.west_spores, group.east_spores]
+entry_sites = human_entries
+deadline_ms = 118000
+attack_requires_sight = true
+
+# Each packet starts at the first inlet. Its roles select the far side.
+[wave_schedule spores]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 14
+required_packets = 2
+require_clear = false
+packets = [
+    { after_ms = 4000, size = "ceil_div(N + 5, 15)", members = [role.west_one, role.west_two, role.west_three, role.west_four, role.west_five, role.west_six, role.west_seven] },
+    { after_ms = 25000, size = "ceil_div(N, 15)", members = [role.east_one, role.east_two, role.east_three, role.east_four, role.east_five, role.east_six, role.east_seven] },
+    { after_ms = 46000, size = "ceil_div(1 + remaining(N, 6), 15)", members = [role.west_one, role.west_two, role.west_three, role.west_four, role.west_five, role.west_six, role.west_seven] },
+]
+
+[allocation]
+role = role.keeper
+proxy = role.ally
+recipient_radius_mm = 2600
+recipient_height_mm = 4000
+recipients = "min(5, ceil_div(N, 2))"
+duration_ms = 60000
+damage_permille = 1800
+doom_ms = [26000, 52000, 78000, 96000, 109000]
+doom_warning_ms = 5000
+doom_damage = 370
+required_hits = 3
+aura_radius_mm = 2000
+aura_interval_ms = 2000
+aura_damage = 20
+recovery_grant = grant.timed_recovery
+protection_grant = grant.doom_protection
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.timed_recovery, grant.doom_protection]
+
+[grant/interaction timed_recovery]
+definition = timed_recovery
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+
+[grant/interaction doom_protection]
+definition = doom_protection
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2

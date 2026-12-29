@@ -1,0 +1,64 @@
+map spore_garden
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-11000, -9000), (11000, -9000), (11000, 15000), (-11000, 15000)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -8500), half_extents_xz_mm = (11000, 500) },
+    { id = south, position_xz_mm = (0, 14500), half_extents_xz_mm = (11000, 500) },
+    { id = west, position_xz_mm = (-10500, 3000), half_extents_xz_mm = (500, 11000) },
+    { id = east, position_xz_mm = (10500, 3000), half_extents_xz_mm = (500, 11000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (600, 0, 2300)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (600, 2300) },
+    { id = supplies, position_xz_mm = (-900, 2300) },
+]
+
+[sites/point]
+members = [
+    { id = keeper, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-5550, 0, -1350) },
+    { id = inlet_one, position_xyz_mm = (0, 0, -1350) },
+    { id = inlet_two, position_xyz_mm = (0, 0, -2700) },
+    { id = inlet_three, position_xyz_mm = (0, 0, 1350) },
+    { id = inlet_four, position_xyz_mm = (0, 0, -4050) },
+    { id = inlet_five, position_xyz_mm = (0, 0, 2700) },
+    { id = inlet_six, position_xyz_mm = (0, 0, -5400) },
+    { id = inlet_seven, position_xyz_mm = (0, 0, 4050) },
+    { id = west_one, position_xyz_mm = (-4500, 0, -1350) },
+    { id = west_two, position_xyz_mm = (-4500, 0, -2700) },
+    { id = west_three, position_xyz_mm = (-4500, 0, 1350) },
+    { id = west_four, position_xyz_mm = (-4500, 0, -4050) },
+    { id = west_five, position_xyz_mm = (-4500, 0, 2700) },
+    { id = west_six, position_xyz_mm = (-4500, 0, -5400) },
+    { id = west_seven, position_xyz_mm = (-4500, 0, 4050) },
+    { id = east_one, position_xyz_mm = (4500, 0, -1350) },
+    { id = east_two, position_xyz_mm = (4500, 0, -2700) },
+    { id = east_three, position_xyz_mm = (4500, 0, 1350) },
+    { id = east_four, position_xyz_mm = (4500, 0, -4050) },
+    { id = east_five, position_xyz_mm = (4500, 0, 2700) },
+    { id = east_six, position_xyz_mm = (4500, 0, -5400) },
+    { id = east_seven, position_xyz_mm = (4500, 0, 4050) },
+]
+
+[site_set wave_lanes]
+members = [
+    site.inlet_one, site.inlet_two, site.inlet_three, site.inlet_four, site.inlet_five, site.inlet_six, site.inlet_seven,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-2400, 2400, 4), z_mm = (1700, 2900, 1), y_mm = 0 },
+    { x_mm = (-7200, 7200, 12), z_mm = (4650, 13450, 8), y_mm = 0 },
+]
+distance_from_xz_mm = (600, 2300)

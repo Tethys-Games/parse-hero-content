@@ -135,6 +135,11 @@
       "id": "classicwow-naxxramas-grobbulus",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-grobbulus"
+    },
+    {
+      "id": "classicwow-naxxramas-loatheb",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-loatheb"
     }
   ]
 }

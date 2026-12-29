@@ -1,0 +1,26 @@
+ability timed_recovery
+controllers = [player]
+description = "Stand still for 2.5 seconds to restore 470 health. A completed cast locks recovery for one minute."
+
+[activation/cast]
+category = utility
+cast_ms = 2500
+cost = 0
+cooldown_ms = 60000
+locomotion = interrupt_voluntary
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 470
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = green
+paint = holy

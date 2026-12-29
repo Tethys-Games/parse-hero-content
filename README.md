@@ -6,10 +6,14 @@ The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
 The local Classic candidate uses the matching application branch and `workshop_3`.
-The published compiler89 validator covers the frozen public content. The 27 local
+The published compiler89 validator covers the frozen public content. The 28 local
 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
+
+Select `classicwow-naxxramas-loatheb` to practice sharing Fungal Bloom.
+Choose who stands near each spore and time your own recovery and
+protection between Dooms. [Loatheb practice guide](docs/loatheb.md)
 
 Select `classicwow-naxxramas-grobbulus` to practice placing poison clouds.
 Carry Mutating Injection clear of the route, dodge Slime Spray and

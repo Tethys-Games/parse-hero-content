@@ -1,0 +1,16 @@
+effect doom_protection
+description = "Only one fifth of incoming damage gets through for four seconds."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 4000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 20%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = holy

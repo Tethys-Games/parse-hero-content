@@ -6,6 +6,20 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Loatheb
+
+In [Loatheb](modules/classicwow/naxxramas/encounters/loatheb.phenc), each
+packet uses the first few inlets in the [garden](modules/classicwow/naxxramas/maps/spore_garden.phmap).
+Keep each inlet level with its west and east destinations. The solo ally
+patrols only the west lane. Check that it can receive a bloom there and
+that a later east kill can reach the player alone.
+
+Keep one spare spore at every roster size. Test a missed kill, an ally
+closer than the intended recipient and a successful second allocation.
+Interrupt Timed Recovery by moving, then finish one cast and check the
+minute lockout. Compare Doom with and without active protection.
+[Practice guide](docs/loatheb.md)
+
 ## Editing Grobbulus
 
 Keep both states of the [patrol](modules/classicwow/naxxramas/behaviors/grobbulus.phbeh)
