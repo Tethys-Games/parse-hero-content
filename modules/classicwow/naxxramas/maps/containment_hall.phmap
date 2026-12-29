@@ -1,0 +1,72 @@
+map containment_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-8600, -8600), (8600, -8600), (8600, 8600), (-8600, 8600)]
+
+# Corner blocks keep both flanks within Injection range throughout the circuit.
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north_wall, position_xz_mm = (0, -8100), half_extents_xz_mm = (8600, 500) },
+    { id = south_wall, position_xz_mm = (0, 8100), half_extents_xz_mm = (8600, 500) },
+    { id = west_wall, position_xz_mm = (-8100, 0), half_extents_xz_mm = (500, 7600) },
+    { id = east_wall, position_xz_mm = (8100, 0), half_extents_xz_mm = (500, 7600) },
+    { id = north_west, position_xz_mm = (-6550, -6550), half_extents_xz_mm = (1050, 1050) },
+    { id = north_east, position_xz_mm = (6550, -6550), half_extents_xz_mm = (1050, 1050) },
+    { id = south_west, position_xz_mm = (-6550, 6550), half_extents_xz_mm = (1050, 1050) },
+    { id = south_east, position_xz_mm = (6550, 6550), half_extents_xz_mm = (1050, 1050) },
+]
+
+[spawn arrival]
+position_xyz_mm = (3850, 0, 1200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (3850, 1200) },
+    { id = supplies, position_xz_mm = (2350, 1200) },
+]
+
+[sites/point]
+members = [
+    { id = east, position_xyz_mm = (3300, 0, 0) },
+    { id = south_east_bend, position_xyz_mm = (2300, 0, 1650) },
+    { id = south, position_xyz_mm = (0, 0, 2200) },
+    { id = south_west_bend, position_xyz_mm = (-2300, 0, 1650) },
+    { id = west, position_xyz_mm = (-3300, 0, 0) },
+    { id = north_west_bend, position_xyz_mm = (-2300, 0, -1650) },
+    { id = north, position_xyz_mm = (0, 0, -2200) },
+    { id = north_east_bend, position_xyz_mm = (2300, 0, -1650) },
+    { id = drain, position_xyz_mm = (5100, 0, 0) },
+    { id = west_flank, position_xyz_mm = (-5250, 0, 0) },
+    { id = grate_one, position_xyz_mm = (6650, 0, 1200) },
+    { id = grate_two, position_xyz_mm = (-6650, 0, -1200) },
+    { id = grate_three, position_xyz_mm = (6650, 0, -1200) },
+    { id = grate_four, position_xyz_mm = (-6650, 0, 1200) },
+    { id = grate_five, position_xyz_mm = (6650, 0, 3600) },
+    { id = grate_six, position_xyz_mm = (-6650, 0, -3600) },
+    { id = grate_seven, position_xyz_mm = (6650, 0, -3600) },
+    { id = grate_eight, position_xyz_mm = (-6650, 0, 3600) },
+]
+
+[path circuit]
+members = [
+    south_east_bend, south, south_west_bend, west,
+    north_west_bend, north, north_east_bend, east,
+]
+
+[site_set wave_lanes]
+members = [
+    site.grate_one, site.grate_two, site.grate_three, site.grate_four,
+    site.grate_five, site.grate_six, site.grate_seven, site.grate_eight,
+]
+
+# Keep the central aisle free for the three starting bodies.
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 5500, 10), z_mm = (650, 6150, 5), y_mm = 0 },
+    { x_mm = (-5500, 5500, 10), z_mm = (-6150, -650, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (3850, 1200)

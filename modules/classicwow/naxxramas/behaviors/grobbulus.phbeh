@@ -1,0 +1,62 @@
+behavior grobbulus
+initial_state = state.travel
+
+[require/path circuit]
+
+[navigation/route patrol]
+frame = arena
+path = require.circuit
+terminal = loop
+tether_radius_mm = 10000
+pursuit_radius_mm = 0
+stop_distance_mm = 100
+stall_ms = 1200
+speed_mm_per_second = 270
+
+[state travel]
+navigation = { profile = navigation.patrol, enter = resume }
+policies = [policy.other]
+
+[policy/fixed other]
+invoke = invoke.other
+clock = combat_start
+first_after_ms = 26000
+
+[invoke other]
+member = member.mutating_injection
+recipient = { cohort = named_role, role = role.proxy, movement = hold, range_mm = 12000 }
+
+[state inject]
+navigation = { profile = navigation.patrol, enter = resume }
+policies = [policy.inject]
+
+[policy/fixed inject]
+invoke = invoke.inject
+first_after_ms = 1
+repeat_ms = 1500
+
+[invoke inject]
+member = member.mutating_injection
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 3
+}
+
+[transition/window]
+from = state.travel
+to = state.inject
+after_ms = 1
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 22000
+width_ms = 5000
+count = 4
+
+[transition/elapsed]
+from = state.inject
+to = state.travel
+after_ms = 5000

@@ -1,0 +1,20 @@
+effect mutating_injection
+description = "Expiry or removal deals 70 damage within 2.5 m and leaves a growing cloud at your feet."
+disposition = harmful
+dispel_category = disease
+
+[classification]
+effect = [disease]
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature

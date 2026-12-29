@@ -247,6 +247,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-naxxramas-grobbulus",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.grobbulus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }

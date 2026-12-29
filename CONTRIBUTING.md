@@ -6,6 +6,21 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Grobbulus
+
+Keep both states of the [patrol](modules/classicwow/naxxramas/behaviors/grobbulus.phbeh)
+on the same route with `enter = resume`. Walk the
+[circuit](modules/classicwow/naxxramas/maps/containment_hall.phmap)
+from the east station. Check that Injection can reach both flanks
+throughout the turn and that the west proxy leaves a way back.
+
+In [Grobbulus](modules/classicwow/naxxramas/encounters/grobbulus.phenc),
+the starter and Spray reinforcements share the Fallout Slime template.
+Keep their roles separate. Compare a clean dodge with a hit and count
+the additional slimes. Test Injection expiry and Release Injection at
+different positions, then return past an earlier cloud.
+[Practice guide](docs/grobbulus.md)
+
 ## Editing Gahz'ranka
 
 Keep the two bank edges in the [river map](modules/classicwow/zulgurub/maps/river_basin.phmap)

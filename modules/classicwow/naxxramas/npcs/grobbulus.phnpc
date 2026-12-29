@@ -1,0 +1,8 @@
+npc grobbulus
+behavior = grobbulus
+class = grobbulus
+radius_mm = 650
+height_mm = 2100
+health = 1800
+movement_slow_immune = true
+accent = "#8eae4d"
