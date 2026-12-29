@@ -270,6 +270,29 @@ source_modifiers = definition_only
 impact = flash
 tint = red
 paint = blood
+ability frost_recovery
+controllers = [player]
+description = "Restore 300 of your own health. Two uses per attempt. This cannot protect you from Breath."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 30000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 300
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = holy
 ability furious_stomp
 controllers = [ai]
 description = "Leave ten metres or take cover. Removing Frenzy cannot stop a Stomp already in progress."
@@ -322,6 +345,32 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/command]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+ability lift_drain
+controllers = [player]
+description = "Remove Life Drain from yourself or a friendly target within 12 m. This stops its next heal."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = curse
 
 [calculation]
 source_modifiers = definition_only
@@ -1894,6 +1943,60 @@ role = role.station
 shout_slot = 1
 duration_ms = 2500
 resource_loss = 30
+encounter sapphiron
+map = frost_chamber
+player_health = 1000
+
+[role sapphiron]
+npc = sapphiron
+site = center
+health = "min(400 + 900 * N, 65000)"
+
+[role ice_target]
+npc = ice_target
+site = ice_ally
+alliance = party
+maximum_humans = 1
+required_for_victory = false
+
+[composition/pull]
+roles = [role.sapphiron, role.ice_target]
+entry_sites = human_entries
+deadline_ms = 140000
+attack_requires_sight = true
+
+[cover]
+role = role.sapphiron
+proxy = role.ice_target
+first_after_ms = 30000
+second_after_ms = 80000
+altitude_mm = 4800
+half_width_mm = 1150
+height_mm = 3600
+splash_mm = 3200
+storm_radius_mm = 2100
+
+[interaction/pull start]
+site = start
+range_mm = 2600
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2600
+grants = [grant.lift_drain, grant.frost_recovery]
+
+[grant/interaction lift_drain]
+definition = lift_drain
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction frost_recovery]
+definition = frost_recovery
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
 encounter thaddius
 map = tesla_hall
 player_health = 1000
@@ -2089,6 +2192,43 @@ rectangles = [
     { x_mm = (-5500, 4500, 10), z_mm = (-10000, -5000, 5), y_mm = 0 },
 ]
 distance_from_xz_mm = (0, 6500)
+map frost_chamber
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-13000, -13000), (13000, -13000), (13000, 13000), (-13000, 13000)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -12500), half_extents_xz_mm = (13000, 500) },
+    { id = south, position_xz_mm = (0, 12500), half_extents_xz_mm = (13000, 500) },
+    { id = west, position_xz_mm = (-12500, 0), half_extents_xz_mm = (500, 12000) },
+    { id = east, position_xz_mm = (12500, 0), half_extents_xz_mm = (500, 12000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 7200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 7200) },
+    { id = supplies, position_xz_mm = (1200, 7200) },
+]
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = ice_ally, position_xyz_mm = (4000, 0, 2000) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-3600, 3600, 5), z_mm = (6600, 7800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (-10800, -4800, 5), y_mm = 0 },
+]
 map kennel
 
 [ground_region floor]
@@ -2421,6 +2561,11 @@ height_mm = 2100
 health = 1800
 movement_slow_immune = true
 accent = "#8eae4d"
+npc ice_target
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#58bda4"
 npc injection_proxy
 radius_mm = 350
 height_mm = 1800
@@ -2456,6 +2601,11 @@ radius_mm = 350
 height_mm = 1800
 health = 1000
 accent = "#67c5df"
+npc sapphiron
+radius_mm = 900
+height_mm = 2400
+health = 1300
+accent = "#5995cf"
 npc spider
 behavior = spider
 radius_mm = 350

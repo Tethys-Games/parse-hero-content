@@ -185,6 +185,11 @@
       "id": "classicwow-bwl-nefarian",
       "workspace": "workspace.json",
       "play": "classicwow-bwl-nefarian"
+    },
+    {
+      "id": "classicwow-naxxramas-sapphiron",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-sapphiron"
     }
   ]
 }

@@ -1,0 +1,54 @@
+encounter sapphiron
+map = frost_chamber
+player_health = 1000
+
+[role sapphiron]
+npc = sapphiron
+site = center
+health = "min(400 + 900 * N, 65000)"
+
+[role ice_target]
+npc = ice_target
+site = ice_ally
+alliance = party
+maximum_humans = 1
+required_for_victory = false
+
+[composition/pull]
+roles = [role.sapphiron, role.ice_target]
+entry_sites = human_entries
+deadline_ms = 140000
+attack_requires_sight = true
+
+[cover]
+role = role.sapphiron
+proxy = role.ice_target
+first_after_ms = 30000
+second_after_ms = 80000
+altitude_mm = 4800
+half_width_mm = 1150
+height_mm = 3600
+splash_mm = 3200
+storm_radius_mm = 2100
+
+[interaction/pull start]
+site = start
+range_mm = 2600
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2600
+grants = [grant.lift_drain, grant.frost_recovery]
+
+[grant/interaction lift_drain]
+definition = lift_drain
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction frost_recovery]
+definition = frost_recovery
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2

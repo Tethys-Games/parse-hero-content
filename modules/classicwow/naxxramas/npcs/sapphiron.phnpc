@@ -1,0 +1,5 @@
+npc sapphiron
+radius_mm = 900
+height_mm = 2400
+health = 1300
+accent = "#5995cf"
