@@ -82,9 +82,29 @@
       "play": "classicwow-blackwing-lair-broodlord"
     },
     {
+      "id": "classicwow-blackwing-lair-firemaw",
+      "workspace": "workspace.json",
+      "play": "classicwow-blackwing-lair-firemaw"
+    },
+    {
+      "id": "classicwow-blackwing-lair-flamegor",
+      "workspace": "workspace.json",
+      "play": "classicwow-blackwing-lair-flamegor"
+    },
+    {
+      "id": "classicwow-blackwing-lair-chromaggus",
+      "workspace": "workspace.json",
+      "play": "classicwow-blackwing-lair-chromaggus"
+    },
+    {
       "id": "classicwow-naxxramas-patchwerk",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-patchwerk"
+    },
+    {
+      "id": "classicwow-naxxramas-razuvious",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-razuvious"
     }
   ]
 }

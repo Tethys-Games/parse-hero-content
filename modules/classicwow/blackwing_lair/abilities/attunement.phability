@@ -1,0 +1,28 @@
+ability attunement
+controllers = [player]
+description = "Briefly match the current Shimmer school."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 25000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = attunement
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane

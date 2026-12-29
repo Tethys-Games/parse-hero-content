@@ -1,0 +1,22 @@
+effect affliction_red
+description = "Disease deals damage. Cure Disease before a death restores health to Chromaggus."
+disposition = harmful
+dispel_category = disease
+
+[classification]
+effect = [disease]
+
+[lifetime]
+duration_ms = 60000
+
+[periodic]
+interval_ms = 5000
+operation = damage
+amount = 30
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = blood

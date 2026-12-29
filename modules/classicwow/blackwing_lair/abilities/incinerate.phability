@@ -1,0 +1,34 @@
+ability incinerate
+controllers = [ai]
+description = "Break sight before the cast ends. Incinerate deals a heavy fire hit."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 300
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = fire

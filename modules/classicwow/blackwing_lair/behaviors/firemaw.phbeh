@@ -1,0 +1,33 @@
+behavior firemaw
+initial_state = state.watch
+
+[require/anchor correction]
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.buffet, policy.wing, policy.shadow]
+
+[policy/fixed buffet]
+invoke = invoke.buffet
+first_after_ms = 4000
+repeat_ms = 7000
+
+[invoke buffet]
+member = member.flame_buffet
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 16000
+repeat_ms = 21000
+
+[invoke wing]
+member = member.wing_buffet
+
+[policy/fixed shadow]
+invoke = invoke.shadow
+first_after_ms = 7000
+repeat_ms = 14000
+
+[invoke shadow]
+member = member.shadow_flame
+variation = { kind = reference_turn, anchor = require.correction }

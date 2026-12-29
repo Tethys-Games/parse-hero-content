@@ -1,3 +1,143 @@
+ability affliction_black
+controllers = [ai]
+description = "Fire hits harder. Remove Curse protects the affected ally, even behind cover."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = affliction_black
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability affliction_blue
+controllers = [ai]
+description = "Slows movement and casting and drains resources. Use Cleanse Magic."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = affliction_blue
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability affliction_bronze
+controllers = [ai]
+description = "Intermittent stuns can prevent a timely escape. Use Hourglass Sand."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = affliction_bronze
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = amber
+paint = earth
+ability affliction_green
+controllers = [ai]
+description = "Poison deals damage and limits recovery. Use Cure Poison."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = affliction_green
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = poison
+ability affliction_red
+controllers = [ai]
+description = "Disease deals damage. Cure Disease before a death restores health to Chromaggus."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = affliction_red
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+paint = blood
 ability arcane_explosion
 
 [activation/cast]
@@ -61,6 +201,34 @@ source_modifiers = definition_only
 activation = [spell]
 ability_form = [spell]
 damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane
+ability attunement
+controllers = [player]
+description = "Briefly match the current Shimmer school."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 25000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = attunement
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
 damage_contact = [non_contact]
 
 [presentation]
@@ -205,6 +373,38 @@ windup = beam
 impact = flash
 tint = cyan
 paint = nature
+ability chromatic_claw
+controllers = [ai]
+description = "Frenzy accelerates close attacks. Step back or tranquilize the dragon."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 6000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 65
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical
 ability cleanse_magic
 controllers = [player]
 
@@ -283,6 +483,40 @@ amount = 20
 ability_form = [spell]
 damage_category = [magical.fire]
 damage_contact = [non_contact]
+ability corrosive_acid
+controllers = [ai]
+description = "Break sight to avoid acid. Exposed players take more physical damage from the next claws."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 150
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = green
+paint = poison
 ability corrupted_bite
 controllers = [ai]
 description = "A corrupted Whelp snaps at the nearest living player."
@@ -318,6 +552,58 @@ windup = beam
 impact = flash
 tint = red
 paint = physical
+ability cure_disease
+controllers = [player]
+description = "Remove the Red affliction before the victim dies and heals Chromaggus."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [disease] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = red
+ability cure_poison
+controllers = [player]
+description = "Remove the Green affliction from yourself or a friendly target."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [poison] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = green
 ability destroy_egg
 controllers = [player]
 
@@ -432,6 +718,34 @@ windup = beam
 impact = flash
 tint = cyan
 paint = nature
+ability field_recovery
+controllers = [player]
+description = "Restore health to yourself or a friendly target. This cannot remove a burn or stop Frenzy."
+
+[activation/cast]
+category = utility
+cast_ms = 1500
+cost = 0
+cooldown_ms = 12000
+locomotion = root_translation
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/heal]
+amount = 300
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = holy
 ability final_cleave
 controllers = [ai]
 
@@ -501,6 +815,131 @@ damage_contact = [non_contact]
 impact = flash
 tint = amber
 paint = fire
+ability fire_nova
+controllers = [ai]
+description = "Remove Frenzy to stop additional Nova casts. A cast in progress still resolves."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 140
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = fire
+ability flame_buffet
+controllers = [ai]
+description = "Take cover for a complete reset. Returning too early refreshes the stacks."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 45
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = fire
+ability frenzy
+controllers = [ai]
+description = "The dragon attacks faster. Tranquilize removes Frenzy."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = frenzy
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+paint = blood
+ability frost_burn
+controllers = [ai]
+description = "Take cover to avoid frost damage and slower follow-up attacks."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 140
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
 ability greater_polymorph
 
 [activation/cast]
@@ -618,6 +1057,100 @@ windup = beam
 impact = flash
 tint = amber
 paint = physical
+ability hourglass_sand
+controllers = [player]
+description = "Spend a charge to clear the Bronze affliction from yourself or a friendly target."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [bronze] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = amber
+ability ignite_flesh
+controllers = [ai]
+description = "Hide before release to avoid a stacking fire burn."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 130
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire
+ability incinerate
+controllers = [ai]
+description = "Break sight before the cast ends. Incinerate deals a heavy fire hit."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 300
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = fire
 ability interrupt
 controllers = [player]
 
@@ -884,6 +1417,69 @@ damage_contact = [non_contact]
 impact = flash
 tint = red
 paint = fire
+ability remove_curse
+controllers = [player]
+description = "Remove the Black affliction from yourself or a friendly target."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [curse] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+ability shadow_flame
+controllers = [ai]
+description = "Leave the marked front to avoid a lingering burn. Watch for turns when attention shifts."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 7800
+facing_degrees = 105
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 210
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = shadow
 ability slow
 
 [activation/cast]
@@ -943,6 +1539,66 @@ damage_contact = [non_contact]
 impact = flash
 tint = violet
 paint = shadow
+ability time_lapse
+controllers = [ai]
+description = "Stay in sight for the brief stun and reduced maximum health. Hiding leaves you exposed to a surge."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 35
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane
+ability tranquilize
+controllers = [player]
+description = "Remove Frenzy from Chromaggus. The final Enrage cannot be removed."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [enrage] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
 ability war_stomp
 controllers = [ai]
 
@@ -982,6 +1638,46 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = earth
+ability wing_buffet
+controllers = [ai]
+description = "Leave the front to avoid a shove. Watch for a turn as the reference loses attention."
+
+[activation/cast]
+category = melee
+cast_ms = 1200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 5500
+facing_degrees = 105
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = wind
 behavior broodlord
 initial_state = state.hold
 
@@ -1015,6 +1711,90 @@ repeat_ms = 20000
 
 [invoke knock_away]
 member = member.knock_away
+behavior chromaggus
+initial_state = state.watch
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.breaths, policy.afflictions, policy.frenzy, policy.claw]
+
+[policy/fixed breaths]
+announced_pair = [
+    invoke.incinerate, invoke.frost_burn, invoke.corrosive_acid,
+    invoke.ignite_flesh, invoke.time_lapse,
+]
+pair_seed = 37
+clock = combat_start
+first_after_ms = 24000
+repeat_ms = 30000
+
+[invoke incinerate]
+member = member.incinerate
+
+[invoke frost_burn]
+member = member.frost_burn
+
+[invoke corrosive_acid]
+member = member.corrosive_acid
+
+[invoke ignite_flesh]
+member = member.ignite_flesh
+
+[invoke time_lapse]
+member = member.time_lapse
+
+# The rotation leaves the four seconds from 23 to 27 free for each breath.
+[policy/fixed afflictions]
+rotation = [invoke.black, invoke.blue, invoke.green, invoke.red, invoke.bronze]
+first_after_ms = 4000
+repeat_ms = 6000
+
+[invoke black]
+member = member.affliction_black
+recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
+
+[invoke blue]
+member = member.affliction_blue
+recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
+
+[invoke green]
+member = member.affliction_green
+recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
+
+[invoke red]
+member = member.affliction_red
+recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
+
+[invoke bronze]
+member = member.affliction_bronze
+recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 13000
+repeat_ms = 30000
+
+[invoke frenzy]
+member = member.frenzy
+
+[policy/rate claw]
+invoke = invoke.claw
+attachment = member.frenzy
+first_after_ms = 7000
+repeat_ms = 10000
+
+[invoke claw]
+member = member.chromatic_claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6000 }
+behavior chromatic_ally
+initial_state = state.watch
+
+[state watch]
+navigation = { profile = navigation.station }
+
+[navigation/point station]
+target_xz_mm = (-1800, 1300)
+stop_distance_mm = 0
 behavior cleave_pursuit
 policies = [policy.ready]
 observe_arrival = navigation.destination
@@ -1094,6 +1874,83 @@ recipient = { cohort = enrolled_humans, order = nearest, movement = approach, ra
 [invoke strike_protected]
 member = member.heavy_strike
 recipient = { cohort = named_role, movement = approach, role = role.razorgore }
+behavior firemaw
+initial_state = state.watch
+
+[require/anchor correction]
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.buffet, policy.wing, policy.shadow]
+
+[policy/fixed buffet]
+invoke = invoke.buffet
+first_after_ms = 4000
+repeat_ms = 7000
+
+[invoke buffet]
+member = member.flame_buffet
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 16000
+repeat_ms = 21000
+
+[invoke wing]
+member = member.wing_buffet
+
+[policy/fixed shadow]
+invoke = invoke.shadow
+first_after_ms = 7000
+repeat_ms = 14000
+
+[invoke shadow]
+member = member.shadow_flame
+variation = { kind = reference_turn, anchor = require.correction }
+behavior flamegor
+initial_state = state.watch
+
+[require/anchor correction]
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.frenzy, policy.nova, policy.wing, policy.shadow]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 15000
+repeat_ms = 30000
+admission_window_ms = 1800
+
+[invoke frenzy]
+member = member.frenzy
+
+[policy/fixed nova]
+invoke = invoke.nova
+requires_attachment = member.frenzy
+first_after_ms = 18000
+repeat_ms = 3000
+
+[invoke nova]
+member = member.fire_nova
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 16000
+repeat_ms = 30000
+
+[invoke wing]
+member = member.wing_buffet
+
+[policy/rate shadow]
+invoke = invoke.shadow
+attachment = member.frenzy
+first_after_ms = 7000
+repeat_ms = 12000
+
+[invoke shadow]
+member = member.shadow_flame
+variation = { kind = reference_turn, anchor = require.correction }
 behavior grethok
 policies = [policy.missiles, policy.slow, policy.dominate, policy.polymorph]
 observe_arrival = navigation.opening
@@ -1216,6 +2073,37 @@ repeat_ms = 26000
 [invoke conflagration]
 member = member.conflagration
 recipient = { cohort = enrolled_humans, order = nearest_forward_point, forward_mm = 5000, movement = hold, reacquire_after_ms = 3000 }
+class chromatic_dragon
+player_selectable = false
+abilities = [
+    { id = incinerate, definition = ability.incinerate },
+    { id = frost_burn, definition = ability.frost_burn },
+    { id = corrosive_acid, definition = ability.corrosive_acid },
+    { id = ignite_flesh, definition = ability.ignite_flesh },
+    { id = time_lapse, definition = ability.time_lapse },
+    { id = affliction_black, definition = ability.affliction_black },
+    { id = affliction_blue, definition = ability.affliction_blue },
+    { id = affliction_green, definition = ability.affliction_green },
+    { id = affliction_red, definition = ability.affliction_red },
+    { id = affliction_bronze, definition = ability.affliction_bronze },
+    { id = frenzy, definition = ability.frenzy },
+    { id = chromatic_claw, definition = ability.chromatic_claw },
+]
+class firemaw
+player_selectable = false
+abilities = [
+    { id = flame_buffet, definition = ability.flame_buffet },
+    { id = shadow_flame, definition = ability.shadow_flame },
+    { id = wing_buffet, definition = ability.wing_buffet },
+]
+class flamegor
+player_selectable = false
+abilities = [
+    { id = fire_nova, definition = ability.fire_nova },
+    { id = shadow_flame, definition = ability.shadow_flame },
+    { id = wing_buffet, definition = ability.wing_buffet },
+    { id = frenzy, definition = ability.frenzy },
+]
 class lashlayer
 player_selectable = false
 abilities = [
@@ -1232,6 +2120,128 @@ abilities = [
     { id = possessed_fireball_volley, definition = ability.possessed_fireball_volley },
 ]
 bar = [member.destroy_egg, member.calm_dragonkin, member.possessed_cleave, member.possessed_fireball_volley]
+effect affliction_black
+description = "Fire hits harder. Remove Curse protects the affected ally, even behind cover."
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
+effect affliction_blue
+description = "Slows movement and casting and drains resources. Use Cleanse Magic."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 60000
+
+[movement/scale]
+factor = 70%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+effect affliction_bronze
+description = "Intermittent stuns can prevent a timely escape. Use Hourglass Sand."
+disposition = harmful
+
+[classification]
+effect = [bronze]
+
+[lifetime]
+duration_ms = 60000
+
+[movement/scale]
+factor = 95%
+group = 2
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = earth
+effect affliction_green
+description = "Poison deals damage and limits recovery. Use Cure Poison."
+disposition = harmful
+dispel_category = poison
+
+[classification]
+effect = [poison]
+
+[lifetime]
+duration_ms = 60000
+
+[periodic]
+interval_ms = 5000
+operation = damage
+amount = 18
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = green
+paint = poison
+effect affliction_red
+description = "Disease deals damage. Cure Disease before a death restores health to Chromaggus."
+disposition = harmful
+dispel_category = disease
+
+[classification]
+effect = [disease]
+
+[lifetime]
+duration_ms = 60000
+
+[periodic]
+interval_ms = 5000
+operation = damage
+amount = 30
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = blood
+effect attunement
+disposition = beneficial
+description = "Attuned to Shimmer for a brief offensive window."
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 105%
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane
 effect blue_scales
 disposition = beneficial
 description = "Absorbs arcane damage. Choose another school or use Neutral Strike."
@@ -1320,6 +2330,25 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = nature
+effect frenzy
+disposition = beneficial
+dispel_category = enrage
+
+[classification]
+effect = [enrage]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = schedule_progress
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = blood
 effect greater_polymorph
 disposition = harmful
 dispel_category = magic
@@ -1538,6 +2567,237 @@ margin = 160
 loss = 110
 recovery_per_second = 8
 decay_per_second = 20
+encounter chromaggus
+map = chromatic_sanctum
+player_health = 1200
+
+[role chromaggus]
+npc = chromaggus
+site = lair
+health = "min(3000 * N, 65000)"
+
+[role chromatic_ally]
+npc = chromatic_ally
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[composition/pull]
+roles = [role.chromaggus, role.chromatic_ally]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [
+    grant.remove_curse, grant.cleanse_magic, grant.cure_poison,
+    grant.cure_disease, grant.hourglass_sand, grant.tranquilize, grant.attunement,
+]
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_magic]
+definition = cleanse_magic
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cure_poison]
+definition = cure_poison
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cure_disease]
+definition = cure_disease
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction hourglass_sand]
+definition = hourglass_sand
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 7
+
+[grant/interaction tranquilize]
+definition = tranquilize
+slot = 6
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction attunement]
+definition = attunement
+slot = 7
+placement = supplemental
+cooldown_owner = entitlement
+
+[exposure]
+role = role.chromaggus
+fire_stack_slot = 4
+frost_slow_slot = 2
+corrosion_slot = 3
+lapse_slot = 5
+duration_ms = 12000
+burn_window_ms = 70000
+lapse_ms = 3000
+surge_damage = 180
+burn_damage = 15
+
+[afflictions]
+role = role.chromaggus
+curse_slot = 6
+magic_slot = 7
+poison_slot = 8
+disease_slot = 9
+stun_slot = 10
+proxy = role.chromatic_ally
+death_heal = 120
+resource_loss = 12
+
+[school_cycle]
+role = role.chromaggus
+attunement_grant = grant.attunement
+interval_ms = 15000
+enrage_percent = 15
+encounter firemaw
+map = chromatic_sanctum
+player_health = 1100
+
+[role firemaw]
+npc = firemaw
+site = lair
+health = "min(1800 * N, 65000)"
+anchors = [{ parameter = correction, value = site.north_reference }]
+
+[composition/pull]
+roles = [role.firemaw]
+entry_sites = human_entries
+deadline_ms = 105000
+attack_requires_sight = true
+choices = { seed = 13573, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[phase assault]
+initial = true
+until = encounter_end
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.threat_release, grant.field_recovery]
+
+[grant/interaction threat_release]
+definition = threat_release
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3
+
+[reference_attention]
+phase = phase.assault
+role = role.firemaw
+release_grant = grant.threat_release
+knock_slot = 3
+reference_degrees = 180
+margin = 160
+loss = 110
+recovery_per_second = 8
+decay_per_second = 20
+
+[exposure]
+role = role.firemaw
+fire_stack_slot = 1
+duration_ms = 7000
+burn_window_ms = 11000
+burn_damage = 12
+lingering_slot = 2
+lingering_damage = 18
+encounter flamegor
+map = drake_roost
+player_health = 1100
+
+[role flamegor]
+npc = flamegor
+site = lair
+health = "min(2000 * N, 65000)"
+anchors = [{ parameter = correction, value = site.north_reference }]
+
+[composition/pull]
+roles = [role.flamegor]
+entry_sites = human_entries
+deadline_ms = 90000
+choices = { seed = 47537, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[phase assault]
+initial = true
+until = encounter_end
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.tranquilize, grant.threat_release, grant.field_recovery]
+
+[grant/interaction tranquilize]
+definition = tranquilize
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction threat_release]
+definition = threat_release
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3
+
+[reference_attention]
+phase = phase.assault
+role = role.flamegor
+release_grant = grant.threat_release
+knock_slot = 3
+reference_degrees = 180
+margin = 160
+loss = 110
+recovery_per_second = 8
+decay_per_second = 20
+
+[exposure]
+role = role.flamegor
+duration_ms = 7000
+lingering_slot = 2
+lingering_damage = 18
 encounter razorgore
 map = blackwing_hall
 player_health = 1200
@@ -1812,6 +3072,88 @@ rectangles = [
     { x_mm = (-20500, -14500, 6), z_mm = (4500, 11500, 7), y_mm = 0 },
 ]
 priority_xyz_mm = [(-21000, 2000, -2000)]
+map chromatic_sanctum
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9500, -9500), (9500, -9500), (9500, 9500), (-9500, 9500)]
+
+# The near column is one short step from the flank. The two screens give
+# ranged players a corner on either side of the room.
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -9000), half_extents_xz_mm = (9500, 500) },
+    { id = south, position_xz_mm = (0, 9000), half_extents_xz_mm = (9500, 500) },
+    { id = west, position_xz_mm = (-9000, 0), half_extents_xz_mm = (500, 8500) },
+    { id = east, position_xz_mm = (9000, 0), half_extents_xz_mm = (500, 8500) },
+    { id = column, position_xz_mm = (1600, 0), half_extents_xz_mm = (250, 950) },
+    { id = south_screen, position_xz_mm = (2700, 3600), half_extents_xz_mm = (1500, 320) },
+    { id = north_screen, position_xz_mm = (-4700, -3200), half_extents_xz_mm = (1400, 320) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = lair, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-1800, 0, 1300) },
+]
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = north_reference, position_xz_mm = (0, -7800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7500, 7500, 15), z_mm = (5000, 8000, 3), y_mm = 0 },
+    { x_mm = (-7500, 7500, 15), z_mm = (-8000, -5000, 3), y_mm = 0 },
+    { x_mm = (-2500, 2500, 5), z_mm = (-4500, -2500, 2), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)
+map drake_roost
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-11000, -11000), (11000, -11000), (11000, 11000), (-11000, 11000)]
+
+# No internal cover. Holders must remove Frenzy to stop additional Novas.
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -10500), half_extents_xz_mm = (11000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (11000, 500) },
+    { id = west, position_xz_mm = (-10500, 0), half_extents_xz_mm = (500, 10000) },
+    { id = east, position_xz_mm = (10500, 0), half_extents_xz_mm = (500, 10000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_centi_deg = 0
+
+[site/point lair]
+position_xyz_mm = (0, 0, 0)
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = north_reference, position_xz_mm = (0, -8500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (3000, 8000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-8000, -3000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)
 map suppression_room
 
 [ground_region floor]
@@ -1911,6 +3253,23 @@ visual_scale = 120%
 
 [classification]
 actor = [dragonkin]
+npc chromaggus
+radius_mm = 950
+height_mm = 2400
+health = 3000
+class = chromatic_dragon
+behavior = chromaggus
+accent = "#cd74eb"
+visual_scale = 125%
+
+[classification]
+actor = [dragonkin]
+npc chromatic_ally
+radius_mm = 350
+height_mm = 1800
+health = 550
+behavior = chromatic_ally
+accent = "#5bcba3"
 npc death_talon_dragonspawn
 behavior = dragonspawn_pursuit
 radius_mm = 400
@@ -1931,6 +3290,28 @@ health = 160
 behavior = death_talon_hatcher
 accent = "#ff8a37"
 abilities = [{ id = growing_flames, definition = ability.growing_flames }]
+
+[classification]
+actor = [dragonkin]
+npc firemaw
+radius_mm = 850
+height_mm = 2400
+health = 1800
+class = firemaw
+behavior = firemaw
+accent = "#fd883d"
+visual_scale = 115%
+
+[classification]
+actor = [dragonkin]
+npc flamegor
+radius_mm = 850
+height_mm = 2400
+health = 2000
+class = flamegor
+behavior = flamegor
+accent = "#e95942"
+visual_scale = 115%
 
 [classification]
 actor = [dragonkin]

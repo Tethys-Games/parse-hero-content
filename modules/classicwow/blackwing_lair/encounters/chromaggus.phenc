@@ -1,0 +1,105 @@
+encounter chromaggus
+map = chromatic_sanctum
+player_health = 1200
+
+[role chromaggus]
+npc = chromaggus
+site = lair
+health = "min(3000 * N, 65000)"
+
+[role chromatic_ally]
+npc = chromatic_ally
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[composition/pull]
+roles = [role.chromaggus, role.chromatic_ally]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [
+    grant.remove_curse, grant.cleanse_magic, grant.cure_poison,
+    grant.cure_disease, grant.hourglass_sand, grant.tranquilize, grant.attunement,
+]
+
+[grant/interaction remove_curse]
+definition = remove_curse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_magic]
+definition = cleanse_magic
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cure_poison]
+definition = cure_poison
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cure_disease]
+definition = cure_disease
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction hourglass_sand]
+definition = hourglass_sand
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 7
+
+[grant/interaction tranquilize]
+definition = tranquilize
+slot = 6
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction attunement]
+definition = attunement
+slot = 7
+placement = supplemental
+cooldown_owner = entitlement
+
+[exposure]
+role = role.chromaggus
+fire_stack_slot = 4
+frost_slow_slot = 2
+corrosion_slot = 3
+lapse_slot = 5
+duration_ms = 12000
+burn_window_ms = 70000
+lapse_ms = 3000
+surge_damage = 180
+burn_damage = 15
+
+[afflictions]
+role = role.chromaggus
+curse_slot = 6
+magic_slot = 7
+poison_slot = 8
+disease_slot = 9
+stun_slot = 10
+proxy = role.chromatic_ally
+death_heal = 120
+resource_loss = 12
+
+[school_cycle]
+role = role.chromaggus
+attunement_grant = grant.attunement
+interval_ms = 15000
+enrage_percent = 15

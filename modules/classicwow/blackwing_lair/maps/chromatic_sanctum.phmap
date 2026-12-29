@@ -1,0 +1,45 @@
+map chromatic_sanctum
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9500, -9500), (9500, -9500), (9500, 9500), (-9500, 9500)]
+
+# The near column is one short step from the flank. The two screens give
+# ranged players a corner on either side of the room.
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -9000), half_extents_xz_mm = (9500, 500) },
+    { id = south, position_xz_mm = (0, 9000), half_extents_xz_mm = (9500, 500) },
+    { id = west, position_xz_mm = (-9000, 0), half_extents_xz_mm = (500, 8500) },
+    { id = east, position_xz_mm = (9000, 0), half_extents_xz_mm = (500, 8500) },
+    { id = column, position_xz_mm = (1600, 0), half_extents_xz_mm = (250, 950) },
+    { id = south_screen, position_xz_mm = (2700, 3600), half_extents_xz_mm = (1500, 320) },
+    { id = north_screen, position_xz_mm = (-4700, -3200), half_extents_xz_mm = (1400, 320) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = lair, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-1800, 0, 1300) },
+]
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = north_reference, position_xz_mm = (0, -7800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7500, 7500, 15), z_mm = (5000, 8000, 3), y_mm = 0 },
+    { x_mm = (-7500, 7500, 15), z_mm = (-8000, -5000, 3), y_mm = 0 },
+    { x_mm = (-2500, 2500, 5), z_mm = (-4500, -2500, 2), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)

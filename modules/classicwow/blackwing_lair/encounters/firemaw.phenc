@@ -1,0 +1,62 @@
+encounter firemaw
+map = chromatic_sanctum
+player_health = 1100
+
+[role firemaw]
+npc = firemaw
+site = lair
+health = "min(1800 * N, 65000)"
+anchors = [{ parameter = correction, value = site.north_reference }]
+
+[composition/pull]
+roles = [role.firemaw]
+entry_sites = human_entries
+deadline_ms = 105000
+attack_requires_sight = true
+choices = { seed = 13573, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[phase assault]
+initial = true
+until = encounter_end
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.threat_release, grant.field_recovery]
+
+[grant/interaction threat_release]
+definition = threat_release
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3
+
+[reference_attention]
+phase = phase.assault
+role = role.firemaw
+release_grant = grant.threat_release
+knock_slot = 3
+reference_degrees = 180
+margin = 160
+loss = 110
+recovery_per_second = 8
+decay_per_second = 20
+
+[exposure]
+role = role.firemaw
+fire_stack_slot = 1
+duration_ms = 7000
+burn_window_ms = 11000
+burn_damage = 12
+lingering_slot = 2
+lingering_damage = 18

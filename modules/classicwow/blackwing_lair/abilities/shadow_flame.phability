@@ -1,0 +1,37 @@
+ability shadow_flame
+controllers = [ai]
+description = "Leave the marked front to avoid a lingering burn. Watch for turns when attention shifts."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 7800
+facing_degrees = 105
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 210
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = shadow

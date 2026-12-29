@@ -1,0 +1,20 @@
+effect affliction_blue
+description = "Slows movement and casting and drains resources. Use Cleanse Magic."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 60000
+
+[movement/scale]
+factor = 70%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

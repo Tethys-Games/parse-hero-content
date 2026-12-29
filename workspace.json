@@ -167,6 +167,38 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-firemaw",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.firemaw",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-flamegor",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.flamegor",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-razuvious",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.razuvious",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-chromaggus",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.chromaggus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }

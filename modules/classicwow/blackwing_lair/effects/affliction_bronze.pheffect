@@ -1,0 +1,19 @@
+effect affliction_bronze
+description = "Intermittent stuns can prevent a timely escape. Use Hourglass Sand."
+disposition = harmful
+
+[classification]
+effect = [bronze]
+
+[lifetime]
+duration_ms = 60000
+
+[movement/scale]
+factor = 95%
+group = 2
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = earth

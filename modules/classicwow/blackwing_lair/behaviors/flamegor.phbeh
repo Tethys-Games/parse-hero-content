@@ -1,0 +1,44 @@
+behavior flamegor
+initial_state = state.watch
+
+[require/anchor correction]
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.frenzy, policy.nova, policy.wing, policy.shadow]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 15000
+repeat_ms = 30000
+admission_window_ms = 1800
+
+[invoke frenzy]
+member = member.frenzy
+
+[policy/fixed nova]
+invoke = invoke.nova
+requires_attachment = member.frenzy
+first_after_ms = 18000
+repeat_ms = 3000
+
+[invoke nova]
+member = member.fire_nova
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 16000
+repeat_ms = 30000
+
+[invoke wing]
+member = member.wing_buffet
+
+[policy/rate shadow]
+invoke = invoke.shadow
+attachment = member.frenzy
+first_after_ms = 7000
+repeat_ms = 12000
+
+[invoke shadow]
+member = member.shadow_flame
+variation = { kind = reference_turn, anchor = require.correction }

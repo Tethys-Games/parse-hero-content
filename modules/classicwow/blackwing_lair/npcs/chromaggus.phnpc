@@ -1,0 +1,11 @@
+npc chromaggus
+radius_mm = 950
+height_mm = 2400
+health = 3000
+class = chromatic_dragon
+behavior = chromaggus
+accent = "#cd74eb"
+visual_scale = 125%
+
+[classification]
+actor = [dragonkin]
