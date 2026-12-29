@@ -100,7 +100,7 @@ clock = combat_start
 request = { role = keeper, member = pit_teleport }
 first_after_ms = 56000
 until_ms = 57000
-retain_result = false
+retain_result = true
 
 [bind/class]
 class = jindo
