@@ -1,0 +1,38 @@
+behavior shade
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 2400
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.hunt }
+policies = [policy.shock, policy.disrupt]
+
+[policy/fixed shock]
+invoke = invoke.shock
+first_after_ms = 1000
+repeat_ms = 3000
+
+[invoke shock]
+member = member.shadow_shock
+recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6000 }
+
+[policy/fixed disrupt]
+invoke = invoke.disrupt
+first_after_ms = 2000
+repeat_ms = 6000
+
+[invoke disrupt]
+member = member.disrupt

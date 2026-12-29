@@ -1,0 +1,1102 @@
+ability claw
+controllers = [ai]
+description = "Step out of the skeleton's reach before its 16 damage strike."
+
+[activation/cast]
+category = melee
+cast_ms = 400
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability cleanse_curse
+controllers = [player]
+description = "Remove a harmful curse from yourself or an ally. Removing Delusions stops its damage and takes away shade access."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [curse] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+ability cleanse_magic
+controllers = [player]
+description = "Remove harmful Magic from yourself or an ally. Use it on Hex. Destroy the totem to stop Brain Wash."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability delusions
+controllers = [ai]
+description = "The curse hurts its bearers and lets them attack shades directly for twenty seconds."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = delusions
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability disrupt
+controllers = [ai]
+description = "Finish your cast before the warning closes or leave the 2.5 m ring."
+
+[activation/cast]
+category = spell
+cast_ms = 900
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = shadow
+ability focused_strike
+controllers = [player]
+description = "Face one enemy within 12 m and deal 40 damage. You need Delusions to hit a shade."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 2000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = arcane
+ability frost_breath
+controllers = [ai]
+description = "Leave the front cone. Watch for a turn toward the east shore after each Geyser."
+
+[activation/cast]
+category = spell
+cast_ms = 2500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 8000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 200
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = cyan
+paint = ice
+ability geyser_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_only
+radius_mm = 1
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 9900
+landing = {
+    safe_speed_mm_per_s = 3000,
+    mm_per_s_per_health = 10,
+    maximum_damage = 560,
+    x_mm = 0,
+    z_mm = 3000,
+    half_extent_x_mm = 8400,
+    half_extent_z_mm = 4000,
+    support_y_mm = 0
+}
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+ability hex
+controllers = [ai]
+description = "Hex stops the victim for twelve seconds. An ally can use Cleanse Magic to end it early."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = hex
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = arcane
+ability massive_geyser
+controllers = [ai]
+description = "You have four seconds to reach the basin. The launch costs 40 health. A bank landing costs up to 560 more."
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = massive_geyser
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability pit_snare
+controllers = [player]
+description = "Slow one skeleton to 35% speed for six seconds. Move clear of its claws."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+query = { subject = recipient, all = [skeleton] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = pit_snare
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability pit_teleport
+
+[activation/instant]
+cost = 0
+cooldown_ms = 0
+
+[target/frozen_recipient]
+
+[delivery/direct]
+
+[payload/teleport_recipient_anchor]
+placement_height_band_mm = 6000
+ability shadow_shock
+controllers = [ai]
+description = "A shade shocks the nearest player or observer within 6 m for 26 damage."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 6000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 26
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability slam
+controllers = [ai]
+description = "Step outside the close ring or leave space behind you for the push."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 80
+
+[payload/recipient_planar_impulse]
+amount = 360
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = earth
+behavior gahzranka
+initial_state = state.shore
+
+[require/anchor landing_stage]
+[require/anchor east_shore]
+
+[state shore]
+facing = { kind = anchor, anchor = require.landing_stage }
+policies = [policy.breath, policy.slam]
+
+[policy/fixed breath]
+invoke = invoke.breath
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 20000
+
+[invoke breath]
+member = member.frost_breath
+
+[policy/fixed slam]
+invoke = invoke.slam
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 20000
+
+[invoke slam]
+member = member.slam
+
+# Each visit offers a short sequence. Only accepted marks occupy a place.
+[state geyser]
+policies = [policy.mark]
+
+[policy/fixed mark]
+invoke = invoke.mark
+first_after_ms = 1
+repeat_ms = 100
+
+[invoke mark]
+member = member.massive_geyser
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[state return]
+facing = { kind = anchor, anchor = require.east_shore }
+policies = [policy.return]
+
+[policy/fixed return]
+invoke = invoke.return
+first_after_ms = 100
+
+[invoke return]
+member = member.frost_breath
+
+[transition/window]
+from = state.shore
+to = state.geyser
+after_ms = 1
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 20000
+width_ms = 250
+count = 2
+
+[transition/elapsed]
+from = state.geyser
+to = state.shore
+after_ms = 500
+
+[transition/window]
+from = state.shore
+to = state.return
+after_ms = 1
+clock = combat_start
+first_after_ms = 19000
+repeat_ms = 20000
+width_ms = 250
+count = 2
+
+[transition/elapsed]
+from = state.return
+to = state.shore
+after_ms = 3000
+behavior jindo
+initial_state = state.watch
+
+[state watch]
+
+# The observer exists only on a solo Pull. Both offers use one cooldown.
+[state control]
+policies = [policy.control]
+
+[policy/ready control]
+candidates = [invoke.observer, invoke.player]
+
+[invoke observer]
+member = member.hex
+recipient = { cohort = named_role, role = role.ally, movement = hold, range_mm = 12000 }
+
+[invoke player]
+member = member.hex
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+# A new visit resets the quota. Removing a curse preserves the spent place.
+[state visions]
+policies = [policy.mark]
+
+[policy/fixed mark]
+invoke = invoke.mark
+first_after_ms = 1
+repeat_ms = 100
+
+[invoke mark]
+member = member.delusions
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 2,
+    group_humans_per_recipient = 2
+}
+
+[transition/window]
+from = state.watch
+to = state.control
+after_ms = 1
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 130000
+width_ms = 500
+count = 1
+
+[transition/elapsed]
+from = state.control
+to = state.watch
+after_ms = 1000
+
+[transition/window]
+from = state.watch
+to = state.visions
+after_ms = 1
+clock = combat_start
+first_after_ms = 24000
+repeat_ms = 25000
+width_ms = 250
+count = 5
+
+[transition/elapsed]
+from = state.visions
+to = state.watch
+after_ms = 500
+behavior observer
+initial_state = state.walk
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route crossing]
+frame = placement_origin
+offsets_xz_mm = [(0, -1100), (0, 1100)]
+terminal = loop
+tether_radius_mm = 1800
+pursuit_radius_mm = 0
+stall_ms = 1000
+speed_mm_per_second = 600
+stop_distance_mm = 100
+
+[state walk]
+navigation = { profile = navigation.crossing }
+behavior shade
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 2400
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.hunt }
+policies = [policy.shock, policy.disrupt]
+
+[policy/fixed shock]
+invoke = invoke.shock
+first_after_ms = 1000
+repeat_ms = 3000
+
+[invoke shock]
+member = member.shadow_shock
+recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6000 }
+
+[policy/fixed disrupt]
+invoke = invoke.disrupt
+first_after_ms = 2000
+repeat_ms = 6000
+
+[invoke disrupt]
+member = member.disrupt
+behavior skeleton
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.hunt }
+policies = [policy.claw]
+
+[policy/fixed claw]
+invoke = invoke.claw
+first_after_ms = 650
+repeat_ms = 2000
+
+[invoke claw]
+member = member.claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
+class gahzranka
+player_selectable = false
+abilities = [
+    { id = frost_breath, definition = ability.frost_breath },
+    { id = slam, definition = ability.slam },
+    { id = massive_geyser, definition = ability.massive_geyser },
+]
+class jindo
+player_selectable = false
+abilities = [
+    { id = hex, definition = ability.hex, resource = resource.energy },
+    { id = delusions, definition = ability.delusions, resource = resource.energy },
+    { id = pit_teleport, definition = ability.pit_teleport, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class shade
+player_selectable = false
+abilities = [
+    { id = shadow_shock, definition = ability.shadow_shock },
+    { id = disrupt, definition = ability.disrupt },
+]
+effect delusions
+description = "You take damage while cursed. Select a shade and use a direct attack. Cleanse Curse ends your access."
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 20000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
+effect hex
+description = "You cannot move or act. Ask a free ally to use Cleanse Magic. A Brain Wash Totem can still hold you."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane
+effect massive_geyser
+disposition = harmful
+dispel_category = none
+description = "Move into the basin before launch. Only your first landing counts."
+
+[lifetime]
+duration_ms = 4000
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = ability.geyser_expiry, entry = event.settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = cyan
+paint = ice
+effect pit_snare
+description = "This skeleton moves at 35% speed and can still attack."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 35%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+encounter gahzranka
+map = river_basin
+player_health = 1000
+
+[role hydra]
+npc = gahzranka
+site = pool_head
+health = "min(1500 * N, 65000)"
+anchors = [
+    { parameter = landing_stage, value = site.lure },
+    { parameter = east_shore, value = site.east_shore },
+]
+
+[composition/pull]
+roles = [role.hydra]
+entry_sites = human_entries
+deadline_ms = 90000
+
+[landing_objective]
+role = role.hydra
+effect = effect.massive_geyser
+
+[interaction/pull pull]
+site = lure
+range_mm = 2500
+encounter jindo
+map = shrine
+player_health = 1000
+
+[role keeper]
+npc = jindo
+site = keeper
+health = "min(1600 * N, 65000)"
+
+[role ally]
+npc = observer
+site = ally
+alliance = party
+protect_while_allied = true
+required_for_victory = false
+maximum_humans = 1
+
+[role ward]
+npc = healing_ward
+site = ward
+
+[role tether]
+npc = brain_wash_totem
+site = tether
+
+[roles shades]
+defaults = { npc = shade, required_for_victory = true }
+members = [
+    { id = shade_one, site = shade_one },
+    { id = shade_two, site = shade_two },
+    { id = shade_three, site = shade_three },
+    { id = shade_four, site = shade_four },
+]
+
+[roles skeletons]
+defaults = { npc = skeleton, required_for_victory = true }
+members = [
+    { id = skeleton_one, site = skeleton_one },
+    { id = skeleton_two, site = skeleton_two },
+    { id = skeleton_three, site = skeleton_three },
+    { id = skeleton_four, site = skeleton_four },
+    { id = skeleton_five, site = skeleton_five },
+    { id = skeleton_six, site = skeleton_six },
+]
+
+[composition/pull]
+roles = [role.keeper, role.ally, role.ward, role.tether, group.shades, group.skeletons]
+entry_sites = human_entries
+deadline_ms = 130000
+attack_requires_sight = true
+
+# Each packet starts at the west lip. The last ward gets its own life.
+[wave_schedule shrine]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 13
+require_clear = true
+packets = [
+    { after_ms = 2000, size = 2, members = [role.ward, role.tether] },
+    {
+        after_ms = 24000,
+        size = "min(4, N + 1)",
+        members = [role.shade_one, role.shade_two, role.shade_three, role.shade_four],
+    },
+    {
+        after_ms = 57000,
+        size = "min(6, N + 2)",
+        members = [
+            role.skeleton_one, role.skeleton_two, role.skeleton_three,
+            role.skeleton_four, role.skeleton_five, role.skeleton_six,
+        ],
+    },
+    { after_ms = 72000, size = 1, members = [role.ward] },
+]
+
+[access]
+role = role.keeper
+proxy = role.ally
+ward = role.ward
+tether = role.tether
+hidden = [role.shade_one, role.shade_two, role.shade_three, role.shade_four]
+pursuers = [
+    role.skeleton_one, role.skeleton_two, role.skeleton_three,
+    role.skeleton_four, role.skeleton_five, role.skeleton_six,
+]
+curse = effect.delusions
+hex = effect.hex
+strike_grant = grant.focused_strike
+snare_grant = grant.pit_snare
+magic_grant = grant.cleanse_magic
+curse_grant = grant.cleanse_curse
+pulse_ms = 2000
+restored = 40
+bound_damage = 60
+exposure_damage = 12
+return_radius_mm = 3500
+
+[schedule pit]
+clock = combat_start
+request = { role = keeper, member = pit_teleport }
+first_after_ms = 56000
+until_ms = 57000
+retain_result = false
+
+[bind/class]
+class = jindo
+anchor = site.pit
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.focused_strike, grant.cleanse_magic, grant.cleanse_curse, grant.pit_snare]
+
+[grant/interaction focused_strike]
+definition = focused_strike
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_magic]
+definition = cleanse_magic
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_curse]
+definition = cleanse_curse
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction pit_snare]
+definition = pit_snare
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+map river_basin
+
+# The basin reaches from the narrow south bank to one metre behind the hydra.
+[ground_region north_bank]
+top_height_mm = 0
+points_xz_mm = [(-9400, -9400), (9400, -9400), (9400, -1000), (-9400, -1000)]
+
+[ground_region basin]
+top_height_mm = 0
+points_xz_mm = [(-9400, -1000), (9400, -1000), (9400, 7000), (-9400, 7000)]
+
+[ground_region south_bank]
+top_height_mm = 0
+points_xz_mm = [(-9400, 7000), (9400, 7000), (9400, 9400), (-9400, 9400)]
+
+[obstacles]
+defaults = { height_mm = 1500, navigation_impact = carve_when_stationary }
+members = [
+    { id = north_rocks, position_xz_mm = (0, -8900), half_extents_xz_mm = (9400, 500) },
+    { id = south_rocks, position_xz_mm = (0, 8900), half_extents_xz_mm = (9400, 500) },
+    { id = west_rocks, position_xz_mm = (-8900, 0), half_extents_xz_mm = (500, 8400) },
+    { id = east_rocks, position_xz_mm = (8900, 0), half_extents_xz_mm = (500, 8400) },
+]
+
+[spawn arrival]
+position_xyz_mm = (600, 0, 7800)
+yaw_centi_deg = 0
+
+[site/point pool_head]
+position_xyz_mm = (0, 0, 0)
+
+[sites/surface_point]
+members = [
+    { id = lure, position_xz_mm = (0, 7800) },
+    { id = east_shore, position_xz_mm = (7600, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (1200, 8400, 6), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (-6000, -1200, 4), y_mm = 0 },
+]
+distance_from_xz_mm = (600, 7800)
+map shrine
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-8000, -5500), (8000, -5500), (8000, 10000), (-8000, 10000)]
+
+[ground_region pit]
+top_height_mm = 0
+points_xz_mm = [(-8000, -10600), (8000, -10600), (8000, -5500), (-8000, -5500)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -10100), half_extents_xz_mm = (8000, 500) },
+    { id = south, position_xz_mm = (0, 9500), half_extents_xz_mm = (8000, 500) },
+    { id = west, position_xz_mm = (-7500, -300), half_extents_xz_mm = (500, 9300) },
+    { id = east, position_xz_mm = (7500, -300), half_extents_xz_mm = (500, 9300) },
+]
+
+# The central four metres are open. Magic can cross both low barriers.
+[obstacles]
+defaults = { height_mm = 1800, navigation_impact = carve_when_stationary, sight = transparent }
+members = [
+    { id = west_lip, position_xz_mm = (-4500, -5500), half_extents_xz_mm = (2500, 400) },
+    { id = east_lip, position_xz_mm = (4500, -5500), half_extents_xz_mm = (2500, 400) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, -2600)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, -2600) },
+    { id = supplies, position_xz_mm = (900, -2600) },
+    { id = pit, position_xz_mm = (0, -8000) },
+]
+
+[sites/point]
+members = [
+    { id = keeper, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-3100, 0, -1900) },
+    { id = ward, position_xyz_mm = (-1300, 0, -4400) },
+    { id = tether, position_xyz_mm = (1300, 0, -4400) },
+    { id = shade_one, position_xyz_mm = (-1600, 0, -2000) },
+    { id = shade_two, position_xyz_mm = (1600, 0, -2000) },
+    { id = shade_three, position_xyz_mm = (0, 0, -6400) },
+    { id = shade_four, position_xyz_mm = (2500, 0, -6900) },
+    { id = skeleton_one, position_xyz_mm = (-1300, 0, -6400) },
+    { id = skeleton_two, position_xyz_mm = (1300, 0, -6400) },
+    { id = skeleton_three, position_xyz_mm = (0, 0, -7300) },
+    { id = skeleton_four, position_xyz_mm = (2500, 0, -8200) },
+    { id = skeleton_five, position_xyz_mm = (-2500, 0, -6900) },
+    { id = skeleton_six, position_xyz_mm = (0, 0, -9000) },
+]
+
+[site_set wave_lanes]
+members = [
+    site.ward, site.tether, site.shade_three, site.shade_four,
+    site.skeleton_five, site.skeleton_six,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6600, 6600, 11), z_mm = (-3250, -650, 2), y_mm = 0 },
+    { x_mm = (-6600, 6600, 11), z_mm = (600, 7800, 6), y_mm = 0 },
+    { x_mm = (-6600, 6600, 12), z_mm = (7800, 9000, 1), y_mm = 0 },
+]
+distance_from_xz_mm = (0, -2600)
+npc brain_wash_totem
+radius_mm = 425
+height_mm = 1700
+health = 80
+accent = "#ff678b"
+npc gahzranka
+behavior = gahzranka
+class = gahzranka
+radius_mm = 800
+height_mm = 2100
+health = 1500
+accent = "#3cb4af"
+npc healing_ward
+radius_mm = 425
+height_mm = 1450
+health = 80
+accent = "#8ada51"
+npc jindo
+behavior = jindo
+class = jindo
+radius_mm = 650
+height_mm = 2100
+health = 1600
+accent = "#eb915a"
+npc observer
+behavior = observer
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#66dff6"
+npc shade
+behavior = shade
+class = shade
+radius_mm = 375
+height_mm = 1750
+health = 80
+accent = "#ae85fb"
+npc skeleton
+behavior = skeleton
+radius_mm = 350
+height_mm = 1450
+health = 80
+accent = "#f7dfae"
+abilities = [{ id = claw, definition = ability.claw }]
+
+[classification]
+actor = [skeleton]

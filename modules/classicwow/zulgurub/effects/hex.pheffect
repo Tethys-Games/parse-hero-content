@@ -1,0 +1,20 @@
+effect hex
+description = "You cannot move or act. Ask a free ally to use Cleanse Magic. A Brain Wash Totem can still hold you."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane

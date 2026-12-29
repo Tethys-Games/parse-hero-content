@@ -1,0 +1,20 @@
+effect delusions
+description = "You take damage while cursed. Select a shade and use a direct attack. Cleanse Curse ends your access."
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 20000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow

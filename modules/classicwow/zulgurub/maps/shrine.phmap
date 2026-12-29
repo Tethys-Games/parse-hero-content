@@ -1,0 +1,70 @@
+map shrine
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-8000, -5500), (8000, -5500), (8000, 10000), (-8000, 10000)]
+
+[ground_region pit]
+top_height_mm = 0
+points_xz_mm = [(-8000, -10600), (8000, -10600), (8000, -5500), (-8000, -5500)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -10100), half_extents_xz_mm = (8000, 500) },
+    { id = south, position_xz_mm = (0, 9500), half_extents_xz_mm = (8000, 500) },
+    { id = west, position_xz_mm = (-7500, -300), half_extents_xz_mm = (500, 9300) },
+    { id = east, position_xz_mm = (7500, -300), half_extents_xz_mm = (500, 9300) },
+]
+
+# The central four metres are open. Magic can cross both low barriers.
+[obstacles]
+defaults = { height_mm = 1800, navigation_impact = carve_when_stationary, sight = transparent }
+members = [
+    { id = west_lip, position_xz_mm = (-4500, -5500), half_extents_xz_mm = (2500, 400) },
+    { id = east_lip, position_xz_mm = (4500, -5500), half_extents_xz_mm = (2500, 400) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, -2600)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, -2600) },
+    { id = supplies, position_xz_mm = (900, -2600) },
+    { id = pit, position_xz_mm = (0, -8000) },
+]
+
+[sites/point]
+members = [
+    { id = keeper, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-3100, 0, -1900) },
+    { id = ward, position_xyz_mm = (-1300, 0, -4400) },
+    { id = tether, position_xyz_mm = (1300, 0, -4400) },
+    { id = shade_one, position_xyz_mm = (-1600, 0, -2000) },
+    { id = shade_two, position_xyz_mm = (1600, 0, -2000) },
+    { id = shade_three, position_xyz_mm = (0, 0, -6400) },
+    { id = shade_four, position_xyz_mm = (2500, 0, -6900) },
+    { id = skeleton_one, position_xyz_mm = (-1300, 0, -6400) },
+    { id = skeleton_two, position_xyz_mm = (1300, 0, -6400) },
+    { id = skeleton_three, position_xyz_mm = (0, 0, -7300) },
+    { id = skeleton_four, position_xyz_mm = (2500, 0, -8200) },
+    { id = skeleton_five, position_xyz_mm = (-2500, 0, -6900) },
+    { id = skeleton_six, position_xyz_mm = (0, 0, -9000) },
+]
+
+[site_set wave_lanes]
+members = [
+    site.ward, site.tether, site.shade_three, site.shade_four,
+    site.skeleton_five, site.skeleton_six,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6600, 6600, 11), z_mm = (-3250, -650, 2), y_mm = 0 },
+    { x_mm = (-6600, 6600, 11), z_mm = (600, 7800, 6), y_mm = 0 },
+    { x_mm = (-6600, 6600, 12), z_mm = (7800, 9000, 1), y_mm = 0 },
+]
+distance_from_xz_mm = (0, -2600)

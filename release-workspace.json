@@ -140,6 +140,11 @@
       "id": "classicwow-naxxramas-loatheb",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-loatheb"
+    },
+    {
+      "id": "classicwow-zulgurub-jindo",
+      "workspace": "workspace.json",
+      "play": "classicwow-zulgurub-jindo"
     }
   ]
 }

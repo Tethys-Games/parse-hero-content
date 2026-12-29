@@ -1,0 +1,12 @@
+class jindo
+player_selectable = false
+abilities = [
+    { id = hex, definition = ability.hex, resource = resource.energy },
+    { id = delusions, definition = ability.delusions, resource = resource.energy },
+    { id = pit_teleport, definition = ability.pit_teleport, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

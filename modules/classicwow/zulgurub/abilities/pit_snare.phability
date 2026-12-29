@@ -1,0 +1,27 @@
+ability pit_snare
+controllers = [player]
+description = "Slow one skeleton to 35% speed for six seconds. Move clear of its claws."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+query = { subject = recipient, all = [skeleton] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = pit_snare
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice

@@ -1,0 +1,10 @@
+npc skeleton
+behavior = skeleton
+radius_mm = 350
+height_mm = 1450
+health = 80
+accent = "#f7dfae"
+abilities = [{ id = claw, definition = ability.claw }]
+
+[classification]
+actor = [skeleton]

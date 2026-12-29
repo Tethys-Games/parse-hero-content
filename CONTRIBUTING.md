@@ -6,6 +6,21 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Jin'do
+
+Keep the first two [shrine lanes](modules/classicwow/zulgurub/maps/shrine.phmap)
+within reach of both starters. Each [packet](modules/classicwow/zulgurub/encounters/jindo.phenc)
+starts with those lanes. The two wards have separate lives. Check that
+the second can heal a shade that survived a premature cleanse. Walk
+from the teleport anchor through the gap and back into the return circle.
+
+The [keeper](modules/classicwow/zulgurub/behaviors/jindo.phbeh) offers
+Hex to the solo observer first. The fallback selects a player on a
+shared cooldown. Test both controls at once, then release each alone.
+Keep the curse quota on a fresh state visit. Try one, two and three
+players. Check that cleansing one bearer leaves the other free to
+attack the same shade. [Practice guide](docs/jindo.md)
+
 ## Editing Loatheb
 
 In [Loatheb](modules/classicwow/naxxramas/encounters/loatheb.phenc), each
