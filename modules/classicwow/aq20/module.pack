@@ -363,7 +363,7 @@ terminal = hold
 tether_radius_mm = 60000
 pursuit_radius_mm = 60000
 stall_ms = 1000
-speed_mm_per_second = 4800
+speed_mm_per_second = 3200
 stop_distance_mm = 1300
 
 [state pursue]
@@ -553,9 +553,9 @@ boss_damage = 150
 thorns = 35
 armor_permille = 50
 stun_ms = 3000
-start_speed_permille = 400
+start_speed_permille = 150
 peak_speed_permille = 1200
-ramp_ms = 21000
+ramp_ms = 85000
 contact_mm = 1800
 contact_damage = 135
 contact_interval_ms = 2000
