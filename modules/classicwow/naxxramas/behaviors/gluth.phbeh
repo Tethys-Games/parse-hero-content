@@ -1,0 +1,32 @@
+behavior gluth
+initial_state = state.guard
+
+[state guard]
+facing = { kind = captured }
+policies = [policy.frenzy, policy.stomp, policy.roar]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 8000
+repeat_ms = 25000
+
+[invoke frenzy]
+member = member.frenzy
+
+# Only the two opportunities inside each Frenzy can start a Stomp.
+[policy/fixed stomp]
+invoke = invoke.stomp
+requires_attachment = member.frenzy
+first_after_ms = 10500
+repeat_ms = 5000
+
+[invoke stomp]
+member = member.furious_stomp
+
+[policy/fixed roar]
+invoke = invoke.roar
+first_after_ms = 22000
+repeat_ms = 25000
+
+[invoke roar]
+member = member.terrifying_roar

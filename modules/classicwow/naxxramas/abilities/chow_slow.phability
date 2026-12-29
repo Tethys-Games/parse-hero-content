@@ -1,0 +1,27 @@
+ability chow_slow
+controllers = [player]
+description = "Slow one Zombie Chow to 35% speed for six seconds. The stronger slow wins."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+query = { subject = recipient, all = [zombie_chow] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = chow_slow
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice

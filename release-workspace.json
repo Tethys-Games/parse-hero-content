@@ -120,6 +120,11 @@
       "id": "classicwow-aq20-buru",
       "workspace": "workspace.json",
       "play": "classicwow-aq20-buru"
+    },
+    {
+      "id": "classicwow-naxxramas-gluth",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-gluth"
     }
   ]
 }

@@ -6,6 +6,23 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Gluth
+
+In [Gluth](modules/classicwow/naxxramas/encounters/gluth.phenc), each packet
+selects a prefix of its eight Chow entries. The same positions in the
+[kennel](modules/classicwow/naxxramas/maps/kennel.phmap) select the grates.
+Keep the west approach clear of the two pillars and the feeding circle.
+The station and fifteen live Chow fill the placement limit. At maximum
+overlap the last incoming Chow waits for a place.
+
+Time Decimate from each scheduled packet. Test both early kills and late
+entries when changing the delay. Check that a solo Basic attack can finish
+a reduced Chow, and that both classes can recover from a missed kill.
+When editing [Frenzy](modules/classicwow/naxxramas/behaviors/gluth.phbeh),
+keep the two Stomp opportunities inside its lifetime. Repack
+`modules/classicwow/naxxramas` with the helper below.
+[Practice guide](docs/gluth.md)
+
 ## Editing the Brood Pool
 
 [Buru](modules/classicwow/aq20/encounters/buru.phenc) uses six stationary

@@ -227,6 +227,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-naxxramas-gluth",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.gluth",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }

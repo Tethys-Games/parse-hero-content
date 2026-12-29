@@ -1,0 +1,7 @@
+class gluth
+player_selectable = false
+abilities = [
+    { id = frenzy, definition = ability.frenzy },
+    { id = furious_stomp, definition = ability.furious_stomp },
+    { id = terrifying_roar, definition = ability.terrifying_roar },
+]

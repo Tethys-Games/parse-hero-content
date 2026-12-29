@@ -1,0 +1,11 @@
+npc gluth
+behavior = gluth
+class = gluth
+radius_mm = 800
+height_mm = 2100
+health = 1800
+movement_slow_immune = true
+accent = "#cb7543"
+
+[classification]
+actor = [gluth]

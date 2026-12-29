@@ -1,0 +1,752 @@
+ability bite
+controllers = [ai]
+description = "Bite the nearest player and add a stack of Infected Wound. Move out of reach."
+
+[activation/cast]
+category = melee
+cast_ms = 400
+cost = 0
+cooldown_ms = 900
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 12
+
+[payload/apply_effect]
+effect = infected_wound
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability chow_slow
+controllers = [player]
+description = "Slow one Zombie Chow to 35% speed for six seconds. The stronger slow wins."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+query = { subject = recipient, all = [zombie_chow] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = chow_slow
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability control_field
+controllers = [player]
+description = "Catch Zombie Chow within six metres now. They move at 10% speed for five seconds."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 15000
+
+[target/facing_cone]
+query = { subject = recipient, all = [zombie_chow] }
+relation = hostile
+range_mm = 6000
+facing_degrees = 360
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = control_field
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+paint = ice
+ability disrupting_shout
+controllers = [ai]
+description = "Take full cover behind a pillar before release to avoid damage, resource loss and a short stun."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 170
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = wind
+ability frenzy
+controllers = [ai]
+description = "Gluth can use Furious Stomp for twelve seconds. Tranquilize stops new Stomps."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = frenzy
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+paint = blood
+ability furious_stomp
+controllers = [ai]
+description = "Leave ten metres or take cover. Removing Frenzy cannot stop a Stomp already in progress."
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 10000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 90
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = earth
+ability personal_recovery
+controllers = [player]
+description = "Restore 350 of your own health. Save a use for each Decimate."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 350
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = holy
+ability terrifying_roar
+controllers = [ai]
+description = "Get behind a pillar or beyond eight metres before the warning ends to avoid fear."
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 8000
+height_band_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = roar_fear
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = wind
+ability tranquilize
+controllers = [player]
+description = "Remove Gluth's Frenzy to prevent further Stomps."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+query = { subject = recipient, all = [gluth] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [enrage] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability wound_expiry
+
+[entry/event burst]
+context = effect_bearer
+payment = originating_application
+
+[classification]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 24
+behavior gluth
+initial_state = state.guard
+
+[state guard]
+facing = { kind = captured }
+policies = [policy.frenzy, policy.stomp, policy.roar]
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+first_after_ms = 8000
+repeat_ms = 25000
+
+[invoke frenzy]
+member = member.frenzy
+
+# Only the two opportunities inside each Frenzy can start a Stomp.
+[policy/fixed stomp]
+invoke = invoke.stomp
+requires_attachment = member.frenzy
+first_after_ms = 10500
+repeat_ms = 5000
+
+[invoke stomp]
+member = member.furious_stomp
+
+[policy/fixed roar]
+invoke = invoke.roar
+first_after_ms = 22000
+repeat_ms = 25000
+
+[invoke roar]
+member = member.terrifying_roar
+behavior razuvious
+initial_state = state.instruct
+
+[state instruct]
+policies = [policy.shout]
+
+[policy/fixed shout]
+invoke = invoke.shout
+clock = combat_start
+first_after_ms = 10000
+repeat_ms = 20000
+
+[invoke shout]
+member = member.disrupting_shout
+behavior zombie_chow
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.patrol }
+policies = [policy.bite]
+
+[policy/fixed bite]
+invoke = invoke.bite
+first_after_ms = 600
+repeat_ms = 1500
+
+# The navigation profile owns movement, including the switch to Gluth.
+[invoke bite]
+member = member.bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
+class gluth
+player_selectable = false
+abilities = [
+    { id = frenzy, definition = ability.frenzy },
+    { id = furious_stomp, definition = ability.furious_stomp },
+    { id = terrifying_roar, definition = ability.terrifying_roar },
+]
+class instructor
+player_selectable = false
+abilities = [
+    { id = disrupting_shout, definition = ability.disrupting_shout },
+]
+effect chow_slow
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 35%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+effect control_field
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 5000
+
+[movement/scale]
+factor = 10%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = ice
+effect frenzy
+disposition = beneficial
+dispel_category = enrage
+
+[classification]
+effect = [enrage]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = schedule_progress
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = blood
+effect infected_wound
+description = "Further bites from this Chow refresh the wound. Three stacks cause extra damage when it expires."
+disposition = harmful
+
+[lifetime]
+duration_ms = 6000
+refresh = add_stack_keep_clock
+group = 1
+maximum_stacks = 3
+counter_maximum = 64
+work_budget = 96
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 3
+
+[on/natural_expiry]
+invoke = { ability = ability.wound_expiry, entry = event.burst }
+when = [stacks, 3, ge]
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = blood
+effect roar_fear
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1500
+
+[constraint/fear]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = wind
+encounter gluth
+map = kennel
+player_health = 1000
+
+[role station]
+npc = gluth
+site = station
+health = "min(1800 * N, 65000)"
+
+[role chow]
+npc = zombie_chow
+site = grate_one
+health = "600 * ceil_div(N, 4)"
+
+[composition/pull]
+roles = [role.station, role.chow]
+entry_sites = human_entries
+deadline_ms = 120000
+attack_requires_sight = true
+
+[wave_schedule reinforcements]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 15
+required_packets = 1
+packets = [
+    { after_ms = 3000, size = "min(N + 2, 8)", members = [role.chow, role.chow, role.chow, role.chow, role.chow, role.chow, role.chow, role.chow] },
+    { after_ms = 53000, size = "min(N + 2, 8)", members = [role.chow, role.chow, role.chow, role.chow, role.chow, role.chow, role.chow, role.chow] },
+]
+
+[feeding]
+role = role.station
+reduce_after_ms = 35000
+human_permille = 250
+wave_permille = 50
+radius_mm = 2000
+heal_permille = 60
+fear_uses_cover = true
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [grant.chow_slow, grant.control_field, grant.tranquilize, grant.personal_recovery]
+
+[grant/interaction chow_slow]
+definition = chow_slow
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction control_field]
+definition = control_field
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction tranquilize]
+definition = tranquilize
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction personal_recovery]
+definition = personal_recovery
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 2
+encounter patchwerk
+map = construct_hall
+player_health = 1000
+
+[role station]
+npc = patchwerk
+site = work_station
+required_for_victory = false
+
+[composition/pull]
+roles = [role.station]
+entry_sites = human_entries
+deadline_ms = 75000
+completion = work_window
+work_target = role.station
+work_per_human = 1200
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[phase work]
+initial = true
+duration_ms = 60000
+next = phase.final_segment
+
+[phase final_segment]
+duration_ms = 15000
+next = phase.final_segment
+encounter razuvious
+map = drill_hall
+player_health = 1000
+
+[role station]
+npc = razuvious
+site = work_station
+required_for_victory = false
+
+[composition/pull]
+roles = [role.station]
+entry_sites = human_entries
+deadline_ms = 75000
+completion = work_window
+work_target = role.station
+work_per_human = 1200
+attack_requires_sight = true
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[phase work]
+initial = true
+duration_ms = 60000
+next = phase.final_segment
+
+[phase final_segment]
+duration_ms = 15000
+next = phase.final_segment
+
+[exposure]
+role = role.station
+shout_slot = 1
+duration_ms = 2500
+resource_loss = 30
+map construct_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 12000)]
+
+[spawn arrival]
+position_xyz_mm = (-600, 0, -1800)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = work_station, position_xyz_mm = (0, 0, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (-600, -1800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (-7200, -1200, 5), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (1200, 7200, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 0)
+map drill_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-11500, -11500), (11500, -11500), (11500, 11500), (-11500, 11500)]
+
+# Four outer pillars and two short inner columns let either starter
+# leave the attack line without leaving the station's room.
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -11000), half_extents_xz_mm = (11500, 500) },
+    { id = south, position_xz_mm = (0, 11000), half_extents_xz_mm = (11500, 500) },
+    { id = west, position_xz_mm = (-11000, 0), half_extents_xz_mm = (500, 10500) },
+    { id = east, position_xz_mm = (11000, 0), half_extents_xz_mm = (500, 10500) },
+    { id = near_west, position_xz_mm = (-1400, 0), half_extents_xz_mm = (300, 800) },
+    { id = near_east, position_xz_mm = (1400, 0), half_extents_xz_mm = (300, 800) },
+    { id = north_west, position_xz_mm = (-2600, -3600), half_extents_xz_mm = (1200, 450) },
+    { id = north_east, position_xz_mm = (2600, -3600), half_extents_xz_mm = (1200, 450) },
+    { id = south_west, position_xz_mm = (-2600, 3600), half_extents_xz_mm = (1200, 450) },
+    { id = south_east, position_xz_mm = (2600, 3600), half_extents_xz_mm = (1200, 450) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_centi_deg = 0
+
+[site/point work_station]
+position_xyz_mm = (0, 0, 0)
+
+[site/surface_point start]
+position_xz_mm = (0, 6500)
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (5000, 10000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-10000, -5000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)
+map kennel
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+# The pillars screen the edges of the short crossing. Leave the outer circuit open.
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -17500), half_extents_xz_mm = (18000, 500) },
+    { id = south, position_xz_mm = (0, 17500), half_extents_xz_mm = (18000, 500) },
+    { id = west, position_xz_mm = (-17500, 0), half_extents_xz_mm = (500, 17000) },
+    { id = east, position_xz_mm = (17500, 0), half_extents_xz_mm = (500, 17000) },
+    { id = west_pillar, position_xz_mm = (-4300, 0), half_extents_xz_mm = (650, 1200) },
+    { id = east_pillar, position_xz_mm = (4300, 0), half_extents_xz_mm = (650, 1200) },
+]
+
+[spawn arrival]
+position_xyz_mm = (600, 0, 2300)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (600, 2300) },
+    { id = supplies, position_xz_mm = (-900, 2300) },
+]
+
+[sites/point]
+members = [
+    { id = station, position_xyz_mm = (0, 0, 0) },
+    { id = grate_one, position_xyz_mm = (-13000, 0, 3000) },
+    { id = grate_two, position_xyz_mm = (-13000, 0, 4500) },
+    { id = grate_three, position_xyz_mm = (-13000, 0, 6000) },
+    { id = grate_four, position_xyz_mm = (-13000, 0, 7500) },
+    { id = grate_five, position_xyz_mm = (-13000, 0, 9000) },
+    { id = grate_six, position_xyz_mm = (-13000, 0, 10500) },
+    { id = grate_seven, position_xyz_mm = (-13000, 0, 12000) },
+    { id = grate_eight, position_xyz_mm = (-13000, 0, 13500) },
+]
+
+[site_set wave_lanes]
+members = [
+    site.grate_one, site.grate_two, site.grate_three, site.grate_four,
+    site.grate_five, site.grate_six, site.grate_seven, site.grate_eight,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [{ x_mm = (-5400, 5400, 10), z_mm = (2300, 13100, 10), y_mm = 0 }]
+distance_from_xz_mm = (600, 2300)
+npc gluth
+behavior = gluth
+class = gluth
+radius_mm = 800
+height_mm = 2100
+health = 1800
+movement_slow_immune = true
+accent = "#cb7543"
+
+[classification]
+actor = [gluth]
+npc patchwerk
+radius_mm = 600
+height_mm = 2000
+receiver = work
+npc razuvious
+radius_mm = 600
+height_mm = 2100
+receiver = work
+class = instructor
+behavior = razuvious
+accent = "#81bbdc"
+npc zombie_chow
+behavior = zombie_chow
+radius_mm = 350
+height_mm = 1300
+health = 600
+accent = "#8cc961"
+abilities = [{ id = bite, definition = ability.bite }]
+
+[classification]
+actor = [zombie_chow]
