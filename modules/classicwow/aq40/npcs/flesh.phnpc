@@ -1,0 +1,5 @@
+npc flesh
+radius_mm = 580
+height_mm = 1350
+health = 62
+accent = "#da655a"

@@ -1,0 +1,20 @@
+behavior eastern_echo
+initial_state = state.route
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-5400, 1500), (-5950, 2050), (0, 0)]
+terminal = loop
+tether_radius_mm = 9500
+pursuit_radius_mm = 0
+stall_ms = 1000
+speed_mm_per_second = 1410
+stop_distance_mm = 120
+
+[state route]
+navigation = { profile = navigation.patrol }

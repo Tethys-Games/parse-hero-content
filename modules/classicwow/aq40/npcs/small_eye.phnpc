@@ -1,0 +1,5 @@
+npc small_eye
+radius_mm = 450
+height_mm = 1350
+health = 34
+accent = "#fb9d34"

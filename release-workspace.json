@@ -190,6 +190,11 @@
       "id": "classicwow-naxxramas-sapphiron",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-sapphiron"
+    },
+    {
+      "id": "classicwow-aq40-cthun",
+      "workspace": "workspace.json",
+      "play": "classicwow-aq40-cthun"
     }
   ]
 }
