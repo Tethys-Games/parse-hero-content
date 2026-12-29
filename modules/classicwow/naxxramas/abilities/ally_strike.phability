@@ -1,5 +1,4 @@
 ability ally_strike
-controllers = [ai]
 
 [activation/instant]
 category = melee
