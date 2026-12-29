@@ -323,6 +323,29 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+ability remove_curse
+controllers = [ai]
+description = "Remove the oldest harmful Curse currently on Loatheb."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = curse
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
 ability terrifying_roar
 controllers = [ai]
 description = "Get behind a pillar or beyond eight metres before the warning ends to avoid fear."
@@ -569,6 +592,20 @@ count = 4
 from = state.inject
 to = state.travel
 after_ms = 5000
+behavior loatheb
+initial_state = state.guard
+
+[state guard]
+policies = [policy.remove_curse]
+
+[policy/fixed remove_curse]
+invoke = invoke.remove_curse
+clock = combat_start
+first_after_ms = 10000
+repeat_ms = 10000
+
+[invoke remove_curse]
+member = member.remove_curse
 behavior razuvious
 initial_state = state.instruct
 
@@ -651,6 +688,9 @@ player_selectable = false
 abilities = [
     { id = disrupting_shout, definition = ability.disrupting_shout },
 ]
+class loatheb
+player_selectable = false
+abilities = [{ id = remove_curse, definition = ability.remove_curse }]
 effect chow_slow
 disposition = harmful
 dispel_category = magic
@@ -1390,6 +1430,8 @@ height_mm = 1800
 health = 1000
 accent = "#67c5df"
 npc loatheb
+behavior = loatheb
+class = loatheb
 radius_mm = 600
 height_mm = 2100
 health = 1800

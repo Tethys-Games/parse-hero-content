@@ -1,4 +1,6 @@
 npc loatheb
+behavior = loatheb
+class = loatheb
 radius_mm = 600
 height_mm = 2100
 health = 1800

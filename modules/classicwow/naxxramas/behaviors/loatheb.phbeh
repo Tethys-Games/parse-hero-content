@@ -1,0 +1,14 @@
+behavior loatheb
+initial_state = state.guard
+
+[state guard]
+policies = [policy.remove_curse]
+
+[policy/fixed remove_curse]
+invoke = invoke.remove_curse
+clock = combat_start
+first_after_ms = 10000
+repeat_ms = 10000
+
+[invoke remove_curse]
+member = member.remove_curse

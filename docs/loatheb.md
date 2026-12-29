@@ -9,6 +9,10 @@ Loatheb holds at one health until the third Doom has landed and you
 have killed all but one of the spores planned for your group.
 The last spore gives you another chance to help a player who missed out.
 
+If your class applies a harmful **Curse**, Loatheb can clear one
+every ten seconds. Apply yours just after a cleanse. Neither starter
+class needs to handle this.
+
 ## Share Fungal Bloom
 
 Watch the center of the garden at **4, 25 and 46 seconds**. Spores

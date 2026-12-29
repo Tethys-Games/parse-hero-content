@@ -1,0 +1,23 @@
+ability remove_curse
+controllers = [ai]
+description = "Remove the oldest harmful Curse currently on Loatheb."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = curse
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet

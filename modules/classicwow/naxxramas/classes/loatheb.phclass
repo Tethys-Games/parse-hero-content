@@ -1,0 +1,3 @@
+class loatheb
+player_selectable = false
+abilities = [{ id = remove_curse, definition = ability.remove_curse }]
