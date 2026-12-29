@@ -6,7 +6,7 @@ The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
 The local Classic candidate uses the matching application branch and `workshop_3`.
-The published compiler89 validator covers the frozen public content. The 30 local
+The published compiler89 validator covers the frozen public content. The 32 local
 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -14,6 +14,10 @@ sites on that map. The prepared Session records their exact owners.
 Select `classicwow-naxxramas-maexxna` to practice rescues on the web wall.
 Break the right cocoon, clear the spiders before Web Spray and decide
 when to trigger enrage. [Maexxna practice guide](docs/maexxna.md)
+
+In `classicwow-zulgurub-mandokir`, stop new attacks and movement under
+Gaze, then move clear at release. Decide when to defeat the raptor.
+[Mandokir practice guide](docs/mandokir.md)
 
 In `classicwow-naxxramas-faerlina`, preserve the countermeasures and direct a
 Worshipper while you continue playing. [Faerlina practice guide](docs/faerlina.md)

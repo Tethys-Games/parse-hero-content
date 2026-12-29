@@ -1,0 +1,30 @@
+ability sunder
+controllers = [ai]
+description = "Ohgan weakens the nearest player within 6.5 m for four seconds."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 6500
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = exposed_armor
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical

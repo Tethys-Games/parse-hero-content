@@ -287,6 +287,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-zulgurub-mandokir",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_zulgurub/encounter.mandokir",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }

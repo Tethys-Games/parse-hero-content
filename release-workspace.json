@@ -155,6 +155,11 @@
       "id": "classicwow-naxxramas-faerlina",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-faerlina"
+    },
+    {
+      "id": "classicwow-zulgurub-mandokir",
+      "workspace": "workspace.json",
+      "play": "classicwow-zulgurub-mandokir"
     }
   ]
 }

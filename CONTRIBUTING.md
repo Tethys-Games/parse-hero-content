@@ -6,6 +6,13 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing Mandokir
+
+Keep the two watch warnings, release intervals and actual whirlwind
+casts separated. Test both outcomes for the raptor and the death of
+the last player with and without a pre-Pull pact. The spirit site has
+to be reachable during preparation. [Practice guide](docs/mandokir.md)
+
 ## Editing Faerlina
 
 Keep the two personal actions on one pickup. The two-target minimum applies

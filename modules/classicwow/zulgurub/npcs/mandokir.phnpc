@@ -1,0 +1,7 @@
+npc mandokir
+behavior = mandokir
+radius_mm = 620
+height_mm = 2150
+health = 1150
+accent = "#c84239"
+abilities = [{ id = whirlwind, definition = ability.whirlwind }]

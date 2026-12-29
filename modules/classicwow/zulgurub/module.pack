@@ -357,6 +357,38 @@ cooldown_ms = 0
 
 [payload/teleport_recipient_anchor]
 placement_height_band_mm = 6000
+ability rend
+controllers = [ai]
+description = "Ohgan strikes the nearest player within 6.5 m. Exposed Armor increases the damage from 34 to 51."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 6500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 34
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical
 ability shadow_shock
 controllers = [ai]
 description = "A shade shocks the nearest player or observer within 6 m for 26 damage."
@@ -429,6 +461,76 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = earth
+ability sunder
+controllers = [ai]
+description = "Ohgan weakens the nearest player within 6.5 m for four seconds."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 6500
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = exposed_armor
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability whirlwind
+controllers = [ai]
+description = "Move beyond 3.5 m after the gaze lifts. The spin strikes and knocks back anyone left inside."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 120
+
+[payload/recipient_planar_impulse]
+amount = 360
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
 behavior gahzranka
 initial_state = state.shore
 
@@ -586,6 +688,25 @@ count = 5
 from = state.visions
 to = state.watch
 after_ms = 500
+behavior mandokir
+initial_state = state.guard
+
+[state guard]
+policies = [policy.first, policy.second]
+
+# Give the watched player one second to start moving before each warning.
+[policy/fixed first]
+invoke = invoke.spin
+clock = combat_start
+first_after_ms = 30000
+
+[policy/fixed second]
+invoke = invoke.spin
+clock = combat_start
+first_after_ms = 64000
+
+[invoke spin]
+member = member.whirlwind
 behavior observer
 initial_state = state.walk
 observe_arrival = navigation.destination
@@ -606,6 +727,31 @@ stop_distance_mm = 100
 
 [state walk]
 navigation = { profile = navigation.crossing }
+behavior ohgan
+initial_state = state.hunt
+
+[state hunt]
+policies = [policy.sunder, policy.rend]
+
+[policy/fixed sunder]
+invoke = invoke.sunder
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 8000
+
+[invoke sunder]
+member = member.sunder
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6500 }
+
+[policy/fixed rend]
+invoke = invoke.rend
+clock = combat_start
+first_after_ms = 5500
+repeat_ms = 8000
+
+[invoke rend]
+member = member.rend
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6500 }
 behavior shade
 initial_state = state.pursue
 observe_arrival = navigation.destination
@@ -719,6 +865,23 @@ persistent = ring
 removal = fade
 tint = violet
 paint = shadow
+effect exposed_armor
+description = "Incoming attacks deal 50% extra damage. Move beyond Ohgan's reach or let another player take the next hit."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = physical
 effect hex
 description = "You cannot move or act. Ask a free ally to use Cleanse Magic. A Brain Wash Totem can still hold you."
 disposition = harmful
@@ -939,6 +1102,84 @@ definition = pit_snare
 slot = 4
 placement = supplemental
 cooldown_owner = entitlement
+encounter mandokir
+map = courtyard
+player_health = 1000
+
+[role bloodlord]
+npc = mandokir
+site = bloodlord
+health = "min(1150 * N, 65000)"
+
+[role raptor]
+npc = ohgan
+site = raptor
+health = "min(240 * N, 18000)"
+
+[composition/pull]
+roles = [role.bloodlord, role.raptor]
+entry_sites = human_entries
+deadline_ms = 112000
+attack_requires_sight = true
+
+[watch]
+role = role.bloodlord
+companion = role.raptor
+starts_ms = [24000, 58000]
+warning_ms = 3000
+duration_ms = 5000
+penalty = 300
+swing_ms = 6000
+enraged_ms = 3000
+damage = 28
+level_damage = 12
+revive_ms = 4000
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/pact spirit]
+site = spirit
+range_mm = 2500
+map courtyard
+
+[ground_region parade]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7600), (9000, -7600), (9000, 11000), (-9000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 2300, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -7100), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 1700), half_extents_xz_mm = (500, 8300) },
+    { id = east, position_xz_mm = (8500, 1700), half_extents_xz_mm = (500, 8300) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = spirit, position_xz_mm = (1000, 2000) },
+]
+
+[sites/point]
+members = [
+    { id = bloodlord, position_xyz_mm = (0, 0, 0) },
+    { id = raptor, position_xyz_mm = (2400, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1400, 9800, 7), y_mm = 0 },
+    { x_mm = (-1800, 1800, 3), z_mm = (-5400, -1800, 3), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)
 map river_basin
 
 # The basin reaches from the narrow south bank to one metre behind the hydra.
@@ -1077,12 +1318,29 @@ radius_mm = 650
 height_mm = 2100
 health = 1600
 accent = "#eb915a"
+npc mandokir
+behavior = mandokir
+radius_mm = 620
+height_mm = 2150
+health = 1150
+accent = "#c84239"
+abilities = [{ id = whirlwind, definition = ability.whirlwind }]
 npc observer
 behavior = observer
 radius_mm = 350
 height_mm = 1800
 health = 1000
 accent = "#66dff6"
+npc ohgan
+behavior = ohgan
+radius_mm = 430
+height_mm = 1500
+health = 240
+accent = "#4fb397"
+abilities = [
+    { id = sunder, definition = ability.sunder },
+    { id = rend, definition = ability.rend },
+]
 npc shade
 behavior = shade
 class = shade
