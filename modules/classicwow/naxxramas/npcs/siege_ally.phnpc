@@ -1,0 +1,7 @@
+npc siege_ally
+behavior = siege_ally
+class = siege_ally
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#63beb0"

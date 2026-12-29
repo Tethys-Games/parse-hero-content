@@ -195,6 +195,11 @@
       "id": "classicwow-aq40-cthun",
       "workspace": "workspace.json",
       "play": "classicwow-aq40-cthun"
+    },
+    {
+      "id": "classicwow-naxxramas-kelthuzad",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-kelthuzad"
     }
   ]
 }

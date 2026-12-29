@@ -21,6 +21,9 @@ charge before changing sides. [Thaddius practice guide](docs/thaddius.md)
 In `classicwow-naxxramas-sapphiron`, spread for Icebolt and take shelter
 behind the actual frozen target. [Sapphiron practice guide](docs/sapphiron.md)
 
+In `classicwow-naxxramas-kelthuzad`, guard the center, bind a controlled ally
+and share three Guardian bindings. [Kel’Thuzad practice guide](docs/kelthuzad.md)
+
 In `classicwow-bwl-nefarian`, hold two doors and gather for
 the landing. Three announced calls change how you finish.
 [Nefarian practice guide](docs/nefarian.md)

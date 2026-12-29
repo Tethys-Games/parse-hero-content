@@ -1,0 +1,5 @@
+npc soldier
+radius_mm = 350
+height_mm = 1650
+health = 80
+accent = "#db8057"

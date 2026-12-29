@@ -1,0 +1,31 @@
+ability ally_strike
+controllers = [ai]
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 2000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 18
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_contact = [weapon_contact]
+damage_category = [magical.frost]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical

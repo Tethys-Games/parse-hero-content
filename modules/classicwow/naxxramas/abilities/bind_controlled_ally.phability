@@ -1,0 +1,32 @@
+ability bind_controlled_ally
+controllers = [player]
+description = "Restrain a hostile ally within 12 m until Chains ends. Deals no damage."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1800
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 1
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [neutral]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = green
+paint = neutral
