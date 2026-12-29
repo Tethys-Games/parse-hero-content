@@ -6,6 +6,13 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing the door fight
+
+Check the [Nefarian practice guide](docs/nefarian.md) before editing
+the doors. Keep both lanes, the rally and the points used by the last
+call separate. Check occupied doors, remaining adds at landing, split
+Ward coverage and the real position of each reanimated body.
+
 ## Editing the frost cycle
 
 Use the [Viscidus practice guide](docs/viscidus.md) to check the

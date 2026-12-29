@@ -1,0 +1,26 @@
+ability lift_magic
+controllers = [player]
+description = "Release a friendly target from the Mage call or remove one harmful Magic effect. You can target yourself."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = magic
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

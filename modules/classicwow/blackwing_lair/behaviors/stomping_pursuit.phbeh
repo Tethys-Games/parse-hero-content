@@ -1,0 +1,32 @@
+behavior stomping_pursuit
+policies = [policy.armor, policy.stomp, policy.attack]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/fixed armor]
+invoke = invoke.armor
+first_after_ms = 1
+admission_window_ms = 2000
+repeat_ms = 50000
+
+[invoke armor]
+member = member.armor
+
+[policy/fixed stomp]
+invoke = invoke.stomp
+first_after_ms = 3500
+admission_window_ms = 1200
+repeat_ms = 9000
+
+[invoke stomp]
+member = member.stomp
+
+[policy/ready attack]
+candidates = [invoke.attack]
+
+[invoke attack]
+member = member.attack
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

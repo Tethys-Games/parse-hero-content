@@ -1,0 +1,13 @@
+npc drakonid_bronze
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 84
+accent = "#c39745"
+abilities = [
+    { id = armor, definition = ability.bronze_scales },
+    { id = attack, definition = ability.time_rend },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]

@@ -1,0 +1,154 @@
+encounter nefarian
+map = throne
+player_health = 1600
+
+[role nefarian]
+npc = nefarian
+site = body_1
+health = "min(1300 + 550 * N, 65000)"
+
+[role companion]
+npc = drake_ally
+site = body_2
+alliance = party
+maximum_humans = 1
+required_for_victory = false
+
+[role left]
+npc = drakonid_red
+site = body_3
+required_for_victory = false
+
+[role right]
+npc = drakonid_blue
+site = body_4
+required_for_victory = false
+
+[role chromatic]
+npc = drakonid_chromatic
+site = body_5
+required_for_victory = false
+
+[role bone]
+npc = bone_construct
+site = body_6
+required_for_victory = false
+
+[role wind]
+npc = windfury_totem
+site = body_7
+required_for_victory = false
+
+[role fire]
+npc = fire_nova_totem
+site = body_8
+required_for_victory = false
+
+[role infernal]
+npc = infernal
+site = body_9
+required_for_victory = false
+
+[composition/pull]
+roles = [role.nefarian, role.companion, role.left, role.right, role.chromatic, role.bone, role.wind, role.fire, role.infernal]
+entry_sites = human_entries
+deadline_ms = 180000
+attack_requires_sight = true
+
+[doors]
+role = role.nefarian
+ally = role.companion
+left = role.left
+right = role.right
+chromatic = role.chromatic
+bone = role.bone
+wind = role.wind
+fire = role.fire
+infernal = role.infernal
+sites = [west, east, tempest, nova, meteor, origin, rally]
+radius_mm = 4400
+first_after_ms = 1000
+repeat_ms = 4000
+landing_ms = 8000
+rise_percent = 20
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+grants = [grant.door_strike, grant.landing_ward, grant.lift_magic, grant.lift_curse, grant.escape_root, grant.feral_technique]
+
+[interaction/grant_choices techniques]
+site = reserve
+range_mm = 2500
+grants = [grant.add_bind, grant.safeguard]
+
+[interaction/grant_choices recovery]
+site = aid
+range_mm = 2500
+grants = [grant.field_recovery, grant.defensive_guard]
+
+[grant/interaction door_strike]
+definition = door_strike
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction landing_ward]
+definition = landing_ward
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 1
+
+[grant/interaction lift_magic]
+definition = lift_magic
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction lift_curse]
+definition = lift_curse
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction escape_root]
+definition = escape_root
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction add_bind]
+definition = add_bind
+slot = 6
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 7
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3
+
+[grant/interaction feral_technique]
+definition = feral_technique
+slot = 8
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction safeguard]
+definition = safeguard
+slot = 8
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction defensive_guard]
+definition = defensive_guard
+slot = 8
+placement = supplemental
+cooldown_owner = entitlement

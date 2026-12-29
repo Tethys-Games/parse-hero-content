@@ -1,3 +1,33 @@
+ability add_bind
+controllers = [player]
+description = "Hold one reanimated enemy within 12 m for eight seconds. The half-second cast allows movement."
+
+[activation/cast]
+category = spell
+cast_ms = 500
+cost = 0
+cooldown_ms = 10000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [reanimated] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = add_bind
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice
 ability affliction_black
 controllers = [ai]
 description = "Fire hits harder. Remove Curse protects the affected ally, even behind cover."
@@ -235,6 +265,34 @@ damage_contact = [non_contact]
 impact = flash
 tint = violet
 paint = arcane
+ability azure_scales
+controllers = [ai]
+description = "Reduce incoming frost damage by half."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = azure_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
 ability blackwing_cleave
 
 [activation/cast]
@@ -339,6 +397,34 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability bronze_scales
+controllers = [ai]
+description = "Reduce incoming arcane damage by half."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = bronze_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = arcane
 ability calm_dragonkin
 controllers = [player]
 
@@ -405,6 +491,41 @@ damage_contact = [weapon_contact]
 impact = flash
 tint = red
 paint = physical
+ability cinder_bolt
+controllers = [ai]
+description = "Hurl fire at the nearest player."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 2500
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3700
+
+[delivery/direct]
+
+[payload/damage]
+amount = 21
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = fire
 ability cleanse_magic
 controllers = [player]
 
@@ -604,6 +725,34 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = green
+ability defensive_guard
+controllers = [player]
+description = "Halve incoming damage for ten seconds. Use during the Warrior warning or the call."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 18000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = defensive_guard
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = holy
 ability destroy_egg
 controllers = [player]
 
@@ -684,6 +833,38 @@ windup = beam
 impact = flash
 tint = violet
 paint = shadow
+ability door_strike
+controllers = [player]
+description = "Hit one enemy within 12 m for 22 neutral damage. Paladin protection cannot stop it. Hunter can disable this weapon."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1500
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 22
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [neutral]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral
 ability dragon_sleep
 controllers = [player]
 
@@ -718,6 +899,133 @@ windup = beam
 impact = flash
 tint = cyan
 paint = nature
+ability emerald_scales
+controllers = [ai]
+description = "Reduce incoming nature damage by half."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = emerald_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = green
+paint = nature
+ability emerald_stomp
+controllers = [ai]
+description = "Stun nearby players for 1 second. Step outside the circle."
+
+[activation/cast]
+category = melee
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 14
+
+[payload/apply_effect]
+effect = war_stomp_stun
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = green
+paint = earth
+ability escape_root
+controllers = [player]
+description = "Free yourself or a friendly target rooted by the Rogue call. Leave the front of the dragon immediately."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = magic
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+ability feral_technique
+controllers = [player]
+description = "During the Druid call, face an enemy within 2.8 m to deal 44 physical damage once a second."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2800
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
 ability field_recovery
 controllers = [player]
 description = "Restore health to yourself or a friendly target. This cannot remove a burn or stop Frenzy."
@@ -940,6 +1248,41 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability frost_siphon
+controllers = [ai]
+description = "Drain 6 health and up to 6 primary resource every second for 2 seconds."
+
+[activation/cast]
+category = spell
+cast_ms = 900
+cost = 0
+cooldown_ms = 3300
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = frost_siphon
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice
 ability greater_polymorph
 
 [activation/cast]
@@ -1151,6 +1494,34 @@ damage_contact = [non_contact]
 impact = flash
 tint = red
 paint = fire
+ability infernal_hide
+controllers = [ai]
+description = "Block incoming fire damage."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = infernal_hide
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire
 ability interrupt
 controllers = [player]
 
@@ -1214,6 +1585,34 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = wind
+ability landing_ward
+controllers = [player]
+description = "After quota, cast once inside Rally. Everyone inside at landing avoids the burn."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 25000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = landing_ward
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = holy
 ability lashlayer_cleave
 controllers = [ai]
 description = "Leave the marked front. A player who draws attention can turn it across the flank."
@@ -1252,6 +1651,58 @@ impact = flash
 tint = red
 paint = physical
 paint_contact = burst
+ability lift_curse
+controllers = [player]
+description = "Lift Veil to restore full healing or remove one harmful Curse from yourself or a friendly target."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = curse
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+ability lift_magic
+controllers = [player]
+description = "Release a friendly target from the Mage call or remove one harmful Magic effect. You can target yourself."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = magic
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
 ability mage_fireball
 
 [activation/cast]
@@ -1318,6 +1769,34 @@ damage_contact = [weapon_contact]
 impact = flash
 tint = cyan
 paint = neutral
+ability obsidian_scales
+controllers = [ai]
+description = "Reduce incoming fire and shadow damage by half."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = obsidian_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
 ability possessed_cleave
 controllers = [player]
 
@@ -1389,6 +1868,69 @@ windup = beam
 impact = flash
 tint = amber
 paint = fire
+ability prismatic_scales
+controllers = [ai]
+description = "Reduce incoming magical damage by half."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = prismatic_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane
+ability raking_claw
+controllers = [ai]
+description = "Claw the nearest player in reach."
+
+[activation/cast]
+category = melee
+cast_ms = 800
+cost = 0
+cooldown_ms = 2700
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2100
+
+[delivery/direct]
+
+[payload/damage]
+amount = 12
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+paint = physical
 ability red_scales
 controllers = [ai]
 description = "Harden the Whelp's scales against physical attacks."
@@ -1443,6 +1985,99 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = violet
+ability ruby_scales
+controllers = [ai]
+description = "Reduce incoming fire damage by half."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = ruby_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = fire
+ability safeguard
+controllers = [player]
+description = "Protect your ranged weapons from the Hunter call for 12 seconds. Use during the warning or the call."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 18000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = safeguard
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = arcane
+ability searing_sweep
+controllers = [ai]
+description = "Burn everyone within 2.5 m. Move away before the ring flashes."
+
+[activation/cast]
+category = spell
+cast_ms = 900
+cost = 0
+cooldown_ms = 2400
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+paint = fire
 ability shadow_flame
 controllers = [ai]
 description = "Leave the marked front to avoid a lingering burn. Watch for turns when attention shifts."
@@ -1573,6 +2208,41 @@ damage_contact = [non_contact]
 impact = flash
 tint = violet
 paint = arcane
+ability time_rend
+controllers = [ai]
+description = "Slow casts and melee recovery for 3 seconds. Deal 6 damage each second."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 4500
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = time_rend
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+paint = arcane
 ability tranquilize
 controllers = [player]
 description = "Remove Frenzy from Chromaggus. The final Enrage cannot be removed."
@@ -1678,6 +2348,43 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = wind
+behavior armored_pursuit
+policies = [policy.armor, policy.attack]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/fixed armor]
+invoke = invoke.armor
+first_after_ms = 1
+admission_window_ms = 2000
+repeat_ms = 50000
+
+[invoke armor]
+member = member.armor
+
+[policy/ready attack]
+candidates = [invoke.attack]
+
+[invoke attack]
+member = member.attack
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+behavior bone_pursuit
+policies = [policy.attack]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready attack]
+candidates = [invoke.attack]
+
+[invoke attack]
+member = member.attack
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior broodlord
 initial_state = state.hold
 
@@ -2096,6 +2803,38 @@ repeat_ms = 26000
 [invoke conflagration]
 member = member.conflagration
 recipient = { cohort = enrolled_humans, order = nearest_forward_point, forward_mm = 5000, movement = hold, reacquire_after_ms = 3000 }
+behavior stomping_pursuit
+policies = [policy.armor, policy.stomp, policy.attack]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/fixed armor]
+invoke = invoke.armor
+first_after_ms = 1
+admission_window_ms = 2000
+repeat_ms = 50000
+
+[invoke armor]
+member = member.armor
+
+[policy/fixed stomp]
+invoke = invoke.stomp
+first_after_ms = 3500
+admission_window_ms = 1200
+repeat_ms = 9000
+
+[invoke stomp]
+member = member.stomp
+
+[policy/ready attack]
+candidates = [invoke.attack]
+
+[invoke attack]
+member = member.attack
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 class chromatic_dragon
 player_selectable = false
 abilities = [
@@ -2143,6 +2882,21 @@ abilities = [
     { id = possessed_fireball_volley, definition = ability.possessed_fireball_volley },
 ]
 bar = [member.destroy_egg, member.calm_dragonkin, member.possessed_cleave, member.possessed_fireball_volley]
+effect add_bind
+disposition = harmful
+dispel_category = none
+description = "This reanimated enemy cannot move or attack while bound."
+
+[lifetime]
+duration_ms = 8000
+
+[constraint/bind]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
 effect affliction_black
 description = "Fire hits harder. Remove Curse protects the affected ally, even behind cover."
 disposition = harmful
@@ -2265,6 +3019,24 @@ persistent = ring
 removal = fade
 tint = violet
 paint = arcane
+effect azure_scales
+disposition = beneficial
+description = "Takes half damage from frost attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.frost }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
 effect blue_scales
 disposition = beneficial
 description = "Absorbs arcane damage. Choose another school or use Neutral Strike."
@@ -2283,6 +3055,24 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = ice
+effect bronze_scales
+disposition = beneficial
+description = "Takes half damage from arcane attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.arcane }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = arcane
 effect conflagration
 disposition = harmful
 dispel_category = none
@@ -2303,6 +3093,22 @@ pulse = flash
 removal = fade
 tint = red
 paint = fire
+effect defensive_guard
+description = "Incoming damage is halved. This counters the Warrior call while active."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 10000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = holy
 effect disarm_trap
 description = "Briefly take less damage while using this tool."
 disposition = beneficial
@@ -2353,6 +3159,24 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = nature
+effect emerald_scales
+disposition = beneficial
+description = "Takes half damage from nature attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.nature }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature
 effect frenzy
 disposition = beneficial
 dispel_category = enrage
@@ -2372,6 +3196,29 @@ persistent = ring
 removal = fade
 tint = red
 paint = blood
+effect frost_siphon
+description = "Lose 6 health and up to 6 primary resource each second."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 2000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 6
+drain = { target = recipient, resource = resource.primary, amount = 6, no_resource = skip }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = cyan
+paint = ice
 effect greater_polymorph
 disposition = harmful
 dispel_category = magic
@@ -2418,6 +3265,76 @@ pulse = flash
 removal = fade
 tint = amber
 paint = fire
+effect infernal_hide
+disposition = beneficial
+description = "Immune to fire damage. Switch damage type or use Add Bind."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = fire
+effect landing_ward
+disposition = beneficial
+description = "Rally is protected at touchdown. The holder takes 5% less damage for eight seconds."
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 95%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = holy
+effect obsidian_scales
+disposition = beneficial
+description = "Takes half damage from fire and shadow attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, any = [{ is_a = magical.fire }, { is_a = magical.shadow }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
+effect prismatic_scales
+disposition = beneficial
+description = "Takes half damage from magical attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane
 effect red_scales
 disposition = beneficial
 description = "Absorbs physical damage. Choose another school or use Neutral Strike."
@@ -2436,6 +3353,41 @@ persistent = ring
 removal = fade
 tint = red
 paint = fire
+effect ruby_scales
+disposition = beneficial
+description = "Takes half damage from fire attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = fire
+effect safeguard
+disposition = beneficial
+description = "Ranged weapons remain usable through Hunter. Magic attacks that capture bonuses gain 5% power."
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 105%
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane
 effect slow
 disposition = harmful
 dispel_category = magic
@@ -2471,6 +3423,28 @@ persistent = ring
 removal = fade
 tint = violet
 paint = shadow
+effect time_rend
+description = "Casts and melee recovery take 50% longer. Takes 6 arcane damage each second."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 3000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 6
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = amber
+paint = arcane
 effect war_stomp_stun
 disposition = harmful
 dispel_category = none
@@ -2878,6 +3852,160 @@ role = role.flamegor
 duration_ms = 7000
 lingering_slot = 2
 lingering_damage = 18
+encounter nefarian
+map = throne
+player_health = 1600
+
+[role nefarian]
+npc = nefarian
+site = body_1
+health = "min(1300 + 550 * N, 65000)"
+
+[role companion]
+npc = drake_ally
+site = body_2
+alliance = party
+maximum_humans = 1
+required_for_victory = false
+
+[role left]
+npc = drakonid_red
+site = body_3
+required_for_victory = false
+
+[role right]
+npc = drakonid_blue
+site = body_4
+required_for_victory = false
+
+[role chromatic]
+npc = drakonid_chromatic
+site = body_5
+required_for_victory = false
+
+[role bone]
+npc = bone_construct
+site = body_6
+required_for_victory = false
+
+[role wind]
+npc = windfury_totem
+site = body_7
+required_for_victory = false
+
+[role fire]
+npc = fire_nova_totem
+site = body_8
+required_for_victory = false
+
+[role infernal]
+npc = infernal
+site = body_9
+required_for_victory = false
+
+[composition/pull]
+roles = [role.nefarian, role.companion, role.left, role.right, role.chromatic, role.bone, role.wind, role.fire, role.infernal]
+entry_sites = human_entries
+deadline_ms = 180000
+attack_requires_sight = true
+
+[doors]
+role = role.nefarian
+ally = role.companion
+left = role.left
+right = role.right
+chromatic = role.chromatic
+bone = role.bone
+wind = role.wind
+fire = role.fire
+infernal = role.infernal
+sites = [west, east, tempest, nova, meteor, origin, rally]
+radius_mm = 4400
+first_after_ms = 1000
+repeat_ms = 4000
+landing_ms = 8000
+rise_percent = 20
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+grants = [grant.door_strike, grant.landing_ward, grant.lift_magic, grant.lift_curse, grant.escape_root, grant.feral_technique]
+
+[interaction/grant_choices techniques]
+site = reserve
+range_mm = 2500
+grants = [grant.add_bind, grant.safeguard]
+
+[interaction/grant_choices recovery]
+site = aid
+range_mm = 2500
+grants = [grant.field_recovery, grant.defensive_guard]
+
+[grant/interaction door_strike]
+definition = door_strike
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction landing_ward]
+definition = landing_ward
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 1
+
+[grant/interaction lift_magic]
+definition = lift_magic
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction lift_curse]
+definition = lift_curse
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction escape_root]
+definition = escape_root
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction add_bind]
+definition = add_bind
+slot = 6
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction field_recovery]
+definition = field_recovery
+slot = 7
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3
+
+[grant/interaction feral_technique]
+definition = feral_technique
+slot = 8
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction safeguard]
+definition = safeguard
+slot = 8
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction defensive_guard]
+definition = defensive_guard
+slot = 8
+placement = supplemental
+cooldown_owner = entitlement
 encounter razorgore
 map = blackwing_hall
 player_health = 1200
@@ -3298,6 +4426,60 @@ distance_from_xz_mm = (0, 32000)
 member_prefix = retry
 rectangles = [{ x_mm = (-5500, 4500, 10), z_mm = (-30500, -20500, 10), y_mm = 0 }]
 distance_from_xz_mm = (0, -26000)
+map throne
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -15500), (19000, -15500), (19000, 15500), (-19000, 15500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -15000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 15000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 14500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 14500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 7200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 7200) },
+    { id = supply, position_xz_mm = (1100, 7200) },
+    { id = aid, position_xz_mm = (0, 8700) },
+    { id = reserve, position_xz_mm = (-1100, 7200) },
+    { id = west, position_xz_mm = (-6000, 6200) },
+    { id = east, position_xz_mm = (6000, 6200) },
+    { id = tempest, position_xz_mm = (-4100, -2800) },
+    { id = nova, position_xz_mm = (4100, -2800) },
+    { id = meteor, position_xz_mm = (0, 6600) },
+    { id = origin, position_xz_mm = (0, 0) },
+    { id = rally, position_xz_mm = (0, 7200) },
+]
+
+[sites/point]
+members = [
+    { id = body_1, position_xyz_mm = (0, 0, 0) },
+    { id = body_2, position_xyz_mm = (2400, 0, 3800) },
+    { id = body_3, position_xyz_mm = (-6000, 0, 6200) },
+    { id = body_4, position_xyz_mm = (6000, 0, 6200) },
+    { id = body_5, position_xyz_mm = (-10500, 0, 0) },
+    { id = body_6, position_xyz_mm = (11200, 0, 4000) },
+    { id = body_7, position_xyz_mm = (-4100, 0, -2800) },
+    { id = body_8, position_xyz_mm = (4100, 0, -2800) },
+    { id = body_9, position_xyz_mm = (0, 0, -9500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-3600, 3600, 5), z_mm = (6600, 7800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (8000, 14000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 7200)
 npc blackwing_guardsman
 behavior = cleave_pursuit
 radius_mm = 400
@@ -3322,6 +4504,19 @@ abilities = [{ id = explosion, definition = ability.arcane_explosion }, { id = f
 
 [classification]
 actor = [wave_attacker]
+npc bone_construct
+behavior = bone_pursuit
+radius_mm = 300
+height_mm = 1200
+health = 52
+accent = "#d8c9ad"
+abilities = [{ id = attack, definition = ability.raking_claw }]
+
+[classification]
+actor = [reanimated]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }
 npc broodlord
 radius_mm = 850
 height_mm = 2600
@@ -3373,6 +4568,90 @@ abilities = [{ id = growing_flames, definition = ability.growing_flames }]
 
 [classification]
 actor = [dragonkin]
+npc drake_ally
+radius_mm = 350
+height_mm = 1800
+health = 1100
+accent = "#5bcba3"
+npc drakonid_black
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 90
+accent = "#865c9c"
+abilities = [
+    { id = armor, definition = ability.obsidian_scales },
+    { id = attack, definition = ability.cinder_bolt },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+npc drakonid_blue
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 84
+accent = "#3889ee"
+abilities = [
+    { id = armor, definition = ability.azure_scales },
+    { id = attack, definition = ability.frost_siphon },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+npc drakonid_bronze
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 84
+accent = "#c39745"
+abilities = [
+    { id = armor, definition = ability.bronze_scales },
+    { id = attack, definition = ability.time_rend },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+npc drakonid_chromatic
+behavior = armored_pursuit
+radius_mm = 450
+height_mm = 2000
+health = 130
+accent = "#cb5eb7"
+abilities = [
+    { id = armor, definition = ability.prismatic_scales },
+    { id = attack, definition = ability.heavy_strike },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+npc drakonid_green
+behavior = stomping_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 84
+accent = "#55bb66"
+abilities = [
+    { id = armor, definition = ability.emerald_scales },
+    { id = attack, definition = ability.raking_claw },
+    { id = stomp, definition = ability.emerald_stomp },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]
+npc drakonid_red
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 90
+accent = "#ea5433"
+abilities = [
+    { id = armor, definition = ability.ruby_scales },
+    { id = attack, definition = ability.searing_sweep },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]
 npc ebonroc
 radius_mm = 850
 height_mm = 2400
@@ -3387,6 +4666,11 @@ abilities = [
 
 [classification]
 actor = [dragonkin]
+npc fire_nova_totem
+radius_mm = 350
+height_mm = 1400
+health = 70
+accent = "#ff643c"
 npc firemaw
 radius_mm = 850
 height_mm = 2400
@@ -3420,6 +4704,27 @@ abilities = [
     { id = dominate, definition = ability.dominate_mind },
     { id = polymorph, definition = ability.greater_polymorph },
 ]
+npc infernal
+behavior = armored_pursuit
+radius_mm = 450
+height_mm = 2000
+health = 120
+accent = "#d5793f"
+abilities = [
+    { id = armor, definition = ability.infernal_hide },
+    { id = attack, definition = ability.cinder_bolt },
+]
+
+[classification]
+actor = [reanimated]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }
+npc nefarian
+radius_mm = 900
+height_mm = 2400
+health = 1850
+accent = "#804d89"
 npc razorgore
 radius_mm = 400
 height_mm = 1800
@@ -3461,3 +4766,8 @@ abilities = [
 
 [classification]
 actor = [dragonkin, wave_attacker, corrupted_whelp]
+npc windfury_totem
+radius_mm = 350
+height_mm = 1400
+health = 70
+accent = "#60cdd7"

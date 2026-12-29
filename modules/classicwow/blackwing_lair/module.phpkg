@@ -2,5 +2,5 @@ module classic_blackwing_lair
 edition = workshop_3
 exports = [
     encounter.razorgore, encounter.broodlord, encounter.firemaw,
-    encounter.ebonroc, encounter.flamegor, encounter.chromaggus,
+    encounter.ebonroc, encounter.flamegor, encounter.chromaggus, encounter.nefarian,
 ]

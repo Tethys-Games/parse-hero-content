@@ -1,0 +1,18 @@
+effect obsidian_scales
+disposition = beneficial
+description = "Takes half damage from fire and shadow attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, any = [{ is_a = magical.fire }, { is_a = magical.shadow }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow

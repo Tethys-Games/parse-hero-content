@@ -180,6 +180,11 @@
       "id": "classicwow-aq40-viscidus",
       "workspace": "workspace.json",
       "play": "classicwow-aq40-viscidus"
+    },
+    {
+      "id": "classicwow-bwl-nefarian",
+      "workspace": "workspace.json",
+      "play": "classicwow-bwl-nefarian"
     }
   ]
 }

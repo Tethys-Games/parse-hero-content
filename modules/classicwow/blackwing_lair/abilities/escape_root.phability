@@ -1,0 +1,26 @@
+ability escape_root
+controllers = [player]
+description = "Free yourself or a friendly target rooted by the Rogue call. Leave the front of the dragon immediately."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = magic
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green

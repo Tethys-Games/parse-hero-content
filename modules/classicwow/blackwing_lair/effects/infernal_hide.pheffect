@@ -1,0 +1,18 @@
+effect infernal_hide
+disposition = beneficial
+description = "Immune to fire damage. Switch damage type or use Add Bind."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = fire

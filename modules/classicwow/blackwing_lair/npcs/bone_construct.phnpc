@@ -1,0 +1,13 @@
+npc bone_construct
+behavior = bone_pursuit
+radius_mm = 300
+height_mm = 1200
+health = 52
+accent = "#d8c9ad"
+abilities = [{ id = attack, definition = ability.raking_claw }]
+
+[classification]
+actor = [reanimated]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }

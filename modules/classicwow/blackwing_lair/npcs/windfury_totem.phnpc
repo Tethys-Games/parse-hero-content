@@ -1,0 +1,5 @@
+npc windfury_totem
+radius_mm = 350
+height_mm = 1400
+health = 70
+accent = "#60cdd7"

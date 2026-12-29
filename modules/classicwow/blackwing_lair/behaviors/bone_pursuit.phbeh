@@ -1,0 +1,14 @@
+behavior bone_pursuit
+policies = [policy.attack]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready attack]
+candidates = [invoke.attack]
+
+[invoke attack]
+member = member.attack
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
