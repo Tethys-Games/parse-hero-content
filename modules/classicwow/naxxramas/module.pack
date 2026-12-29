@@ -2229,6 +2229,7 @@ rectangles = [
     { x_mm = (-3600, 3600, 5), z_mm = (6600, 7800, 1), y_mm = 0 },
     { x_mm = (-11400, 11400, 19), z_mm = (-10800, -4800, 5), y_mm = 0 },
 ]
+distance_from_xz_mm = (0, 7200)
 map kennel
 
 [ground_region floor]
