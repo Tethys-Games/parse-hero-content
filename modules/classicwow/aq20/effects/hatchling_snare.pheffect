@@ -1,0 +1,14 @@
+effect hatchling_snare
+disposition = harmful
+
+[lifetime]
+duration_ms = 3000
+
+[constraint/polymorph]
+recipient = susceptible_npc
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = nature

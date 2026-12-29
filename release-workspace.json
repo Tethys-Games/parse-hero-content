@@ -115,6 +115,11 @@
       "id": "classicwow-blackwing-lair-ebonroc",
       "workspace": "workspace.json",
       "play": "classicwow-blackwing-lair-ebonroc"
+    },
+    {
+      "id": "classicwow-aq20-buru",
+      "workspace": "workspace.json",
+      "play": "classicwow-aq20-buru"
     }
   ]
 }

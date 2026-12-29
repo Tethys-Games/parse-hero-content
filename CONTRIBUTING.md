@@ -6,6 +6,22 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing the Brood Pool
+
+[Buru](modules/classicwow/aq20/encounters/buru.phenc) uses six stationary
+health-bearing roles. Keep the order in `group.eggs`, the shell's `objects`
+and the wave's `on_defeat` aligned. Pull selects the first four, five or
+six eggs. Change an egg's position on the [map](modules/classicwow/aq20/maps/brood_pool.phmap).
+Each wave starts at the defeated egg. The hatchling role's `nest` site
+supplies its template placement.
+
+When changing [egg health](modules/classicwow/aq20/npcs/buru_egg.phnpc) or
+`prime_percent`, check that [Remote Egg Trigger](modules/classicwow/aq20/abilities/remote_egg_trigger.phability)
+can finish a newly primed egg. Keep a viable route for the ordinary Basic
+attacks. The trigger and the snare each match their own recipient label.
+The [hatchling](modules/classicwow/aq20/npcs/hatchling.phnpc) also allows
+Sleep. [Practice guide](docs/brood-pool.md)
+
 ## Keeping a packed module current
 
 When a directory contains `module.pack`, update that file after any definition

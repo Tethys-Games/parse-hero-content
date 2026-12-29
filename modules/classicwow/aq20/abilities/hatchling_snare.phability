@@ -1,0 +1,35 @@
+ability hatchling_snare
+controllers = [player]
+description = "Put one hatchling to sleep for three seconds. Damage wakes it."
+
+[activation/cast]
+category = spell
+cast_ms = 600
+cost = 0
+cooldown_ms = 8000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [hatchling] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = hatchling_snare
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = nature

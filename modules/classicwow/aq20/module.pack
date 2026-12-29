@@ -100,6 +100,75 @@ windup = cone_sector
 impact = flash
 tint = violet
 paint = arcane
+ability hatchling_bite
+
+[activation/cast]
+category = melee
+cast_ms = 600
+cost = 0
+cooldown_ms = 900
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability hatchling_snare
+controllers = [player]
+description = "Put one hatchling to sleep for three seconds. Damage wakes it."
+
+[activation/cast]
+category = spell
+cast_ms = 600
+cost = 0
+cooldown_ms = 8000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [hatchling] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = hatchling_snare
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = nature
 ability interrupt
 controllers = [player]
 description = "Stop a selected enemy's current cast. Save this for a fiend explosion you cannot dodge."
@@ -178,6 +247,39 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = cyan
+ability remote_egg_trigger
+controllers = [player]
+description = "Finish a primed egg within 12 metres. Wait for Buru to enter the outer ring and step clear of the inner ring."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 4000
+
+[target/actor]
+query = { subject = recipient, all = [buru_egg] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire
 ability siphon
 controllers = [player]
 description = "Spend one shared charge and 1.5 seconds to remove up to 35 energy. You can Siphon during stone."
@@ -246,6 +348,56 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = physical
+behavior buru
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 1300
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 4800
+stop_distance_mm = 1300
+
+[state pursue]
+navigation = { profile = navigation.patrol }
+behavior hatchling
+initial_state = state.pursue
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = navigation.patrol }
+policies = [policy.bite]
+
+[policy/fixed bite]
+invoke = invoke.bite
+first_after_ms = 600
+repeat_ms = 1500
+
+[invoke bite]
+member = member.bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
 behavior mana_fiend
 initial_state = state.channel
 
@@ -334,6 +486,104 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = arcane
+effect hatchling_snare
+disposition = harmful
+
+[lifetime]
+duration_ms = 3000
+
+[constraint/polymorph]
+recipient = susceptible_npc
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = nature
+encounter buru
+map = brood_pool
+player_health = 1000
+
+[role pursuer]
+npc = buru
+site = deep_end
+health = "min(450 + 850 * N, 65000)"
+
+# Keep this order in the Pull, shell and defeat schedule. A smaller party
+# gets a prefix of the same ring, with one spare egg even when alone.
+[roles eggs]
+defaults = { npc = buru_egg, required_for_victory = false }
+members = [
+    { id = egg_one, site = south },
+    { id = egg_two, site = east },
+    { id = egg_three, site = north },
+    { id = egg_four, site = west },
+    { id = egg_five, site = north_west, minimum_humans = 2 },
+    { id = egg_six, site = south_east, minimum_humans = 3 },
+]
+
+[role hatchling]
+npc = hatchling
+site = nest
+required_for_victory = false
+health = "80 * ceil_div(N, 3)"
+
+[composition/pull]
+roles = [role.pursuer, group.eggs, role.hatchling]
+entry_sites = human_entries
+deadline_ms = 130000
+
+[wave_schedule hatchlings]
+roles = [role.hatchling]
+on_defeat = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
+batch_size = "min(3, ceil_div(N, 2))"
+active_limit = 8
+entry_ms = 500
+
+[shell]
+role = role.pursuer
+objects = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
+trigger_grant = grant.remote_trigger
+prime_percent = 35
+hits = 3
+radius_mm = 3600
+danger_mm = 2700
+damage = 115
+boss_damage = 150
+thorns = 35
+armor_permille = 50
+stun_ms = 3000
+start_speed_permille = 400
+peak_speed_permille = 1200
+ramp_ms = 21000
+contact_mm = 1800
+contact_damage = 135
+contact_interval_ms = 2000
+final_degrees = 180
+plague_ms = 5000
+plague_damage = 20
+plague_increase = 12
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices tools]
+site = supplies
+range_mm = 2500
+grants = [grant.remote_trigger, grant.hatchling_snare]
+
+[grant/interaction remote_trigger]
+definition = remote_egg_trigger
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction hatchling_snare]
+definition = hatchling_snare
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
 encounter moam
 map = conduit_court
 player_health = 1000
@@ -447,6 +697,68 @@ definition = interrupt
 slot = 5
 placement = supplemental
 cooldown_owner = entitlement
+map brood_pool
+
+[ground_region shallows]
+top_height_mm = 0
+points_xz_mm = [(-19000, -19000), (19000, -19000), (19000, 19000), (-19000, 19000)]
+
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = bank_n, position_xz_mm = (0, -18500), half_extents_xz_mm = (19000, 500) },
+    { id = bank_s, position_xz_mm = (0, 18500), half_extents_xz_mm = (19000, 500) },
+    { id = bank_w, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 18000) },
+    { id = bank_e, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 18000) },
+]
+
+# Shorter crossing through the silt, faster footing on the perimeter.
+[movement_zone silt]
+shape = circle
+position_xz_mm = (0, 0)
+half_extents_xz_mm = (0, 0)
+radius_mm = 4000
+height_mm = 2000
+yaw_centi_deg = 0
+offset_xz_mm = (0, 0)
+half_period_ms = 1000
+durability = invulnerable
+
+[movement_zone_effect]
+zone = movement_zone.silt
+order = 0
+kind = speed
+multiplier = 55%
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 13000)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 13000) },
+    { id = supplies, position_xz_mm = (-1500, 13000) },
+]
+
+[sites/point]
+members = [
+    { id = deep_end, position_xyz_mm = (0, 0, -5000) },
+    { id = south, position_xyz_mm = (0, 0, 11000) },
+    { id = east, position_xyz_mm = (11000, 0, 0) },
+    { id = north, position_xyz_mm = (0, 0, -11000) },
+    { id = west, position_xyz_mm = (-11000, 0, 0) },
+    { id = north_west, position_xyz_mm = (-7800, 0, -7800) },
+    { id = south_east, position_xyz_mm = (7800, 0, 7800) },
+    { id = nest, position_xyz_mm = (0, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (12500, 17500, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-17500, -12500, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 13000)
 map conduit_court
 
 [ground_region court]
@@ -492,6 +804,34 @@ rectangles = [
     { x_mm = (-5500, 4500, 10), z_mm = (-8500, -3500, 5), y_mm = 0 },
 ]
 distance_from_xz_mm = (0, 6500)
+npc buru
+behavior = buru
+radius_mm = 800
+height_mm = 2400
+health = 1300
+accent = "#a65534"
+visual_scale = 140%
+npc buru_egg
+radius_mm = 450
+height_mm = 1000
+health = 110
+accent = "#ebcf88"
+
+[classification]
+actor = [buru_egg]
+npc hatchling
+behavior = hatchling
+radius_mm = 350
+height_mm = 1000
+health = 80
+accent = "#72bc88"
+abilities = [{ id = bite, definition = ability.hatchling_bite }]
+
+[classification]
+actor = [hatchling]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [sleep] }
 npc mana_fiend
 behavior = mana_fiend
 radius_mm = 350

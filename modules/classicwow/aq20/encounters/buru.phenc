@@ -1,0 +1,84 @@
+encounter buru
+map = brood_pool
+player_health = 1000
+
+[role pursuer]
+npc = buru
+site = deep_end
+health = "min(450 + 850 * N, 65000)"
+
+# Keep this order in the Pull, shell and defeat schedule. A smaller party
+# gets a prefix of the same ring, with one spare egg even when alone.
+[roles eggs]
+defaults = { npc = buru_egg, required_for_victory = false }
+members = [
+    { id = egg_one, site = south },
+    { id = egg_two, site = east },
+    { id = egg_three, site = north },
+    { id = egg_four, site = west },
+    { id = egg_five, site = north_west, minimum_humans = 2 },
+    { id = egg_six, site = south_east, minimum_humans = 3 },
+]
+
+[role hatchling]
+npc = hatchling
+site = nest
+required_for_victory = false
+health = "80 * ceil_div(N, 3)"
+
+[composition/pull]
+roles = [role.pursuer, group.eggs, role.hatchling]
+entry_sites = human_entries
+deadline_ms = 130000
+
+[wave_schedule hatchlings]
+roles = [role.hatchling]
+on_defeat = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
+batch_size = "min(3, ceil_div(N, 2))"
+active_limit = 8
+entry_ms = 500
+
+[shell]
+role = role.pursuer
+objects = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
+trigger_grant = grant.remote_trigger
+prime_percent = 35
+hits = 3
+radius_mm = 3600
+danger_mm = 2700
+damage = 115
+boss_damage = 150
+thorns = 35
+armor_permille = 50
+stun_ms = 3000
+start_speed_permille = 400
+peak_speed_permille = 1200
+ramp_ms = 21000
+contact_mm = 1800
+contact_damage = 135
+contact_interval_ms = 2000
+final_degrees = 180
+plague_ms = 5000
+plague_damage = 20
+plague_increase = 12
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices tools]
+site = supplies
+range_mm = 2500
+grants = [grant.remote_trigger, grant.hatchling_snare]
+
+[grant/interaction remote_trigger]
+definition = remote_egg_trigger
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction hatchling_snare]
+definition = hatchling_snare
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement

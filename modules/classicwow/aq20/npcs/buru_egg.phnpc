@@ -1,0 +1,8 @@
+npc buru_egg
+radius_mm = 450
+height_mm = 1000
+health = 110
+accent = "#ebcf88"
+
+[classification]
+actor = [buru_egg]
