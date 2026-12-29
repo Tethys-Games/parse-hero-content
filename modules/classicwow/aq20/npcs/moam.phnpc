@@ -1,0 +1,8 @@
+npc moam
+class = moam
+behavior = moam
+radius_mm = 800
+height_mm = 2400
+health = 1620
+accent = "#d3a44c"
+visual_scale = 125%

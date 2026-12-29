@@ -1,0 +1,113 @@
+encounter moam
+map = conduit_court
+player_health = 1000
+
+[role moam]
+site = center
+npc = moam
+health = "min(1620 * N, 65000)"
+
+[roles fiends]
+defaults = {
+    npc = mana_fiend,
+    health = "130 + 60 * N",
+    anchors = [{ parameter = aisle, value = site.start }],
+    cast_pools = [
+        { parameter = explosions, value = explosions },
+        { parameter = counters, value = counters },
+    ],
+}
+members = [
+    { id = fiend_west, site = fiend_west },
+    { id = fiend_east, site = fiend_east },
+    { id = fiend_north, site = fiend_north, minimum_humans = 2 },
+    { id = fiend_nw, site = fiend_nw, minimum_humans = 3 },
+    { id = fiend_ne, site = fiend_ne, minimum_humans = 4 },
+]
+
+[composition/pull]
+roles = [role.moam, group.fiends]
+entry_sites = human_entries
+deadline_ms = 120000
+
+# Every selected fiend remains required, even after the timed return.
+[intermission]
+clock = combat_start
+after_ms = 42000
+duration_ms = 30000
+guarded = [role.moam]
+late = [group.fiends]
+return_on_clear = true
+
+# A solo player gets distinct explosion windows. Counterspell has its own clock.
+[cast_pool explosions]
+maximum_slots = 2
+reuse_interval_ms = 3000
+
+[cast_pool counters]
+maximum_slots = 1
+reuse_interval_ms = 2400
+
+[pool]
+role = role.moam
+drain_interval_ms = 5000
+drain_amount = 10
+conduits = [east, west, north]
+intervals_ms = [7000, 9000, 8000]
+transfer_amount = 23
+range_mm = 2500
+interrupt_grant = grant.interrupt_transfer
+siphon_grant = grant.siphon
+siphon_amount = 35
+warning_ms = 2000
+damage = 640
+vertical_impulse_mm_per_tick = 280
+
+# Only the two paid tools draw from this attempt's supply.
+[resource/bounded_int charges]
+maximum = 100
+initial = 100
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [
+    grant.siphon, grant.interrupt_transfer, grant.bind_fiend,
+    grant.release_bind, grant.interrupt,
+]
+
+[grant/interaction siphon]
+definition = siphon
+resource = encounter/resource.charges
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction interrupt_transfer]
+definition = interrupt_transfer
+resource = encounter/resource.charges
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction bind_fiend]
+definition = bind_fiend
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction release_bind]
+definition = release_bind
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement

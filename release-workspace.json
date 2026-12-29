@@ -105,6 +105,16 @@
       "id": "classicwow-naxxramas-razuvious",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-razuvious"
+    },
+    {
+      "id": "classicwow-aq20-moam",
+      "workspace": "workspace.json",
+      "play": "classicwow-aq20-moam"
+    },
+    {
+      "id": "classicwow-blackwing-lair-ebonroc",
+      "workspace": "workspace.json",
+      "play": "classicwow-blackwing-lair-ebonroc"
     }
   ]
 }

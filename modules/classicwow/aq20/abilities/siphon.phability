@@ -1,0 +1,31 @@
+ability siphon
+controllers = [player]
+description = "Spend one shared charge and 1.5 seconds to remove up to 35 energy. You can Siphon during stone."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 1
+cooldown_ms = 9000
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = discharge
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = arcane

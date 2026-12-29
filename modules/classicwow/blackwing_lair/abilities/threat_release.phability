@@ -1,6 +1,6 @@
 ability threat_release
 controllers = [player]
-description = "Drop your own attention before the next Cleave chooses a direction. A warning already aimed stays fixed."
+description = "Drop your own attention before the next frontal attack. A warning already aimed stays fixed."
 
 [activation/instant]
 category = utility

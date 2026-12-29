@@ -1,0 +1,26 @@
+ability release_bind
+controllers = [player]
+description = "Free your selected fiend immediately. It can take damage and cast again."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+effect = bind_fiend
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

@@ -1,0 +1,16 @@
+npc mana_fiend
+behavior = mana_fiend
+radius_mm = 350
+height_mm = 1600
+health = 190
+accent = "#9a72ea"
+abilities = [
+    { id = explosion, definition = ability.fiend_explosion },
+    { id = counterspell, definition = ability.counterspell },
+]
+
+[classification]
+actor = [elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [banish] }

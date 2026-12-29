@@ -1,0 +1,23 @@
+behavior ebonroc
+initial_state = state.watch
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.wing, policy.shadow]
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 16000
+repeat_ms = 27000
+
+[invoke wing]
+member = member.wing_buffet
+
+# Each second breath follows a Buffet, after its loss of margin has applied.
+[policy/fixed shadow]
+invoke = invoke.shadow
+first_after_ms = 6000
+repeat_ms = 13500
+
+[invoke shadow]
+member = member.shadow_flame

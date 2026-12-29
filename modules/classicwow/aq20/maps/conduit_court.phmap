@@ -1,0 +1,45 @@
+map conduit_court
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-11000, -11000), (11000, -11000), (11000, 11000), (-11000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = rim_n, position_xz_mm = (0, -10500), half_extents_xz_mm = (11000, 500) },
+    { id = rim_s, position_xz_mm = (0, 10500), half_extents_xz_mm = (11000, 500) },
+    { id = rim_w, position_xz_mm = (-10500, 0), half_extents_xz_mm = (500, 10000) },
+    { id = rim_e, position_xz_mm = (10500, 0), half_extents_xz_mm = (500, 10000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = east, position_xz_mm = (5500, 2000) },
+    { id = west, position_xz_mm = (-5500, 2000) },
+    { id = north, position_xz_mm = (0, -5500) },
+]
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = fiend_west, position_xyz_mm = (-3200, 0, 700) },
+    { id = fiend_east, position_xyz_mm = (3200, 0, 700) },
+    { id = fiend_north, position_xyz_mm = (0, 0, -2500) },
+    { id = fiend_nw, position_xyz_mm = (-4800, 0, -1800) },
+    { id = fiend_ne, position_xyz_mm = (4800, 0, -1800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (3000, 8000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-8500, -3500, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)

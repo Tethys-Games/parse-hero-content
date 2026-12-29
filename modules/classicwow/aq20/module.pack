@@ -1,0 +1,518 @@
+ability bind_fiend
+controllers = [player]
+description = "Stop one fiend for 12 seconds. It is immune to damage until the hold expires or you release it."
+
+[activation/cast]
+category = spell
+cast_ms = 600
+cost = 0
+cooldown_ms = 6000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [elemental] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = bind_fiend
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice
+ability counterspell
+controllers = [ai]
+description = "Finish casting before the cone closes, wait for it to pass or step to the side."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = cyan
+paint = arcane
+ability fiend_explosion
+controllers = [ai]
+description = "Interrupt this fiend or get outside the ring before it bursts."
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6600
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 115
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = arcane
+ability interrupt
+controllers = [player]
+description = "Stop a selected enemy's current cast. Save this for a fiend explosion you cannot dodge."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability interrupt_transfer
+controllers = [player]
+description = "Stand within 2.5 m of the lit conduit. Spend one shared charge to stop this transfer only."
+
+[activation/instant]
+category = utility
+cost = 1
+cooldown_ms = 4000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = discharge
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = mechanical
+ability release_bind
+controllers = [player]
+description = "Free your selected fiend immediately. It can take damage and cast again."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+effect = bind_fiend
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+ability siphon
+controllers = [player]
+description = "Spend one shared charge and 1.5 seconds to remove up to 35 energy. You can Siphon during stone."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 1
+cooldown_ms = 9000
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = discharge
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = arcane
+ability trample
+controllers = [ai]
+description = "Step beyond the ring before Trample lands, then close the gap again."
+
+[activation/cast]
+category = melee
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3400
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 95
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+behavior mana_fiend
+initial_state = state.channel
+
+[require/anchor aisle]
+[require/cast_pool explosions]
+[require/cast_pool counters]
+
+[state channel]
+facing = { kind = anchor, anchor = require.aisle }
+policies = [policy.explosion, policy.counterspell]
+
+[policy/fixed explosion]
+invoke = invoke.explosion
+cast_pool = require.explosions
+first_after_ms = 1200
+repeat_ms = 12000
+admission_window_ms = 7000
+
+[invoke explosion]
+member = member.explosion
+
+[policy/fixed counterspell]
+invoke = invoke.counterspell
+cast_pool = require.counters
+first_after_ms = 7200
+repeat_ms = 12000
+admission_window_ms = 11000
+
+[invoke counterspell]
+member = member.counterspell
+behavior moam
+initial_state = state.active
+
+[state active]
+policies = [policy.trample]
+
+[policy/fixed trample]
+invoke = invoke.trample
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 10000
+
+[invoke trample]
+member = member.trample
+class moam
+player_selectable = false
+abilities = [
+    { id = trample, definition = ability.trample, resource = resource.energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 0
+primary = false
+effect bind_fiend
+disposition = harmful
+dispel_category = none
+description = "Immune to damage. Only the caster can release this fiend before expiry."
+
+[lifetime]
+duration_ms = 12000
+
+[constraint/banish]
+owned_release = true
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+paint_aura = guard
+effect discharge
+description = "One shared charge spent on energy denial."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 500
+
+# A brief visual cue on the user. Neither tool reduces incoming damage.
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane
+encounter moam
+map = conduit_court
+player_health = 1000
+
+[role moam]
+site = center
+npc = moam
+health = "min(1620 * N, 65000)"
+
+[roles fiends]
+defaults = {
+    npc = mana_fiend,
+    health = "130 + 60 * N",
+    anchors = [{ parameter = aisle, value = site.start }],
+    cast_pools = [
+        { parameter = explosions, value = explosions },
+        { parameter = counters, value = counters },
+    ],
+}
+members = [
+    { id = fiend_west, site = fiend_west },
+    { id = fiend_east, site = fiend_east },
+    { id = fiend_north, site = fiend_north, minimum_humans = 2 },
+    { id = fiend_nw, site = fiend_nw, minimum_humans = 3 },
+    { id = fiend_ne, site = fiend_ne, minimum_humans = 4 },
+]
+
+[composition/pull]
+roles = [role.moam, group.fiends]
+entry_sites = human_entries
+deadline_ms = 120000
+
+# Every selected fiend remains required, even after the timed return.
+[intermission]
+clock = combat_start
+after_ms = 42000
+duration_ms = 30000
+guarded = [role.moam]
+late = [group.fiends]
+return_on_clear = true
+
+# A solo player gets distinct explosion windows. Counterspell has its own clock.
+[cast_pool explosions]
+maximum_slots = 2
+reuse_interval_ms = 3000
+
+[cast_pool counters]
+maximum_slots = 1
+reuse_interval_ms = 2400
+
+[pool]
+role = role.moam
+drain_interval_ms = 5000
+drain_amount = 10
+conduits = [east, west, north]
+intervals_ms = [7000, 9000, 8000]
+transfer_amount = 23
+range_mm = 2500
+interrupt_grant = grant.interrupt_transfer
+siphon_grant = grant.siphon
+siphon_amount = 35
+warning_ms = 2000
+damage = 640
+vertical_impulse_mm_per_tick = 280
+
+# Only the two paid tools draw from this attempt's supply.
+[resource/bounded_int charges]
+maximum = 100
+initial = 100
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [
+    grant.siphon, grant.interrupt_transfer, grant.bind_fiend,
+    grant.release_bind, grant.interrupt,
+]
+
+[grant/interaction siphon]
+definition = siphon
+resource = encounter/resource.charges
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction interrupt_transfer]
+definition = interrupt_transfer
+resource = encounter/resource.charges
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction bind_fiend]
+definition = bind_fiend
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction release_bind]
+definition = release_bind
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement
+map conduit_court
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-11000, -11000), (11000, -11000), (11000, 11000), (-11000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = rim_n, position_xz_mm = (0, -10500), half_extents_xz_mm = (11000, 500) },
+    { id = rim_s, position_xz_mm = (0, 10500), half_extents_xz_mm = (11000, 500) },
+    { id = rim_w, position_xz_mm = (-10500, 0), half_extents_xz_mm = (500, 10000) },
+    { id = rim_e, position_xz_mm = (10500, 0), half_extents_xz_mm = (500, 10000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = east, position_xz_mm = (5500, 2000) },
+    { id = west, position_xz_mm = (-5500, 2000) },
+    { id = north, position_xz_mm = (0, -5500) },
+]
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = fiend_west, position_xyz_mm = (-3200, 0, 700) },
+    { id = fiend_east, position_xyz_mm = (3200, 0, 700) },
+    { id = fiend_north, position_xyz_mm = (0, 0, -2500) },
+    { id = fiend_nw, position_xyz_mm = (-4800, 0, -1800) },
+    { id = fiend_ne, position_xyz_mm = (4800, 0, -1800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (3000, 8000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-8500, -3500, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)
+npc mana_fiend
+behavior = mana_fiend
+radius_mm = 350
+height_mm = 1600
+health = 190
+accent = "#9a72ea"
+abilities = [
+    { id = explosion, definition = ability.fiend_explosion },
+    { id = counterspell, definition = ability.counterspell },
+]
+
+[classification]
+actor = [elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [banish] }
+npc moam
+class = moam
+behavior = moam
+radius_mm = 800
+height_mm = 2400
+health = 1620
+accent = "#d3a44c"
+visual_scale = 125%

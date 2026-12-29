@@ -23,13 +23,50 @@ own boundary. The client checks the pack and each individual Git blob.
 The limit is 256 KiB. A module can omit the pack and use individual reads
 when the complete public acquisition fits the request and byte limits.
 
-The published validator remains compiler89. Use the matching local Stage 7G
-application validator for compiler91 preflight, including pack freshness.
-Publication of that validator requires a separate release decision.
+The published validator remains compiler89. Use the matching local
+`codex/classic-v02-capability` application validator for this candidate,
+including pack freshness. Publication requires a separate release decision.
+
+## Energy denial and reference handoffs
+
+[Moam](modules/classicwow/aq20/encounters/moam.phenc) binds three surface
+points to the transfer schedule. Pair each entry in `conduits` with the
+interval at that position in `intervals_ms`. Keep those points separate from the five
+fiend spawn sites. The encounter's private charges pay for Siphon and
+Interrupt Transfer. Only the boss's [kit](modules/classicwow/aq20/classes/moam.phclass)
+owns its energy. Keep `primary = false` and name `resource.energy` explicitly on
+Trample. This keeps the pool out of ordinary primary-resource drains. Only the
+encounter's scheduled sources and denial tools can change it before release.
+Players can claim both tools with a depleted or absent native resource.
+Neither claim adds a charge. The brief discharge ring has a neutral
+damage factor so that it gives no protection against a full pool.
+
+The Pull selects two through five fiends. Keep each one in both the late
+group and the victory roster. The two [fiend cast pools](modules/classicwow/aq20/behaviors/mana_fiend.phbeh)
+space explosions and Counterspell independently. [Bind Fiend](modules/classicwow/aq20/effects/bind_fiend.pheffect)
+uses Banish with `owned_release = true`. This permits one live hold per
+caster and one per victim. Bind and Release must refer to that same effect.
+Its six-second cooldown ends before the twelve-second hold, so test attempting
+a second bind while the first remains active. Check early release by the owner,
+rejection for another holder, and natural expiry.
+
+[Ebonroc](modules/classicwow/blackwing_lair/encounters/ebonroc.phenc) reuses
+the drake roost, Shadow Flame, Wing Buffet and Threat Release. The handoff
+uses the reference from `[reference_attention]`. The swap and attack times
+are offsets from each mark. Moving the swap past the attack changes which
+reference takes that attack. A player's burst affects the facing decision.
+See [practice notes](docs/energy-and-handoffs.md) for the timing and solo route.
+
+After editing either module, refresh and check its pack from this directory.
+
+```powershell
+python tools/module_pack.py --write modules/classicwow/aq20 modules/classicwow/blackwing_lair
+python tools/module_pack.py --check modules/classicwow/aq20 modules/classicwow/blackwing_lair
+```
 
 ## Local candidate paint
 
-Use the local compiler91 application reader to prepare this branch. Public
+Use the matching local application reader to prepare this branch. Public
 compiler89 cannot read these additions. A published release, validator
 change or replacement for the protected workflow needs separate approval.
 
@@ -192,7 +229,7 @@ Its public plan checks 320 HTTP slots, 8 MiB charged I/O and a complete 896 KiB
 archive including mandatory inventory. Keep published changes within that profile
 until the validator changes.
 
-The local compiler91 candidate admits 4,095 canonical records, 8 MiB canonical
+The local application candidate admits 4,095 canonical records, 8 MiB canonical
 source and a generated Session up to 2 MiB. Each authored module still owns up
 to 255 definitions and a 128 KiB manifest. Selected raw inputs fit 4 MiB and the
 complete archive fits 8 MiB. Check both byte and count limits on the complete
@@ -234,7 +271,7 @@ permission or origin access. Verified cached bytes can be reused in both directi
 ## Availability
 
 The released compiler89 kit is pinned in `tools/validator.json`. The older
-compiler41 kit retains historical releases. A local compiler91 check does not
+compiler41 kit retains historical releases. A local candidate check does not
 change the trusted gate. A new compiler requires coordinated validation,
 promotion and rollback preparation. Keep failures visible while any of those
 steps are pending. See the [maintainer guide](docs/maintainers.md).

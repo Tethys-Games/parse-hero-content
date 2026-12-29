@@ -1,0 +1,17 @@
+effect discharge
+description = "One shared charge spent on energy denial."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 500
+
+# A brief visual cue on the user. Neither tool reduces incoming damage.
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane

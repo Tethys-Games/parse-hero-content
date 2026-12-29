@@ -1,0 +1,14 @@
+npc ebonroc
+radius_mm = 850
+height_mm = 2400
+health = 1720
+behavior = ebonroc
+accent = "#8774bf"
+visual_scale = 115%
+abilities = [
+    { id = shadow_flame, definition = ability.shadow_flame },
+    { id = wing_buffet, definition = ability.wing_buffet },
+]
+
+[classification]
+actor = [dragonkin]

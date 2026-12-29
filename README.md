@@ -5,10 +5,15 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler89 and `workshop_3` for all seven definition families.
-The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
+The local Classic candidate uses the matching application branch and `workshop_3`.
+The published compiler89 validator covers the frozen public content. The 23 local
+plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
+
+For energy denial, select `classicwow-aq20-moam`. For the short flank and
+handoff drill, select `classicwow-blackwing-lair-ebonroc`. Both offer either
+Basic class and optional tools at the entrance. [Practice notes](docs/energy-and-handoffs.md)
 
 The Blackwing Lair and Naxxramas modules contain the halls for the current
 Slice 1 work. Edit the map's `human_entries` set to change the ordered positions
@@ -116,7 +121,7 @@ It validates the complete original candidate inventory without querying a moving
 Safe path moves preserve identity; excessive selected metadata or ancestor depth fails
 with a source diagnostic before public acceptance. Rate-limit availability is separate.
 
-Public distribution uses compiler41. The local Draft catalog also contains the Molten Core and Onyxia practices.
+The compiler41 distribution is historical. The local catalog also contains the Molten Core and Onyxia practices.
 [Play Garr locally](docs/garr.md) or
 [play the Lucifron control candidate](docs/lucifron.md), [play the Magmadar fear/Frenzy candidate](docs/magmadar.md), [play the Gehennas healing/Stun candidate](docs/gehennas.md), [work on Sulfuron's heal coverage](docs/sulfuron.md), [inspect Golemagg](docs/golemagg.md), [work on Shazzrah](docs/shazzrah.md), [inspect Majordomo](docs/majordomo.md), [play Geddon](docs/geddon.md), or [play Ragnaros](docs/ragnaros.md).
 
@@ -159,8 +164,8 @@ contains the language reference.
 
 The compiler68 migration compared the previous editable tree `f9f4015b` using
 the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
-application `d8234976` and content `0735d30f`. The Draft uses the local
-compiler89 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
+application `d8234976` and content `0735d30f`. The public compiler89
+reader uses identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense occupies keys 1 and 2.

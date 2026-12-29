@@ -1,0 +1,30 @@
+ability bind_fiend
+controllers = [player]
+description = "Stop one fiend for 12 seconds. It is immune to damage until the hold expires or you release it."
+
+[activation/cast]
+category = spell
+cast_ms = 600
+cost = 0
+cooldown_ms = 6000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [elemental] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = bind_fiend
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice

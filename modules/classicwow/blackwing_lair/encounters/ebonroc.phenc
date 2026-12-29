@@ -1,0 +1,57 @@
+encounter ebonroc
+map = drake_roost
+player_health = 1000
+
+[role ebonroc]
+npc = ebonroc
+site = lair
+health = "min(1720 * N, 65000)"
+
+[composition/pull]
+roles = [role.ebonroc]
+entry_sites = human_entries
+deadline_ms = 90000
+
+[phase assault]
+initial = true
+until = encounter_end
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[grant/interaction threat_release]
+definition = threat_release
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+site = supplies
+range_mm = 2500
+
+[reference_attention]
+phase = phase.assault
+role = role.ebonroc
+release_grant = grant.threat_release
+knock_slot = 2
+reference_degrees = 180
+margin = 170
+loss = 120
+recovery_per_second = 9
+decay_per_second = 27
+
+# Only a reference attack that still hits the marked victim restores health.
+# The second handoff is late. An ordinary attack by a human never pays the heal.
+[reference_handoff]
+shadow_ms = 13000
+repeat_ms = 27000
+swap_ms = 1500
+late_swap_ms = 3200
+attack_ms = 2400
+heal_amount = 110
+reference_degrees = 245
+
+[exposure]
+role = role.ebonroc
+duration_ms = 7000
+lingering_slot = 1
+lingering_damage = 18

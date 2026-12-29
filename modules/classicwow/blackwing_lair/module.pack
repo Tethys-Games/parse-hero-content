@@ -1513,7 +1513,7 @@ tint = cyan
 paint = ice
 ability threat_release
 controllers = [player]
-description = "Drop your own attention before the next Cleave chooses a direction. A warning already aimed stays fixed."
+description = "Drop your own attention before the next frontal attack. A warning already aimed stays fixed."
 
 [activation/instant]
 category = utility
@@ -1874,6 +1874,29 @@ recipient = { cohort = enrolled_humans, order = nearest, movement = approach, ra
 [invoke strike_protected]
 member = member.heavy_strike
 recipient = { cohort = named_role, movement = approach, role = role.razorgore }
+behavior ebonroc
+initial_state = state.watch
+
+[state watch]
+facing = { kind = captured }
+policies = [policy.wing, policy.shadow]
+
+[policy/fixed wing]
+invoke = invoke.wing
+first_after_ms = 16000
+repeat_ms = 27000
+
+[invoke wing]
+member = member.wing_buffet
+
+# Each second breath follows a Buffet, after its loss of margin has applied.
+[policy/fixed shadow]
+invoke = invoke.shadow
+first_after_ms = 6000
+repeat_ms = 13500
+
+[invoke shadow]
+member = member.shadow_flame
 behavior firemaw
 initial_state = state.watch
 
@@ -2672,6 +2695,63 @@ role = role.chromaggus
 attunement_grant = grant.attunement
 interval_ms = 15000
 enrage_percent = 15
+encounter ebonroc
+map = drake_roost
+player_health = 1000
+
+[role ebonroc]
+npc = ebonroc
+site = lair
+health = "min(1720 * N, 65000)"
+
+[composition/pull]
+roles = [role.ebonroc]
+entry_sites = human_entries
+deadline_ms = 90000
+
+[phase assault]
+initial = true
+until = encounter_end
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[grant/interaction threat_release]
+definition = threat_release
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+site = supplies
+range_mm = 2500
+
+[reference_attention]
+phase = phase.assault
+role = role.ebonroc
+release_grant = grant.threat_release
+knock_slot = 2
+reference_degrees = 180
+margin = 170
+loss = 120
+recovery_per_second = 9
+decay_per_second = 27
+
+# Only a reference attack that still hits the marked victim restores health.
+# The second handoff is late. An ordinary attack by a human never pays the heal.
+[reference_handoff]
+shadow_ms = 13000
+repeat_ms = 27000
+swap_ms = 1500
+late_swap_ms = 3200
+attack_ms = 2400
+heal_amount = 110
+reference_degrees = 245
+
+[exposure]
+role = role.ebonroc
+duration_ms = 7000
+lingering_slot = 1
+lingering_damage = 18
 encounter firemaw
 map = chromatic_sanctum
 player_health = 1100
@@ -3290,6 +3370,20 @@ health = 160
 behavior = death_talon_hatcher
 accent = "#ff8a37"
 abilities = [{ id = growing_flames, definition = ability.growing_flames }]
+
+[classification]
+actor = [dragonkin]
+npc ebonroc
+radius_mm = 850
+height_mm = 2400
+health = 1720
+behavior = ebonroc
+accent = "#8774bf"
+visual_scale = 115%
+abilities = [
+    { id = shadow_flame, definition = ability.shadow_flame },
+    { id = wing_buffet, definition = ability.wing_buffet },
+]
 
 [classification]
 actor = [dragonkin]

@@ -29,6 +29,10 @@
     {
       "name": "classic_naxxramas",
       "path": "modules/classicwow/naxxramas/module.phpkg"
+    },
+    {
+      "name": "classic_aq20",
+      "path": "modules/classicwow/aq20/module.phpkg"
     }
   ],
   "plays": [
@@ -196,6 +200,22 @@
       "name": "classicwow-blackwing-lair-chromaggus",
       "player": "basic_classes/class.melee",
       "encounter": "classic_blackwing_lair/encounter.chromaggus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq20-moam",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq20/encounter.moam",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-ebonroc",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.ebonroc",
       "additional_classes": [
         "basic_classes/class.ranged"
       ]

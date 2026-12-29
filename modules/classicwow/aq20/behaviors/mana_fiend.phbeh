@@ -1,0 +1,30 @@
+behavior mana_fiend
+initial_state = state.channel
+
+[require/anchor aisle]
+[require/cast_pool explosions]
+[require/cast_pool counters]
+
+[state channel]
+facing = { kind = anchor, anchor = require.aisle }
+policies = [policy.explosion, policy.counterspell]
+
+[policy/fixed explosion]
+invoke = invoke.explosion
+cast_pool = require.explosions
+first_after_ms = 1200
+repeat_ms = 12000
+admission_window_ms = 7000
+
+[invoke explosion]
+member = member.explosion
+
+[policy/fixed counterspell]
+invoke = invoke.counterspell
+cast_pool = require.counters
+first_after_ms = 7200
+repeat_ms = 12000
+admission_window_ms = 11000
+
+[invoke counterspell]
+member = member.counterspell
