@@ -1,0 +1,20 @@
+behavior glob
+initial_state = state.wait
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 900
+
+[navigation/route attend]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 650
+stop_distance_mm = 900
+
+[state wait]
+navigation = { profile = navigation.attend }

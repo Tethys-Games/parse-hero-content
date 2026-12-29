@@ -323,6 +323,14 @@
       "additional_classes": [
         "basic_classes/class.ranged"
       ]
+    },
+    {
+      "name": "classicwow-aq40-viscidus",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq40/encounter.viscidus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
     }
   ]
 }

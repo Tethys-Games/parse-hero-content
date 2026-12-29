@@ -1,0 +1,33 @@
+ability frost_pulse
+controllers = [player]
+description = "Land one direct frost hit from up to 12 m every 1.6 seconds. Change attacks when the target freezes."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 1600
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 36
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice

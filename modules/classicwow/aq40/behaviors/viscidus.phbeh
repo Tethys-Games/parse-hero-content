@@ -1,0 +1,40 @@
+behavior viscidus
+initial_state = state.active
+
+[state active]
+policies = [policy.toxin, policy.venom, policy.shock]
+
+[policy/fixed toxin]
+invoke = invoke.toxin
+clock = combat_start
+first_after_ms = 6000
+repeat_ms = 13000
+
+[invoke toxin]
+member = member.toxin_cloud
+
+[policy/fixed venom]
+invoke = invoke.venom
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 19000
+
+[invoke venom]
+member = member.venom_volley
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[policy/fixed shock]
+invoke = invoke.shock
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 14000
+
+[invoke shock]
+member = member.poison_shock

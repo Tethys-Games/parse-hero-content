@@ -1,3 +1,29 @@
+ability antivenom
+controllers = [player]
+description = "Remove one poison from yourself or an ally within 12 m. Three uses per attempt, 12 seconds apart."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = poison
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
 ability arcane_burst
 controllers = [ai]
 description = "Arcane Burst punishes standing too close. Clear the three metre circle before the strike lands."
@@ -137,6 +163,39 @@ source_modifiers = definition_only
 impact = flash
 tint = cyan
 paint = ice
+ability frost_pulse
+controllers = [player]
+description = "Land one direct frost hit from up to 12 m every 1.6 seconds. Change attacks when the target freezes."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 1600
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 36
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
 ability physical_strike
 controllers = [player]
 description = "Strike one target within 9 m for 44 physical damage. Only the blade accepts it."
@@ -170,6 +229,43 @@ damage_contact = [weapon_contact]
 impact = flash
 tint = amber
 paint = physical
+ability poison_shock
+controllers = [ai]
+description = "Step out beyond three metres before the pulse."
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 55
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = green
+paint = poison
 ability rebind
 controllers = [player]
 description = "After release, target the occupant within 9 m. Stand within 6 m of its dais and more than 3 m from the boss."
@@ -263,6 +359,78 @@ damage_contact = [non_contact]
 impact = flash
 tint = violet
 paint = shadow
+ability shatter_strike
+controllers = [player]
+description = "Strike within 3 m every second. A physical melee hit advances shatter during the freeze."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 3000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability toxin_cloud
+controllers = [ai]
+description = "Move away from the marked pool. Poison slows movement by half within the active area."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = rotating_reference_floor
+range_mm = 12000
+nearby_xz_mm = (0, 2300)
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = paid_at_lock
+radius_mm = 2600
+height_mm = 3000
+duration_ms = 6000
+pulse_ms = 1200
+warning_ms = 2000
+
+[payload/damage]
+amount = 19
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = green
+paint = poison
 ability uppercut
 controllers = [ai]
 description = "Uppercut pushes nearby players away. Clear the three metre circle before the strike lands."
@@ -303,6 +471,55 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = physical
+ability venom_volley
+controllers = [ai]
+description = "Apply a curable poison to up to three people within 12 m."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = caustic_blood
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = green
+behavior glob
+initial_state = state.wait
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 900
+
+[navigation/route attend]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 650
+stop_distance_mm = 900
+
+[state wait]
+navigation = { profile = navigation.attend }
 behavior temple_scarab
 initial_state = state.hunt
 observe_arrival = navigation.destination
@@ -382,6 +599,68 @@ repeat_ms = 10000
 
 [invoke uppercut]
 member = member.uppercut
+behavior viscidus
+initial_state = state.active
+
+[state active]
+policies = [policy.toxin, policy.venom, policy.shock]
+
+[policy/fixed toxin]
+invoke = invoke.toxin
+clock = combat_start
+first_after_ms = 6000
+repeat_ms = 13000
+
+[invoke toxin]
+member = member.toxin_cloud
+
+[policy/fixed venom]
+invoke = invoke.venom
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 19000
+
+[invoke venom]
+member = member.venom_volley
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[policy/fixed shock]
+invoke = invoke.shock
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 14000
+
+[invoke shock]
+member = member.poison_shock
+effect caustic_blood
+description = "Take 29 poison damage every two seconds for three pulses. Antivenom removes one poison from you or an ally."
+disposition = harmful
+dispel_category = poison
+
+[classification]
+effect = [poison]
+
+[lifetime]
+duration_ms = 6500
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 29
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = green
+paint = poison
 effect control_bug
 description = "This scarab moves at 10% speed. It can still bite or explode."
 disposition = harmful
@@ -490,6 +769,115 @@ definition = control_bug
 slot = 4
 placement = supplemental
 cooldown_owner = entitlement
+encounter viscidus
+map = slime_hall
+player_health = 1000
+
+[role core]
+npc = viscidus
+site = boss
+health = "min(400 + 200 * N, 1600)"
+
+[role glob]
+npc = glob
+site = outlet
+health = "120 + 8 * N"
+required_for_victory = false
+
+[composition/pull]
+roles = [role.core, role.glob]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[freeze]
+role = role.core
+frost_hits = 8
+shatter_hits = 6
+frozen_ms = 14000
+cloud_slot = 2
+speed_permille = 500
+
+[globs]
+glob = role.glob
+center = center
+radius_mm = 1500
+lanes = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+grants = [grant.frost_pulse, grant.shatter_strike, grant.antivenom]
+
+[grant/interaction frost_pulse]
+definition = frost_pulse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction shatter_strike]
+definition = shatter_strike
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction antivenom]
+definition = antivenom
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3
+map slime_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -15500), (19000, -15500), (19000, 15500), (-19000, 15500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -15000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 15000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 14500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 14500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 5200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 5200) },
+    { id = supply, position_xz_mm = (1100, 5200) },
+    { id = center, position_xz_mm = (0, 0) },
+    { id = lane_1, position_xz_mm = (0, 12400) },
+    { id = lane_2, position_xz_mm = (-10740, 6200) },
+    { id = lane_3, position_xz_mm = (10740, 6200) },
+    { id = lane_4, position_xz_mm = (0, -12400) },
+    { id = lane_5, position_xz_mm = (-10740, -6200) },
+    { id = lane_6, position_xz_mm = (10740, -6200) },
+    { id = lane_7, position_xz_mm = (-12400, 0) },
+    { id = lane_8, position_xz_mm = (12400, 0) },
+]
+
+[sites/point]
+members = [
+    { id = boss, position_xyz_mm = (0, 0, 0) },
+    { id = outlet, position_xyz_mm = (0, 0, 12400) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-10000, 10000, 5), z_mm = (4600, 5800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (6100, 12100, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 5200)
 map twin_hall
 
 [ground_region floor]
@@ -538,6 +926,15 @@ rectangles = [
     { x_mm = (-11400, 11400, 19), z_mm = (5100, 11100, 5), y_mm = 0 },
 ]
 distance_from_xz_mm = (0, 4200)
+npc glob
+behavior = glob
+radius_mm = 300
+height_mm = 1000
+health = 128
+accent = "#b0e479"
+
+[classification]
+actor = [ooze]
 npc temple_scarab
 behavior = temple_scarab
 radius_mm = 370
@@ -574,3 +971,14 @@ abilities = [
 
 [classification]
 actor = [emperor]
+npc viscidus
+behavior = viscidus
+radius_mm = 700
+height_mm = 2300
+health = 600
+accent = "#62ba7e"
+abilities = [
+    { id = venom_volley, definition = ability.venom_volley },
+    { id = toxin_cloud, definition = ability.toxin_cloud },
+    { id = poison_shock, definition = ability.poison_shock },
+]

@@ -6,7 +6,7 @@ The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
 The local Classic candidate uses the matching application branch and `workshop_3`.
-The published compiler89 validator covers the frozen public content. The 35 local
+The published compiler89 validator covers the frozen public content. The 36 local
 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -17,6 +17,10 @@ when to trigger enrage. [Maexxna practice guide](docs/maexxna.md)
 
 In `classicwow-naxxramas-thaddius`, balance a pair of kills and read each
 charge before changing sides. [Thaddius practice guide](docs/thaddius.md)
+
+In `classicwow-aq40-viscidus`, land frost hits, switch to melee to
+shatter the frozen target and finish the returning globs.
+[Viscidus practice guide](docs/viscidus.md)
 
 In `classicwow-aq40-twin-emperors`, compare the damage families,
 recover both positions after a crossing and handle a marked scarab.

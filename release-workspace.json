@@ -175,6 +175,11 @@
       "id": "classicwow-aq40-twin-emperors",
       "workspace": "workspace.json",
       "play": "classicwow-aq40-twin-emperors"
+    },
+    {
+      "id": "classicwow-aq40-viscidus",
+      "workspace": "workspace.json",
+      "play": "classicwow-aq40-viscidus"
     }
   ]
 }

@@ -6,6 +6,14 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing the frost cycle
+
+Use the [Viscidus practice guide](docs/viscidus.md) to check the
+frost and melee windows with one carrier each. Leave the centre
+stationary and the eight return routes open. A glob that is alive
+when it reaches the centre has earned no progress for the party.
+Check actual return times and final contact on at least three lanes.
+
 ## Editing the twin hall
 
 Keep the two named enemies and their daises aligned on a clear lane.

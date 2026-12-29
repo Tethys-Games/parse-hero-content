@@ -1,0 +1,62 @@
+encounter viscidus
+map = slime_hall
+player_health = 1000
+
+[role core]
+npc = viscidus
+site = boss
+health = "min(400 + 200 * N, 1600)"
+
+[role glob]
+npc = glob
+site = outlet
+health = "120 + 8 * N"
+required_for_victory = false
+
+[composition/pull]
+roles = [role.core, role.glob]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[freeze]
+role = role.core
+frost_hits = 8
+shatter_hits = 6
+frozen_ms = 14000
+cloud_slot = 2
+speed_permille = 500
+
+[globs]
+glob = role.glob
+center = center
+radius_mm = 1500
+lanes = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+grants = [grant.frost_pulse, grant.shatter_strike, grant.antivenom]
+
+[grant/interaction frost_pulse]
+definition = frost_pulse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction shatter_strike]
+definition = shatter_strike
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction antivenom]
+definition = antivenom
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+uses_per_attempt = 3

@@ -1,0 +1,47 @@
+map slime_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -15500), (19000, -15500), (19000, 15500), (-19000, 15500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -15000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 15000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 14500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 14500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 5200)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 5200) },
+    { id = supply, position_xz_mm = (1100, 5200) },
+    { id = center, position_xz_mm = (0, 0) },
+    { id = lane_1, position_xz_mm = (0, 12400) },
+    { id = lane_2, position_xz_mm = (-10740, 6200) },
+    { id = lane_3, position_xz_mm = (10740, 6200) },
+    { id = lane_4, position_xz_mm = (0, -12400) },
+    { id = lane_5, position_xz_mm = (-10740, -6200) },
+    { id = lane_6, position_xz_mm = (10740, -6200) },
+    { id = lane_7, position_xz_mm = (-12400, 0) },
+    { id = lane_8, position_xz_mm = (12400, 0) },
+]
+
+[sites/point]
+members = [
+    { id = boss, position_xyz_mm = (0, 0, 0) },
+    { id = outlet, position_xyz_mm = (0, 0, 12400) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-10000, 10000, 5), z_mm = (4600, 5800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (6100, 12100, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 5200)
