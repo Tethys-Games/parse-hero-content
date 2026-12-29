@@ -1,0 +1,40 @@
+ability force_punch
+controllers = [ai]
+description = "Move to a flank or leave the 4.2 m cone. A hit pushes you away from the tiger."
+
+[activation/cast]
+category = melee
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4200
+facing_degrees = 105
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = wind

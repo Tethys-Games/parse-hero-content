@@ -1,0 +1,23 @@
+ability tiger_frenzy
+controllers = [ai]
+description = "The tiger can Rake nearby players for five seconds. Calm Frenzy prevents the remaining attacks."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = tiger_frenzy
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+paint = blood

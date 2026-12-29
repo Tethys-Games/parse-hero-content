@@ -1,0 +1,36 @@
+ability disarm
+controllers = [ai]
+description = "Move out of the three metre ring to keep your weapon attacks at full strength."
+
+[activation/cast]
+category = spell
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = disarm
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical

@@ -1,0 +1,11 @@
+npc zath
+behavior = zath
+radius_mm = 420
+height_mm = 1850
+health = 300
+accent = "#9d78d7"
+abilities = [
+    { id = twin_blades, definition = ability.twin_blades },
+    { id = council_fury, definition = ability.council_fury },
+    { id = gouge, definition = ability.gouge },
+]

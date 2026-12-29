@@ -1,0 +1,20 @@
+effect tiger_frenzy
+description = "Use Calm Frenzy or stay more than 4.5 m away to avoid Rake."
+disposition = beneficial
+dispel_category = enrage
+
+[classification]
+effect = [enrage]
+
+[lifetime]
+duration_ms = 5000
+
+[modifier/scale]
+quantity = schedule_progress
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = blood

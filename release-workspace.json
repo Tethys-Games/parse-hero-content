@@ -160,6 +160,16 @@
       "id": "classicwow-zulgurub-mandokir",
       "workspace": "workspace.json",
       "play": "classicwow-zulgurub-mandokir"
+    },
+    {
+      "id": "classicwow-naxxramas-thaddius",
+      "workspace": "workspace.json",
+      "play": "classicwow-naxxramas-thaddius"
+    },
+    {
+      "id": "classicwow-zulgurub-thekal",
+      "workspace": "workspace.json",
+      "play": "classicwow-zulgurub-thekal"
     }
   ]
 }

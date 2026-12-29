@@ -688,6 +688,46 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+ability war_stomp
+controllers = [ai]
+description = "Step beyond 2.8 m before the stomp hits. Players inside take damage and are pushed away."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2800
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 90
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
 ability web_cutter
 controllers = [player]
 description = "Deal 80 damage to one cocoon within 4.5 m. Break the matching cocoon before the rescue timer runs out."
@@ -1037,6 +1077,20 @@ repeat_ms = 20000
 
 [invoke shout]
 member = member.disrupting_shout
+behavior shock_guard
+initial_state = state.guard
+
+[state guard]
+policies = [policy.stomp]
+
+[policy/fixed stomp]
+invoke = invoke.stomp
+clock = combat_start
+first_after_ms = 7000
+repeat_ms = 10000
+
+[invoke stomp]
+member = member.stomp
 behavior spider
 initial_state = state.pursue
 observe_arrival = navigation.destination
@@ -1840,6 +1894,62 @@ role = role.station
 shout_slot = 1
 duration_ms = 2500
 resource_loss = 30
+encounter thaddius
+map = tesla_hall
+player_health = 1000
+
+[role stalagg]
+npc = stalagg
+site = stalagg
+health = "min(300 * N, 30000)"
+
+[role feugen]
+npc = feugen
+site = feugen
+health = "min(300 * N, 30000)"
+
+[role thaddius]
+npc = thaddius
+site = thaddius
+health = "min(1100 * N, 65000)"
+
+[composition/pull]
+roles = [role.stalagg, role.feugen, role.thaddius]
+entry_sites = human_entries
+deadline_ms = 145000
+attack_requires_sight = true
+
+[synchrony]
+members = [role.stalagg, role.feugen]
+window_ms = 4000
+solo_ms = 7500
+successor = role.thaddius
+finish_ms = 61000
+
+[exchange]
+sites = [left_pad, right_pad]
+starts_ms = [15000, 33000]
+warning_ms = 3000
+
+[polarity]
+drain_role = role.feugen
+role = role.thaddius
+sites = [positive, negative, north_lane, south_lane]
+shifts_ms = [6000, 28000, 50000]
+warning_ms = 4000
+pulse_ms = 2000
+radius_mm = 1750
+damage = 85
+bonus_permille = 400
+lightning_ms = 12000
+lightning_damage = 50
+drain_pulse_ms = 3000
+drain_radius_mm = 2600
+drain = 4
+
+[interaction/pull start]
+site = start
+range_mm = 2500
 map construct_hall
 
 [ground_region floor]
@@ -2094,6 +2204,52 @@ rectangles = [
     { x_mm = (-7200, 7200, 12), z_mm = (4650, 13450, 8), y_mm = 0 },
 ]
 distance_from_xz_mm = (600, 2300)
+map tesla_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9000, -8500), (9000, -8500), (9000, 11000), (-9000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 2600, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -8000), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 1250), half_extents_xz_mm = (500, 9250) },
+    { id = east, position_xz_mm = (8500, 1250), half_extents_xz_mm = (500, 9250) },
+    { id = west_coil, position_xz_mm = (-6000, -1100), half_extents_xz_mm = (2000, 450) },
+    { id = east_coil, position_xz_mm = (6000, -1100), half_extents_xz_mm = (2000, 450) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2250)
+yaw_centi_deg = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2250) },
+    { id = left_pad, position_xz_mm = (-3000, 2200) },
+    { id = right_pad, position_xz_mm = (3000, 2200) },
+    { id = positive, position_xz_mm = (-1550, -4200) },
+    { id = negative, position_xz_mm = (1550, -4200) },
+    { id = north_lane, position_xz_mm = (0, -6100) },
+    { id = south_lane, position_xz_mm = (0, -2300) },
+]
+
+[sites/point]
+members = [
+    { id = stalagg, position_xyz_mm = (-3000, 0, 1000) },
+    { id = feugen, position_xyz_mm = (3000, 0, 1000) },
+    { id = thaddius, position_xyz_mm = (0, 0, -4200) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1650, 10050, 7), y_mm = 0 },
+    { x_mm = (-5400, 5400, 9), z_mm = (-6950, -5750, 1), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2250)
 map venom_hall
 
 [ground_region floor]
@@ -2231,6 +2387,11 @@ height_mm = 1300
 health = 80
 accent = "#beeb42"
 abilities = [{ id = corrosive_touch, definition = ability.corrosive_touch }]
+npc feugen
+radius_mm = 500
+height_mm = 1950
+health = 300
+accent = "#789de8"
 npc follower
 behavior = follower
 radius_mm = 350
@@ -2308,6 +2469,18 @@ radius_mm = 350
 height_mm = 1500
 health = 40
 accent = "#efbf49"
+npc stalagg
+behavior = shock_guard
+radius_mm = 500
+height_mm = 1950
+health = 300
+accent = "#ef9b49"
+abilities = [{ id = stomp, definition = ability.war_stomp }]
+npc thaddius
+radius_mm = 650
+height_mm = 2500
+health = 1100
+accent = "#987bdb"
 npc worshipper
 behavior = worshipper
 radius_mm = 350

@@ -1,0 +1,31 @@
+behavior temple_tiger
+initial_state = state.hunt
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 32000
+pursuit_radius_mm = 32000
+stall_ms = 1000
+speed_mm_per_second = 3000
+stop_distance_mm = 1050
+
+[state hunt]
+navigation = { profile = navigation.hunt }
+policies = [policy.claw]
+
+[policy/fixed claw]
+invoke = invoke.claw
+clock = state_entry
+first_after_ms = 2800
+repeat_ms = 4500
+
+[invoke claw]
+member = member.tiger_claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }

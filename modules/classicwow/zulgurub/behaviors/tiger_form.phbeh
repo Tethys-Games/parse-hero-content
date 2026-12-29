@@ -1,0 +1,134 @@
+behavior tiger_form
+initial_state = state.opening
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route rush]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 32000
+pursuit_radius_mm = 32000
+stall_ms = 1000
+speed_mm_per_second = 4800
+stop_distance_mm = 1200
+
+[require/anchor front]
+
+[require/health_crossed last_stand]
+
+# Always show one pursuit. The first reinforcements arrive five seconds before the rush.
+[state opening]
+facing = { kind = anchor, anchor = require.front }
+policies = [policy.first_punch, policy.first_frenzy, policy.first_rake]
+
+[policy/fixed first_punch]
+invoke = invoke.punch
+clock = state_entry
+first_after_ms = 1500
+
+[policy/fixed first_frenzy]
+invoke = invoke.frenzy
+clock = state_entry
+first_after_ms = 3500
+
+[policy/fixed first_rake]
+invoke = invoke.rake
+requires_attachment = member.tiger_frenzy
+clock = state_entry
+first_after_ms = 5000
+repeat_ms = 2500
+
+[state rush]
+navigation = { profile = navigation.rush }
+policies = [policy.pounce]
+
+[policy/fixed pounce]
+invoke = invoke.pounce
+clock = state_entry
+first_after_ms = 3500
+
+# Stationary recovery lets the party re-enter at a flank before the next front.
+[state guard]
+facing = { kind = anchor, anchor = require.front }
+policies = [policy.punch, policy.frenzy, policy.rake]
+
+[policy/fixed punch]
+invoke = invoke.punch
+clock = state_entry
+first_after_ms = 4500
+
+[policy/fixed frenzy]
+invoke = invoke.frenzy
+clock = state_entry
+first_after_ms = 7000
+
+[policy/fixed rake]
+invoke = invoke.rake
+requires_attachment = member.tiger_frenzy
+clock = state_entry
+first_after_ms = 8500
+repeat_ms = 2500
+
+[state burn]
+facing = { kind = anchor, anchor = require.front }
+policies = [policy.enrage, policy.ferocious, policy.last_punch]
+
+[policy/fixed enrage]
+invoke = invoke.enrage
+clock = state_entry
+first_after_ms = 1
+repeat_ms = 50000
+
+[policy/fixed ferocious]
+invoke = invoke.rake
+clock = state_entry
+first_after_ms = 600
+repeat_ms = 3000
+
+[policy/fixed last_punch]
+invoke = invoke.punch
+clock = state_entry
+first_after_ms = 1600
+repeat_ms = 9000
+
+[invoke punch]
+member = member.force_punch
+
+[invoke frenzy]
+member = member.tiger_frenzy
+
+[invoke rake]
+member = member.rake
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 4500 }
+
+[invoke pounce]
+member = member.pounce
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2400 }
+
+[invoke enrage]
+member = member.final_enrage
+
+[transition/elapsed]
+from = state.opening
+to = state.rush
+after_ms = 9000
+
+[transition/elapsed]
+from = state.rush
+to = state.guard
+after_ms = 5000
+
+[transition/condition]
+from = state.guard
+to = state.burn
+after_ms = 1000
+condition = require.last_stand
+
+[transition/elapsed]
+from = state.guard
+to = state.rush
+after_ms = 13000

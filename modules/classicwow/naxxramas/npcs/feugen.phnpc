@@ -1,0 +1,5 @@
+npc feugen
+radius_mm = 500
+height_mm = 1950
+health = 300
+accent = "#789de8"

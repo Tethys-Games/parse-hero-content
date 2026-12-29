@@ -1,0 +1,27 @@
+behavior thekal
+initial_state = state.front
+
+[require/anchor correction]
+
+[state front]
+facing = { kind = stable, heading_128 = 64 }
+policies = [policy.cleave, policy.disrupt]
+
+[policy/fixed cleave]
+invoke = invoke.cleave
+clock = combat_start
+first_after_ms = 4300
+repeat_ms = 14000
+
+[invoke cleave]
+member = member.mortal_cleave
+variation = { kind = reference_turn, anchor = require.correction }
+
+[policy/fixed disrupt]
+invoke = invoke.disrupt
+clock = combat_start
+first_after_ms = 11200
+repeat_ms = 14000
+
+[invoke disrupt]
+member = member.disrupt

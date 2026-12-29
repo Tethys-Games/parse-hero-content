@@ -6,6 +6,18 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Editing synchronized groups
+
+The two opening roles in [Thaddius](docs/thaddius.md) and the three
+council roles in [Thekal](docs/thekal.md) share the same down timer.
+Test both a timely last hit and a miss. Leave a short-range player enough
+time to walk between targets. Supply separate arrival sites for the
+successor and each group that may still be alive at the same time.
+
+Keep the two exchange pads clear of the starting roles. Verify the
+two sign positions can both reach the boss, and recheck group spacing
+on the connecting routes whenever the contact radius changes.
+
 ## Editing Mandokir
 
 Keep the two watch warnings, release intervals and actual whirlwind

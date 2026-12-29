@@ -1,0 +1,11 @@
+npc lor_khan
+behavior = lor_khan
+radius_mm = 420
+height_mm = 1850
+health = 300
+accent = "#50c298"
+abilities = [
+    { id = council_heal, definition = ability.council_heal },
+    { id = lightning_shield, definition = ability.lightning_shield },
+    { id = disarm, definition = ability.disarm },
+]

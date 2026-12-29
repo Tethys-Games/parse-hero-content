@@ -6,7 +6,7 @@ The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
 The local Classic candidate uses the matching application branch and `workshop_3`.
-The published compiler89 validator covers the frozen public content. The 32 local
+The published compiler89 validator covers the frozen public content. The 34 local
 plays in `workspace.json` select a named Encounter and eligible Class roots.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
@@ -14,6 +14,13 @@ sites on that map. The prepared Session records their exact owners.
 Select `classicwow-naxxramas-maexxna` to practice rescues on the web wall.
 Break the right cocoon, clear the spiders before Web Spray and decide
 when to trigger enrage. [Maexxna practice guide](docs/maexxna.md)
+
+In `classicwow-naxxramas-thaddius`, balance a pair of kills and read each
+charge before changing sides. [Thaddius practice guide](docs/thaddius.md)
+
+In `classicwow-zulgurub-thekal`, prepare the council, down all three
+together and handle the tiger form without leaving any adds alive.
+[Thekal practice guide](docs/thekal.md)
 
 In `classicwow-zulgurub-mandokir`, stop new attacks and movement under
 Gaze, then move clear at release. Decide when to defeat the raptor.
@@ -54,7 +61,7 @@ The Blackwing Lair and Naxxramas modules contain the halls for the current
 Slice 1 work. Edit the map's `human_entries` set to change the ordered positions
 bound by a Pull's `entry_sites`. The first Blackwing attack and control definitions
 are private to its module. War Stomp combines 70 damage and one second of Stun
-for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) Â· [Naxxramas](modules/classicwow/naxxramas)
+for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) Ã‚Â· [Naxxramas](modules/classicwow/naxxramas)
 
 The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
 four opening spells, the frozen Guardsmen and the protected Razorgore body.
@@ -175,7 +182,7 @@ through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes
 Each module declares `edition = workshop_3` once. Definitions use a kind and a
 local name, such as `class melee`. A named typed section places the variant
 before the name, as in `[resource/bounded_int energy]`. Callable and passive
-memberships belong in the actorâ€™s `abilities` list. The training module imports
+memberships belong in the actorÃ¢â‚¬â„¢s `abilities` list. The training module imports
 the Basic Classes Curse as `basics/curse`. Molten Core and Onyxia own
 their encounters, maps and NPC definitions. A label such as `physical` has the same meaning across modules in its damage domain. Each play resolves its own exact dictionary.
 
