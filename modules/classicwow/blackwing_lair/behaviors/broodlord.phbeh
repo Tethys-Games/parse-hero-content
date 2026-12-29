@@ -1,0 +1,33 @@
+behavior broodlord
+initial_state = state.hold
+
+[require/anchor correction]
+
+[state hold]
+facing = { kind = captured }
+policies = [policy.cleave, policy.blast_wave, policy.knock_away]
+
+[policy/fixed cleave]
+invoke = invoke.cleave
+first_after_ms = 5000
+repeat_ms = 10000
+
+[invoke cleave]
+member = member.cleave
+variation = { kind = reference_turn, anchor = require.correction }
+
+[policy/fixed blast_wave]
+invoke = invoke.blast_wave
+first_after_ms = 9000
+repeat_ms = 20000
+
+[invoke blast_wave]
+member = member.blast_wave
+
+[policy/fixed knock_away]
+invoke = invoke.knock_away
+first_after_ms = 12000
+repeat_ms = 20000
+
+[invoke knock_away]
+member = member.knock_away

@@ -102,6 +102,75 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = physical
+ability blast_wave
+controllers = [ai]
+description = "Fire throws nearby players away from Broodlord. Step outside the ring or brace against the east wall."
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 95
+
+[payload/recipient_planar_impulse]
+amount = 360
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = fire
+paint_contact = burst
+ability blue_scales
+controllers = [ai]
+description = "Harden the Whelp's scales against arcane attacks."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = blue_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
 ability calm_dragonkin
 controllers = [player]
 
@@ -214,6 +283,41 @@ amount = 20
 ability_form = [spell]
 damage_category = [magical.fire]
 damage_contact = [non_contact]
+ability corrupted_bite
+controllers = [ai]
+description = "A corrupted Whelp snaps at the nearest living player."
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 2200
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 2200
+
+[delivery/direct]
+
+[payload/damage]
+amount = 14
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
 ability destroy_egg
 controllers = [player]
 
@@ -231,6 +335,34 @@ locomotion = interrupt_voluntary
 
 [presentation]
 windup = beam
+impact = flash
+tint = amber
+paint = mechanical
+ability disarm_trap
+controllers = [player]
+description = "Disable a nearby active suppression trap for everyone. Move through before it reactivates."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = disarm_trap
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
 impact = flash
 tint = amber
 paint = mechanical
@@ -401,6 +533,58 @@ windup = beam
 impact = flash
 tint = violet
 paint = arcane
+ability growing_flames
+controllers = [ai]
+description = "Ignite the nearest player. Defeat the Hatcher before three applications cause a burst."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 2500
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 8000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = growing_flames
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+paint = fire
+ability growing_flames_expiry
+
+[entry/event burst]
+context = effect_bearer
+payment = originating_application
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 130
 ability heavy_strike
 
 [activation/cast]
@@ -457,6 +641,84 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = cyan
+ability knock_away
+controllers = [ai]
+description = "The reference loses attention. Watch who leads before the next Cleave and pause or release if needed."
+
+[activation/cast]
+category = melee
+cast_ms = 1200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4000
+facing_degrees = 80
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 55
+
+[payload/recipient_planar_impulse]
+amount = 180
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = wind
+ability lashlayer_cleave
+controllers = [ai]
+description = "Leave the marked front. A player who draws attention can turn it across the flank."
+
+[activation/cast]
+category = melee
+cast_ms = 1600
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 7500
+facing_degrees = 110
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 170
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+paint = physical
+paint_contact = burst
 ability mage_fireball
 
 [activation/cast]
@@ -490,6 +752,39 @@ windup = beam
 impact = flash
 tint = amber
 paint = fire
+ability neutral_strike
+controllers = [player]
+description = "Strike a corrupted Whelp through its scales. Use a stronger attack when its colour permits."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1500
+
+[target/actor]
+query = { subject = recipient, all = [corrupted_whelp] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 7000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 22
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [neutral]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral
 ability possessed_cleave
 controllers = [player]
 
@@ -561,6 +856,34 @@ windup = beam
 impact = flash
 tint = amber
 paint = fire
+ability red_scales
+controllers = [ai]
+description = "Harden the Whelp's scales against physical attacks."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = red_scales
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = fire
 ability slow
 
 [activation/cast]
@@ -592,6 +915,34 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability threat_release
+controllers = [player]
+description = "Drop your own attention before the next Cleave chooses a direction. A warning already aimed stays fixed."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 18000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = threat_release
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
 ability war_stomp
 controllers = [ai]
 
@@ -631,6 +982,39 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = earth
+behavior broodlord
+initial_state = state.hold
+
+[require/anchor correction]
+
+[state hold]
+facing = { kind = captured }
+policies = [policy.cleave, policy.blast_wave, policy.knock_away]
+
+[policy/fixed cleave]
+invoke = invoke.cleave
+first_after_ms = 5000
+repeat_ms = 10000
+
+[invoke cleave]
+member = member.cleave
+variation = { kind = reference_turn, anchor = require.correction }
+
+[policy/fixed blast_wave]
+invoke = invoke.blast_wave
+first_after_ms = 9000
+repeat_ms = 20000
+
+[invoke blast_wave]
+member = member.blast_wave
+
+[policy/fixed knock_away]
+invoke = invoke.knock_away
+first_after_ms = 12000
+repeat_ms = 20000
+
+[invoke knock_away]
+member = member.knock_away
 behavior cleave_pursuit
 policies = [policy.ready]
 observe_arrival = navigation.destination
@@ -644,6 +1028,43 @@ candidates = [invoke.cleave]
 
 [invoke cleave]
 member = member.cleave
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+behavior corrupted_whelp
+policies = [policy.scales, policy.bite]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/fixed scales]
+invoke = invoke.scales
+first_after_ms = 1
+admission_window_ms = 2000
+repeat_ms = 50000
+
+[invoke scales]
+member = member.scales
+
+[policy/ready bite]
+candidates = [invoke.bite]
+
+[invoke bite]
+member = member.bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
+behavior death_talon_hatcher
+policies = [policy.flames]
+observe_arrival = navigation.destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready flames]
+candidates = [invoke.flames]
+
+[invoke flames]
+member = member.growing_flames
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior dragonspawn_pursuit
 initial_state = state.protect
@@ -795,6 +1216,13 @@ repeat_ms = 26000
 [invoke conflagration]
 member = member.conflagration
 recipient = { cohort = enrolled_humans, order = nearest_forward_point, forward_mm = 5000, movement = hold, reacquire_after_ms = 3000 }
+class lashlayer
+player_selectable = false
+abilities = [
+    { id = cleave, definition = ability.lashlayer_cleave },
+    { id = blast_wave, definition = ability.blast_wave },
+    { id = knock_away, definition = ability.knock_away },
+]
 class orb_dragon
 player_selectable = false
 abilities = [
@@ -804,6 +1232,24 @@ abilities = [
     { id = possessed_fireball_volley, definition = ability.possessed_fireball_volley },
 ]
 bar = [member.destroy_egg, member.calm_dragonkin, member.possessed_cleave, member.possessed_fireball_volley]
+effect blue_scales
+disposition = beneficial
+description = "Absorbs arcane damage. Choose another school or use Neutral Strike."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.arcane }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
 effect conflagration
 disposition = harmful
 dispel_category = none
@@ -824,6 +1270,22 @@ pulse = flash
 removal = fade
 tint = red
 paint = fire
+effect disarm_trap
+description = "Briefly take less damage while using this tool."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 1000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 90%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = mechanical
 effect dominate_mind
 disposition = harmful
 dispel_category = magic
@@ -877,6 +1339,51 @@ persistent = ring
 removal = fade
 tint = violet
 paint = arcane
+effect growing_flames
+description = "Burns until the original timer ends. Three stacks add a final burst."
+disposition = harmful
+
+[lifetime]
+duration_ms = 11000
+refresh = add_stack_keep_clock
+group = 1
+maximum_stacks = 3
+counter_maximum = 24
+work_budget = 32
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 10
+
+[on/natural_expiry]
+invoke = { ability = ability.growing_flames_expiry, entry = event.burst }
+when = [stacks, 3, ge]
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = amber
+paint = fire
+effect red_scales
+disposition = beneficial
+description = "Absorbs physical damage. Choose another school or use Neutral Strike."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = fire
 effect slow
 disposition = harmful
 dispel_category = magic
@@ -896,6 +1403,22 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = ice
+effect threat_release
+description = "Briefly take less damage while using this tool."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 1000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 90%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
 effect war_stomp_stun
 disposition = harmful
 dispel_category = none
@@ -910,6 +1433,111 @@ persistent = ring
 removal = fade
 tint = amber
 paint = earth
+encounter broodlord
+map = suppression_room
+player_health = 900
+
+[role broodlord]
+npc = broodlord
+site = broodlord
+health = "min(1750 * N, 65000)"
+anchors = [{ parameter = correction, value = site.north_reference }]
+
+[roles hatchers]
+defaults = {
+    npc = death_talon_hatcher,
+    required_for_victory = false,
+    health = "160 * ceil_div(N, 2)",
+}
+members = [
+    { id = hatcher_front, site = hatcher_front },
+    { id = hatcher_rear, site = hatcher_rear, minimum_humans = 3 },
+]
+
+[roles whelps]
+defaults = { required_for_victory = false, health = "40 * ceil_div(N, 8)" }
+members = [
+    { id = whelp_red, npc = whelp_red, site = clutch_west },
+    { id = whelp_blue, npc = whelp_blue, site = clutch_east },
+]
+
+[composition/pull]
+roles = [role.broodlord, group.hatchers, group.whelps]
+entry_sites = human_entries
+deadline_ms = 90000
+choices = { seed = 37217, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[phase approach]
+initial = true
+arrive_at = threshold
+arrival_range_mm = 5000
+deadline_ms = 45000
+retry_entry_sites = room_entries
+next = phase.lashlayer
+
+[phase lashlayer]
+until = encounter_end
+
+[wave_schedule respawns]
+phase = phase.approach
+roles = [role.whelp_red, role.whelp_blue]
+lanes = clutches
+first_after_ms = 1
+repeat_ms = 6000
+count = 8
+batch_size = "min(4, N + 1)"
+active_limit = "min(8, N + 1)"
+entry_ms = 500
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[grant/interaction disarm_trap]
+definition = disarm_trap
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+site = disarm_rack
+range_mm = 2500
+
+[grant/interaction neutral_strike]
+definition = neutral_strike
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+site = strike_rack
+range_mm = 2500
+
+[grant/interaction threat_release]
+definition = threat_release
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+site = release_rack
+range_mm = 2500
+
+[suppression]
+phase = phase.approach
+sites = suppression_traps
+radius_mm = 6100
+reach_mm = 8000
+disarm_grant = grant.disarm_trap
+disable_ms = 10000
+speed_permille = 175
+cast_permille = 2000
+melee_recovery_permille = 2000
+
+[reference_attention]
+phase = phase.lashlayer
+role = role.broodlord
+release_grant = grant.threat_release
+knock_slot = 3
+reference_degrees = 180
+margin = 160
+loss = 110
+recovery_per_second = 8
+decay_per_second = 20
 encounter razorgore
 map = blackwing_hall
 player_health = 1200
@@ -1184,6 +1812,70 @@ rectangles = [
     { x_mm = (-20500, -14500, 6), z_mm = (4500, 11500, 7), y_mm = 0 },
 ]
 priority_xyz_mm = [(-21000, 2000, -2000)]
+map suppression_room
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-13000, -47000), (13000, -47000), (13000, 40000), (-13000, 40000)]
+
+# The galleries leave a six-metre lane between the two staging areas.
+# The east buttress breaks a blast on the flank. The west side stays open.
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -46500), half_extents_xz_mm = (13000, 500) },
+    { id = south, position_xz_mm = (0, 39500), half_extents_xz_mm = (13000, 500) },
+    { id = west, position_xz_mm = (-12500, -3500), half_extents_xz_mm = (500, 42500) },
+    { id = east, position_xz_mm = (12500, -3500), half_extents_xz_mm = (500, 42500) },
+    { id = gallery_west, position_xz_mm = (-7500, 3000), half_extents_xz_mm = (4500, 23000) },
+    { id = gallery_east, position_xz_mm = (7500, 3000), half_extents_xz_mm = (4500, 23000) },
+    { id = buttress, position_xz_mm = (3100, -34000), half_extents_xz_mm = (500, 2500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 32000)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = gate, position_xyz_mm = (0, 0, 20000) },
+    { id = gallery, position_xyz_mm = (0, 0, 8500) },
+    { id = crossing, position_xyz_mm = (0, 0, -3000) },
+    { id = arch, position_xyz_mm = (0, 0, -14500) },
+    { id = clutch_west, position_xyz_mm = (-1800, 0, 22500) },
+    { id = clutch_east, position_xyz_mm = (1800, 0, 18500) },
+    { id = clutch_lower, position_xyz_mm = (-1800, 0, 1500) },
+    { id = clutch_upper, position_xyz_mm = (1800, 0, -10500) },
+    { id = hatcher_front, position_xyz_mm = (0, 0, 17000) },
+    { id = hatcher_rear, position_xyz_mm = (0, 0, -6500) },
+    { id = threshold, position_xyz_mm = (0, 0, -26000) },
+    { id = broodlord, position_xyz_mm = (0, 0, -34000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 32000) },
+    { id = disarm_rack, position_xz_mm = (-1800, 31000) },
+    { id = strike_rack, position_xz_mm = (1800, 31000) },
+    { id = release_rack, position_xz_mm = (-1400, -26000) },
+    { id = north_reference, position_xz_mm = (0, -43000) },
+]
+
+[site_set suppression_traps]
+members = [site.gate, site.gallery, site.crossing, site.arch]
+
+[site_set clutches]
+members = [site.clutch_west, site.clutch_east, site.clutch_lower, site.clutch_upper]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [{ x_mm = (-5500, 4500, 10), z_mm = (27500, 37500, 10), y_mm = 0 }]
+distance_from_xz_mm = (0, 32000)
+
+[site_set room_entries]
+member_prefix = retry
+rectangles = [{ x_mm = (-5500, 4500, 10), z_mm = (-30500, -20500, 10), y_mm = 0 }]
+distance_from_xz_mm = (0, -26000)
 npc blackwing_guardsman
 behavior = cleave_pursuit
 radius_mm = 400
@@ -1208,6 +1900,17 @@ abilities = [{ id = explosion, definition = ability.arcane_explosion }, { id = f
 
 [classification]
 actor = [wave_attacker]
+npc broodlord
+radius_mm = 850
+height_mm = 2600
+health = 1750
+class = lashlayer
+behavior = broodlord
+accent = "#e6a449"
+visual_scale = 120%
+
+[classification]
+actor = [dragonkin]
 npc death_talon_dragonspawn
 behavior = dragonspawn_pursuit
 radius_mm = 400
@@ -1221,6 +1924,16 @@ actor = [dragonkin, wave_attacker]
 
 [response/control]
 allow = { subject = incoming_control, facts_all = [sleep] }
+npc death_talon_hatcher
+radius_mm = 550
+height_mm = 2000
+health = 160
+behavior = death_talon_hatcher
+accent = "#ff8a37"
+abilities = [{ id = growing_flames, definition = ability.growing_flames }]
+
+[classification]
+actor = [dragonkin]
 npc grethok
 behavior = grethok
 radius_mm = 400
@@ -1247,3 +1960,29 @@ abilities = [
 
 [classification]
 actor = [dragonkin]
+npc whelp_blue
+radius_mm = 300
+height_mm = 1000
+health = 40
+behavior = corrupted_whelp
+accent = "#559ff8"
+abilities = [
+    { id = scales, definition = ability.blue_scales },
+    { id = bite, definition = ability.corrupted_bite },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker, corrupted_whelp]
+npc whelp_red
+radius_mm = 300
+height_mm = 1000
+health = 40
+behavior = corrupted_whelp
+accent = "#ff6340"
+abilities = [
+    { id = scales, definition = ability.red_scales },
+    { id = bite, definition = ability.corrupted_bite },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker, corrupted_whelp]

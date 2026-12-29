@@ -1,0 +1,27 @@
+effect growing_flames
+description = "Burns until the original timer ends. Three stacks add a final burst."
+disposition = harmful
+
+[lifetime]
+duration_ms = 11000
+refresh = add_stack_keep_clock
+group = 1
+maximum_stacks = 3
+counter_maximum = 24
+work_budget = 32
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 10
+
+[on/natural_expiry]
+invoke = { ability = ability.growing_flames_expiry, entry = event.burst }
+when = [stacks, 3, ge]
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = amber
+paint = fire

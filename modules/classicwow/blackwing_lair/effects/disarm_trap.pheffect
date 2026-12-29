@@ -1,0 +1,16 @@
+effect disarm_trap
+description = "Briefly take less damage while using this tool."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 1000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 90%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = mechanical

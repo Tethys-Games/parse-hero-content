@@ -1,0 +1,33 @@
+ability neutral_strike
+controllers = [player]
+description = "Strike a corrupted Whelp through its scales. Use a stronger attack when its colour permits."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1500
+
+[target/actor]
+query = { subject = recipient, all = [corrupted_whelp] }
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 7000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 22
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [neutral]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral

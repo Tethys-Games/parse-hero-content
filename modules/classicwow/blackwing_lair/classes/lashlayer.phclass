@@ -1,0 +1,7 @@
+class lashlayer
+player_selectable = false
+abilities = [
+    { id = cleave, definition = ability.lashlayer_cleave },
+    { id = blast_wave, definition = ability.blast_wave },
+    { id = knock_away, definition = ability.knock_away },
+]

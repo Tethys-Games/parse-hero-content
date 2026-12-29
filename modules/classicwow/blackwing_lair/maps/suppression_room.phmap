@@ -1,0 +1,64 @@
+map suppression_room
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-13000, -47000), (13000, -47000), (13000, 40000), (-13000, 40000)]
+
+# The galleries leave a six-metre lane between the two staging areas.
+# The east buttress breaks a blast on the flank. The west side stays open.
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -46500), half_extents_xz_mm = (13000, 500) },
+    { id = south, position_xz_mm = (0, 39500), half_extents_xz_mm = (13000, 500) },
+    { id = west, position_xz_mm = (-12500, -3500), half_extents_xz_mm = (500, 42500) },
+    { id = east, position_xz_mm = (12500, -3500), half_extents_xz_mm = (500, 42500) },
+    { id = gallery_west, position_xz_mm = (-7500, 3000), half_extents_xz_mm = (4500, 23000) },
+    { id = gallery_east, position_xz_mm = (7500, 3000), half_extents_xz_mm = (4500, 23000) },
+    { id = buttress, position_xz_mm = (3100, -34000), half_extents_xz_mm = (500, 2500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 32000)
+yaw_centi_deg = 0
+
+[sites/point]
+members = [
+    { id = gate, position_xyz_mm = (0, 0, 20000) },
+    { id = gallery, position_xyz_mm = (0, 0, 8500) },
+    { id = crossing, position_xyz_mm = (0, 0, -3000) },
+    { id = arch, position_xyz_mm = (0, 0, -14500) },
+    { id = clutch_west, position_xyz_mm = (-1800, 0, 22500) },
+    { id = clutch_east, position_xyz_mm = (1800, 0, 18500) },
+    { id = clutch_lower, position_xyz_mm = (-1800, 0, 1500) },
+    { id = clutch_upper, position_xyz_mm = (1800, 0, -10500) },
+    { id = hatcher_front, position_xyz_mm = (0, 0, 17000) },
+    { id = hatcher_rear, position_xyz_mm = (0, 0, -6500) },
+    { id = threshold, position_xyz_mm = (0, 0, -26000) },
+    { id = broodlord, position_xyz_mm = (0, 0, -34000) },
+]
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 32000) },
+    { id = disarm_rack, position_xz_mm = (-1800, 31000) },
+    { id = strike_rack, position_xz_mm = (1800, 31000) },
+    { id = release_rack, position_xz_mm = (-1400, -26000) },
+    { id = north_reference, position_xz_mm = (0, -43000) },
+]
+
+[site_set suppression_traps]
+members = [site.gate, site.gallery, site.crossing, site.arch]
+
+[site_set clutches]
+members = [site.clutch_west, site.clutch_east, site.clutch_lower, site.clutch_upper]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [{ x_mm = (-5500, 4500, 10), z_mm = (27500, 37500, 10), y_mm = 0 }]
+distance_from_xz_mm = (0, 32000)
+
+[site_set room_entries]
+member_prefix = retry
+rectangles = [{ x_mm = (-5500, 4500, 10), z_mm = (-30500, -20500, 10), y_mm = 0 }]
+distance_from_xz_mm = (0, -26000)

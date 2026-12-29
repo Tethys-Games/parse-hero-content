@@ -1,0 +1,35 @@
+ability growing_flames
+controllers = [ai]
+description = "Ignite the nearest player. Defeat the Hatcher before three applications cause a burst."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 2500
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_midpoint_3d
+range_mm = 8000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = growing_flames
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+paint = fire

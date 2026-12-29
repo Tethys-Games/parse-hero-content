@@ -1,0 +1,38 @@
+ability lashlayer_cleave
+controllers = [ai]
+description = "Leave the marked front. A player who draws attention can turn it across the flank."
+
+[activation/cast]
+category = melee
+cast_ms = 1600
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 7500
+facing_degrees = 110
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 170
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = red
+paint = physical
+paint_contact = burst
