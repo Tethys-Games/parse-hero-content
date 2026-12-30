@@ -1,4 +1,8 @@
 behavior broodlord
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
 initial_state = hold
 
 [require/anchor correction]
@@ -31,3 +35,4 @@ repeat_ms = 20000
 
 [invoke knock_away]
 member = knock_away
+commit_loss = 110

@@ -41,13 +41,6 @@ pulse_ms = 3000
 damage = 90
 suppression_ms = 12000
 
-[onslaught]
-role = widow
-followers = [follower_one, follower_two]
-volley_slot = 1
-rain_slot = 2
-silence_slot = 2
-
 [interaction/pull start]
 site = start
 range_mm = 2500

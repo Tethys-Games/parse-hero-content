@@ -18,6 +18,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 45
+on_exposed = buffet_burn
 
 [calculation]
 source_modifiers = definition_only

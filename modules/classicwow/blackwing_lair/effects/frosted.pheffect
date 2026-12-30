@@ -1,0 +1,13 @@
+effect frosted
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 12000
+action_timing = { cast = 150%, melee_recovery = 150% }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

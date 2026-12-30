@@ -18,6 +18,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 140
+on_exposed = frosted
 
 [calculation]
 source_modifiers = definition_only

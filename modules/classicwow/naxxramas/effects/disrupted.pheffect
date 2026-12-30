@@ -1,0 +1,14 @@
+effect disrupted
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 2500
+stun = true
+resource_loss = 30
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = wind

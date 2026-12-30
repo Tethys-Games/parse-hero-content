@@ -2,15 +2,19 @@ behavior chromaggus
 initial_state = watch
 
 [state watch]
+susceptibility = {
+    rotation = [shimmer_fire, shimmer_frost, shimmer_nature, shimmer_shadow, shimmer_arcane],
+    otherwise = 75%,
+}
+low_health = { at = 15%, outgoing = 150% }
 facing = { kind = captured }
 policies = [breaths, afflictions, frenzy, claw]
 
 [policy/fixed breaths]
-announced_pair = [
+announced_draw = { choices = [
     incinerate, frost_burn, corrosive_acid,
     ignite_flesh, time_lapse,
-]
-pair_seed = 37
+], count = 2, seed = 37, at = pull, repeat = cycle }
 clock = combat_start
 first_after_ms = 24000
 repeat_ms = 30000

@@ -28,9 +28,3 @@ next = final_segment
 [phase final_segment]
 duration_ms = 15000
 next = final_segment
-
-[exposure]
-role = station
-shout_slot = 1
-duration_ms = 2500
-resource_loss = 30

@@ -9,6 +9,11 @@ effect = [poison]
 [lifetime]
 duration_ms = 60000
 
+[modifier/scale]
+quantity = incoming_healing
+factor = 50%
+priority = 2
+
 [periodic]
 interval_ms = 5000
 operation = damage

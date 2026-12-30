@@ -3,6 +3,7 @@ map = suppression_room
 player_health = 900
 
 [role broodlord]
+contributors_during = lashlayer
 npc = broodlord
 site = broodlord
 health = "min(1750 * N, 65000)"
@@ -75,6 +76,7 @@ site = strike_rack
 range_mm = 2500
 
 [grant/interaction threat_release]
+on_commit = release_attention
 definition = threat_release
 slot = 3
 placement = supplemental
@@ -92,14 +94,3 @@ disable_ms = 10000
 speed_permille = 175
 cast_permille = 2000
 melee_recovery_permille = 2000
-
-[reference_attention]
-phase = lashlayer
-role = broodlord
-release_grant = threat_release
-knock_slot = 3
-reference_degrees = 180
-margin = 160
-loss = 110
-recovery_per_second = 8
-decay_per_second = 20

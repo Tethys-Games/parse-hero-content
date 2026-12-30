@@ -18,6 +18,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 130
+on_exposed = flesh_burn
 
 [calculation]
 source_modifiers = definition_only

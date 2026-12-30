@@ -5,6 +5,10 @@ player_health = 1200
 [role chromaggus]
 npc = chromaggus
 site = lair
+turn_bearer = {
+    when_all = [affliction_black, affliction_blue, affliction_green, affliction_red, affliction_bronze],
+    also = chromatic_ally, strike_every_ms = 2000, damage = 55,
+}
 health = "min(3000 * N, 65000)"
 
 [role chromatic_ally]
@@ -36,32 +40,3 @@ personal_tools = [
     { id = tranquilize, slot = 6 },
     { id = attunement, slot = 7 },
 ]
-
-[exposure]
-role = chromaggus
-fire_stack_slot = 4
-frost_slow_slot = 2
-corrosion_slot = 3
-lapse_slot = 5
-duration_ms = 12000
-burn_window_ms = 70000
-lapse_ms = 3000
-surge_damage = 180
-burn_damage = 15
-
-[afflictions]
-role = chromaggus
-curse_slot = 6
-magic_slot = 7
-poison_slot = 8
-disease_slot = 9
-stun_slot = 10
-proxy = chromatic_ally
-death_heal = 120
-resource_loss = 12
-
-[school_cycle]
-role = chromaggus
-attunement_grant = attunement
-interval_ms = 15000
-enrage_percent = 15

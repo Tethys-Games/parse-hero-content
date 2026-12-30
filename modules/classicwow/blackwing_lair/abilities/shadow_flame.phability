@@ -20,6 +20,7 @@ escape_policy = required
 
 [payload/damage]
 amount = 210
+on_damage = shadow_burn
 
 [calculation]
 source_modifiers = definition_only

@@ -9,6 +9,9 @@ effect = [disease]
 [lifetime]
 duration_ms = 60000
 
+[on/bearer_death]
+invoke = { ability = red_response, entry = restore }
+
 [periodic]
 interval_ms = 5000
 operation = damage

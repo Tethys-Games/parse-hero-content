@@ -1,4 +1,17 @@
 behavior ebonroc
+contributors = {
+    heading_degrees = 180, margin = 170,
+    recovery_per_second = 9, decay_per_second = 27
+}
+# A timely transfer first. The second hits the old reference unless a player draws it away.
+handoffs = {
+    first_after_ms = 13000, repeat_ms = 27000,
+    transfers = [
+        { to_degrees = 245, after_ms = 1500 },
+        { to_degrees = 180, after_ms = 3200 },
+    ],
+    strike_after_ms = 2400, heal_on_marked_hit = 110
+}
 initial_state = watch
 
 [state watch]
@@ -12,6 +25,7 @@ repeat_ms = 27000
 
 [invoke wing]
 member = wing_buffet
+commit_loss = 120
 
 # Each second breath follows a Buffet, after its loss of margin has applied.
 [policy/fixed shadow]

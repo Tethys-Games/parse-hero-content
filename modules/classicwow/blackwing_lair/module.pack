@@ -624,6 +624,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 150
+on_exposed = corroded
 
 [calculation]
 source_modifiers = definition_only
@@ -1177,6 +1178,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 45
+on_exposed = buffet_burn
 
 [calculation]
 source_modifiers = definition_only
@@ -1234,6 +1236,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 140
+on_exposed = frosted
 
 [calculation]
 source_modifiers = definition_only
@@ -1446,6 +1449,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 130
+on_exposed = flesh_burn
 
 [calculation]
 source_modifiers = definition_only
@@ -1931,6 +1935,18 @@ windup = beam
 impact = flash
 tint = amber
 paint = physical
+ability red_response
+
+[entry/event restore]
+context = effect_issuer
+payment = originating_application
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 120
 ability red_scales
 controllers = [ai]
 description = "Harden the Whelp's scales against physical attacks."
@@ -2100,6 +2116,7 @@ escape_policy = required
 
 [payload/damage]
 amount = 210
+on_damage = shadow_burn
 
 [calculation]
 source_modifiers = definition_only
@@ -2146,6 +2163,26 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability temporal_discharge
+
+[entry/pulse surge]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = frozen_humans
+radius_mm = 2500
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 180
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
 ability threat_release
 controllers = [player]
 description = "Drop your own attention before the next frontal attack. A warning already aimed stays fixed."
@@ -2194,6 +2231,8 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 35
+on_exposed = suspended
+on_sheltered = temporal_surge
 
 [calculation]
 source_modifiers = definition_only
@@ -2386,6 +2425,10 @@ candidates = [attack]
 member = attack
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior broodlord
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
 initial_state = hold
 
 [require/anchor correction]
@@ -2418,19 +2461,24 @@ repeat_ms = 20000
 
 [invoke knock_away]
 member = knock_away
+commit_loss = 110
 behavior chromaggus
 initial_state = watch
 
 [state watch]
+susceptibility = {
+    rotation = [shimmer_fire, shimmer_frost, shimmer_nature, shimmer_shadow, shimmer_arcane],
+    otherwise = 75%,
+}
+low_health = { at = 15%, outgoing = 150% }
 facing = { kind = captured }
 policies = [breaths, afflictions, frenzy, claw]
 
 [policy/fixed breaths]
-announced_pair = [
+announced_draw = { choices = [
     incinerate, frost_burn, corrosive_acid,
     ignite_flesh, time_lapse,
-]
-pair_seed = 37
+], count = 2, seed = 37, at = pull, repeat = cycle }
 clock = combat_start
 first_after_ms = 24000
 repeat_ms = 30000
@@ -2582,6 +2630,19 @@ recipient = { cohort = enrolled_humans, order = nearest, movement = approach, ra
 member = heavy_strike
 recipient = { cohort = named_role, movement = approach, role = razorgore }
 behavior ebonroc
+contributors = {
+    heading_degrees = 180, margin = 170,
+    recovery_per_second = 9, decay_per_second = 27
+}
+# A timely transfer first. The second hits the old reference unless a player draws it away.
+handoffs = {
+    first_after_ms = 13000, repeat_ms = 27000,
+    transfers = [
+        { to_degrees = 245, after_ms = 1500 },
+        { to_degrees = 180, after_ms = 3200 },
+    ],
+    strike_after_ms = 2400, heal_on_marked_hit = 110
+}
 initial_state = watch
 
 [state watch]
@@ -2595,6 +2656,7 @@ repeat_ms = 27000
 
 [invoke wing]
 member = wing_buffet
+commit_loss = 120
 
 # Each second breath follows a Buffet, after its loss of margin has applied.
 [policy/fixed shadow]
@@ -2605,6 +2667,10 @@ repeat_ms = 13500
 [invoke shadow]
 member = shadow_flame
 behavior firemaw
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
 initial_state = watch
 
 [require/anchor correction]
@@ -2628,6 +2694,7 @@ repeat_ms = 21000
 
 [invoke wing]
 member = wing_buffet
+commit_loss = 110
 
 [policy/fixed shadow]
 invoke = shadow
@@ -2638,6 +2705,10 @@ repeat_ms = 14000
 member = shadow_flame
 variation = { kind = reference_turn, anchor = correction }
 behavior flamegor
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
 initial_state = watch
 
 [require/anchor correction]
@@ -2671,6 +2742,7 @@ repeat_ms = 30000
 
 [invoke wing]
 member = wing_buffet
+commit_loss = 110
 
 [policy/rate shadow]
 invoke = shadow
@@ -2928,6 +3000,8 @@ dispel_category = magic
 effect = [magic]
 
 [lifetime]
+action_timing = { cast = 150%, melee_recovery = 150% }
+resource_loss = 12
 duration_ms = 60000
 
 [movement/scale]
@@ -2947,6 +3021,8 @@ disposition = harmful
 effect = [bronze]
 
 [lifetime]
+stun_interval_ms = 5000
+stun_duration_ms = 1000
 duration_ms = 60000
 
 [movement/scale]
@@ -2968,6 +3044,11 @@ effect = [poison]
 
 [lifetime]
 duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_healing
+factor = 50%
+priority = 2
 
 [periodic]
 interval_ms = 5000
@@ -2991,6 +3072,9 @@ effect = [disease]
 [lifetime]
 duration_ms = 60000
 
+[on/bearer_death]
+invoke = { ability = red_response, entry = restore }
+
 [periodic]
 interval_ms = 5000
 operation = damage
@@ -3007,6 +3091,7 @@ disposition = beneficial
 description = "Attuned to Shimmer for a brief offensive window."
 
 [lifetime]
+attunement = follow
 duration_ms = 8000
 
 [modifier/scale]
@@ -3073,6 +3158,32 @@ persistent = ring
 removal = fade
 tint = amber
 paint = arcane
+effect buffet_burn
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 7000
+stack_window_ms = 11000
+stack_limit = 127
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 125%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 12
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = fire
 effect conflagration
 disposition = harmful
 dispel_category = none
@@ -3093,6 +3204,24 @@ pulse = flash
 removal = fade
 tint = red
 paint = fire
+effect corroded
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = poison
 effect defensive_guard
 description = "Incoming damage is halved. This counters the Warrior call while active."
 disposition = beneficial
@@ -3177,6 +3306,32 @@ persistent = ring
 removal = fade
 tint = green
 paint = nature
+effect flesh_burn
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 12000
+stack_window_ms = 70000
+stack_limit = 127
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 125%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 15
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = fire
 effect frenzy
 disposition = beneficial
 dispel_category = enrage
@@ -3216,6 +3371,19 @@ drain = { target = recipient, resource = primary, amount = 6, no_resource = skip
 [presentation]
 persistent = ring
 pulse = flash
+removal = fade
+tint = cyan
+paint = ice
+effect frosted
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 12000
+action_timing = { cast = 150%, melee_recovery = 150% }
+
+[presentation]
+persistent = ring
 removal = fade
 tint = cyan
 paint = ice
@@ -3388,6 +3556,114 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = arcane
+effect shadow_burn
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 7000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 18
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = violet
+paint = shadow
+effect shimmer_arcane
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.arcane }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane
+effect shimmer_fire
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = fire
+effect shimmer_frost
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.frost }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+effect shimmer_nature
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.nature }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature
+effect shimmer_shadow
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 15000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.shadow }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
 effect slow
 disposition = harmful
 dispel_category = magic
@@ -3407,6 +3683,38 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = ice
+effect suspended
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+stun = true
+health_cap = 50%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane
+effect temporal_surge
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+refresh = reject_active
+
+[periodic]
+interval_ms = 3000
+invoke = { ability = temporal_discharge, entry = surge }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = violet
+paint = arcane
 effect threat_release
 description = "Briefly take less damage while using this tool."
 disposition = beneficial
@@ -3464,6 +3772,7 @@ map = suppression_room
 player_health = 900
 
 [role broodlord]
+contributors_during = lashlayer
 npc = broodlord
 site = broodlord
 health = "min(1750 * N, 65000)"
@@ -3536,6 +3845,7 @@ site = strike_rack
 range_mm = 2500
 
 [grant/interaction threat_release]
+on_commit = release_attention
 definition = threat_release
 slot = 3
 placement = supplemental
@@ -3553,17 +3863,6 @@ disable_ms = 10000
 speed_permille = 175
 cast_permille = 2000
 melee_recovery_permille = 2000
-
-[reference_attention]
-phase = lashlayer
-role = broodlord
-release_grant = threat_release
-knock_slot = 3
-reference_degrees = 180
-margin = 160
-loss = 110
-recovery_per_second = 8
-decay_per_second = 20
 encounter chromaggus
 map = chromatic_sanctum
 player_health = 1200
@@ -3571,6 +3870,10 @@ player_health = 1200
 [role chromaggus]
 npc = chromaggus
 site = lair
+turn_bearer = {
+    when_all = [affliction_black, affliction_blue, affliction_green, affliction_red, affliction_bronze],
+    also = chromatic_ally, strike_every_ms = 2000, damage = 55,
+}
 health = "min(3000 * N, 65000)"
 
 [role chromatic_ally]
@@ -3602,40 +3905,12 @@ personal_tools = [
     { id = tranquilize, slot = 6 },
     { id = attunement, slot = 7 },
 ]
-
-[exposure]
-role = chromaggus
-fire_stack_slot = 4
-frost_slow_slot = 2
-corrosion_slot = 3
-lapse_slot = 5
-duration_ms = 12000
-burn_window_ms = 70000
-lapse_ms = 3000
-surge_damage = 180
-burn_damage = 15
-
-[afflictions]
-role = chromaggus
-curse_slot = 6
-magic_slot = 7
-poison_slot = 8
-disease_slot = 9
-stun_slot = 10
-proxy = chromatic_ally
-death_heal = 120
-resource_loss = 12
-
-[school_cycle]
-role = chromaggus
-attunement_grant = attunement
-interval_ms = 15000
-enrage_percent = 15
 encounter ebonroc
 map = drake_roost
 player_health = 1000
 
 [role ebonroc]
+contributors_during = assault
 npc = ebonroc
 site = lair
 health = "min(1720 * N, 65000)"
@@ -3654,45 +3929,19 @@ site = start
 range_mm = 2500
 
 [grant/interaction threat_release]
+on_commit = release_attention
 definition = threat_release
 slot = 1
 placement = supplemental
 cooldown_owner = entitlement
 site = supplies
 range_mm = 2500
-
-[reference_attention]
-phase = assault
-role = ebonroc
-release_grant = threat_release
-knock_slot = 2
-reference_degrees = 180
-margin = 170
-loss = 120
-recovery_per_second = 9
-decay_per_second = 27
-
-# Only a reference attack that still hits the marked victim restores health.
-# The second handoff is late. An ordinary attack by a human never pays the heal.
-[reference_handoff]
-shadow_ms = 13000
-repeat_ms = 27000
-swap_ms = 1500
-late_swap_ms = 3200
-attack_ms = 2400
-heal_amount = 110
-reference_degrees = 245
-
-[exposure]
-role = ebonroc
-duration_ms = 7000
-lingering_slot = 1
-lingering_damage = 18
 encounter firemaw
 map = chromatic_sanctum
 player_health = 1100
 
 [role firemaw]
+contributors_during = assault
 npc = firemaw
 site = lair
 health = "min(1800 * N, 65000)"
@@ -3717,34 +3966,15 @@ range_mm = 2500
 site = supplies
 range_mm = 2500
 personal_tools = [
-    { id = threat_release, slot = 1 },
+    { id = threat_release, slot = 1, on_commit = release_attention },
     { id = field_recovery, slot = 2, uses_per_attempt = 3 },
 ]
-
-[reference_attention]
-phase = assault
-role = firemaw
-release_grant = threat_release
-knock_slot = 3
-reference_degrees = 180
-margin = 160
-loss = 110
-recovery_per_second = 8
-decay_per_second = 20
-
-[exposure]
-role = firemaw
-fire_stack_slot = 1
-duration_ms = 7000
-burn_window_ms = 11000
-burn_damage = 12
-lingering_slot = 2
-lingering_damage = 18
 encounter flamegor
 map = drake_roost
 player_health = 1100
 
 [role flamegor]
+contributors_during = assault
 npc = flamegor
 site = lair
 health = "min(2000 * N, 65000)"
@@ -3769,26 +3999,9 @@ site = supplies
 range_mm = 2500
 personal_tools = [
     { id = tranquilize, slot = 1 },
-    { id = threat_release, slot = 2 },
+    { id = threat_release, slot = 2, on_commit = release_attention },
     { id = field_recovery, slot = 3, uses_per_attempt = 3 },
 ]
-
-[reference_attention]
-phase = assault
-role = flamegor
-release_grant = threat_release
-knock_slot = 3
-reference_degrees = 180
-margin = 160
-loss = 110
-recovery_per_second = 8
-decay_per_second = 20
-
-[exposure]
-role = flamegor
-duration_ms = 7000
-lingering_slot = 2
-lingering_damage = 18
 encounter nefarian
 map = throne
 player_health = 1600

@@ -5,10 +5,7 @@ dispel_category = none
 
 [lifetime]
 duration_ms = 2000
-
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
+silence = true
 
 [presentation]
 persistent = ring

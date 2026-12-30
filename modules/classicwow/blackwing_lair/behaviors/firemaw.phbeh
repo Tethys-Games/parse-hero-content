@@ -1,4 +1,8 @@
 behavior firemaw
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
 initial_state = watch
 
 [require/anchor correction]
@@ -22,6 +26,7 @@ repeat_ms = 21000
 
 [invoke wing]
 member = wing_buffet
+commit_loss = 110
 
 [policy/fixed shadow]
 invoke = shadow

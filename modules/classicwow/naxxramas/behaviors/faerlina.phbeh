@@ -12,6 +12,7 @@ repeat_ms = 9000
 
 [invoke fire]
 member = rain_of_fire
+include = command_subjects
 
 [state volley]
 policies = [poison]
@@ -23,6 +24,7 @@ repeat_ms = 200
 
 [invoke poison]
 member = poison_bolt_volley
+suppressed_by = command
 recipient = {
     cohort = enrolled_humans,
     order = cycling,

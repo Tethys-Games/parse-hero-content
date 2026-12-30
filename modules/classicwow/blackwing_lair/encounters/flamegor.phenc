@@ -3,6 +3,7 @@ map = drake_roost
 player_health = 1100
 
 [role flamegor]
+contributors_during = assault
 npc = flamegor
 site = lair
 health = "min(2000 * N, 65000)"
@@ -27,23 +28,6 @@ site = supplies
 range_mm = 2500
 personal_tools = [
     { id = tranquilize, slot = 1 },
-    { id = threat_release, slot = 2 },
+    { id = threat_release, slot = 2, on_commit = release_attention },
     { id = field_recovery, slot = 3, uses_per_attempt = 3 },
 ]
-
-[reference_attention]
-phase = assault
-role = flamegor
-release_grant = threat_release
-knock_slot = 3
-reference_degrees = 180
-margin = 160
-loss = 110
-recovery_per_second = 8
-decay_per_second = 20
-
-[exposure]
-role = flamegor
-duration_ms = 7000
-lingering_slot = 2
-lingering_damage = 18

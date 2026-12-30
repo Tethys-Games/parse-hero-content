@@ -329,6 +329,7 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 170
+on_exposed = disrupted
 
 [calculation]
 source_modifiers = definition_only
@@ -1069,6 +1070,7 @@ repeat_ms = 9000
 
 [invoke fire]
 member = rain_of_fire
+include = command_subjects
 
 [state volley]
 policies = [poison]
@@ -1080,6 +1082,7 @@ repeat_ms = 200
 
 [invoke poison]
 member = poison_bolt_volley
+suppressed_by = command
 recipient = {
     cohort = enrolled_humans,
     order = cycling,
@@ -1537,6 +1540,20 @@ persistent = ring
 removal = fade
 tint = violet
 paint = ice
+effect disrupted
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 2500
+stun = true
+resource_loss = 30
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = wind
 effect doom_protection
 description = "Only one fifth of incoming damage gets through for four seconds."
 disposition = beneficial
@@ -1662,10 +1679,7 @@ dispel_category = none
 
 [lifetime]
 duration_ms = 2000
-
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
+silence = true
 
 [presentation]
 persistent = ring
@@ -1713,13 +1727,6 @@ escalation_ms = 90000
 pulse_ms = 3000
 damage = 90
 suppression_ms = 12000
-
-[onslaught]
-role = widow
-followers = [follower_one, follower_two]
-volley_slot = 1
-rain_slot = 2
-silence_slot = 2
 
 [interaction/pull start]
 site = start
@@ -2242,12 +2249,6 @@ next = final_segment
 [phase final_segment]
 duration_ms = 15000
 next = final_segment
-
-[exposure]
-role = station
-shout_slot = 1
-duration_ms = 2500
-resource_loss = 30
 encounter sapphiron
 map = frost_chamber
 player_health = 1000

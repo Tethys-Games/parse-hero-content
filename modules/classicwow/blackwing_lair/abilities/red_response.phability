@@ -1,0 +1,12 @@
+ability red_response
+
+[entry/event restore]
+context = effect_issuer
+payment = originating_application
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 120

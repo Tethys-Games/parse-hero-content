@@ -18,6 +18,8 @@ maximum_targets = 512
 
 [payload/damage]
 amount = 35
+on_exposed = suspended
+on_sheltered = temporal_surge
 
 [calculation]
 source_modifiers = definition_only

@@ -3,6 +3,7 @@ disposition = beneficial
 description = "Attuned to Shimmer for a brief offensive window."
 
 [lifetime]
+attunement = follow
 duration_ms = 8000
 
 [modifier/scale]
