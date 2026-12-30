@@ -30,7 +30,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -55,7 +55,7 @@ cooldown_ms = 6000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2500
 
 [delivery/direct]
@@ -103,7 +103,7 @@ cost = 0
 cooldown_ms = 12000
 
 [target/actor]
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -126,7 +126,7 @@ cost = 0
 cooldown_ms = 2000
 
 [target/actor]
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2500
 facing_degrees = 90
 
@@ -152,7 +152,7 @@ cooldown_ms = 4000
 locomotion = interrupt_voluntary
 
 [target/actor]
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 facing_degrees = 90
 
@@ -183,7 +183,7 @@ cooldown_ms = 12000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]

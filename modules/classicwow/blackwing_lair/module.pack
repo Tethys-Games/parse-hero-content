@@ -12,7 +12,7 @@ locomotion = unrestricted
 [target/actor]
 query = { subject = recipient, all = [reanimated] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -41,7 +41,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -69,7 +69,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -97,7 +97,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -125,7 +125,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -153,7 +153,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -438,7 +438,7 @@ locomotion = root_translation
 [target/actor]
 query = { subject = recipient, all = [dragonkin] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -470,7 +470,7 @@ cooldown_ms = 0
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 6000
 
 [delivery/direct]
@@ -504,7 +504,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 3700
 
 [delivery/direct]
@@ -536,7 +536,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = base_friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 10000
 
 [delivery/direct]
@@ -651,7 +651,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2200
 
 [delivery/direct]
@@ -684,7 +684,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = base_friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -710,7 +710,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = base_friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -812,7 +812,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -844,7 +844,7 @@ cooldown_ms = 1500
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -878,7 +878,7 @@ locomotion = root_translation
 [target/actor]
 query = { subject = recipient, all = [dragonkin] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -978,7 +978,7 @@ cooldown_ms = 6000
 
 [target/actor]
 relation = friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -1004,7 +1004,7 @@ cooldown_ms = 1000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2800
 facing_degrees = 90
 
@@ -1039,7 +1039,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -1261,7 +1261,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 3000
 
 [delivery/direct]
@@ -1294,7 +1294,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -1328,7 +1328,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 8000
 
 [delivery/direct]
@@ -1378,7 +1378,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 3000
 
 [delivery/direct]
@@ -1411,7 +1411,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = base_friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -1532,7 +1532,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 10000
 
 [delivery/direct]
@@ -1662,7 +1662,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -1688,7 +1688,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -1714,7 +1714,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 10000
 
 [delivery/direct]
@@ -1748,7 +1748,7 @@ cooldown_ms = 1500
 [target/actor]
 query = { subject = recipient, all = [corrupted_whelp] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 7000
 
 [delivery/direct]
@@ -1909,7 +1909,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2100
 
 [delivery/direct]
@@ -1970,7 +1970,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = base_friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -2126,7 +2126,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -2221,7 +2221,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 3000
 
 [delivery/direct]
@@ -2254,7 +2254,7 @@ cooldown_ms = 10000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]

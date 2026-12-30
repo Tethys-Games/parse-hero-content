@@ -12,7 +12,7 @@ locomotion = unrestricted
 [target/actor]
 query = { subject = recipient, all = [elemental] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -111,7 +111,7 @@ locomotion = root_translation
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2000
 facing_degrees = 90
 
@@ -148,7 +148,7 @@ locomotion = unrestricted
 [target/actor]
 query = { subject = recipient, all = [hatchling] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -180,7 +180,7 @@ cooldown_ms = 6000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -233,7 +233,7 @@ locomotion = unrestricted
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -259,7 +259,7 @@ cooldown_ms = 4000
 [target/actor]
 query = { subject = recipient, all = [buru_egg] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -362,6 +362,7 @@ offsets_xz_mm = [(0, 0)]
 terminal = hold
 tether_radius_mm = 60000
 pursuit_radius_mm = 60000
+pursuit_gap_mm = 100
 stall_ms = 1000
 speed_mm_per_second = 3200
 stop_distance_mm = 1300

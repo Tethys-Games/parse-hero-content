@@ -8,7 +8,7 @@ cooldown_ms = 8000
 
 [target/actor]
 relation = base_friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 10000
 
 [delivery/direct]

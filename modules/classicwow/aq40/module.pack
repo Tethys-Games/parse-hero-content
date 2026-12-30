@@ -9,7 +9,7 @@ cooldown_ms = 12000
 
 [target/actor]
 relation = friendly_or_self
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -75,7 +75,7 @@ cooldown_ms = 2200
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 9000
 facing_degrees = 90
 
@@ -148,7 +148,7 @@ cooldown_ms = 12000
 [target/actor]
 query = { subject = recipient, all = [temple_insect] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -174,7 +174,7 @@ cooldown_ms = 1600
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 facing_degrees = 90
 
@@ -207,7 +207,7 @@ cooldown_ms = 2200
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 9000
 facing_degrees = 90
 
@@ -278,7 +278,7 @@ cooldown_ms = 1000
 [target/actor]
 query = { subject = recipient, all = [emperor] }
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 9000
 
 [delivery/direct]
@@ -304,7 +304,7 @@ locomotion = unrestricted
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 2000
 facing_degrees = 90
 
@@ -338,7 +338,7 @@ cooldown_ms = 4000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -370,7 +370,7 @@ cooldown_ms = 0
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -402,7 +402,7 @@ cooldown_ms = 1000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 3000
 facing_degrees = 90
 
@@ -435,7 +435,7 @@ cooldown_ms = 6000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -467,7 +467,7 @@ cooldown_ms = 6000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -578,7 +578,7 @@ cooldown_ms = 0
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -650,6 +650,7 @@ offsets_xz_mm = [(0, 0)]
 terminal = hold
 tether_radius_mm = 60000
 pursuit_radius_mm = 60000
+pursuit_gap_mm = 330
 stall_ms = 1000
 speed_mm_per_second = 3600
 stop_distance_mm = 1100

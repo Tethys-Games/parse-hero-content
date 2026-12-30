@@ -6,6 +6,27 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Checking range and pursuit
+
+Use the matched local compiler113 candidate for this branch. The ordinary staged
+`[target/actor]` default is `range_metric = body_edge_3d`. It measures the
+horizontal gap between body edges and keeps the vertical difference between
+body midpoints. Choose `body_midpoint_3d` explicitly when center distance is
+part of the mechanic. Pay attention to where a body first touches a warned
+shape, including the sides of a cone. The visible art can extend past the puck.
+
+On a route, keep `stop_distance_mm` for coordinate arrival. NPCs pursuing
+another body close to contact by default. Set `pursuit_gap_mm` to leave
+additional space. Check that the authored attack or interaction can still
+connect at that distance. For an example, see the
+[temple tiger](modules/classicwow/zulgurub/behaviors/temple_tiger.phbeh).
+Set `prefer_non_stacking = true` to seek an open spot around the target.
+This is optional and allows a shared spot in tight quarters.
+
+Preserve encounter-specific return and contact rules, such as the glob
+reaching Viscidus and a Worshipper moving to Faerlina. Test an unobstructed
+approach, a blocked approach and a player walking into the NPC.
+
 ## Editing the door fight
 
 Check the [Nefarian practice guide](docs/nefarian.md) before editing

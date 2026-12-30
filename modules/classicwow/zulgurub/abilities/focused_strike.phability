@@ -9,7 +9,7 @@ cooldown_ms = 2000
 
 [target/actor]
 relation = hostile
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 facing_degrees = 90
 

@@ -12,6 +12,7 @@ offsets_xz_mm = [(0, 0)]
 terminal = hold
 tether_radius_mm = 32000
 pursuit_radius_mm = 32000
+pursuit_gap_mm = 300
 stall_ms = 1000
 speed_mm_per_second = 3000
 stop_distance_mm = 1050
