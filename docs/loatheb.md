@@ -18,12 +18,13 @@ class needs to handle this.
 Watch the center of the garden at **4, 25 and 46 seconds**. Spores
 approach the west side, then the east, then the west again. Each has
 40 health. Decide who should be near it before the killing blow.
-The nearest eligible bodies within **2.6 m** receive Fungal Bloom.
+Touch the spore’s **2.6 m** circle when it dies to qualify for Fungal
+Bloom. The nearest eligible bodies receive it, ranked by their centers.
 It adds 80% damage against Loatheb for one minute. A second bloom
 refreshes the timer. Walking up after the kill earns nothing.
 
 - **Solo** gives one bloom at a time. A blue ally patrols the west
-  side. Let the first spore reach it. Stay about 3 m from the spore
+  side. Let the first spore reach it. Stay about 3.5 m from the spore
   and face it for Cleave or a Ranged attack. The ally can take the
   bloom but cannot attack or heal. Move within 2.6 m of the east
   spore for your own turn. Use the third spore if either turn went
@@ -37,10 +38,12 @@ refreshes the timer. Walking up after the kill earns nothing.
 
 ## Save a way through Doom
 
-Every two seconds **Poison Aura** costs 20 health within 2 m of
-Loatheb. Step clear to recover. Melee can still attack between
-2 and 2.5 m. Ranged can stand farther out. Allow time for your
-projectile to reach a moving spore.
+Every two seconds **Poison Aura** costs 20 health if any part of your
+footprint touches Loatheb’s 2 m circle. Take a step back as you start.
+At about 3 m from his center you can stay clear and still land a
+Melee attack, which reaches 2.5 m between body edges. Ranged can
+stand farther out. Allow time for your projectile to reach a moving
+spore.
 
 **Inevitable Doom** hits every player for 370 at **26, 52, 78, 96 and
 109 seconds**. Each warning lasts five seconds. Decide which hits to

@@ -11,8 +11,8 @@ Watch the next bend. At 6 seconds and every 12 seconds afterward,
 Grobbulus leaves a **Poison Cloud** where he stands. The smaller edge
 shows the current danger. The larger one shows the space it will take.
 A cloud grows from 1 m to 3.8 m in radius over 12 seconds. You have a
-one-second warning before the first pulse. Each cloud costs 35 health
-per second inside it and lasts 58 seconds.
+one-second warning before the first pulse. Each cloud lasts 58 seconds
+and costs 35 health per second while any part of your footprint touches it.
 
 Kill the **Fallout Slime** beside Grobbulus as you start. It follows a
 player and can deal 20 Nature damage within 2 m. Turn to attack the
@@ -24,8 +24,8 @@ the north and south walls for later.
 **Mutating Injection** starts at about 12, 34, 56 and 78 seconds. The
 disease gives you eight seconds to move. Run to the edge behind the
 boss. Check that the full cloud will leave a gap back to a flank.
-When the disease ends, everyone within 2.5 m risks 70 damage and a new
-cloud appears where you stand. Move out as soon as it lands.
+When the disease ends, anyone touching its 2.5 m blast circle risks 70
+damage. A new cloud appears where you stand. Move clear as soon as it lands.
 
 At the supplies beside the start, either class can take **Release
 Injection** for free. Target yourself or a diseased ally within 12 m.
@@ -52,7 +52,7 @@ north side and approach just past the next bend.
 **Slime Spray** lands at 23, 45, 67 and 89 seconds. Watch for the
 two-second warning. Step out of the 90-degree cone extending 8 m from
 its marked origin. The third Spray turns toward a different flank.
-The nearest **eight** players still inside at impact can each take
+The nearest **eight** players still touching the cone at impact can each take
 140 damage. Each player hit brings one more pursuing slime. Clear
 them as they arrive. A crowded floor can leave more waiting to enter.
 

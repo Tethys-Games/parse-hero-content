@@ -7,9 +7,9 @@ each stage.
 ## Bring both wights down together
 
 * Stalagg guards the left. Leave his 2.8 m stomp before the cast ends,
-  or take a hit and a push. Feugen drains up to four combat resource
-  every three seconds within 2.6 m. A class without that pool loses
-  nothing.
+  or take a hit and a push. Every three seconds Feugen drains up to four
+  combat resource from anyone touching his 2.6 m area. A class without
+  that pool loses nothing.
 * Watch for a three-second warning before the exchanges at 15 and 33
   seconds. Check your new target and distance after the transfer. Solo
   play uses the other station as the destination.
@@ -28,8 +28,9 @@ melee reach. Shifts start 6, 28 and 50 seconds after he appears.
 1. Check your own symbol. A repeated sign lets you stay. If it changes,
    take a clear lane around him during the four-second warning.
 2. Check your neighbours. Four pulses start when the warning ends, two
-   seconds apart. A matching body within 1.75 m adds 40% damage against
-   Thaddius for two seconds. An opposite body costs 85 base health.
+   seconds apart. A matching body within 1.75 m, measured center to
+   center, adds 40% damage against Thaddius for two seconds. An
+   opposite body costs 85 base health.
    At most two neighbours of each kind count. Periodic work and shots
    in flight use the bonus when they hit.
 3. Leave room for a late crossing. With fewer than four players at

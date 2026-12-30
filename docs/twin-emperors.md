@@ -52,9 +52,9 @@ transformations. Killing too many ends the attempt.
   bites twice as hard. Use **Control Bug** to slow it for six seconds
   and move beyond its 2 m bite. Solo, defeat it to let the fuse start.
 * At **47 seconds**, or later if the solo mutant is still alive, a
-  different bug gets a fuse. Move more than 6 m from the marked spot
-  within three seconds. Killing or slowing the carrier cannot stop the
-  explosion. A hit costs 220 health.
+  different bug gets a fuse. Move your whole footprint outside the 6 m
+  blast circle within three seconds. Killing or slowing the carrier
+  cannot stop the explosion. A hit costs 220 health.
 * In a group the threats can overlap. Another mutant can appear at
   78 seconds.
 

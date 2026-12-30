@@ -7,11 +7,11 @@ Choose **classicwow-naxxramas-sapphiron**. You have 140 seconds. You can take bo
 
 ## On the ground
 
-Attack a flank. The front and tail sweep out to 7 m. Move when a Blizzard crosses your path and keep an eye on your health. The aura continues during flight. Watch for Life Drain on yourself and on the ice target. The solo target has no attacks or healing.
+Attack a flank. The front and tail sweep out to 7 m. Keep your whole footprint clear of the sweeps and moving Blizzards. The aura continues during flight. Watch for Life Drain on yourself and on the ice target. The solo target has no attacks or healing.
 
 ## When the enemy rises
 
-Takeoffs are at 30 and 80 seconds after combat begins. After the first second, look for marked bodies and spread more than 3.2 m from them. At four seconds each marked body freezes where it actually stands. A nearby, unfrozen player can take splash damage from more than one bolt.
+Takeoffs are at 30 and 80 seconds after combat begins. After the first second, look for marked bodies. Move your whole footprint outside each 3.2 m splash circle. At four seconds each marked body freezes where it actually stands. A nearby, unfrozen player can take splash damage from more than one bolt.
 
 Move to the **far side of a block as seen from the center**. Standing beside it or inside it will not help. Check the shelter indicator again after moving. The blast comes at eleven seconds. It kills an exposed player even at full health. The ice then disappears. The enemy lands one second later. Return to the flank. The last quarter of health opens for damage after the second landing.
 
