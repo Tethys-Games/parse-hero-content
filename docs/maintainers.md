@@ -10,14 +10,15 @@ Neither these generated docs nor candidate YAML establish what is currently acti
 
 ## Candidate and public compatibility
 
-The local candidate uses compiler89, semantic89, identity4, package26,
-workspace7, catalog2, capture/archive4 and the workshop_3 edition.
-Use the exact archive named by the candidate pin for offline validation.
-The configured source defaults to training-dummy. Its committed catalog
-selects 16 entries. Validate all owned definitions, including unused source,
-and review the cold acquisition plan for each entry. The owner paused exploratory authoring on December 10.
+The Classic candidate uses the matching application branch, compiler and
+semantic compiler 113, identity4, package26, workspace7, catalog2, archive4 and
+the workshop_3 edition. Use that branch's local author reader for all 40 plays,
+including both starters and the default training-dummy. Validate unused
+definitions too and review the cold acquisition plan for each entry.
 
-Public main uses the compiler89 contract above for all 16 catalog entries.
+The frozen public channel uses compiler89 and a 16-entry catalog. Its validator
+archive does not validate this candidate. Keep its immutable pin until a
+separately authorized compatible cutover.
 The three entries described below belong to the previous compiler41 channel
 at `84452c1925b009fa7470deab84a98631daa322f0`. To reproduce that release,
 use its workspace5 sources, validator and trusted workflow together.
@@ -27,7 +28,7 @@ Exactly two modules, Basic Classes and Training Encounters, supply three public 
 inactive definitions validate; only each selected opponent activates alongside both
 Basics. Development composition and quick-dummy source is application-owned.
 
-`tools/validator.json` identifies this revision's compatible distribution. The organization
+`tools/validator.json` still identifies the public distribution. The organization
 rule independently selects the required workflow. The content PR records review and
 activation status; generated pins and a passing local reader do not establish activation.
 
