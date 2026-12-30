@@ -9,7 +9,7 @@ duration_ms = 5000
 [require/role_set shielded]
 
 [shield/positive_damage]
-roles = require.shielded
+roles = shielded
 filter = { subject = damage_category, any = [{ is_a = physical }, { is_a = magical }] }
 amount = 38
 

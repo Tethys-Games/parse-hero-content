@@ -5,7 +5,7 @@ height_mm = 2200
 health = 1900
 accent = "#ed9e55"
 abilities = [
-    { id = uppercut, definition = ability.uppercut },
+    { id = uppercut, definition = uppercut },
 ]
 
 [classification]

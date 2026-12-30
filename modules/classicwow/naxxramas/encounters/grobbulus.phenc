@@ -28,16 +28,16 @@ health = "80 * ceil_div(N, 3)"
 required_for_victory = false
 
 [composition/pull]
-roles = [role.grobbulus, role.starter, role.proxy, role.fallout]
+roles = [grobbulus, starter, proxy, fallout]
 entry_sites = human_entries
 deadline_ms = 110000
 attack_requires_sight = true
 
 [deposition]
-role = role.grobbulus
-effect = effect.mutating_injection
-proxy = role.proxy
-release_grant = grant.release_injection
+role = grobbulus
+effect = mutating_injection
+proxy = proxy
+release_grant = release_injection
 route_interval_ms = 12000
 route_first_ms = 6000
 warning_ms = 1000
@@ -63,7 +63,7 @@ spray_turn = 3
 lanes = wave_lanes
 entry_ms = 500
 active_limit = 6
-on_hit = role.fallout
+on_hit = fallout
 hit_windows = 4
 targets_per_window = 8
 
@@ -74,7 +74,7 @@ range_mm = 2500
 [interaction/grant supplies]
 site = supplies
 range_mm = 2500
-grant = grant.release_injection
+grant = release_injection
 
 [grant/interaction release_injection]
 definition = release_injection

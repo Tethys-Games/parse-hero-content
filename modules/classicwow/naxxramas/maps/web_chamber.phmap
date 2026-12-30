@@ -50,8 +50,8 @@ members = [
 
 [site_set wave_lanes]
 members = [
-    site.cocoon_one, site.cocoon_two, site.cocoon_three, site.spider_four,
-    site.spider_five, site.spider_six, site.spider_seven, site.spider_eight,
+    cocoon_one, cocoon_two, cocoon_three, spider_four,
+    spider_five, spider_six, spider_seven, spider_eight,
 ]
 
 [site_set human_entries]

@@ -97,9 +97,9 @@ range_mm = 2500
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [interaction/grant dispel_magic]
 site = object_dispel_magic
 range_mm = 2500
-grant = grant.dispel_magic
+grant = dispel_magic

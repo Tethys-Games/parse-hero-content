@@ -26,7 +26,7 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.moam, group.fiends]
+roles = [moam, group.fiends]
 entry_sites = human_entries
 deadline_ms = 120000
 
@@ -35,7 +35,7 @@ deadline_ms = 120000
 clock = combat_start
 after_ms = 42000
 duration_ms = 30000
-guarded = [role.moam]
+guarded = [moam]
 late = [group.fiends]
 return_on_clear = true
 
@@ -49,15 +49,15 @@ maximum_slots = 1
 reuse_interval_ms = 2400
 
 [pool]
-role = role.moam
+role = moam
 drain_interval_ms = 5000
 drain_amount = 10
 conduits = [east, west, north]
 intervals_ms = [7000, 9000, 8000]
 transfer_amount = 23
 range_mm = 2500
-interrupt_grant = grant.interrupt_transfer
-siphon_grant = grant.siphon
+interrupt_grant = interrupt_transfer
+siphon_grant = siphon
 siphon_amount = 35
 warning_ms = 2000
 damage = 640
@@ -75,39 +75,10 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [
-    grant.siphon, grant.interrupt_transfer, grant.bind_fiend,
-    grant.release_bind, grant.interrupt,
+personal_tools = [
+    { id = siphon, slot = 1, resource = encounter/resource.charges },
+    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges },
+    { id = bind_fiend, slot = 3 },
+    { id = release_bind, slot = 4 },
+    { id = interrupt, slot = 5 },
 ]
-
-[grant/interaction siphon]
-definition = siphon
-resource = encounter/resource.charges
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction interrupt_transfer]
-definition = interrupt_transfer
-resource = encounter/resource.charges
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction bind_fiend]
-definition = bind_fiend
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction release_bind]
-definition = release_bind
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction interrupt]
-definition = interrupt
-slot = 5
-placement = supplemental
-cooldown_owner = entitlement

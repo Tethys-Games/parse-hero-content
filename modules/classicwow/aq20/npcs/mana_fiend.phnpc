@@ -5,8 +5,8 @@ height_mm = 1600
 health = 190
 accent = "#9a72ea"
 abilities = [
-    { id = explosion, definition = ability.fiend_explosion },
-    { id = counterspell, definition = ability.counterspell },
+    { id = explosion, definition = fiend_explosion },
+    { id = counterspell, definition = counterspell },
 ]
 
 [classification]

@@ -1,6 +1,6 @@
 behavior geddon_proxy
-initial_state = state.route
-observe_arrival = navigation.destination
+initial_state = route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -16,4 +16,4 @@ stall_ms = 1000
 stop_distance_mm = 150
 
 [state route]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }

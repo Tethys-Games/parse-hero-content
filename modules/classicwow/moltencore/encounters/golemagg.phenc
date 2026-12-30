@@ -49,7 +49,7 @@ clock = combat_start
 first_after_ms = 30000
 alternate_delay_ms = 6000
 target = frozen_humans
-invoke = { ability = ability.practice_recovery_heal, entry = event.heal }
+invoke = { ability = practice_recovery_heal, entry = heal }
 
 [schedules durability]
 defaults = { request = { role = golemagg, member = practice_durability } }
@@ -65,4 +65,4 @@ range_mm = 2500
 [interaction/grant field_recovery]
 site = object_field_recovery
 range_mm = 2500
-grant = grant.field_recovery
+grant = field_recovery

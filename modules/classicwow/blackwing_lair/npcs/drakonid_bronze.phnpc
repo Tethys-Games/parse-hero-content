@@ -5,8 +5,8 @@ height_mm = 1800
 health = 84
 accent = "#c39745"
 abilities = [
-    { id = armor, definition = ability.bronze_scales },
-    { id = attack, definition = ability.time_rend },
+    { id = armor, definition = bronze_scales },
+    { id = attack, definition = time_rend },
 ]
 
 [classification]

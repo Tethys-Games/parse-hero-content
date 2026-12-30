@@ -11,7 +11,7 @@ duration_ms = 4000
 [require/control_policy controller]
 
 [control/transfer]
-policy = require.controller
+policy = controller
 
 [presentation]
 persistent = ring

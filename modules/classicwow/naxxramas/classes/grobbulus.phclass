@@ -1,5 +1,5 @@
 class grobbulus
 player_selectable = false
 abilities = [
-    { id = mutating_injection, definition = ability.mutating_injection },
+    { id = mutating_injection, definition = mutating_injection },
 ]

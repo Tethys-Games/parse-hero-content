@@ -349,8 +349,8 @@ impact = flash
 tint = amber
 paint = physical
 behavior buru
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -368,10 +368,10 @@ speed_mm_per_second = 3200
 stop_distance_mm = 1300
 
 [state pursue]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }
 behavior hatchling
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -388,65 +388,65 @@ speed_mm_per_second = 3200
 stop_distance_mm = 150
 
 [state pursue]
-navigation = { profile = navigation.patrol }
-policies = [policy.bite]
+navigation = { profile = patrol }
+policies = [bite]
 
 [policy/fixed bite]
-invoke = invoke.bite
+invoke = bite
 first_after_ms = 600
 repeat_ms = 1500
 
 [invoke bite]
-member = member.bite
+member = bite
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
 behavior mana_fiend
-initial_state = state.channel
+initial_state = channel
 
 [require/anchor aisle]
 [require/cast_pool explosions]
 [require/cast_pool counters]
 
 [state channel]
-facing = { kind = anchor, anchor = require.aisle }
-policies = [policy.explosion, policy.counterspell]
+facing = { kind = anchor, anchor = aisle }
+policies = [explosion, counterspell]
 
 [policy/fixed explosion]
-invoke = invoke.explosion
-cast_pool = require.explosions
+invoke = explosion
+cast_pool = explosions
 first_after_ms = 1200
 repeat_ms = 12000
 admission_window_ms = 7000
 
 [invoke explosion]
-member = member.explosion
+member = explosion
 
 [policy/fixed counterspell]
-invoke = invoke.counterspell
-cast_pool = require.counters
+invoke = counterspell
+cast_pool = counters
 first_after_ms = 7200
 repeat_ms = 12000
 admission_window_ms = 11000
 
 [invoke counterspell]
-member = member.counterspell
+member = counterspell
 behavior moam
-initial_state = state.active
+initial_state = active
 
 [state active]
-policies = [policy.trample]
+policies = [trample]
 
 [policy/fixed trample]
-invoke = invoke.trample
+invoke = trample
 clock = combat_start
 first_after_ms = 8000
 repeat_ms = 10000
 
 [invoke trample]
-member = member.trample
+member = trample
 class moam
 player_selectable = false
 abilities = [
-    { id = trample, definition = ability.trample, resource = resource.energy },
+    { id = trample, definition = trample, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -530,21 +530,21 @@ required_for_victory = false
 health = "80 * ceil_div(N, 3)"
 
 [composition/pull]
-roles = [role.pursuer, group.eggs, role.hatchling]
+roles = [pursuer, group.eggs, hatchling]
 entry_sites = human_entries
 deadline_ms = 130000
 
 [wave_schedule hatchlings]
-roles = [role.hatchling]
-on_defeat = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
+roles = [hatchling]
+on_defeat = [egg_one, egg_two, egg_three, egg_four, egg_five, egg_six]
 batch_size = "min(3, ceil_div(N, 2))"
 active_limit = 8
 entry_ms = 500
 
 [shell]
-role = role.pursuer
-objects = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
-trigger_grant = grant.remote_trigger
+role = pursuer
+objects = [egg_one, egg_two, egg_three, egg_four, egg_five, egg_six]
+trigger_grant = remote_trigger
 prime_percent = 35
 hits = 3
 radius_mm = 3600
@@ -572,19 +572,10 @@ range_mm = 2500
 [interaction/grant_choices tools]
 site = supplies
 range_mm = 2500
-grants = [grant.remote_trigger, grant.hatchling_snare]
-
-[grant/interaction remote_trigger]
-definition = remote_egg_trigger
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction hatchling_snare]
-definition = hatchling_snare
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = remote_trigger, slot = 1, definition = remote_egg_trigger },
+    { id = hatchling_snare, slot = 2 },
+]
 encounter moam
 map = conduit_court
 player_health = 1000
@@ -613,7 +604,7 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.moam, group.fiends]
+roles = [moam, group.fiends]
 entry_sites = human_entries
 deadline_ms = 120000
 
@@ -622,7 +613,7 @@ deadline_ms = 120000
 clock = combat_start
 after_ms = 42000
 duration_ms = 30000
-guarded = [role.moam]
+guarded = [moam]
 late = [group.fiends]
 return_on_clear = true
 
@@ -636,15 +627,15 @@ maximum_slots = 1
 reuse_interval_ms = 2400
 
 [pool]
-role = role.moam
+role = moam
 drain_interval_ms = 5000
 drain_amount = 10
 conduits = [east, west, north]
 intervals_ms = [7000, 9000, 8000]
 transfer_amount = 23
 range_mm = 2500
-interrupt_grant = grant.interrupt_transfer
-siphon_grant = grant.siphon
+interrupt_grant = interrupt_transfer
+siphon_grant = siphon
 siphon_amount = 35
 warning_ms = 2000
 damage = 640
@@ -662,42 +653,13 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [
-    grant.siphon, grant.interrupt_transfer, grant.bind_fiend,
-    grant.release_bind, grant.interrupt,
+personal_tools = [
+    { id = siphon, slot = 1, resource = encounter/resource.charges },
+    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges },
+    { id = bind_fiend, slot = 3 },
+    { id = release_bind, slot = 4 },
+    { id = interrupt, slot = 5 },
 ]
-
-[grant/interaction siphon]
-definition = siphon
-resource = encounter/resource.charges
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction interrupt_transfer]
-definition = interrupt_transfer
-resource = encounter/resource.charges
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction bind_fiend]
-definition = bind_fiend
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction release_bind]
-definition = release_bind
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction interrupt]
-definition = interrupt
-slot = 5
-placement = supplemental
-cooldown_owner = entitlement
 map brood_pool
 
 [ground_region shallows]
@@ -726,7 +688,7 @@ half_period_ms = 1000
 durability = invulnerable
 
 [movement_zone_effect]
-zone = movement_zone.silt
+zone = silt
 order = 0
 kind = speed
 multiplier = 55%
@@ -826,7 +788,7 @@ radius_mm = 350
 height_mm = 1000
 health = 80
 accent = "#72bc88"
-abilities = [{ id = bite, definition = ability.hatchling_bite }]
+abilities = [{ id = bite, definition = hatchling_bite }]
 
 [classification]
 actor = [hatchling]
@@ -840,8 +802,8 @@ height_mm = 1600
 health = 190
 accent = "#9a72ea"
 abilities = [
-    { id = explosion, definition = ability.fiend_explosion },
-    { id = counterspell, definition = ability.counterspell },
+    { id = explosion, definition = fiend_explosion },
+    { id = counterspell, definition = counterspell },
 ]
 
 [classification]

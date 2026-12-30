@@ -1,6 +1,6 @@
 behavior spacing_proxy
-initial_state = state.wait
-observe_arrival = navigation.destination
+initial_state = wait
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -16,4 +16,4 @@ stall_ms = 1000
 stop_distance_mm = 100
 
 [state wait]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }

@@ -25,7 +25,7 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.lucifron, role.protector_left, role.protector_right, role.lucifron_proxy]
+roles = [lucifron, protector_left, protector_right, lucifron_proxy]
 deadline_ms = 120000
 
 [grant/interaction remove_curse]
@@ -49,12 +49,12 @@ stop_distance_mm = 160
 [control_policy dominate]
 maximum_concurrent = 2
 humans_per_slot = 2
-solo_navigation = control_navigation.dominate
+solo_navigation = dominate
 
 [bind/effect_control]
-effect = effect.dominate
-parameter = require.controller
-value = control_policy.dominate
+effect = dominate
+parameter = controller
+value = dominate
 
 [interaction/pull pull]
 site = object_pull
@@ -63,9 +63,9 @@ range_mm = 2500
 [interaction/grant remove_curse]
 site = object_remove_curse
 range_mm = 2500
-grant = grant.remove_curse
+grant = remove_curse
 
 [interaction/grant dispel_magic]
 site = object_dispel_magic
 range_mm = 2500
-grant = grant.dispel_magic
+grant = dispel_magic

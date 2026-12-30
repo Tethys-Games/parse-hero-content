@@ -12,13 +12,13 @@ anchors = [
 ]
 
 [composition/pull]
-roles = [role.hydra]
+roles = [hydra]
 entry_sites = human_entries
 deadline_ms = 90000
 
 [landing_objective]
-role = role.hydra
-effect = effect.massive_geyser
+role = hydra
+effect = massive_geyser
 
 [interaction/pull pull]
 site = lure

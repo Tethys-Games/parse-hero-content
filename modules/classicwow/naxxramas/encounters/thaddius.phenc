@@ -18,16 +18,16 @@ site = thaddius
 health = "min(1100 * N, 65000)"
 
 [composition/pull]
-roles = [role.stalagg, role.feugen, role.thaddius]
+roles = [stalagg, feugen, thaddius]
 entry_sites = human_entries
 deadline_ms = 145000
 attack_requires_sight = true
 
 [synchrony]
-members = [role.stalagg, role.feugen]
+members = [stalagg, feugen]
 window_ms = 4000
 solo_ms = 7500
-successor = role.thaddius
+successor = thaddius
 finish_ms = 61000
 
 [exchange]
@@ -36,8 +36,8 @@ starts_ms = [15000, 33000]
 warning_ms = 3000
 
 [polarity]
-drain_role = role.feugen
-role = role.thaddius
+drain_role = feugen
+role = thaddius
 sites = [positive, negative, north_lane, south_lane]
 shifts_ms = [6000, 28000, 50000]
 warning_ms = 4000

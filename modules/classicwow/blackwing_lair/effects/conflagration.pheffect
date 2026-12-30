@@ -8,7 +8,7 @@ refresh = reject_active
 
 [periodic]
 interval_ms = 1000
-invoke = { ability = ability.conflagration_pulse, entry = pulse.burn }
+invoke = { ability = conflagration_pulse, entry = burn }
 
 [constraint/stun]
 

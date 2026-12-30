@@ -1,28 +1,28 @@
 behavior viscidus
-initial_state = state.active
+initial_state = active
 
 [state active]
-policies = [policy.toxin, policy.shock]
+policies = [toxin, shock]
 
 [policy/fixed toxin]
-invoke = invoke.toxin
+invoke = toxin
 clock = combat_start
 first_after_ms = 6000
 repeat_ms = 13000
 
 [invoke toxin]
-member = member.toxin_cloud
+member = toxin_cloud
 
 [state volley]
-policies = [policy.venom]
+policies = [venom]
 
 [policy/fixed venom]
-invoke = invoke.venom
+invoke = venom
 first_after_ms = 1
 repeat_ms = 200
 
 [invoke venom]
-member = member.venom_volley
+member = venom_volley
 recipient = {
     cohort = enrolled_humans,
     order = cycling,
@@ -33,17 +33,17 @@ recipient = {
 }
 
 [policy/fixed shock]
-invoke = invoke.shock
+invoke = shock
 clock = combat_start
 first_after_ms = 12000
 repeat_ms = 14000
 
 [invoke shock]
-member = member.poison_shock
+member = poison_shock
 
 [transition/window]
-from = state.active
-to = state.volley
+from = active
+to = volley
 after_ms = 1
 clock = combat_start
 first_after_ms = 9000
@@ -52,6 +52,6 @@ width_ms = 700
 count = 7
 
 [transition/elapsed]
-from = state.volley
-to = state.active
+from = volley
+to = active
 after_ms = 700

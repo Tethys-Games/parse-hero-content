@@ -1,6 +1,6 @@
 behavior western_echo
-initial_state = state.route
-observe_arrival = navigation.destination
+initial_state = route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,4 +17,4 @@ speed_mm_per_second = 1620
 stop_distance_mm = 120
 
 [state route]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }

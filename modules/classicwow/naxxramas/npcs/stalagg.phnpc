@@ -4,4 +4,4 @@ radius_mm = 500
 height_mm = 1950
 health = 300
 accent = "#ef9b49"
-abilities = [{ id = stomp, definition = ability.war_stomp }]
+abilities = [{ id = stomp, definition = war_stomp }]

@@ -1,6 +1,6 @@
 behavior gehennas
-initial_state = state.rain
-observe_arrival = navigation.destination
+initial_state = rain
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -11,53 +11,53 @@ stop_distance_mm = 0
 [require/anchor face_rain]
 
 [state bolts]
-policies = [policy.bolts]
+policies = [bolts]
 
 [policy/fixed bolts]
-invoke = invoke.bolts
+invoke = bolts
 first_after_ms = 1000
 repeat_ms = 6000
 
 [invoke bolts]
-member = member.shadow_bolt
+member = shadow_bolt
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 [state curse]
-policies = [policy.curse]
+policies = [curse]
 
 [policy/fixed curse]
-invoke = invoke.curse
+invoke = curse
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke curse]
-member = member.gehennas_curse
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.gehennas_curse, range_mm = 12000 }
+member = gehennas_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = gehennas_curse, range_mm = 12000 }
 
 [state rain]
-facing = { kind = anchor, anchor = require.face_rain }
-policies = [policy.rain]
+facing = { kind = anchor, anchor = face_rain }
+policies = [rain]
 
 [policy/fixed rain]
-invoke = invoke.rain
+invoke = rain
 first_after_ms = 1000
 repeat_ms = 30000
 
 [invoke rain]
-member = member.rain_of_fire
-variation = { kind = proxy_offset, role = require.proxy_rain, offset_slot = 3 }
+member = rain_of_fire
+variation = { kind = proxy_offset, role = proxy_rain, offset_slot = 3 }
 
 [transition/elapsed]
-from = state.bolts
-to = state.rain
+from = bolts
+to = rain
 after_ms = 23000
 
 [transition/elapsed]
-from = state.curse
-to = state.bolts
+from = curse
+to = bolts
 after_ms = 3000
 
 [transition/elapsed]
-from = state.rain
-to = state.curse
+from = rain
+to = curse
 after_ms = 4000

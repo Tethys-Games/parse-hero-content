@@ -24,9 +24,9 @@ cooldown_owner = entitlement
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [interaction/grant dispel]
 site = object_dispel
 range_mm = 2500
-grant = grant.dispel
+grant = dispel

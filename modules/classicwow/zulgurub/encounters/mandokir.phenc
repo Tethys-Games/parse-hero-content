@@ -13,14 +13,14 @@ site = raptor
 health = "min(240 * N, 18000)"
 
 [composition/pull]
-roles = [role.bloodlord, role.raptor]
+roles = [bloodlord, raptor]
 entry_sites = human_entries
 deadline_ms = 112000
 attack_requires_sight = true
 
 [watch]
-role = role.bloodlord
-companion = role.raptor
+role = bloodlord
+companion = raptor
 starts_ms = [24000, 58000]
 warning_ms = 3000
 duration_ms = 5000

@@ -1,6 +1,6 @@
 behavior sulfuron
-initial_state = state.hand
-observe_arrival = navigation.destination
+initial_state = hand
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -18,70 +18,70 @@ stop_distance_mm = 150
 [require/anchor face_pressure]
 
 [state hand]
-navigation = { profile = navigation.patrol }
-policies = [policy.hand]
+navigation = { profile = patrol }
+policies = [hand]
 
 [policy/fixed hand]
-invoke = invoke.hand
+invoke = hand
 first_after_ms = 1200
 repeat_ms = 30000
 
 [invoke hand]
-member = member.hand_of_ragnaros
+member = hand_of_ragnaros
 
 [state pressure]
-facing = { kind = anchor, anchor = require.face_pressure }
-navigation = { profile = navigation.patrol }
-policies = [policy.pressure]
+facing = { kind = anchor, anchor = face_pressure }
+navigation = { profile = patrol }
+policies = [pressure]
 
 [policy/fixed pressure]
-invoke = invoke.pressure
+invoke = pressure
 first_after_ms = 1000
 repeat_ms = 4000
 
 [invoke pressure]
-member = member.sulfuron_strike
+member = sulfuron_strike
 
 [state shout]
-navigation = { profile = navigation.patrol }
-policies = [policy.shout]
+navigation = { profile = patrol }
+policies = [shout]
 
 [policy/fixed shout]
-invoke = invoke.shout
+invoke = shout
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke shout]
-member = member.demoralizing_shout
+member = demoralizing_shout
 
 [state spear]
-navigation = { profile = navigation.patrol }
-policies = [policy.spear]
+navigation = { profile = patrol }
+policies = [spear]
 
 [policy/fixed spear]
-invoke = invoke.spear
+invoke = spear
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke spear]
-member = member.flame_spear
+member = flame_spear
 
 [transition/elapsed]
-from = state.hand
-to = state.shout
+from = hand
+to = shout
 after_ms = 4000
 
 [transition/elapsed]
-from = state.pressure
-to = state.hand
+from = pressure
+to = hand
 after_ms = 12000
 
 [transition/elapsed]
-from = state.shout
-to = state.spear
+from = shout
+to = spear
 after_ms = 2500
 
 [transition/elapsed]
-from = state.spear
-to = state.pressure
+from = spear
+to = pressure
 after_ms = 3500

@@ -5,7 +5,7 @@ height_mm = 2300
 health = 600
 accent = "#62ba7e"
 abilities = [
-    { id = venom_volley, definition = ability.venom_volley },
-    { id = toxin_cloud, definition = ability.toxin_cloud },
-    { id = poison_shock, definition = ability.poison_shock },
+    { id = venom_volley, definition = venom_volley },
+    { id = toxin_cloud, definition = toxin_cloud },
+    { id = poison_shock, definition = poison_shock },
 ]

@@ -1,42 +1,42 @@
 behavior gahzranka
-initial_state = state.shore
+initial_state = shore
 
 [require/anchor landing_stage]
 [require/anchor east_shore]
 
 [state shore]
-facing = { kind = anchor, anchor = require.landing_stage }
-policies = [policy.breath, policy.slam]
+facing = { kind = anchor, anchor = landing_stage }
+policies = [breath, slam]
 
 [policy/fixed breath]
-invoke = invoke.breath
+invoke = breath
 clock = combat_start
 first_after_ms = 4000
 repeat_ms = 20000
 
 [invoke breath]
-member = member.frost_breath
+member = frost_breath
 
 [policy/fixed slam]
-invoke = invoke.slam
+invoke = slam
 clock = combat_start
 first_after_ms = 9000
 repeat_ms = 20000
 
 [invoke slam]
-member = member.slam
+member = slam
 
 # Each visit offers a short sequence. Only accepted marks occupy a place.
 [state geyser]
-policies = [policy.mark]
+policies = [mark]
 
 [policy/fixed mark]
-invoke = invoke.mark
+invoke = mark
 first_after_ms = 1
 repeat_ms = 100
 
 [invoke mark]
-member = member.massive_geyser
+member = massive_geyser
 recipient = {
     cohort = enrolled_humans,
     order = cycling,
@@ -47,19 +47,19 @@ recipient = {
 }
 
 [state return]
-facing = { kind = anchor, anchor = require.east_shore }
-policies = [policy.return]
+facing = { kind = anchor, anchor = east_shore }
+policies = [return]
 
 [policy/fixed return]
-invoke = invoke.return
+invoke = return
 first_after_ms = 100
 
 [invoke return]
-member = member.frost_breath
+member = frost_breath
 
 [transition/window]
-from = state.shore
-to = state.geyser
+from = shore
+to = geyser
 after_ms = 1
 clock = combat_start
 first_after_ms = 14000
@@ -68,13 +68,13 @@ width_ms = 250
 count = 2
 
 [transition/elapsed]
-from = state.geyser
-to = state.shore
+from = geyser
+to = shore
 after_ms = 500
 
 [transition/window]
-from = state.shore
-to = state.return
+from = shore
+to = return
 after_ms = 1
 clock = combat_start
 first_after_ms = 19000
@@ -83,6 +83,6 @@ width_ms = 250
 count = 2
 
 [transition/elapsed]
-from = state.return
-to = state.shore
+from = return
+to = shore
 after_ms = 3000

@@ -27,21 +27,21 @@ required_for_victory = false
 health = "80 * ceil_div(N, 3)"
 
 [composition/pull]
-roles = [role.pursuer, group.eggs, role.hatchling]
+roles = [pursuer, group.eggs, hatchling]
 entry_sites = human_entries
 deadline_ms = 130000
 
 [wave_schedule hatchlings]
-roles = [role.hatchling]
-on_defeat = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
+roles = [hatchling]
+on_defeat = [egg_one, egg_two, egg_three, egg_four, egg_five, egg_six]
 batch_size = "min(3, ceil_div(N, 2))"
 active_limit = 8
 entry_ms = 500
 
 [shell]
-role = role.pursuer
-objects = [role.egg_one, role.egg_two, role.egg_three, role.egg_four, role.egg_five, role.egg_six]
-trigger_grant = grant.remote_trigger
+role = pursuer
+objects = [egg_one, egg_two, egg_three, egg_four, egg_five, egg_six]
+trigger_grant = remote_trigger
 prime_percent = 35
 hits = 3
 radius_mm = 3600
@@ -69,16 +69,7 @@ range_mm = 2500
 [interaction/grant_choices tools]
 site = supplies
 range_mm = 2500
-grants = [grant.remote_trigger, grant.hatchling_snare]
-
-[grant/interaction remote_trigger]
-definition = remote_egg_trigger
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction hatchling_snare]
-definition = hatchling_snare
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = remote_trigger, slot = 1, definition = remote_egg_trigger },
+    { id = hatchling_snare, slot = 2 },
+]

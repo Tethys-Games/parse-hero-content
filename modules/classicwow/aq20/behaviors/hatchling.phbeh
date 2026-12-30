@@ -1,6 +1,6 @@
 behavior hatchling
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,14 +17,14 @@ speed_mm_per_second = 3200
 stop_distance_mm = 150
 
 [state pursue]
-navigation = { profile = navigation.patrol }
-policies = [policy.bite]
+navigation = { profile = patrol }
+policies = [bite]
 
 [policy/fixed bite]
-invoke = invoke.bite
+invoke = bite
 first_after_ms = 600
 repeat_ms = 1500
 
 [invoke bite]
-member = member.bite
+member = bite
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }

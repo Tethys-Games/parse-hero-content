@@ -1,9 +1,9 @@
 class geddon
 player_selectable = false
 abilities = [
-    { id = ignite, definition = ability.ignite, resource = resource.energy },
-    { id = living_bomb, definition = ability.living_bomb, resource = resource.energy },
-    { id = inferno, definition = ability.inferno, resource = resource.energy },
+    { id = ignite, definition = ignite, resource = energy },
+    { id = living_bomb, definition = living_bomb, resource = energy },
+    { id = inferno, definition = inferno, resource = energy },
 ]
 
 [resource/bounded_int energy]

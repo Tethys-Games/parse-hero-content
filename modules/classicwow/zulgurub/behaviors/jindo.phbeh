@@ -1,34 +1,34 @@
 behavior jindo
-initial_state = state.watch
+initial_state = watch
 
 [state watch]
 
 # The observer exists only on a solo Pull. Both offers use one cooldown.
 [state control]
-policies = [policy.control]
+policies = [control]
 
 [policy/ready control]
-candidates = [invoke.observer, invoke.player]
+candidates = [observer, player]
 
 [invoke observer]
-member = member.hex
-recipient = { cohort = named_role, role = role.ally, movement = hold, range_mm = 12000 }
+member = hex
+recipient = { cohort = named_role, role = ally, movement = hold, range_mm = 12000 }
 
 [invoke player]
-member = member.hex
+member = hex
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 # A new visit resets the quota. Removing a curse preserves the spent place.
 [state visions]
-policies = [policy.mark]
+policies = [mark]
 
 [policy/fixed mark]
-invoke = invoke.mark
+invoke = mark
 first_after_ms = 1
 repeat_ms = 100
 
 [invoke mark]
-member = member.delusions
+member = delusions
 recipient = {
     cohort = enrolled_humans,
     order = cycling,
@@ -39,8 +39,8 @@ recipient = {
 }
 
 [transition/window]
-from = state.watch
-to = state.control
+from = watch
+to = control
 after_ms = 1
 clock = combat_start
 first_after_ms = 14000
@@ -49,13 +49,13 @@ width_ms = 500
 count = 1
 
 [transition/elapsed]
-from = state.control
-to = state.watch
+from = control
+to = watch
 after_ms = 1000
 
 [transition/window]
-from = state.watch
-to = state.visions
+from = watch
+to = visions
 after_ms = 1
 clock = combat_start
 first_after_ms = 24000
@@ -64,6 +64,6 @@ width_ms = 250
 count = 5
 
 [transition/elapsed]
-from = state.visions
-to = state.watch
+from = visions
+to = watch
 after_ms = 500

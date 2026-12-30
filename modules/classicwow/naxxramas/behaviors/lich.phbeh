@@ -1,14 +1,14 @@
 behavior lich
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, -2400)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.chains]
+candidates = [chains]
 
 [invoke chains]
-member = member.chains
-recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.chains, range_mm = 12000, first_after_ms = 1000 }
+member = chains
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = chains, range_mm = 12000, first_after_ms = 1000 }

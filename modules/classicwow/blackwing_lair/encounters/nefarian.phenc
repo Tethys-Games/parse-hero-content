@@ -50,21 +50,21 @@ site = body_9
 required_for_victory = false
 
 [composition/pull]
-roles = [role.nefarian, role.companion, role.left, role.right, role.chromatic, role.bone, role.wind, role.fire, role.infernal]
+roles = [nefarian, companion, left, right, chromatic, bone, wind, fire, infernal]
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
 [doors]
-role = role.nefarian
-ally = role.companion
-left = role.left
-right = role.right
-chromatic = role.chromatic
-bone = role.bone
-wind = role.wind
-fire = role.fire
-infernal = role.infernal
+role = nefarian
+ally = companion
+left = left
+right = right
+chromatic = chromatic
+bone = bone
+wind = wind
+fire = fire
+infernal = infernal
 sites = [west, east, tempest, nova, meteor, origin, rally]
 radius_mm = 4400
 first_after_ms = 1000
@@ -79,17 +79,17 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supply
 range_mm = 2500
-grants = [grant.door_strike, grant.landing_ward, grant.lift_magic, grant.lift_curse, grant.escape_root, grant.feral_technique]
+grants = [door_strike, landing_ward, lift_magic, lift_curse, escape_root, feral_technique]
 
 [interaction/grant_choices techniques]
 site = reserve
 range_mm = 2500
-grants = [grant.add_bind, grant.safeguard]
+grants = [add_bind, safeguard]
 
 [interaction/grant_choices recovery]
 site = aid
 range_mm = 2500
-grants = [grant.field_recovery, grant.defensive_guard]
+grants = [field_recovery, defensive_guard]
 
 [grant/interaction door_strike]
 definition = door_strike

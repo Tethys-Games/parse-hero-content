@@ -597,8 +597,8 @@ ability_form = [spell]
 impact = flash
 tint = green
 behavior eastern_echo
-initial_state = state.route
-observe_arrival = navigation.destination
+initial_state = route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -615,10 +615,10 @@ speed_mm_per_second = 1410
 stop_distance_mm = 120
 
 [state route]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }
 behavior glob
-initial_state = state.wait
-observe_arrival = navigation.destination
+initial_state = wait
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -635,10 +635,10 @@ speed_mm_per_second = 650
 stop_distance_mm = 900
 
 [state wait]
-navigation = { profile = navigation.attend }
+navigation = { profile = attend }
 behavior temple_scarab
-initial_state = state.hunt
-observe_arrival = navigation.destination
+initial_state = hunt
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -658,89 +658,89 @@ stop_distance_mm = 1100
 # Clocks keep advancing while asleep. The route and bite become
 # available on positive damage or a transformation.
 [state hunt]
-navigation = { profile = navigation.hunt }
-policies = [policy.bite]
+navigation = { profile = hunt }
+policies = [bite]
 
 [policy/fixed bite]
-invoke = invoke.bite
+invoke = bite
 first_after_ms = 1200
 repeat_ms = 2600
 
 [invoke bite]
-member = member.bite
+member = bite
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
 behavior vek_lor
-initial_state = state.dais
+initial_state = dais
 
 [state dais]
-policies = [policy.arcane_burst, policy.blizzard, policy.shadow_bolt]
+policies = [arcane_burst, blizzard, shadow_bolt]
 
 [policy/fixed arcane_burst]
-invoke = invoke.arcane_burst
+invoke = arcane_burst
 clock = combat_start
 first_after_ms = 3400
 repeat_ms = 10000
 
 [invoke arcane_burst]
-member = member.arcane_burst
+member = arcane_burst
 
 [policy/fixed blizzard]
-invoke = invoke.blizzard
+invoke = blizzard
 clock = combat_start
 first_after_ms = 6800
 repeat_ms = 15000
 
 [invoke blizzard]
-member = member.blizzard
+member = blizzard
 
 [policy/fixed shadow_bolt]
-invoke = invoke.shadow_bolt
+invoke = shadow_bolt
 clock = combat_start
 first_after_ms = 2000
 repeat_ms = 8000
 
 [invoke shadow_bolt]
-member = member.shadow_bolt
+member = shadow_bolt
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 behavior vek_nilash
-initial_state = state.dais
+initial_state = dais
 
 [state dais]
-policies = [policy.uppercut]
+policies = [uppercut]
 
 [policy/fixed uppercut]
-invoke = invoke.uppercut
+invoke = uppercut
 clock = combat_start
 first_after_ms = 5400
 repeat_ms = 10000
 
 [invoke uppercut]
-member = member.uppercut
+member = uppercut
 behavior viscidus
-initial_state = state.active
+initial_state = active
 
 [state active]
-policies = [policy.toxin, policy.shock]
+policies = [toxin, shock]
 
 [policy/fixed toxin]
-invoke = invoke.toxin
+invoke = toxin
 clock = combat_start
 first_after_ms = 6000
 repeat_ms = 13000
 
 [invoke toxin]
-member = member.toxin_cloud
+member = toxin_cloud
 
 [state volley]
-policies = [policy.venom]
+policies = [venom]
 
 [policy/fixed venom]
-invoke = invoke.venom
+invoke = venom
 first_after_ms = 1
 repeat_ms = 200
 
 [invoke venom]
-member = member.venom_volley
+member = venom_volley
 recipient = {
     cohort = enrolled_humans,
     order = cycling,
@@ -751,17 +751,17 @@ recipient = {
 }
 
 [policy/fixed shock]
-invoke = invoke.shock
+invoke = shock
 clock = combat_start
 first_after_ms = 12000
 repeat_ms = 14000
 
 [invoke shock]
-member = member.poison_shock
+member = poison_shock
 
 [transition/window]
-from = state.active
-to = state.volley
+from = active
+to = volley
 after_ms = 1
 clock = combat_start
 first_after_ms = 9000
@@ -770,12 +770,12 @@ width_ms = 700
 count = 7
 
 [transition/elapsed]
-from = state.volley
-to = state.active
+from = volley
+to = active
 after_ms = 700
 behavior western_echo
-initial_state = state.route
-observe_arrival = navigation.destination
+initial_state = route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -792,7 +792,7 @@ speed_mm_per_second = 1620
 stop_distance_mm = 120
 
 [state route]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }
 effect caustic_blood
 description = "Take 29 poison damage every two seconds for three pulses. Antivenom removes one poison from you or an ally."
 disposition = harmful
@@ -887,21 +887,21 @@ required_for_victory = false
 health = "min(30 + 32 * N, 126)"
 
 [composition/pull]
-roles = [role.watching_eye, role.carapace, role.western_echo, role.eastern_echo, role.small_eye, role.small_claw, role.giant_eye, role.giant_claw, role.flesh]
+roles = [watching_eye, carapace, western_echo, eastern_echo, small_eye, small_claw, giant_eye, giant_claw, flesh]
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
 [chamber]
-eye = role.watching_eye
-body = role.carapace
-first_echo = role.western_echo
-second_echo = role.eastern_echo
-small_eye = role.small_eye
-small_claw = role.small_claw
-giant_eye = role.giant_eye
-giant_claw = role.giant_claw
-flesh = role.flesh
+eye = watching_eye
+body = carapace
+first_echo = western_echo
+second_echo = eastern_echo
+small_eye = small_eye
+small_claw = small_claw
+giant_eye = giant_eye
+giant_claw = giant_claw
+flesh = flesh
 sites = [release_1, release_2, release_3, release_4, release_5, release_6, release_7, release_8, release_9, release_10, release_11]
 window_ms = 30000
 allowance_ms = 10000
@@ -915,7 +915,11 @@ range_mm = 2600
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 3000
-grants = [grant.stop_channel, grant.stun_beam, grant.seal]
+personal_tools = [
+    { id = stop_channel, slot = 1 },
+    { id = stun_beam, slot = 2 },
+    { id = seal, slot = 3 },
+]
 
 [interaction/entry devour]
 site = devour
@@ -928,24 +932,6 @@ range_mm = 2200
 [interaction/hold hold]
 site = hold
 range_mm = 2200
-
-[grant/interaction stop_channel]
-definition = stop_channel
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction stun_beam]
-definition = stun_beam
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction seal]
-definition = seal
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
 encounter twin_emperors
 map = twin_hall
 player_health = 1000
@@ -974,14 +960,14 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.blade, role.caster, group.scarabs]
+roles = [blade, caster, group.scarabs]
 entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
 [shared_vitality]
-physical = role.blade
-magical = role.caster
+physical = blade
+magical = caster
 
 [daises]
 sites = [west_pad, east_pad]
@@ -990,20 +976,20 @@ warning_ms = 3500
 release_ms = 2000
 grace_ms = 6000
 solo_extra_ms = 6000
-rebind_grant = grant.rebind
+rebind_grant = rebind
 healing = 55
 bolt_slot = 3
 ward_charges = 4
 
 [bugs]
-members = [role.scarab_a, role.scarab_b, role.scarab_c, role.scarab_d, role.scarab_e, role.scarab_f, role.scarab_g, role.scarab_h]
+members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
 mutation_ms = 17000
 fuse_ms = 47000
 warning_ms = 3000
 radius_mm = 6000
 damage = 220
 extra_ms = 78000
-control_grant = grant.control_bug
+control_grant = control_bug
 
 [interaction/pull start]
 site = start
@@ -1012,31 +998,12 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supply
 range_mm = 2500
-grants = [grant.physical_strike, grant.arcane_strike, grant.rebind, grant.control_bug]
-
-[grant/interaction physical_strike]
-definition = physical_strike
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction arcane_strike]
-definition = arcane_strike
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction rebind]
-definition = rebind
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction control_bug]
-definition = control_bug
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = physical_strike, slot = 1 },
+    { id = arcane_strike, slot = 2 },
+    { id = rebind, slot = 3 },
+    { id = control_bug, slot = 4 },
+]
 encounter viscidus
 map = slime_hall
 player_health = 1000
@@ -1053,13 +1020,13 @@ health = "120 + 8 * N"
 required_for_victory = false
 
 [composition/pull]
-roles = [role.core, role.glob]
+roles = [core, glob]
 entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
 [freeze]
-role = role.core
+role = core
 frost_hits = 8
 shatter_hits = 6
 frozen_ms = 14000
@@ -1067,7 +1034,7 @@ cloud_slot = 2
 speed_permille = 500
 
 [globs]
-glob = role.glob
+glob = glob
 center = center
 radius_mm = 1500
 lanes = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]
@@ -1079,26 +1046,11 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supply
 range_mm = 2500
-grants = [grant.frost_pulse, grant.shatter_strike, grant.antivenom]
-
-[grant/interaction frost_pulse]
-definition = frost_pulse
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction shatter_strike]
-definition = shatter_strike
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction antivenom]
-definition = antivenom
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 3
+personal_tools = [
+    { id = frost_pulse, slot = 1 },
+    { id = shatter_strike, slot = 2 },
+    { id = antivenom, slot = 3, uses_per_attempt = 3 },
+]
 map separate_chambers
 
 [ground_region outer]
@@ -1312,7 +1264,7 @@ radius_mm = 370
 height_mm = 1200
 health = 194
 accent = "#82b456"
-abilities = [{ id = bite, definition = ability.scarab_bite }]
+abilities = [{ id = bite, definition = scarab_bite }]
 
 [classification]
 actor = [temple_insect]
@@ -1323,9 +1275,9 @@ height_mm = 2200
 health = 1400
 accent = "#9a78de"
 abilities = [
-    { id = arcane_burst, definition = ability.arcane_burst },
-    { id = blizzard, definition = ability.blizzard },
-    { id = shadow_bolt, definition = ability.shadow_bolt },
+    { id = arcane_burst, definition = arcane_burst },
+    { id = blizzard, definition = blizzard },
+    { id = shadow_bolt, definition = shadow_bolt },
 ]
 
 [classification]
@@ -1337,7 +1289,7 @@ height_mm = 2200
 health = 1900
 accent = "#ed9e55"
 abilities = [
-    { id = uppercut, definition = ability.uppercut },
+    { id = uppercut, definition = uppercut },
 ]
 
 [classification]
@@ -1349,9 +1301,9 @@ height_mm = 2300
 health = 600
 accent = "#62ba7e"
 abilities = [
-    { id = venom_volley, definition = ability.venom_volley },
-    { id = toxin_cloud, definition = ability.toxin_cloud },
-    { id = poison_shock, definition = ability.poison_shock },
+    { id = venom_volley, definition = venom_volley },
+    { id = toxin_cloud, definition = toxin_cloud },
+    { id = poison_shock, definition = poison_shock },
 ]
 npc watching_eye
 radius_mm = 850

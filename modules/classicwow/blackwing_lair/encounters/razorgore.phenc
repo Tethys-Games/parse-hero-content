@@ -32,7 +32,7 @@ required_for_victory = false
 protect_while_allied = true
 health = "400 + 100 * min(N, 4)"
 possessed_damage_multiplier = "value.wave_strength"
-hostile_after_group = objective_group.eggs
+hostile_after_group = eggs
 hostile_health = "min(250 * N, 65000)"
 
 [role legionnaire]
@@ -54,8 +54,8 @@ health = "85 * ceil_div(N, 4)"
 expression = "min(N, 4)"
 
 [wave_schedule reinforcements]
-phase = phase.egg_work
-roles = [role.legionnaire, role.mage, role.dragonspawn]
+phase = egg_work
+roles = [legionnaire, mage, dragonspawn]
 lanes = wave_lanes
 first_after_ms = 6000
 repeat_ms = 12000
@@ -66,34 +66,34 @@ entry_ms = 1500
 defer = { role = mage, frozen_humans_equal = 1, while_controlled = razorgore }
 
 [composition/pull]
-roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore, role.legionnaire, role.mage, role.dragonspawn]
+roles = [grethok, guard_south, guard_north, razorgore, legionnaire, mage, dragonspawn]
 entry_sites = human_entries
 deadline_ms = 180000
 
 [phase opening]
 initial = true
-defeated_roles = [role.grethok, role.guard_south, role.guard_north]
-next = phase.egg_work
+defeated_roles = [grethok, guard_south, guard_north]
+next = egg_work
 
 [phase egg_work]
-completed_group = objective_group.eggs
-next = phase.final_combat
+completed_group = eggs
+next = final_combat
 
 [phase final_combat]
 until = encounter_end
 
 [command/state]
-phase = phase.final_combat
-role = role.razorgore
-behavior = behavior.razorgore
-state = state.return_to_center
+phase = final_combat
+role = razorgore
+behavior = razorgore
+state = return_to_center
 after_ms = 0
 
 [command/state]
-phase = phase.final_combat
-role = role.dragonspawn
-behavior = behavior.dragonspawn_pursuit
-state = state.final
+phase = final_combat
+role = dragonspawn
+behavior = dragonspawn_pursuit
+state = final
 after_ms = 0
 
 [objective_group eggs]
@@ -108,12 +108,12 @@ duration_ms = 2000
 [control_policy dominate]
 maximum_concurrent = 1
 humans_per_slot = 2
-solo_navigation = control_navigation.dominate
+solo_navigation = dominate
 
 [bind/effect_control]
-effect = effect.dominate_mind
-parameter = require.controller
-value = control_policy.dominate
+effect = dominate_mind
+parameter = controller
+value = dominate
 
 [grant/interaction dragon_sleep]
 definition = dragon_sleep
@@ -146,16 +146,16 @@ range_mm = 2500
 [interaction/possession orb]
 site = orb
 range_mm = 2500
-capability = voluntary_control.orb_turn
+capability = orb_turn
 
 [voluntary_control orb_turn]
-phase = phase.egg_work
-role = role.razorgore
+phase = egg_work
+role = razorgore
 duration_ms = 18000
 exhaustion_ms = 16000
 
 [objective_action]
-phase = phase.egg_work
-role = role.razorgore
-member = member.destroy_egg
-objective_group = objective_group.eggs
+phase = egg_work
+role = razorgore
+member = destroy_egg
+objective_group = eggs

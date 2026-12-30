@@ -5,8 +5,8 @@ height_mm = 1800
 health = 84
 accent = "#3889ee"
 abilities = [
-    { id = armor, definition = ability.azure_scales },
-    { id = attack, definition = ability.frost_siphon },
+    { id = armor, definition = azure_scales },
+    { id = attack, definition = frost_siphon },
 ]
 
 [classification]

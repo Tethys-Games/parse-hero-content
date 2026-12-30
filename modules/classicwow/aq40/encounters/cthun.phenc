@@ -53,21 +53,21 @@ required_for_victory = false
 health = "min(30 + 32 * N, 126)"
 
 [composition/pull]
-roles = [role.watching_eye, role.carapace, role.western_echo, role.eastern_echo, role.small_eye, role.small_claw, role.giant_eye, role.giant_claw, role.flesh]
+roles = [watching_eye, carapace, western_echo, eastern_echo, small_eye, small_claw, giant_eye, giant_claw, flesh]
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
 [chamber]
-eye = role.watching_eye
-body = role.carapace
-first_echo = role.western_echo
-second_echo = role.eastern_echo
-small_eye = role.small_eye
-small_claw = role.small_claw
-giant_eye = role.giant_eye
-giant_claw = role.giant_claw
-flesh = role.flesh
+eye = watching_eye
+body = carapace
+first_echo = western_echo
+second_echo = eastern_echo
+small_eye = small_eye
+small_claw = small_claw
+giant_eye = giant_eye
+giant_claw = giant_claw
+flesh = flesh
 sites = [release_1, release_2, release_3, release_4, release_5, release_6, release_7, release_8, release_9, release_10, release_11]
 window_ms = 30000
 allowance_ms = 10000
@@ -81,7 +81,11 @@ range_mm = 2600
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 3000
-grants = [grant.stop_channel, grant.stun_beam, grant.seal]
+personal_tools = [
+    { id = stop_channel, slot = 1 },
+    { id = stun_beam, slot = 2 },
+    { id = seal, slot = 3 },
+]
 
 [interaction/entry devour]
 site = devour
@@ -94,21 +98,3 @@ range_mm = 2200
 [interaction/hold hold]
 site = hold
 range_mm = 2200
-
-[grant/interaction stop_channel]
-definition = stop_channel
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction stun_beam]
-definition = stun_beam
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction seal]
-definition = seal
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement

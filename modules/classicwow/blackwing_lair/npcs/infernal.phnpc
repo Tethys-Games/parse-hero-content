@@ -5,8 +5,8 @@ height_mm = 2000
 health = 120
 accent = "#d5793f"
 abilities = [
-    { id = armor, definition = ability.infernal_hide },
-    { id = attack, definition = ability.cinder_bolt },
+    { id = armor, definition = infernal_hide },
+    { id = attack, definition = cinder_bolt },
 ]
 
 [classification]

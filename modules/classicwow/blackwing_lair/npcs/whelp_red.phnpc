@@ -5,8 +5,8 @@ health = 40
 behavior = corrupted_whelp
 accent = "#ff6340"
 abilities = [
-    { id = scales, definition = ability.red_scales },
-    { id = bite, definition = ability.corrupted_bite },
+    { id = scales, definition = red_scales },
+    { id = bite, definition = corrupted_bite },
 ]
 
 [classification]

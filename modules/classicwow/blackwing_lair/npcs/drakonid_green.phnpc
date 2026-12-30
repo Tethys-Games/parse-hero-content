@@ -5,9 +5,9 @@ height_mm = 1800
 health = 84
 accent = "#55bb66"
 abilities = [
-    { id = armor, definition = ability.emerald_scales },
-    { id = attack, definition = ability.raking_claw },
-    { id = stomp, definition = ability.emerald_stomp },
+    { id = armor, definition = emerald_scales },
+    { id = attack, definition = raking_claw },
+    { id = stomp, definition = emerald_stomp },
 ]
 
 [classification]

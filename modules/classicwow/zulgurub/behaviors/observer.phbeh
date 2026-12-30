@@ -1,6 +1,6 @@
 behavior observer
-initial_state = state.walk
-observe_arrival = navigation.destination
+initial_state = walk
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,4 +17,4 @@ speed_mm_per_second = 600
 stop_distance_mm = 100
 
 [state walk]
-navigation = { profile = navigation.crossing }
+navigation = { profile = crossing }

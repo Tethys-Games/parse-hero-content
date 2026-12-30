@@ -2349,86 +2349,86 @@ impact = flash
 tint = amber
 paint = wind
 behavior armored_pursuit
-policies = [policy.armor, policy.attack]
-observe_arrival = navigation.destination
+policies = [armor, attack]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed armor]
-invoke = invoke.armor
+invoke = armor
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
 
 [invoke armor]
-member = member.armor
+member = armor
 
 [policy/ready attack]
-candidates = [invoke.attack]
+candidates = [attack]
 
 [invoke attack]
-member = member.attack
+member = attack
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior bone_pursuit
-policies = [policy.attack]
-observe_arrival = navigation.destination
+policies = [attack]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/ready attack]
-candidates = [invoke.attack]
+candidates = [attack]
 
 [invoke attack]
-member = member.attack
+member = attack
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior broodlord
-initial_state = state.hold
+initial_state = hold
 
 [require/anchor correction]
 
 [state hold]
 facing = { kind = captured }
-policies = [policy.cleave, policy.blast_wave, policy.knock_away]
+policies = [cleave, blast_wave, knock_away]
 
 [policy/fixed cleave]
-invoke = invoke.cleave
+invoke = cleave
 first_after_ms = 5000
 repeat_ms = 10000
 
 [invoke cleave]
-member = member.cleave
-variation = { kind = reference_turn, anchor = require.correction }
+member = cleave
+variation = { kind = reference_turn, anchor = correction }
 
 [policy/fixed blast_wave]
-invoke = invoke.blast_wave
+invoke = blast_wave
 first_after_ms = 9000
 repeat_ms = 20000
 
 [invoke blast_wave]
-member = member.blast_wave
+member = blast_wave
 
 [policy/fixed knock_away]
-invoke = invoke.knock_away
+invoke = knock_away
 first_after_ms = 12000
 repeat_ms = 20000
 
 [invoke knock_away]
-member = member.knock_away
+member = knock_away
 behavior chromaggus
-initial_state = state.watch
+initial_state = watch
 
 [state watch]
 facing = { kind = captured }
-policies = [policy.breaths, policy.afflictions, policy.frenzy, policy.claw]
+policies = [breaths, afflictions, frenzy, claw]
 
 [policy/fixed breaths]
 announced_pair = [
-    invoke.incinerate, invoke.frost_burn, invoke.corrosive_acid,
-    invoke.ignite_flesh, invoke.time_lapse,
+    incinerate, frost_burn, corrosive_acid,
+    ignite_flesh, time_lapse,
 ]
 pair_seed = 37
 clock = combat_start
@@ -2436,320 +2436,320 @@ first_after_ms = 24000
 repeat_ms = 30000
 
 [invoke incinerate]
-member = member.incinerate
+member = incinerate
 
 [invoke frost_burn]
-member = member.frost_burn
+member = frost_burn
 
 [invoke corrosive_acid]
-member = member.corrosive_acid
+member = corrosive_acid
 
 [invoke ignite_flesh]
-member = member.ignite_flesh
+member = ignite_flesh
 
 [invoke time_lapse]
-member = member.time_lapse
+member = time_lapse
 
 # The rotation leaves the four seconds from 23 to 27 free for each breath.
 [policy/fixed afflictions]
-rotation = [invoke.black, invoke.blue, invoke.green, invoke.red, invoke.bronze]
+rotation = [black, blue, green, red, bronze]
 first_after_ms = 4000
 repeat_ms = 6000
 
 [invoke black]
-member = member.affliction_black
+member = affliction_black
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke blue]
-member = member.affliction_blue
+member = affliction_blue
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke green]
-member = member.affliction_green
+member = affliction_green
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke red]
-member = member.affliction_red
+member = affliction_red
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke bronze]
-member = member.affliction_bronze
+member = affliction_bronze
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [policy/fixed frenzy]
-invoke = invoke.frenzy
+invoke = frenzy
 first_after_ms = 13000
 repeat_ms = 30000
 
 [invoke frenzy]
-member = member.frenzy
+member = frenzy
 
 [policy/rate claw]
-invoke = invoke.claw
-attachment = member.frenzy
+invoke = claw
+attachment = frenzy
 first_after_ms = 7000
 repeat_ms = 10000
 
 [invoke claw]
-member = member.chromatic_claw
+member = chromatic_claw
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6000 }
 behavior chromatic_ally
-initial_state = state.watch
+initial_state = watch
 
 [state watch]
-navigation = { profile = navigation.station }
+navigation = { profile = station }
 
 [navigation/point station]
 target_xz_mm = (-1800, 1300)
 stop_distance_mm = 0
 behavior cleave_pursuit
-policies = [policy.ready]
-observe_arrival = navigation.destination
+policies = [ready]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/ready ready]
-candidates = [invoke.cleave]
+candidates = [cleave]
 
 [invoke cleave]
-member = member.cleave
+member = cleave
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior corrupted_whelp
-policies = [policy.scales, policy.bite]
-observe_arrival = navigation.destination
+policies = [scales, bite]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed scales]
-invoke = invoke.scales
+invoke = scales
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
 
 [invoke scales]
-member = member.scales
+member = scales
 
 [policy/ready bite]
-candidates = [invoke.bite]
+candidates = [bite]
 
 [invoke bite]
-member = member.bite
+member = bite
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior death_talon_hatcher
-policies = [policy.flames]
-observe_arrival = navigation.destination
+policies = [flames]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/ready flames]
-candidates = [invoke.flames]
+candidates = [flames]
 
 [invoke flames]
-member = member.growing_flames
+member = growing_flames
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior dragonspawn_pursuit
-initial_state = state.protect
-observe_arrival = navigation.destination
+initial_state = protect
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [state protect]
-policies = [policy.approach_protected]
+policies = [approach_protected]
 
 [state final]
 public_entry = true
-policies = [policy.approach_human]
+policies = [approach_human]
 
 [policy/ready approach_protected]
-candidates = [invoke.strike_protected]
+candidates = [strike_protected]
 
 [policy/ready approach_human]
-candidates = [invoke.strike_human]
+candidates = [strike_human]
 
 [invoke strike_human]
-member = member.heavy_strike
+member = heavy_strike
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 
 [invoke strike_protected]
-member = member.heavy_strike
-recipient = { cohort = named_role, movement = approach, role = role.razorgore }
+member = heavy_strike
+recipient = { cohort = named_role, movement = approach, role = razorgore }
 behavior ebonroc
-initial_state = state.watch
+initial_state = watch
 
 [state watch]
 facing = { kind = captured }
-policies = [policy.wing, policy.shadow]
+policies = [wing, shadow]
 
 [policy/fixed wing]
-invoke = invoke.wing
+invoke = wing
 first_after_ms = 16000
 repeat_ms = 27000
 
 [invoke wing]
-member = member.wing_buffet
+member = wing_buffet
 
 # Each second breath follows a Buffet, after its loss of margin has applied.
 [policy/fixed shadow]
-invoke = invoke.shadow
+invoke = shadow
 first_after_ms = 6000
 repeat_ms = 13500
 
 [invoke shadow]
-member = member.shadow_flame
+member = shadow_flame
 behavior firemaw
-initial_state = state.watch
+initial_state = watch
 
 [require/anchor correction]
 
 [state watch]
 facing = { kind = captured }
-policies = [policy.buffet, policy.wing, policy.shadow]
+policies = [buffet, wing, shadow]
 
 [policy/fixed buffet]
-invoke = invoke.buffet
+invoke = buffet
 first_after_ms = 4000
 repeat_ms = 7000
 
 [invoke buffet]
-member = member.flame_buffet
+member = flame_buffet
 
 [policy/fixed wing]
-invoke = invoke.wing
+invoke = wing
 first_after_ms = 16000
 repeat_ms = 21000
 
 [invoke wing]
-member = member.wing_buffet
+member = wing_buffet
 
 [policy/fixed shadow]
-invoke = invoke.shadow
+invoke = shadow
 first_after_ms = 7000
 repeat_ms = 14000
 
 [invoke shadow]
-member = member.shadow_flame
-variation = { kind = reference_turn, anchor = require.correction }
+member = shadow_flame
+variation = { kind = reference_turn, anchor = correction }
 behavior flamegor
-initial_state = state.watch
+initial_state = watch
 
 [require/anchor correction]
 
 [state watch]
 facing = { kind = captured }
-policies = [policy.frenzy, policy.nova, policy.wing, policy.shadow]
+policies = [frenzy, nova, wing, shadow]
 
 [policy/fixed frenzy]
-invoke = invoke.frenzy
+invoke = frenzy
 first_after_ms = 15000
 repeat_ms = 30000
 admission_window_ms = 1800
 
 [invoke frenzy]
-member = member.frenzy
+member = frenzy
 
 [policy/fixed nova]
-invoke = invoke.nova
-requires_attachment = member.frenzy
+invoke = nova
+requires_attachment = frenzy
 first_after_ms = 18000
 repeat_ms = 3000
 
 [invoke nova]
-member = member.fire_nova
+member = fire_nova
 
 [policy/fixed wing]
-invoke = invoke.wing
+invoke = wing
 first_after_ms = 16000
 repeat_ms = 30000
 
 [invoke wing]
-member = member.wing_buffet
+member = wing_buffet
 
 [policy/rate shadow]
-invoke = invoke.shadow
-attachment = member.frenzy
+invoke = shadow
+attachment = frenzy
 first_after_ms = 7000
 repeat_ms = 12000
 
 [invoke shadow]
-member = member.shadow_flame
-variation = { kind = reference_turn, anchor = require.correction }
+member = shadow_flame
+variation = { kind = reference_turn, anchor = correction }
 behavior grethok
-policies = [policy.missiles, policy.slow, policy.dominate, policy.polymorph]
-observe_arrival = navigation.opening
+policies = [missiles, slow, dominate, polymorph]
+observe_arrival = opening
 
 [navigation/point opening]
 target_xz_mm = (-14000, 0)
 stop_distance_mm = 160
 
 [policy/fixed missiles]
-invoke = invoke.missiles
+invoke = missiles
 clock = combat_start
 first_after_ms = 250
 second_after_ms = 16500
 repeat_ms = 20000
 
 [invoke missiles]
-member = member.missiles
+member = missiles
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 
 [policy/fixed slow]
-invoke = invoke.slow
+invoke = slow
 clock = combat_start
 first_after_ms = 4500
 repeat_ms = 20000
 
 [invoke slow]
-member = member.slow
+member = slow
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 
 [policy/fixed dominate]
-invoke = invoke.dominate
+invoke = dominate
 clock = combat_start
 first_after_ms = 7000
 repeat_ms = 20000
 
 [invoke dominate]
-member = member.dominate
+member = dominate
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 
 [policy/fixed polymorph]
-invoke = invoke.polymorph
+invoke = polymorph
 clock = combat_start
 first_after_ms = 14000
 repeat_ms = 20000
 
 [invoke polymorph]
-member = member.polymorph
+member = polymorph
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior mage_pursuit
-policies = [policy.ready]
-observe_arrival = navigation.destination
+policies = [ready]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/ready ready]
-candidates = [invoke.explosion, invoke.fireball]
+candidates = [explosion, fireball]
 
 [invoke explosion]
-member = member.explosion
+member = explosion
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 4000 }
 
 [invoke fireball]
-member = member.fireball
+member = fireball
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 behavior razorgore
-initial_state = state.protected
-observe_arrival = navigation.center
+initial_state = protected
+observe_arrival = center
 
 [navigation/point center]
 target_xz_mm = (0, 0)
@@ -2759,129 +2759,129 @@ stop_distance_mm = 250
 
 [state return_to_center]
 public_entry = true
-navigation = { profile = navigation.center }
+navigation = { profile = center }
 
 [transition/condition]
-from = state.return_to_center
-to = state.final_combat
+from = return_to_center
+to = final_combat
 after_ms = 1
 condition = navigation.arrived
 
 [state final_combat]
 facing = { kind = stable, heading_128 = 0 }
-policies = [policy.cleave, policy.stomp, policy.volley, policy.conflagration]
+policies = [cleave, stomp, volley, conflagration]
 
 [policy/fixed cleave]
-invoke = invoke.cleave
+invoke = cleave
 first_after_ms = 1000
 repeat_ms = 26000
 
 [invoke cleave]
-member = member.final_cleave
+member = final_cleave
 
 [policy/fixed stomp]
-invoke = invoke.stomp
+invoke = stomp
 first_after_ms = 4000
 repeat_ms = 26000
 
 [invoke stomp]
-member = member.war_stomp
+member = war_stomp
 
 [policy/fixed volley]
-invoke = invoke.volley
+invoke = volley
 first_after_ms = 7000
 repeat_ms = 26000
 
 [invoke volley]
-member = member.final_fireball_volley
+member = final_fireball_volley
 
 [policy/fixed conflagration]
-invoke = invoke.conflagration
+invoke = conflagration
 first_after_ms = 11500
 repeat_ms = 26000
 
 [invoke conflagration]
-member = member.conflagration
+member = conflagration
 recipient = { cohort = enrolled_humans, order = nearest_forward_point, forward_mm = 5000, movement = hold, reacquire_after_ms = 3000 }
 behavior stomping_pursuit
-policies = [policy.armor, policy.stomp, policy.attack]
-observe_arrival = navigation.destination
+policies = [armor, stomp, attack]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed armor]
-invoke = invoke.armor
+invoke = armor
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
 
 [invoke armor]
-member = member.armor
+member = armor
 
 [policy/fixed stomp]
-invoke = invoke.stomp
+invoke = stomp
 first_after_ms = 3500
 admission_window_ms = 1200
 repeat_ms = 9000
 
 [invoke stomp]
-member = member.stomp
+member = stomp
 
 [policy/ready attack]
-candidates = [invoke.attack]
+candidates = [attack]
 
 [invoke attack]
-member = member.attack
+member = attack
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }
 class chromatic_dragon
 player_selectable = false
 abilities = [
-    { id = incinerate, definition = ability.incinerate },
-    { id = frost_burn, definition = ability.frost_burn },
-    { id = corrosive_acid, definition = ability.corrosive_acid },
-    { id = ignite_flesh, definition = ability.ignite_flesh },
-    { id = time_lapse, definition = ability.time_lapse },
-    { id = affliction_black, definition = ability.affliction_black },
-    { id = affliction_blue, definition = ability.affliction_blue },
-    { id = affliction_green, definition = ability.affliction_green },
-    { id = affliction_red, definition = ability.affliction_red },
-    { id = affliction_bronze, definition = ability.affliction_bronze },
-    { id = frenzy, definition = ability.frenzy },
-    { id = chromatic_claw, definition = ability.chromatic_claw },
+    { id = incinerate, definition = incinerate },
+    { id = frost_burn, definition = frost_burn },
+    { id = corrosive_acid, definition = corrosive_acid },
+    { id = ignite_flesh, definition = ignite_flesh },
+    { id = time_lapse, definition = time_lapse },
+    { id = affliction_black, definition = affliction_black },
+    { id = affliction_blue, definition = affliction_blue },
+    { id = affliction_green, definition = affliction_green },
+    { id = affliction_red, definition = affliction_red },
+    { id = affliction_bronze, definition = affliction_bronze },
+    { id = frenzy, definition = frenzy },
+    { id = chromatic_claw, definition = chromatic_claw },
 ]
 class firemaw
 player_selectable = false
 abilities = [
-    { id = flame_buffet, definition = ability.flame_buffet },
-    { id = shadow_flame, definition = ability.shadow_flame },
-    { id = wing_buffet, definition = ability.wing_buffet },
+    { id = flame_buffet, definition = flame_buffet },
+    { id = shadow_flame, definition = shadow_flame },
+    { id = wing_buffet, definition = wing_buffet },
 ]
 class flamegor
 player_selectable = false
 abilities = [
-    { id = fire_nova, definition = ability.fire_nova },
-    { id = shadow_flame, definition = ability.shadow_flame },
-    { id = wing_buffet, definition = ability.wing_buffet },
-    { id = frenzy, definition = ability.frenzy },
+    { id = fire_nova, definition = fire_nova },
+    { id = shadow_flame, definition = shadow_flame },
+    { id = wing_buffet, definition = wing_buffet },
+    { id = frenzy, definition = frenzy },
 ]
 class lashlayer
 player_selectable = false
 abilities = [
-    { id = cleave, definition = ability.lashlayer_cleave },
-    { id = blast_wave, definition = ability.blast_wave },
-    { id = knock_away, definition = ability.knock_away },
+    { id = cleave, definition = lashlayer_cleave },
+    { id = blast_wave, definition = blast_wave },
+    { id = knock_away, definition = knock_away },
 ]
 class orb_dragon
 player_selectable = false
 abilities = [
-    { id = destroy_egg, definition = ability.destroy_egg },
-    { id = calm_dragonkin, definition = ability.calm_dragonkin },
-    { id = possessed_cleave, definition = ability.possessed_cleave },
-    { id = possessed_fireball_volley, definition = ability.possessed_fireball_volley },
+    { id = destroy_egg, definition = destroy_egg },
+    { id = calm_dragonkin, definition = calm_dragonkin },
+    { id = possessed_cleave, definition = possessed_cleave },
+    { id = possessed_fireball_volley, definition = possessed_fireball_volley },
 ]
-bar = [member.destroy_egg, member.calm_dragonkin, member.possessed_cleave, member.possessed_fireball_volley]
+bar = [destroy_egg, calm_dragonkin, possessed_cleave, possessed_fireball_volley]
 effect add_bind
 disposition = harmful
 dispel_category = none
@@ -3083,7 +3083,7 @@ refresh = reject_active
 
 [periodic]
 interval_ms = 1000
-invoke = { ability = ability.conflagration_pulse, entry = pulse.burn }
+invoke = { ability = conflagration_pulse, entry = burn }
 
 [constraint/stun]
 
@@ -3138,7 +3138,7 @@ duration_ms = 4000
 [require/control_policy controller]
 
 [control/transfer]
-policy = require.controller
+policy = controller
 
 [presentation]
 persistent = ring
@@ -3211,7 +3211,7 @@ duration_ms = 2000
 interval_ms = 1000
 operation = damage
 amount = 6
-drain = { target = recipient, resource = resource.primary, amount = 6, no_resource = skip }
+drain = { target = recipient, resource = primary, amount = 6, no_resource = skip }
 
 [presentation]
 persistent = ring
@@ -3256,7 +3256,7 @@ operation = damage
 amount = 10
 
 [on/natural_expiry]
-invoke = { ability = ability.growing_flames_expiry, entry = event.burst }
+invoke = { ability = growing_flames_expiry, entry = burst }
 when = [stacks, 3, ge]
 
 [presentation]
@@ -3488,7 +3488,7 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.broodlord, group.hatchers, group.whelps]
+roles = [broodlord, group.hatchers, group.whelps]
 entry_sites = human_entries
 deadline_ms = 90000
 choices = { seed = 37217, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
@@ -3499,14 +3499,14 @@ arrive_at = threshold
 arrival_range_mm = 5000
 deadline_ms = 45000
 retry_entry_sites = room_entries
-next = phase.lashlayer
+next = lashlayer
 
 [phase lashlayer]
 until = encounter_end
 
 [wave_schedule respawns]
-phase = phase.approach
-roles = [role.whelp_red, role.whelp_blue]
+phase = approach
+roles = [whelp_red, whelp_blue]
 lanes = clutches
 first_after_ms = 1
 repeat_ms = 6000
@@ -3544,20 +3544,20 @@ site = release_rack
 range_mm = 2500
 
 [suppression]
-phase = phase.approach
+phase = approach
 sites = suppression_traps
 radius_mm = 6100
 reach_mm = 8000
-disarm_grant = grant.disarm_trap
+disarm_grant = disarm_trap
 disable_ms = 10000
 speed_permille = 175
 cast_permille = 2000
 melee_recovery_permille = 2000
 
 [reference_attention]
-phase = phase.lashlayer
-role = role.broodlord
-release_grant = grant.threat_release
+phase = lashlayer
+role = broodlord
+release_grant = threat_release
 knock_slot = 3
 reference_degrees = 180
 margin = 160
@@ -3581,7 +3581,7 @@ required_for_victory = false
 maximum_humans = 1
 
 [composition/pull]
-roles = [role.chromaggus, role.chromatic_ally]
+roles = [chromaggus, chromatic_ally]
 entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
@@ -3593,56 +3593,18 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [
-    grant.remove_curse, grant.cleanse_magic, grant.cure_poison,
-    grant.cure_disease, grant.hourglass_sand, grant.tranquilize, grant.attunement,
+personal_tools = [
+    { id = remove_curse, slot = 1 },
+    { id = cleanse_magic, slot = 2 },
+    { id = cure_poison, slot = 3 },
+    { id = cure_disease, slot = 4 },
+    { id = hourglass_sand, slot = 5, uses_per_attempt = 7 },
+    { id = tranquilize, slot = 6 },
+    { id = attunement, slot = 7 },
 ]
 
-[grant/interaction remove_curse]
-definition = remove_curse
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cleanse_magic]
-definition = cleanse_magic
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cure_poison]
-definition = cure_poison
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cure_disease]
-definition = cure_disease
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction hourglass_sand]
-definition = hourglass_sand
-slot = 5
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 7
-
-[grant/interaction tranquilize]
-definition = tranquilize
-slot = 6
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction attunement]
-definition = attunement
-slot = 7
-placement = supplemental
-cooldown_owner = entitlement
-
 [exposure]
-role = role.chromaggus
+role = chromaggus
 fire_stack_slot = 4
 frost_slow_slot = 2
 corrosion_slot = 3
@@ -3654,19 +3616,19 @@ surge_damage = 180
 burn_damage = 15
 
 [afflictions]
-role = role.chromaggus
+role = chromaggus
 curse_slot = 6
 magic_slot = 7
 poison_slot = 8
 disease_slot = 9
 stun_slot = 10
-proxy = role.chromatic_ally
+proxy = chromatic_ally
 death_heal = 120
 resource_loss = 12
 
 [school_cycle]
-role = role.chromaggus
-attunement_grant = grant.attunement
+role = chromaggus
+attunement_grant = attunement
 interval_ms = 15000
 enrage_percent = 15
 encounter ebonroc
@@ -3679,7 +3641,7 @@ site = lair
 health = "min(1720 * N, 65000)"
 
 [composition/pull]
-roles = [role.ebonroc]
+roles = [ebonroc]
 entry_sites = human_entries
 deadline_ms = 90000
 
@@ -3700,9 +3662,9 @@ site = supplies
 range_mm = 2500
 
 [reference_attention]
-phase = phase.assault
-role = role.ebonroc
-release_grant = grant.threat_release
+phase = assault
+role = ebonroc
+release_grant = threat_release
 knock_slot = 2
 reference_degrees = 180
 margin = 170
@@ -3722,7 +3684,7 @@ heal_amount = 110
 reference_degrees = 245
 
 [exposure]
-role = role.ebonroc
+role = ebonroc
 duration_ms = 7000
 lingering_slot = 1
 lingering_damage = 18
@@ -3737,7 +3699,7 @@ health = "min(1800 * N, 65000)"
 anchors = [{ parameter = correction, value = site.north_reference }]
 
 [composition/pull]
-roles = [role.firemaw]
+roles = [firemaw]
 entry_sites = human_entries
 deadline_ms = 105000
 attack_requires_sight = true
@@ -3754,25 +3716,15 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.threat_release, grant.field_recovery]
-
-[grant/interaction threat_release]
-definition = threat_release
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction field_recovery]
-definition = field_recovery
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 3
+personal_tools = [
+    { id = threat_release, slot = 1 },
+    { id = field_recovery, slot = 2, uses_per_attempt = 3 },
+]
 
 [reference_attention]
-phase = phase.assault
-role = role.firemaw
-release_grant = grant.threat_release
+phase = assault
+role = firemaw
+release_grant = threat_release
 knock_slot = 3
 reference_degrees = 180
 margin = 160
@@ -3781,7 +3733,7 @@ recovery_per_second = 8
 decay_per_second = 20
 
 [exposure]
-role = role.firemaw
+role = firemaw
 fire_stack_slot = 1
 duration_ms = 7000
 burn_window_ms = 11000
@@ -3799,7 +3751,7 @@ health = "min(2000 * N, 65000)"
 anchors = [{ parameter = correction, value = site.north_reference }]
 
 [composition/pull]
-roles = [role.flamegor]
+roles = [flamegor]
 entry_sites = human_entries
 deadline_ms = 90000
 choices = { seed = 47537, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
@@ -3815,31 +3767,16 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.tranquilize, grant.threat_release, grant.field_recovery]
-
-[grant/interaction tranquilize]
-definition = tranquilize
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction threat_release]
-definition = threat_release
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction field_recovery]
-definition = field_recovery
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 3
+personal_tools = [
+    { id = tranquilize, slot = 1 },
+    { id = threat_release, slot = 2 },
+    { id = field_recovery, slot = 3, uses_per_attempt = 3 },
+]
 
 [reference_attention]
-phase = phase.assault
-role = role.flamegor
-release_grant = grant.threat_release
+phase = assault
+role = flamegor
+release_grant = threat_release
 knock_slot = 3
 reference_degrees = 180
 margin = 160
@@ -3848,7 +3785,7 @@ recovery_per_second = 8
 decay_per_second = 20
 
 [exposure]
-role = role.flamegor
+role = flamegor
 duration_ms = 7000
 lingering_slot = 2
 lingering_damage = 18
@@ -3904,21 +3841,21 @@ site = body_9
 required_for_victory = false
 
 [composition/pull]
-roles = [role.nefarian, role.companion, role.left, role.right, role.chromatic, role.bone, role.wind, role.fire, role.infernal]
+roles = [nefarian, companion, left, right, chromatic, bone, wind, fire, infernal]
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
 [doors]
-role = role.nefarian
-ally = role.companion
-left = role.left
-right = role.right
-chromatic = role.chromatic
-bone = role.bone
-wind = role.wind
-fire = role.fire
-infernal = role.infernal
+role = nefarian
+ally = companion
+left = left
+right = right
+chromatic = chromatic
+bone = bone
+wind = wind
+fire = fire
+infernal = infernal
 sites = [west, east, tempest, nova, meteor, origin, rally]
 radius_mm = 4400
 first_after_ms = 1000
@@ -3933,17 +3870,17 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supply
 range_mm = 2500
-grants = [grant.door_strike, grant.landing_ward, grant.lift_magic, grant.lift_curse, grant.escape_root, grant.feral_technique]
+grants = [door_strike, landing_ward, lift_magic, lift_curse, escape_root, feral_technique]
 
 [interaction/grant_choices techniques]
 site = reserve
 range_mm = 2500
-grants = [grant.add_bind, grant.safeguard]
+grants = [add_bind, safeguard]
 
 [interaction/grant_choices recovery]
 site = aid
 range_mm = 2500
-grants = [grant.field_recovery, grant.defensive_guard]
+grants = [field_recovery, defensive_guard]
 
 [grant/interaction door_strike]
 definition = door_strike
@@ -4040,7 +3977,7 @@ required_for_victory = false
 protect_while_allied = true
 health = "400 + 100 * min(N, 4)"
 possessed_damage_multiplier = "value.wave_strength"
-hostile_after_group = objective_group.eggs
+hostile_after_group = eggs
 hostile_health = "min(250 * N, 65000)"
 
 [role legionnaire]
@@ -4062,8 +3999,8 @@ health = "85 * ceil_div(N, 4)"
 expression = "min(N, 4)"
 
 [wave_schedule reinforcements]
-phase = phase.egg_work
-roles = [role.legionnaire, role.mage, role.dragonspawn]
+phase = egg_work
+roles = [legionnaire, mage, dragonspawn]
 lanes = wave_lanes
 first_after_ms = 6000
 repeat_ms = 12000
@@ -4074,34 +4011,34 @@ entry_ms = 1500
 defer = { role = mage, frozen_humans_equal = 1, while_controlled = razorgore }
 
 [composition/pull]
-roles = [role.grethok, role.guard_south, role.guard_north, role.razorgore, role.legionnaire, role.mage, role.dragonspawn]
+roles = [grethok, guard_south, guard_north, razorgore, legionnaire, mage, dragonspawn]
 entry_sites = human_entries
 deadline_ms = 180000
 
 [phase opening]
 initial = true
-defeated_roles = [role.grethok, role.guard_south, role.guard_north]
-next = phase.egg_work
+defeated_roles = [grethok, guard_south, guard_north]
+next = egg_work
 
 [phase egg_work]
-completed_group = objective_group.eggs
-next = phase.final_combat
+completed_group = eggs
+next = final_combat
 
 [phase final_combat]
 until = encounter_end
 
 [command/state]
-phase = phase.final_combat
-role = role.razorgore
-behavior = behavior.razorgore
-state = state.return_to_center
+phase = final_combat
+role = razorgore
+behavior = razorgore
+state = return_to_center
 after_ms = 0
 
 [command/state]
-phase = phase.final_combat
-role = role.dragonspawn
-behavior = behavior.dragonspawn_pursuit
-state = state.final
+phase = final_combat
+role = dragonspawn
+behavior = dragonspawn_pursuit
+state = final
 after_ms = 0
 
 [objective_group eggs]
@@ -4116,12 +4053,12 @@ duration_ms = 2000
 [control_policy dominate]
 maximum_concurrent = 1
 humans_per_slot = 2
-solo_navigation = control_navigation.dominate
+solo_navigation = dominate
 
 [bind/effect_control]
-effect = effect.dominate_mind
-parameter = require.controller
-value = control_policy.dominate
+effect = dominate_mind
+parameter = controller
+value = dominate
 
 [grant/interaction dragon_sleep]
 definition = dragon_sleep
@@ -4154,19 +4091,19 @@ range_mm = 2500
 [interaction/possession orb]
 site = orb
 range_mm = 2500
-capability = voluntary_control.orb_turn
+capability = orb_turn
 
 [voluntary_control orb_turn]
-phase = phase.egg_work
-role = role.razorgore
+phase = egg_work
+role = razorgore
 duration_ms = 18000
 exhaustion_ms = 16000
 
 [objective_action]
-phase = phase.egg_work
-role = role.razorgore
-member = member.destroy_egg
-objective_group = objective_group.eggs
+phase = egg_work
+role = razorgore
+member = destroy_egg
+objective_group = eggs
 map blackwing_hall
 
 [ground_region floor]
@@ -4263,12 +4200,12 @@ members = [
 ]
 
 [site_set wave_lanes]
-members = [site.lane_1, site.lane_2, site.lane_3, site.lane_4]
+members = [lane_1, lane_2, lane_3, lane_4]
 
 [site_set eggs]
 members = [
-    site.egg_01, site.egg_02, site.egg_03, site.egg_04, site.egg_05, site.egg_06,
-    site.egg_07, site.egg_08, site.egg_09, site.egg_10, site.egg_11, site.egg_12,
+    egg_01, egg_02, egg_03, egg_04, egg_05, egg_06,
+    egg_07, egg_08, egg_09, egg_10, egg_11, egg_12,
 ]
 
 [site_set human_entries]
@@ -4412,10 +4349,10 @@ members = [
 ]
 
 [site_set suppression_traps]
-members = [site.gate, site.gallery, site.crossing, site.arch]
+members = [gate, gallery, crossing, arch]
 
 [site_set clutches]
-members = [site.clutch_west, site.clutch_east, site.clutch_lower, site.clutch_upper]
+members = [clutch_west, clutch_east, clutch_lower, clutch_upper]
 
 [site_set human_entries]
 member_prefix = entry
@@ -4485,13 +4422,13 @@ behavior = cleave_pursuit
 radius_mm = 400
 height_mm = 1800
 health = 80
-abilities = [{ id = cleave, definition = ability.blackwing_cleave }]
+abilities = [{ id = cleave, definition = blackwing_cleave }]
 npc blackwing_legionnaire
 behavior = cleave_pursuit
 radius_mm = 400
 height_mm = 1800
 health = 65
-abilities = [{ id = cleave, definition = ability.blackwing_cleave }]
+abilities = [{ id = cleave, definition = blackwing_cleave }]
 
 [classification]
 actor = [wave_attacker]
@@ -4500,7 +4437,7 @@ behavior = mage_pursuit
 radius_mm = 400
 height_mm = 1800
 health = 70
-abilities = [{ id = explosion, definition = ability.arcane_explosion }, { id = fireball, definition = ability.mage_fireball }]
+abilities = [{ id = explosion, definition = arcane_explosion }, { id = fireball, definition = mage_fireball }]
 
 [classification]
 actor = [wave_attacker]
@@ -4510,7 +4447,7 @@ radius_mm = 300
 height_mm = 1200
 health = 52
 accent = "#d8c9ad"
-abilities = [{ id = attack, definition = ability.raking_claw }]
+abilities = [{ id = attack, definition = raking_claw }]
 
 [classification]
 actor = [reanimated]
@@ -4551,7 +4488,7 @@ radius_mm = 400
 height_mm = 1800
 health = 85
 movement_slow_immune = true
-abilities = [{ id = heavy_strike, definition = ability.heavy_strike }]
+abilities = [{ id = heavy_strike, definition = heavy_strike }]
 
 [classification]
 actor = [dragonkin, wave_attacker]
@@ -4564,7 +4501,7 @@ height_mm = 2000
 health = 160
 behavior = death_talon_hatcher
 accent = "#ff8a37"
-abilities = [{ id = growing_flames, definition = ability.growing_flames }]
+abilities = [{ id = growing_flames, definition = growing_flames }]
 
 [classification]
 actor = [dragonkin]
@@ -4580,8 +4517,8 @@ height_mm = 1800
 health = 90
 accent = "#865c9c"
 abilities = [
-    { id = armor, definition = ability.obsidian_scales },
-    { id = attack, definition = ability.cinder_bolt },
+    { id = armor, definition = obsidian_scales },
+    { id = attack, definition = cinder_bolt },
 ]
 
 [classification]
@@ -4593,8 +4530,8 @@ height_mm = 1800
 health = 84
 accent = "#3889ee"
 abilities = [
-    { id = armor, definition = ability.azure_scales },
-    { id = attack, definition = ability.frost_siphon },
+    { id = armor, definition = azure_scales },
+    { id = attack, definition = frost_siphon },
 ]
 
 [classification]
@@ -4606,8 +4543,8 @@ height_mm = 1800
 health = 84
 accent = "#c39745"
 abilities = [
-    { id = armor, definition = ability.bronze_scales },
-    { id = attack, definition = ability.time_rend },
+    { id = armor, definition = bronze_scales },
+    { id = attack, definition = time_rend },
 ]
 
 [classification]
@@ -4619,8 +4556,8 @@ height_mm = 2000
 health = 130
 accent = "#cb5eb7"
 abilities = [
-    { id = armor, definition = ability.prismatic_scales },
-    { id = attack, definition = ability.heavy_strike },
+    { id = armor, definition = prismatic_scales },
+    { id = attack, definition = heavy_strike },
 ]
 
 [classification]
@@ -4632,9 +4569,9 @@ height_mm = 1800
 health = 84
 accent = "#55bb66"
 abilities = [
-    { id = armor, definition = ability.emerald_scales },
-    { id = attack, definition = ability.raking_claw },
-    { id = stomp, definition = ability.emerald_stomp },
+    { id = armor, definition = emerald_scales },
+    { id = attack, definition = raking_claw },
+    { id = stomp, definition = emerald_stomp },
 ]
 
 [classification]
@@ -4646,8 +4583,8 @@ height_mm = 1800
 health = 90
 accent = "#ea5433"
 abilities = [
-    { id = armor, definition = ability.ruby_scales },
-    { id = attack, definition = ability.searing_sweep },
+    { id = armor, definition = ruby_scales },
+    { id = attack, definition = searing_sweep },
 ]
 
 [classification]
@@ -4660,8 +4597,8 @@ behavior = ebonroc
 accent = "#8774bf"
 visual_scale = 115%
 abilities = [
-    { id = shadow_flame, definition = ability.shadow_flame },
-    { id = wing_buffet, definition = ability.wing_buffet },
+    { id = shadow_flame, definition = shadow_flame },
+    { id = wing_buffet, definition = wing_buffet },
 ]
 
 [classification]
@@ -4699,10 +4636,10 @@ radius_mm = 400
 height_mm = 1800
 health = 220
 abilities = [
-    { id = missiles, definition = ability.arcane_missiles },
-    { id = slow, definition = ability.slow },
-    { id = dominate, definition = ability.dominate_mind },
-    { id = polymorph, definition = ability.greater_polymorph },
+    { id = missiles, definition = arcane_missiles },
+    { id = slow, definition = slow },
+    { id = dominate, definition = dominate_mind },
+    { id = polymorph, definition = greater_polymorph },
 ]
 npc infernal
 behavior = armored_pursuit
@@ -4711,8 +4648,8 @@ height_mm = 2000
 health = 120
 accent = "#d5793f"
 abilities = [
-    { id = armor, definition = ability.infernal_hide },
-    { id = attack, definition = ability.cinder_bolt },
+    { id = armor, definition = infernal_hide },
+    { id = attack, definition = cinder_bolt },
 ]
 
 [classification]
@@ -4732,10 +4669,10 @@ health = 500
 class = orb_dragon
 behavior = razorgore
 abilities = [
-    { id = final_cleave, definition = ability.final_cleave },
-    { id = war_stomp, definition = ability.war_stomp },
-    { id = final_fireball_volley, definition = ability.final_fireball_volley },
-    { id = conflagration, definition = ability.conflagration },
+    { id = final_cleave, definition = final_cleave },
+    { id = war_stomp, definition = war_stomp },
+    { id = final_fireball_volley, definition = final_fireball_volley },
+    { id = conflagration, definition = conflagration },
 ]
 
 [classification]
@@ -4747,8 +4684,8 @@ health = 40
 behavior = corrupted_whelp
 accent = "#559ff8"
 abilities = [
-    { id = scales, definition = ability.blue_scales },
-    { id = bite, definition = ability.corrupted_bite },
+    { id = scales, definition = blue_scales },
+    { id = bite, definition = corrupted_bite },
 ]
 
 [classification]
@@ -4760,8 +4697,8 @@ health = 40
 behavior = corrupted_whelp
 accent = "#ff6340"
 abilities = [
-    { id = scales, definition = ability.red_scales },
-    { id = bite, definition = ability.corrupted_bite },
+    { id = scales, definition = red_scales },
+    { id = bite, definition = corrupted_bite },
 ]
 
 [classification]

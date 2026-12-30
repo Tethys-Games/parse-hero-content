@@ -3,7 +3,7 @@ behavior = cleave_pursuit
 radius_mm = 400
 height_mm = 1800
 health = 65
-abilities = [{ id = cleave, definition = ability.blackwing_cleave }]
+abilities = [{ id = cleave, definition = blackwing_cleave }]
 
 [classification]
 actor = [wave_attacker]

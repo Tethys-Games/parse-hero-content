@@ -62,7 +62,7 @@ placement = supplemental
 cooldown_owner = entitlement
 
 [flight]
-owner = role.onyxia
+owner = onyxia
 ground = flight_ground
 air = flight_air
 near = flight_near
@@ -81,31 +81,31 @@ maximum_speed_mm_per_second = 6000
 recovery_ms = 2000
 
 [flight_milestones]
-wave_roles = [role.flight_north_center, role.flight_east_inner, role.flight_west_inner, role.flight_north_west, role.flight_east_center, role.flight_west_center, role.flight_north_east, role.flight_east_outer, role.flight_west_outer, role.flight_north_far]
+wave_roles = [flight_north_center, flight_east_inner, flight_west_inner, flight_north_west, flight_east_center, flight_west_center, flight_north_east, flight_east_outer, flight_west_outer, flight_north_far]
 protect_health_until_supported = true
 require_support_for_victory = true
 
 [flight_event/airborne]
-member = member.fireball
+member = fireball
 offsets_ms = [5000, 13000, 31000]
 repeat_ms = 8000
 
 [flight_event/before_traversal]
-member = member.deep_breath
+member = deep_breath
 
 [flight_event/supported]
-member = member.bellowing_roar
+member = bellowing_roar
 offsets_ms = [10000, 32000]
 
 [contact_group east]
 minimum = contact_east_minimum
 maximum = contact_east_maximum
-roles = [role.east_inner, role.east_outer]
+roles = [east_inner, east_outer]
 
 [contact_group west]
 minimum = contact_west_minimum
 maximum = contact_west_maximum
-roles = [role.west_outer, role.west_inner]
+roles = [west_outer, west_inner]
 
 [interaction/pull pull]
 site = object_pull
@@ -114,4 +114,4 @@ range_mm = 2500
 [interaction/grant steady_footing]
 site = object_steady_footing
 range_mm = 2500
-grant = grant.steady_footing
+grant = steady_footing

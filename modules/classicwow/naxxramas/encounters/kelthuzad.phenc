@@ -49,16 +49,16 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.kelthuzad, role.siege_ally, group.soldiers, group.weavers, group.brutes, group.guards]
+roles = [kelthuzad, siege_ally, group.soldiers, group.weavers, group.brutes, group.guards]
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
 [siege]
-boss = role.kelthuzad
-ally = role.siege_ally
-attackers = [role.soldier_west, role.soldier_east, role.weaver_west, role.weaver_east, role.brute_west, role.brute_east]
-guardians = [role.guard_one, role.guard_two, role.guard_three, role.guard_four, role.guard_five, role.guard_six, role.guard_seven, role.guard_eight]
+boss = kelthuzad
+ally = siege_ally
+attackers = [soldier_west, soldier_east, weaver_west, weaver_east, brute_west, brute_east]
+guardians = [guard_one, guard_two, guard_three, guard_four, guard_five, guard_six, guard_seven, guard_eight]
 center = center
 integrity = 4
 burn_after_ms = 120000
@@ -70,12 +70,12 @@ stop_distance_mm = 160
 [control_policy chains]
 maximum_concurrent = 2
 humans_per_slot = 3
-solo_navigation = control_navigation.chains
+solo_navigation = chains
 
 [bind/effect_control]
-effect = effect.chains
-parameter = require.controller
-value = control_policy.chains
+effect = chains
+parameter = controller
+value = chains
 
 [interaction/pull start]
 site = start
@@ -84,29 +84,9 @@ range_mm = 2600
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2600
-grants = [grant.interception_strike, grant.interrupt_frostbolt, grant.bind_controlled_ally, grant.bind_guardian]
-
-[grant/interaction interception_strike]
-definition = interception_strike
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 2
-
-[grant/interaction interrupt_frostbolt]
-definition = interrupt_frostbolt
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction bind_controlled_ally]
-definition = bind_controlled_ally
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction bind_guardian]
-definition = bind_guardian
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = interception_strike, slot = 1, uses_per_attempt = 2 },
+    { id = interrupt_frostbolt, slot = 2 },
+    { id = bind_controlled_ally, slot = 3 },
+    { id = bind_guardian, slot = 4 },
+]

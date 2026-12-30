@@ -6,8 +6,8 @@ behavior = ebonroc
 accent = "#8774bf"
 visual_scale = 115%
 abilities = [
-    { id = shadow_flame, definition = ability.shadow_flame },
-    { id = wing_buffet, definition = ability.wing_buffet },
+    { id = shadow_flame, definition = shadow_flame },
+    { id = wing_buffet, definition = wing_buffet },
 ]
 
 [classification]

@@ -4,7 +4,7 @@ radius_mm = 370
 height_mm = 1200
 health = 194
 accent = "#82b456"
-abilities = [{ id = bite, definition = ability.scarab_bite }]
+abilities = [{ id = bite, definition = scarab_bite }]
 
 [classification]
 actor = [temple_insect]

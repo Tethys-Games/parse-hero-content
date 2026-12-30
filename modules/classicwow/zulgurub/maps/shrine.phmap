@@ -56,8 +56,8 @@ members = [
 
 [site_set wave_lanes]
 members = [
-    site.ward, site.tether, site.shade_three, site.shade_four,
-    site.skeleton_five, site.skeleton_six,
+    ward, tether, shade_three, shade_four,
+    skeleton_five, skeleton_six,
 ]
 
 [site_set human_entries]

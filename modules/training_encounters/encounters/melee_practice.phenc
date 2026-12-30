@@ -24,9 +24,9 @@ cooldown_owner = entitlement
 [interaction/grant slow]
 site = object_slow
 range_mm = 2500
-grant = grant.slow
+grant = slow
 
 [interaction/grant defend]
 site = object_defend
 range_mm = 2500
-grant = grant.defend
+grant = defend

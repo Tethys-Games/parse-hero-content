@@ -1,3 +1,3 @@
 class lich
 player_selectable = false
-abilities = [{ id = chains, definition = ability.chains }]
+abilities = [{ id = chains, definition = chains }]

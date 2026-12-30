@@ -1,6 +1,6 @@
 behavior golemagg
-initial_state = state.pyroblast
-observe_arrival = navigation.destination
+initial_state = pyroblast
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -9,30 +9,30 @@ stop_distance_mm = 150
 [require/health_crossed first_crossing]
 
 [state earthquake]
-policies = [policy.earthquake]
+policies = [earthquake]
 
 [policy/fixed earthquake]
-invoke = invoke.earthquake
+invoke = earthquake
 first_after_ms = 1
 repeat_ms = 3000
 
 [invoke earthquake]
-member = member.earthquake
+member = earthquake
 
 [state pyroblast]
-policies = [policy.pyroblast]
+policies = [pyroblast]
 
 [policy/fixed pyroblast]
-invoke = invoke.pyroblast
+invoke = pyroblast
 first_after_ms = 12000
 repeat_ms = 18000
 
 [invoke pyroblast]
-member = member.pyroblast
+member = pyroblast
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 [transition/condition]
-from = state.pyroblast
-to = state.earthquake
+from = pyroblast
+to = earthquake
 after_ms = 1
 condition = require.first_crossing

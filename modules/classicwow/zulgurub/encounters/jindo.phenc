@@ -44,7 +44,7 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.keeper, role.ally, role.ward, role.tether, group.shades, group.skeletons]
+roles = [keeper, ally, ward, tether, group.shades, group.skeletons]
 entry_sites = human_entries
 deadline_ms = 130000
 attack_requires_sight = true
@@ -56,39 +56,39 @@ entry_ms = 500
 active_limit = 13
 require_clear = true
 packets = [
-    { after_ms = 2000, size = 2, members = [role.ward, role.tether] },
+    { after_ms = 2000, size = 2, members = [ward, tether] },
     {
         after_ms = 24000,
         size = "min(4, N + 1)",
-        members = [role.shade_one, role.shade_two, role.shade_three, role.shade_four],
+        members = [shade_one, shade_two, shade_three, shade_four],
     },
     {
         after_ms = 57000,
         size = "min(6, N + 2)",
         members = [
-            role.skeleton_one, role.skeleton_two, role.skeleton_three,
-            role.skeleton_four, role.skeleton_five, role.skeleton_six,
+            skeleton_one, skeleton_two, skeleton_three,
+            skeleton_four, skeleton_five, skeleton_six,
         ],
     },
-    { after_ms = 72000, size = 1, members = [role.ward] },
+    { after_ms = 72000, size = 1, members = [ward] },
 ]
 
 [access]
-role = role.keeper
-proxy = role.ally
-ward = role.ward
-tether = role.tether
-hidden = [role.shade_one, role.shade_two, role.shade_three, role.shade_four]
+role = keeper
+proxy = ally
+ward = ward
+tether = tether
+hidden = [shade_one, shade_two, shade_three, shade_four]
 pursuers = [
-    role.skeleton_one, role.skeleton_two, role.skeleton_three,
-    role.skeleton_four, role.skeleton_five, role.skeleton_six,
+    skeleton_one, skeleton_two, skeleton_three,
+    skeleton_four, skeleton_five, skeleton_six,
 ]
-curse = effect.delusions
-hex = effect.hex
-strike_grant = grant.focused_strike
-snare_grant = grant.pit_snare
-magic_grant = grant.cleanse_magic
-curse_grant = grant.cleanse_curse
+curse = delusions
+hex = hex
+strike_grant = focused_strike
+snare_grant = pit_snare
+magic_grant = cleanse_magic
+curse_grant = cleanse_curse
 pulse_ms = 2000
 restored = 40
 bound_damage = 60
@@ -113,28 +113,9 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.focused_strike, grant.cleanse_magic, grant.cleanse_curse, grant.pit_snare]
-
-[grant/interaction focused_strike]
-definition = focused_strike
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cleanse_magic]
-definition = cleanse_magic
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cleanse_curse]
-definition = cleanse_curse
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction pit_snare]
-definition = pit_snare
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = focused_strike, slot = 1 },
+    { id = cleanse_magic, slot = 2 },
+    { id = cleanse_curse, slot = 3 },
+    { id = pit_snare, slot = 4 },
+]

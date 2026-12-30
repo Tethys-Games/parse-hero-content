@@ -199,47 +199,47 @@ impact = flash
 tint = cyan
 paint = ice
 behavior melee_opponent
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.cleave, invoke.melee_attack]
+candidates = [cleave, melee_attack]
 
 [invoke cleave]
-member = member.cleave
+member = cleave
 recipient = { cohort = eligible_actors }
 
 [invoke melee_attack]
-member = member.melee_attack
+member = melee_attack
 recipient = { cohort = eligible_actors }
 behavior ranged_opponent
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.curse, invoke.ranged_attack]
+candidates = [curse, ranged_attack]
 retreat = { distance_mm = 3000, region_radius_mm = 14000, stall_ms = 1000, stop_distance_mm = 150 }
 
 [invoke curse]
-member = member.curse
+member = curse
 recipient = { cohort = eligible_actors }
 
 [invoke ranged_attack]
-member = member.ranged_attack
+member = ranged_attack
 recipient = { cohort = eligible_actors }
 behavior stationary
-initial_state = state.moving
+initial_state = moving
 
 [state moving]
-navigation = { profile = navigation.destination }
+navigation = { profile = destination }
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -247,8 +247,8 @@ stop_distance_mm = 0
 class melee_opponent
 player_selectable = false
 abilities = [
-    { id = cleave, definition = ability.npc_cleave, resource = resource.energy },
-    { id = melee_attack, definition = ability.npc_melee_attack, resource = resource.energy },
+    { id = cleave, definition = npc_cleave, resource = energy },
+    { id = melee_attack, definition = npc_melee_attack, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -258,8 +258,8 @@ primary = true
 class ranged_opponent
 player_selectable = false
 abilities = [
-    { id = curse, definition = ability.npc_curse, resource = resource.energy },
-    { id = ranged_attack, definition = ability.npc_ranged_attack, resource = resource.energy },
+    { id = curse, definition = npc_curse, resource = energy },
+    { id = ranged_attack, definition = npc_ranged_attack, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -311,12 +311,12 @@ cooldown_owner = entitlement
 [interaction/grant slow]
 site = object_slow
 range_mm = 2500
-grant = grant.slow
+grant = slow
 
 [interaction/grant defend]
 site = object_defend
 range_mm = 2500
-grant = grant.defend
+grant = defend
 encounter ranged_practice
 map = ranged_practice
 player_health = 1000
@@ -343,12 +343,12 @@ cooldown_owner = entitlement
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [interaction/grant dispel]
 site = object_dispel
 range_mm = 2500
-grant = grant.dispel
+grant = dispel
 encounter training_dummy
 map = training_dummy
 

@@ -27,7 +27,7 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.broodlord, group.hatchers, group.whelps]
+roles = [broodlord, group.hatchers, group.whelps]
 entry_sites = human_entries
 deadline_ms = 90000
 choices = { seed = 37217, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
@@ -38,14 +38,14 @@ arrive_at = threshold
 arrival_range_mm = 5000
 deadline_ms = 45000
 retry_entry_sites = room_entries
-next = phase.lashlayer
+next = lashlayer
 
 [phase lashlayer]
 until = encounter_end
 
 [wave_schedule respawns]
-phase = phase.approach
-roles = [role.whelp_red, role.whelp_blue]
+phase = approach
+roles = [whelp_red, whelp_blue]
 lanes = clutches
 first_after_ms = 1
 repeat_ms = 6000
@@ -83,20 +83,20 @@ site = release_rack
 range_mm = 2500
 
 [suppression]
-phase = phase.approach
+phase = approach
 sites = suppression_traps
 radius_mm = 6100
 reach_mm = 8000
-disarm_grant = grant.disarm_trap
+disarm_grant = disarm_trap
 disable_ms = 10000
 speed_permille = 175
 cast_permille = 2000
 melee_recovery_permille = 2000
 
 [reference_attention]
-phase = phase.lashlayer
-role = role.broodlord
-release_grant = grant.threat_release
+phase = lashlayer
+role = broodlord
+release_grant = threat_release
 knock_slot = 3
 reference_degrees = 180
 margin = 160

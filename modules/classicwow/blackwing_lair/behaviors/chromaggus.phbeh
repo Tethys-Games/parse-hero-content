@@ -1,14 +1,14 @@
 behavior chromaggus
-initial_state = state.watch
+initial_state = watch
 
 [state watch]
 facing = { kind = captured }
-policies = [policy.breaths, policy.afflictions, policy.frenzy, policy.claw]
+policies = [breaths, afflictions, frenzy, claw]
 
 [policy/fixed breaths]
 announced_pair = [
-    invoke.incinerate, invoke.frost_burn, invoke.corrosive_acid,
-    invoke.ignite_flesh, invoke.time_lapse,
+    incinerate, frost_burn, corrosive_acid,
+    ignite_flesh, time_lapse,
 ]
 pair_seed = 37
 clock = combat_start
@@ -16,60 +16,60 @@ first_after_ms = 24000
 repeat_ms = 30000
 
 [invoke incinerate]
-member = member.incinerate
+member = incinerate
 
 [invoke frost_burn]
-member = member.frost_burn
+member = frost_burn
 
 [invoke corrosive_acid]
-member = member.corrosive_acid
+member = corrosive_acid
 
 [invoke ignite_flesh]
-member = member.ignite_flesh
+member = ignite_flesh
 
 [invoke time_lapse]
-member = member.time_lapse
+member = time_lapse
 
 # The rotation leaves the four seconds from 23 to 27 free for each breath.
 [policy/fixed afflictions]
-rotation = [invoke.black, invoke.blue, invoke.green, invoke.red, invoke.bronze]
+rotation = [black, blue, green, red, bronze]
 first_after_ms = 4000
 repeat_ms = 6000
 
 [invoke black]
-member = member.affliction_black
+member = affliction_black
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke blue]
-member = member.affliction_blue
+member = affliction_blue
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke green]
-member = member.affliction_green
+member = affliction_green
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke red]
-member = member.affliction_red
+member = affliction_red
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [invoke bronze]
-member = member.affliction_bronze
+member = affliction_bronze
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [policy/fixed frenzy]
-invoke = invoke.frenzy
+invoke = frenzy
 first_after_ms = 13000
 repeat_ms = 30000
 
 [invoke frenzy]
-member = member.frenzy
+member = frenzy
 
 [policy/rate claw]
-invoke = invoke.claw
-attachment = member.frenzy
+invoke = claw
+attachment = frenzy
 first_after_ms = 7000
 repeat_ms = 10000
 
 [invoke claw]
-member = member.chromatic_claw
+member = chromatic_claw
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6000 }

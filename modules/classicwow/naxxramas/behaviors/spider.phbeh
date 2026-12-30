@@ -1,6 +1,6 @@
 behavior spider
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,14 +17,14 @@ speed_mm_per_second = 3200
 stop_distance_mm = 150
 
 [state pursue]
-navigation = { profile = navigation.hunt }
-policies = [policy.claw]
+navigation = { profile = hunt }
+policies = [claw]
 
 [policy/fixed claw]
-invoke = invoke.claw
+invoke = claw
 first_after_ms = 650
 repeat_ms = 2000
 
 [invoke claw]
-member = member.claw
+member = claw
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }

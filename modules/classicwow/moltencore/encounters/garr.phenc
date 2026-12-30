@@ -36,7 +36,7 @@ reference_life = retain_defeat_frame
 
 [condition/defeated_roles garr_strengthening]
 subject = garr
-roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+roles = [firesworn_1, firesworn_2, firesworn_3, firesworn_4, firesworn_5, firesworn_6, firesworn_7, firesworn_8]
 
 [composition/pull]
 roles = [garr, group.firesworn]
@@ -68,8 +68,8 @@ placement = supplemental
 cooldown_owner = entitlement
 
 [on/defeated eruption]
-roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
-invoke = { ability = ability.eruption_discharge, entry = event.discharge }
+roles = [firesworn_1, firesworn_2, firesworn_3, firesworn_4, firesworn_5, firesworn_6, firesworn_7, firesworn_8]
+invoke = { ability = eruption_discharge, entry = discharge }
 
 [cast_pool immolate]
 maximum_slots = 3
@@ -82,14 +82,14 @@ range_mm = 2500
 [interaction/grant banish]
 site = object_banish
 range_mm = 2500
-grant = grant.banish
+grant = banish
 
 [interaction/grant clear_shackles]
 site = object_clear_shackles
 range_mm = 2500
-grant = grant.clear_shackles
+grant = clear_shackles
 
 [interaction/grant practice_focus]
 site = object_practice_focus
 range_mm = 2500
-grant = grant.practice_focus
+grant = practice_focus

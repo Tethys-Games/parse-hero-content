@@ -1,25 +1,25 @@
 behavior lor_khan
-initial_state = state.council
+initial_state = council
 
 # The encounter schedules Lightning Shield on a separately bound cohort.
 [state council]
-policies = [policy.heal, policy.disarm]
+policies = [heal, disarm]
 
 [policy/fixed heal]
-invoke = invoke.heal
+invoke = heal
 clock = combat_start
 first_after_ms = 8000
 repeat_ms = 22000
 
 [invoke heal]
-member = member.council_heal
+member = council_heal
 recipient = { cohort = eligible_actors, order = lowest_health_fraction, movement = hold, range_mm = 12000, exclude_self = false }
 
 [policy/fixed disarm]
-invoke = invoke.disarm
+invoke = disarm
 clock = combat_start
 first_after_ms = 16200
 repeat_ms = 22000
 
 [invoke disarm]
-member = member.disarm
+member = disarm

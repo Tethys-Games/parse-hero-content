@@ -8,7 +8,7 @@ site = lair
 health = "min(1720 * N, 65000)"
 
 [composition/pull]
-roles = [role.ebonroc]
+roles = [ebonroc]
 entry_sites = human_entries
 deadline_ms = 90000
 
@@ -29,9 +29,9 @@ site = supplies
 range_mm = 2500
 
 [reference_attention]
-phase = phase.assault
-role = role.ebonroc
-release_grant = grant.threat_release
+phase = assault
+role = ebonroc
+release_grant = threat_release
 knock_slot = 2
 reference_degrees = 180
 margin = 170
@@ -51,7 +51,7 @@ heal_amount = 110
 reference_degrees = 245
 
 [exposure]
-role = role.ebonroc
+role = ebonroc
 duration_ms = 7000
 lingering_slot = 1
 lingering_damage = 18

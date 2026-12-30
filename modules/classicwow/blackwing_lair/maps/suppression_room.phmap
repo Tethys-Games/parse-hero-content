@@ -48,10 +48,10 @@ members = [
 ]
 
 [site_set suppression_traps]
-members = [site.gate, site.gallery, site.crossing, site.arch]
+members = [gate, gallery, crossing, arch]
 
 [site_set clutches]
-members = [site.clutch_west, site.clutch_east, site.clutch_lower, site.clutch_upper]
+members = [clutch_west, clutch_east, clutch_lower, clutch_upper]
 
 [site_set human_entries]
 member_prefix = entry

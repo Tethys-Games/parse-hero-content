@@ -6,9 +6,24 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+## Local names and personal tools
+
+Use the name expected by the field. For example, `policies = [control]`
+selects a policy and `initial_state = control` selects a state. Keep
+`group.shades` when a Pull can also name a single role. Keep dependency
+aliases, labels such as `magical.fire` and keywords such as `self`.
+
+A supply point can offer two to eight personal tools. Each record names a
+local supplemental grant with an entitlement cooldown. See the
+[supplies in Jin’do](modules/classicwow/zulgurub/encounters/jindo.phenc).
+Supply `definition` for a different or imported ability, `resource` for
+an encounter cost and `uses_per_attempt` for a finite allowance.
+Keep full grants for offers shared across sites, paired claims or slot
+alternatives. A player class never has to pay from its own resources.
+
 ## Checking range and pursuit
 
-Use the matched local compiler113 candidate for this branch. The ordinary staged
+Use the matched local compiler114 candidate for this branch. The ordinary staged
 `[target/actor]` default is `range_metric = body_edge_3d`. It measures the
 horizontal gap between body edges and keeps the vertical difference between
 body midpoints. Choose `body_midpoint_3d` explicitly when center distance is
@@ -297,10 +312,10 @@ Missing art falls back to a named miniature or icon during play.
 
 Start a definition with its kind and local name, for example `ability recover`.
 Both Basic classes declare `[resource/bounded_int energy]`. Each includes this
-binding in its `abilities` list and places `member.recover` third in its `bar`.
+binding in its `abilities` list and places `recover` third in its `bar`.
 
 ```text
-{ id = recover, definition = ability.recover, resource = resource.energy },
+{ id = recover, definition = recover, resource = energy },
 ```
 
 A `module` manifest declares `edition = workshop_3`, exports and dependency slots. Recognized files below

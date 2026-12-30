@@ -1,6 +1,6 @@
 behavior glob
-initial_state = state.wait
-observe_arrival = navigation.destination
+initial_state = wait
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,4 +17,4 @@ speed_mm_per_second = 650
 stop_distance_mm = 900
 
 [state wait]
-navigation = { profile = navigation.attend }
+navigation = { profile = attend }

@@ -52,7 +52,7 @@ members = [
 
 [site_set wave_lanes]
 members = [
-    site.inlet_one, site.inlet_two, site.inlet_three, site.inlet_four, site.inlet_five, site.inlet_six, site.inlet_seven,
+    inlet_one, inlet_two, inlet_three, inlet_four, inlet_five, inlet_six, inlet_seven,
 ]
 
 [site_set human_entries]

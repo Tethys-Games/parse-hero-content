@@ -13,7 +13,7 @@ duration_ms = 2000
 interval_ms = 1000
 operation = damage
 amount = 6
-drain = { target = recipient, resource = resource.primary, amount = 6, no_resource = skip }
+drain = { target = recipient, resource = primary, amount = 6, no_resource = skip }
 
 [presentation]
 persistent = ring

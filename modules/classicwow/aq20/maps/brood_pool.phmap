@@ -26,7 +26,7 @@ half_period_ms = 1000
 durability = invulnerable
 
 [movement_zone_effect]
-zone = movement_zone.silt
+zone = silt
 order = 0
 kind = speed
 multiplier = 55%

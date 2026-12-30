@@ -60,16 +60,16 @@ minimum_humans = 3
 health_per_additional_human = 150
 
 [composition/pull]
-roles = [role.majordomo_steward, role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+roles = [majordomo_steward, elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 deadline_ms = 150000
-defeat_cohort = role_set.defeat_cohort
-polymorph_before_half = role_set.susceptible
+defeat_cohort = defeat_cohort
+polymorph_before_half = susceptible
 
 [role_set defeat_cohort]
-members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+members = [elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 
 [role_set susceptible]
-members = [role.healer_west, role.healer_east, role.healer_center, role.healer_north]
+members = [healer_west, healer_east, healer_center, healer_north]
 
 [grant/interaction polymorph]
 definition = polymorph
@@ -142,25 +142,25 @@ until_ms = 78000
 retain_result = false
 
 [role_set damage_shield_targets]
-members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+members = [elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 
 [bind/effect_roles]
-effect = effect.damage_shield
-parameter = require.affected_roles
-value = role_set.damage_shield_targets
+effect = damage_shield
+parameter = affected_roles
+value = damage_shield_targets
 
 [role_set magic_reflection_targets]
-members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+members = [elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 
 [bind/effect_roles]
-effect = effect.magic_reflection
-parameter = require.affected_roles
-value = role_set.magic_reflection_targets
+effect = magic_reflection
+parameter = affected_roles
+value = magic_reflection_targets
 
 [bind/member_sites]
 class = majordomo_steward
-member = member.coals
-parameter = require.field_sites
+member = coals
+parameter = field_sites
 value = field_sites
 
 [interaction/pull pull]
@@ -170,12 +170,12 @@ range_mm = 2500
 [interaction/grant polymorph]
 site = object_polymorph
 range_mm = 2500
-grant = grant.polymorph
+grant = polymorph
 
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [bind/class]
 class = majordomo_steward

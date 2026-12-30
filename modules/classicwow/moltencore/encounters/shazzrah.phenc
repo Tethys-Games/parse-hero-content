@@ -16,7 +16,7 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.shazzrah, role.shazzrah_proxy]
+roles = [shazzrah, shazzrah_proxy]
 deadline_ms = 100000
 choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
 
@@ -72,9 +72,9 @@ range_mm = 2500
 [interaction/grant remove_curse]
 site = object_remove_curse
 range_mm = 2500
-grant = grant.remove_curse
+grant = remove_curse
 
 [interaction/grant purge]
 site = object_purge
 range_mm = 2500
-grant = grant.purge
+grant = purge

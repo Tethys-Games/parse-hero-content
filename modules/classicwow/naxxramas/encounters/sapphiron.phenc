@@ -15,14 +15,14 @@ maximum_humans = 1
 required_for_victory = false
 
 [composition/pull]
-roles = [role.sapphiron, role.ice_target]
+roles = [sapphiron, ice_target]
 entry_sites = human_entries
 deadline_ms = 140000
 attack_requires_sight = true
 
 [cover]
-role = role.sapphiron
-proxy = role.ice_target
+role = sapphiron
+proxy = ice_target
 first_after_ms = 30000
 second_after_ms = 80000
 altitude_mm = 4800
@@ -38,17 +38,7 @@ range_mm = 2600
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2600
-grants = [grant.lift_drain, grant.frost_recovery]
-
-[grant/interaction lift_drain]
-definition = lift_drain
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction frost_recovery]
-definition = frost_recovery
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 2
+personal_tools = [
+    { id = lift_drain, slot = 1 },
+    { id = frost_recovery, slot = 2, uses_per_attempt = 2 },
+]

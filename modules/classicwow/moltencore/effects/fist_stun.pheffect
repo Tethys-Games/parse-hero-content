@@ -8,7 +8,7 @@ dispel_category = none
 duration_ms = 2000
 
 [constraint/stun]
-roles = require.affected_roles
+roles = affected_roles
 
 [presentation]
 persistent = ring

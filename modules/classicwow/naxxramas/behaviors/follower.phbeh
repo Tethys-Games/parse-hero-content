@@ -1,6 +1,6 @@
 behavior follower
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,23 +17,23 @@ speed_mm_per_second = 4800
 stop_distance_mm = 150
 
 [state pursue]
-navigation = { profile = navigation.charge }
-policies = [policy.charge, policy.shout]
+navigation = { profile = charge }
+policies = [charge, shout]
 
 [policy/fixed charge]
-invoke = invoke.charge
+invoke = charge
 first_after_ms = 850
 repeat_ms = 2000
 
 [invoke charge]
-member = member.charge
+member = charge
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
 
 [policy/fixed shout]
-invoke = invoke.shout
+invoke = shout
 first_after_ms = 1600
 repeat_ms = 6000
 
 [invoke shout]
-member = member.silencing_shout
+member = silencing_shout
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2200 }

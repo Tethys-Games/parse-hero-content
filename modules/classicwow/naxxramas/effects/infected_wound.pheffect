@@ -16,7 +16,7 @@ operation = damage
 amount = 3
 
 [on/natural_expiry]
-invoke = { ability = ability.wound_expiry, entry = event.burst }
+invoke = { ability = wound_expiry, entry = burst }
 when = [stacks, 3, ge]
 
 [presentation]

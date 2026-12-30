@@ -9,7 +9,7 @@ health = "min(2000 * N, 65000)"
 anchors = [{ parameter = correction, value = site.north_reference }]
 
 [composition/pull]
-roles = [role.flamegor]
+roles = [flamegor]
 entry_sites = human_entries
 deadline_ms = 90000
 choices = { seed = 47537, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
@@ -25,31 +25,16 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.tranquilize, grant.threat_release, grant.field_recovery]
-
-[grant/interaction tranquilize]
-definition = tranquilize
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction threat_release]
-definition = threat_release
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction field_recovery]
-definition = field_recovery
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 3
+personal_tools = [
+    { id = tranquilize, slot = 1 },
+    { id = threat_release, slot = 2 },
+    { id = field_recovery, slot = 3, uses_per_attempt = 3 },
+]
 
 [reference_attention]
-phase = phase.assault
-role = role.flamegor
-release_grant = grant.threat_release
+phase = assault
+role = flamegor
+release_grant = threat_release
 knock_slot = 3
 reference_degrees = 180
 margin = 160
@@ -58,7 +43,7 @@ recovery_per_second = 8
 decay_per_second = 20
 
 [exposure]
-role = role.flamegor
+role = flamegor
 duration_ms = 7000
 lingering_slot = 2
 lingering_damage = 18

@@ -16,7 +16,7 @@ operation = damage
 amount = 10
 
 [on/natural_expiry]
-invoke = { ability = ability.growing_flames_expiry, entry = event.burst }
+invoke = { ability = growing_flames_expiry, entry = burst }
 when = [stacks, 3, ge]
 
 [presentation]

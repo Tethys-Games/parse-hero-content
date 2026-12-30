@@ -1,7 +1,7 @@
 class whelp
 player_selectable = false
 abilities = [
-    { id = whelp_bite, definition = ability.whelp_bite, resource = resource.energy },
+    { id = whelp_bite, definition = whelp_bite, resource = energy },
 ]
 
 [resource/bounded_int energy]

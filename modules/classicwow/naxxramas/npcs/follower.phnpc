@@ -5,6 +5,6 @@ height_mm = 1800
 health = 80
 accent = "#e55e40"
 abilities = [
-    { id = charge, definition = ability.charge },
-    { id = silencing_shout, definition = ability.silencing_shout },
+    { id = charge, definition = charge },
+    { id = silencing_shout, definition = silencing_shout },
 ]

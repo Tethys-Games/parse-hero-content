@@ -1,6 +1,6 @@
 behavior buru
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -18,4 +18,4 @@ speed_mm_per_second = 3200
 stop_distance_mm = 1300
 
 [state pursue]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }

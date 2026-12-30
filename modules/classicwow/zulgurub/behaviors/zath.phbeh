@@ -1,33 +1,33 @@
 behavior zath
-initial_state = state.blades
+initial_state = blades
 
 [state blades]
-policies = [policy.fury, policy.blades, policy.gouge]
+policies = [fury, blades, gouge]
 
 [policy/fixed fury]
-invoke = invoke.fury
+invoke = fury
 clock = combat_start
 first_after_ms = 2400
 repeat_ms = 22000
 
 [invoke fury]
-member = member.council_fury
+member = council_fury
 
 [policy/fixed blades]
-invoke = invoke.blades
+invoke = blades
 clock = combat_start
 first_after_ms = 4000
 repeat_ms = 6000
 
 [invoke blades]
-member = member.twin_blades
+member = twin_blades
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 3500 }
 
 [policy/fixed gouge]
-invoke = invoke.gouge
+invoke = gouge
 clock = combat_start
 first_after_ms = 13000
 repeat_ms = 22000
 
 [invoke gouge]
-member = member.gouge
+member = gouge

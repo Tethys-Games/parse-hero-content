@@ -224,7 +224,7 @@ locomotion = root_translation
 [target/ground_sites]
 placement = single_anchor
 range_mm = 12000
-anchor_set = require.field_sites
+anchor_set = field_sites
 escape_policy = required
 
 [delivery/ground_cylinder]
@@ -257,9 +257,9 @@ quantity = outgoing_magnitude
 factor = 150%
 priority = 2
 filter = { subject = damage_category, all = [{ is_a = physical }] }
-state = state.mangle
-policy = policy.mangle
-condition = require.trust
+state = mangle
+policy = mangle
+condition = trust
 ability cost_curse
 
 [activation/instant]
@@ -1406,7 +1406,7 @@ ability magma_splash_response
 subject = self
 origin = root
 filter = { subject = damage_contact, all = [weapon_contact] }
-invoke = { ability = ability.magma_splash_apply, entry = event.apply }
+invoke = { ability = magma_splash_apply, entry = apply }
 ability mangle
 
 [activation/cast]
@@ -2095,8 +2095,8 @@ impact = flash
 tint = amber
 paint = fire
 behavior core_rager
-initial_state = state.mangle
-observe_arrival = navigation.destination
+initial_state = mangle
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2114,36 +2114,36 @@ stop_distance_mm = 150
 [require/proximity trust]
 
 [state mangle]
-navigation = { profile = navigation.patrol }
-policies = [policy.mangle]
+navigation = { profile = patrol }
+policies = [mangle]
 
 [policy/rate mangle]
-invoke = invoke.mangle
+invoke = mangle
 first_after_ms = 6000
-condition = require.trust
+condition = trust
 factor = 150%
 repeat_ms = 10000
 
 [invoke mangle]
-member = member.mangle
+member = mangle
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }
 behavior elemental
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.strike]
+candidates = [strike]
 
 [invoke strike]
-member = member.strike
+member = strike
 recipient = { cohort = eligible_actors }
 behavior firesworn
-initial_state = state.immolate
-observe_arrival = navigation.destination
+initial_state = immolate
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2163,47 +2163,47 @@ stop_distance_mm = 150
 [require/cast_pool immolate]
 
 [state immolate]
-navigation = { profile = navigation.patrol }
-policies = [policy.immolate]
+navigation = { profile = patrol }
+policies = [immolate]
 
 [policy/fixed immolate]
-invoke = invoke.immolate
+invoke = immolate
 first_after_ms = 2000
 repeat_ms = 30000
 admission_window_ms = 12000
-cast_pool = require.immolate
+cast_pool = immolate
 
 [invoke immolate]
-member = member.firesworn_immolate
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+member = firesworn_immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = immolate, range_mm = 12000 }
 
 [state pressure]
-navigation = { profile = navigation.patrol }
-policies = [policy.pressure]
+navigation = { profile = patrol }
+policies = [pressure]
 
 [policy/rate pressure]
-invoke = invoke.pressure
+invoke = pressure
 first_after_ms = 1000
-condition = require.anxiety
+condition = anxiety
 factor = 175%
 repeat_ms = 4000
 
 [invoke pressure]
-member = member.firesworn_strike
+member = firesworn_strike
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }
 
 [transition/elapsed]
-from = state.immolate
-to = state.pressure
+from = immolate
+to = pressure
 after_ms = 17000
 
 [transition/elapsed]
-from = state.pressure
-to = state.immolate
+from = pressure
+to = immolate
 after_ms = 10000
 behavior flamewaker_elite
-initial_state = state.blast
-observe_arrival = navigation.destination
+initial_state = blast
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2212,44 +2212,44 @@ stop_distance_mm = 150
 [require/cast_pool dangerous]
 
 [state blast]
-policies = [policy.blast]
+policies = [blast]
 
 [policy/fixed blast]
-invoke = invoke.blast
+invoke = blast
 first_after_ms = 1500
 repeat_ms = 14000
 admission_window_ms = 1500
-cast_pool = require.dangerous
+cast_pool = dangerous
 
 [invoke blast]
-member = member.fire_blast
+member = fire_blast
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 [state wave]
-policies = [policy.wave]
+policies = [wave]
 
 [policy/fixed wave]
-invoke = invoke.wave
+invoke = wave
 first_after_ms = 1500
 repeat_ms = 14000
 admission_window_ms = 1500
-cast_pool = require.dangerous
+cast_pool = dangerous
 
 [invoke wave]
-member = member.blast_wave
+member = blast_wave
 
 [transition/elapsed]
-from = state.blast
-to = state.wave
+from = blast
+to = wave
 after_ms = 7000
 
 [transition/elapsed]
-from = state.wave
-to = state.blast
+from = wave
+to = blast
 after_ms = 7000
 behavior flamewaker_guard
-initial_state = state.fist
-observe_arrival = navigation.destination
+initial_state = fist
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2257,18 +2257,18 @@ stop_distance_mm = 0
 
 [state fist]
 facing = { kind = stable, heading_128 = 64 }
-policies = [policy.fist]
+policies = [fist]
 
 [policy/fixed fist]
-invoke = invoke.fist
+invoke = fist
 first_after_ms = 4500
 repeat_ms = 12000
 
 [invoke fist]
-member = member.fist_of_ragnaros
+member = fist_of_ragnaros
 behavior flamewaker_guard_right
-initial_state = state.fist
-observe_arrival = navigation.destination
+initial_state = fist
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2276,18 +2276,18 @@ stop_distance_mm = 0
 
 [state fist]
 facing = { kind = stable, heading_128 = 64 }
-policies = [policy.fist]
+policies = [fist]
 
 [policy/fixed fist]
-invoke = invoke.fist
+invoke = fist
 first_after_ms = 7500
 repeat_ms = 12000
 
 [invoke fist]
-member = member.fist_of_ragnaros
+member = fist_of_ragnaros
 behavior flamewaker_healer
-initial_state = state.bolt
-observe_arrival = navigation.destination
+initial_state = bolt
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2296,21 +2296,21 @@ stop_distance_mm = 150
 [require/cast_pool dangerous]
 
 [state bolt]
-policies = [policy.bolt]
+policies = [bolt]
 
 [policy/fixed bolt]
-invoke = invoke.bolt
+invoke = bolt
 first_after_ms = 4400
 repeat_ms = 12000
 admission_window_ms = 1500
-cast_pool = require.dangerous
+cast_pool = dangerous
 
 [invoke bolt]
-member = member.flamewaker_shadow_bolt
+member = flamewaker_shadow_bolt
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 behavior flamewaker_priest
-initial_state = state.mending
-observe_arrival = navigation.destination
+initial_state = mending
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2332,83 +2332,83 @@ stop_distance_mm = 150
 [require/cast_pool dark_mending]
 
 [state immolate]
-navigation = { profile = navigation.patrol }
-policies = [policy.immolate]
+navigation = { profile = patrol }
+policies = [immolate]
 
 [policy/fixed immolate]
-invoke = invoke.immolate
+invoke = immolate
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke immolate]
-member = member.immolate
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+member = immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = immolate, range_mm = 12000 }
 
 [state mending]
-navigation = { profile = navigation.patrol }
-policies = [policy.mending]
+navigation = { profile = patrol }
+policies = [mending]
 
 [policy/fixed mending]
-invoke = invoke.mending
+invoke = mending
 first_after_ms = 5000
 repeat_ms = 30000
 admission_window_ms = 14000
-cast_pool = require.dark_mending
+cast_pool = dark_mending
 
 [invoke mending]
-member = member.dark_mending
+member = dark_mending
 recipient = { cohort = eligible_actors, order = lowest_health_fraction, movement = hold, range_mm = 12000, exclude_self = false }
 
 [state pain]
-navigation = { profile = navigation.patrol }
-policies = [policy.pain]
+navigation = { profile = patrol }
+policies = [pain]
 
 [policy/fixed pain]
-invoke = invoke.pain
+invoke = pain
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke pain]
-member = member.shadow_word_pain
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.shadow_word_pain, range_mm = 12000 }
+member = shadow_word_pain
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = shadow_word_pain, range_mm = 12000 }
 
 [state pressure]
-facing = { kind = anchor, anchor = require.face_pressure }
-navigation = { profile = navigation.patrol }
-policies = [policy.pressure]
+facing = { kind = anchor, anchor = face_pressure }
+navigation = { profile = patrol }
+policies = [pressure]
 
 [policy/rate pressure]
-invoke = invoke.pressure
+invoke = pressure
 first_after_ms = 1000
-condition = require.inspire
+condition = inspire
 factor = 175%
 repeat_ms = 4000
 
 [invoke pressure]
-member = member.priest_strike
+member = priest_strike
 
 [transition/elapsed]
-from = state.immolate
-to = state.pain
+from = immolate
+to = pain
 after_ms = 2500
 
 [transition/elapsed]
-from = state.mending
-to = state.immolate
+from = mending
+to = immolate
 after_ms = 21000
 
 [transition/elapsed]
-from = state.pain
-to = state.pressure
+from = pain
+to = pressure
 after_ms = 2500
 
 [transition/elapsed]
-from = state.pressure
-to = state.mending
+from = pressure
+to = mending
 after_ms = 10000
 behavior garr
-initial_state = state.shackles
-observe_arrival = navigation.destination
+initial_state = shackles
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2428,112 +2428,112 @@ stop_distance_mm = 150
 [require/defeated_roles strengthening]
 
 [state pressure]
-facing = { kind = anchor, anchor = require.face_pressure }
-navigation = { profile = navigation.patrol }
-policies = [policy.pressure]
+facing = { kind = anchor, anchor = face_pressure }
+navigation = { profile = patrol }
+policies = [pressure]
 
 [policy/rate pressure]
-invoke = invoke.pressure
+invoke = pressure
 first_after_ms = 1000
-condition = require.strengthening
+condition = strengthening
 per_defeat = 15%
 maximum_count = 8
 repeat_ms = 3000
 
 [invoke pressure]
-member = member.garr_strike
+member = garr_strike
 
 [state purge]
-navigation = { profile = navigation.patrol }
-policies = [policy.purge]
+navigation = { profile = patrol }
+policies = [purge]
 
 [policy/fixed purge]
-invoke = invoke.purge
+invoke = purge
 first_after_ms = 1800
 repeat_ms = 30000
 
 [invoke purge]
-member = member.antimagic_pulse
+member = antimagic_pulse
 
 [state shackles]
-navigation = { profile = navigation.patrol }
-policies = [policy.shackles]
+navigation = { profile = patrol }
+policies = [shackles]
 
 [policy/fixed shackles]
-invoke = invoke.shackles
+invoke = shackles
 first_after_ms = 1200
 repeat_ms = 30000
 
 [invoke shackles]
-member = member.magma_shackles
+member = magma_shackles
 
 [transition/elapsed]
-from = state.pressure
-to = state.purge
+from = pressure
+to = purge
 after_ms = 14000
 
 [transition/elapsed]
-from = state.purge
-to = state.shackles
+from = purge
+to = shackles
 after_ms = 3500
 
 [transition/elapsed]
-from = state.shackles
-to = state.pressure
+from = shackles
+to = pressure
 after_ms = 3500
 behavior geddon
-initial_state = state.hold
-observe_arrival = navigation.destination
+initial_state = hold
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [state bomb]
-policies = [policy.bomb]
+policies = [bomb]
 
 [policy/fixed bomb]
-invoke = invoke.bomb
+invoke = bomb
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke bomb]
-member = member.living_bomb
-recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.living_bomb, range_mm = 12000 }
+member = living_bomb
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = living_bomb, range_mm = 12000 }
 
 [state hold]
 
 [state ignite]
-policies = [policy.ignite]
+policies = [ignite]
 
 [policy/fixed ignite]
-invoke = invoke.ignite
+invoke = ignite
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke ignite]
-member = member.ignite
+member = ignite
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 1, group_humans_per_recipient = 1 }
 
 [state inferno]
-policies = [policy.inferno]
+policies = [inferno]
 
 [policy/fixed inferno]
-invoke = invoke.inferno
+invoke = inferno
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke inferno]
-member = member.inferno
+member = inferno
 
 [transition/elapsed]
-from = state.bomb
-to = state.hold
+from = bomb
+to = hold
 after_ms = 1000
 
 [transition/window]
-from = state.hold
-to = state.bomb
+from = hold
+to = bomb
 after_ms = 1
 clock = combat_start
 first_after_ms = 12000
@@ -2542,8 +2542,8 @@ width_ms = 500
 count = 3
 
 [transition/window]
-from = state.hold
-to = state.ignite
+from = hold
+to = ignite
 after_ms = 1
 clock = combat_start
 first_after_ms = 22000
@@ -2552,8 +2552,8 @@ width_ms = 500
 count = 5
 
 [transition/window]
-from = state.hold
-to = state.inferno
+from = hold
+to = inferno
 after_ms = 1
 clock = combat_start
 first_after_ms = 1000
@@ -2562,17 +2562,17 @@ width_ms = 500
 count = 2
 
 [transition/elapsed]
-from = state.ignite
-to = state.hold
+from = ignite
+to = hold
 after_ms = 1000
 
 [transition/elapsed]
-from = state.inferno
-to = state.hold
+from = inferno
+to = hold
 after_ms = 10500
 behavior geddon_proxy
-initial_state = state.route
-observe_arrival = navigation.destination
+initial_state = route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2588,10 +2588,10 @@ stall_ms = 1000
 stop_distance_mm = 150
 
 [state route]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }
 behavior gehennas
-initial_state = state.rain
-observe_arrival = navigation.destination
+initial_state = rain
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2602,77 +2602,77 @@ stop_distance_mm = 0
 [require/anchor face_rain]
 
 [state bolts]
-policies = [policy.bolts]
+policies = [bolts]
 
 [policy/fixed bolts]
-invoke = invoke.bolts
+invoke = bolts
 first_after_ms = 1000
 repeat_ms = 6000
 
 [invoke bolts]
-member = member.shadow_bolt
+member = shadow_bolt
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 [state curse]
-policies = [policy.curse]
+policies = [curse]
 
 [policy/fixed curse]
-invoke = invoke.curse
+invoke = curse
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke curse]
-member = member.gehennas_curse
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.gehennas_curse, range_mm = 12000 }
+member = gehennas_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = gehennas_curse, range_mm = 12000 }
 
 [state rain]
-facing = { kind = anchor, anchor = require.face_rain }
-policies = [policy.rain]
+facing = { kind = anchor, anchor = face_rain }
+policies = [rain]
 
 [policy/fixed rain]
-invoke = invoke.rain
+invoke = rain
 first_after_ms = 1000
 repeat_ms = 30000
 
 [invoke rain]
-member = member.rain_of_fire
-variation = { kind = proxy_offset, role = require.proxy_rain, offset_slot = 3 }
+member = rain_of_fire
+variation = { kind = proxy_offset, role = proxy_rain, offset_slot = 3 }
 
 [transition/elapsed]
-from = state.bolts
-to = state.rain
+from = bolts
+to = rain
 after_ms = 23000
 
 [transition/elapsed]
-from = state.curse
-to = state.bolts
+from = curse
+to = bolts
 after_ms = 3000
 
 [transition/elapsed]
-from = state.rain
-to = state.curse
+from = rain
+to = curse
 after_ms = 4000
 behavior gehennas_proxy
-initial_state = state.cross_route
-observe_arrival = navigation.destination
+initial_state = cross_route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (3500, 3500)
 stop_distance_mm = 150
 
 [state cross_route]
-navigation = { profile = navigation.destination }
+navigation = { profile = destination }
 
 [state wait]
 
 [transition/condition]
-from = state.cross_route
-to = state.wait
+from = cross_route
+to = wait
 after_ms = 100
 condition = navigation.arrived
 behavior golemagg
-initial_state = state.pyroblast
-observe_arrival = navigation.destination
+initial_state = pyroblast
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2681,80 +2681,80 @@ stop_distance_mm = 150
 [require/health_crossed first_crossing]
 
 [state earthquake]
-policies = [policy.earthquake]
+policies = [earthquake]
 
 [policy/fixed earthquake]
-invoke = invoke.earthquake
+invoke = earthquake
 first_after_ms = 1
 repeat_ms = 3000
 
 [invoke earthquake]
-member = member.earthquake
+member = earthquake
 
 [state pyroblast]
-policies = [policy.pyroblast]
+policies = [pyroblast]
 
 [policy/fixed pyroblast]
-invoke = invoke.pyroblast
+invoke = pyroblast
 first_after_ms = 12000
 repeat_ms = 18000
 
 [invoke pyroblast]
-member = member.pyroblast
+member = pyroblast
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 [transition/condition]
-from = state.pyroblast
-to = state.earthquake
+from = pyroblast
+to = earthquake
 after_ms = 1
 condition = require.first_crossing
 behavior lucifron
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.cost_curse, invoke.impending_doom, invoke.shadow_shock, invoke.lucifron_cleave]
+candidates = [cost_curse, impending_doom, shadow_shock, lucifron_cleave]
 
 [invoke cost_curse]
-member = member.cost_curse
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.lucifron_cost, range_mm = 12000, first_after_ms = 6000 }
+member = cost_curse
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = lucifron_cost, range_mm = 12000, first_after_ms = 6000 }
 
 [invoke impending_doom]
-member = member.impending_doom
-recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.lucifron_doom, range_mm = 12000, first_after_ms = 14000 }
+member = impending_doom
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = lucifron_doom, range_mm = 12000, first_after_ms = 14000 }
 
 [invoke shadow_shock]
-member = member.shadow_shock
+member = shadow_shock
 recipient = { cohort = base_party, movement = hold, first_after_ms = 4000 }
 
 [invoke lucifron_cleave]
-member = member.lucifron_cleave
+member = lucifron_cleave
 recipient = { cohort = enrolled_humans, movement = hold, first_after_ms = 2000 }
 behavior lucifron_proxy
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.proxy_strike, invoke.proxy_recover]
+candidates = [proxy_strike, proxy_recover]
 
 [invoke proxy_strike]
-member = member.proxy_strike
-recipient = { cohort = named_role, movement = approach, role = role.lucifron }
+member = proxy_strike
+recipient = { cohort = named_role, movement = approach, role = lucifron }
 
 [invoke proxy_recover]
-member = member.proxy_recover
+member = proxy_recover
 recipient = { cohort = self, exclude_self = false }
 behavior magmadar
-initial_state = state.bomb
-observe_arrival = navigation.destination
+initial_state = bomb
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -2767,122 +2767,122 @@ stop_distance_mm = 0
 [require/anchor face_bomb]
 
 [state bomb]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.bomb]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [bomb]
 
 [policy/fixed bomb]
-invoke = invoke.bomb
+invoke = bomb
 first_after_ms = 1000
 repeat_ms = 30000
 
 [invoke bomb]
-member = member.lava_bomb
-variation = { kind = proxy_offset, role = require.proxy_bomb, offset_slot = 3 }
+member = lava_bomb
+variation = { kind = proxy_offset, role = proxy_bomb, offset_slot = 3 }
 
 [state breath]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.breath]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [breath]
 
 [policy/rate breath]
-invoke = invoke.breath
+invoke = breath
 first_after_ms = 4000
-attachment = member.frenzy
+attachment = frenzy
 repeat_ms = 6000
 
 [invoke breath]
-member = member.lava_breath
-variation = { kind = reference_turn, anchor = require.turn_breath }
+member = lava_breath
+variation = { kind = reference_turn, anchor = turn_breath }
 
 [state frenzy]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.frenzy]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [frenzy]
 
 [policy/fixed frenzy]
-invoke = invoke.frenzy
+invoke = frenzy
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke frenzy]
-member = member.frenzy
+member = frenzy
 
 [state panic]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.panic]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [panic]
 
 [policy/fixed panic]
-invoke = invoke.panic
+invoke = panic
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke panic]
-member = member.panic
+member = panic
 
 [transition/elapsed]
-from = state.bomb
-to = state.panic
+from = bomb
+to = panic
 after_ms = 4000
 
 [transition/elapsed]
-from = state.breath
-to = state.bomb
+from = breath
+to = bomb
 after_ms = 20500
 
 [transition/elapsed]
-from = state.frenzy
-to = state.breath
+from = frenzy
+to = breath
 after_ms = 2000
 
 [transition/elapsed]
-from = state.panic
-to = state.frenzy
+from = panic
+to = frenzy
 after_ms = 3500
 behavior magmadar_proxy
-initial_state = state.cross_route
-observe_arrival = navigation.destination
+initial_state = cross_route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (3500, 3500)
 stop_distance_mm = 150
 
 [state cross_route]
-navigation = { profile = navigation.destination }
+navigation = { profile = destination }
 
 [state wait]
 
 [transition/condition]
-from = state.cross_route
-to = state.wait
+from = cross_route
+to = wait
 after_ms = 100
 condition = navigation.arrived
 behavior majordomo_steward
-initial_state = state.observe
-observe_arrival = navigation.destination
+initial_state = observe
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [state coals]
-policies = [policy.coals]
+policies = [coals]
 
 [policy/fixed coals]
-invoke = invoke.coals
+invoke = coals
 first_after_ms = 1
 repeat_ms = 40000
 
 [invoke coals]
-member = member.coals
+member = coals
 
 [state observe]
 
 [transition/elapsed]
-from = state.coals
-to = state.observe
+from = coals
+to = observe
 after_ms = 2000
 
 [transition/window]
-from = state.observe
-to = state.coals
+from = observe
+to = coals
 after_ms = 1
 clock = combat_start
 first_after_ms = 29000
@@ -2890,94 +2890,94 @@ repeat_ms = 40000
 width_ms = 1000
 count = 2
 behavior protector_left
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.dominate, invoke.protector_cleave]
+candidates = [dominate, protector_cleave]
 
 [invoke dominate]
-member = member.dominate
-recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.dominate, range_mm = 12000, first_after_ms = 9000 }
+member = dominate
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = dominate, range_mm = 12000, first_after_ms = 9000 }
 
 [invoke protector_cleave]
-member = member.protector_cleave
+member = protector_cleave
 recipient = { cohort = enrolled_humans, movement = approach, first_after_ms = 1000 }
 behavior protector_right
-policies = [policy.readiness]
-observe_arrival = navigation.destination
+policies = [readiness]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 7000)
 stop_distance_mm = 150
 
 [policy/ready readiness]
-candidates = [invoke.dominate, invoke.protector_cleave]
+candidates = [dominate, protector_cleave]
 
 [invoke dominate]
-member = member.dominate
-recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.dominate, range_mm = 12000, first_after_ms = 21000 }
+member = dominate
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = dominate, range_mm = 12000, first_after_ms = 21000 }
 
 [invoke protector_cleave]
-member = member.protector_cleave
+member = protector_cleave
 recipient = { cohort = enrolled_humans, movement = approach, first_after_ms = 3000 }
 behavior ragnaros
-initial_state = state.hold
-observe_arrival = navigation.destination
+initial_state = hold
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [state erupting_flame]
-policies = [policy.erupting_flame]
+policies = [erupting_flame]
 
 [policy/fixed erupting_flame]
-invoke = invoke.erupting_flame
+invoke = erupting_flame
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke erupting_flame]
-member = member.erupting_flame
-recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = effect.erupting_flame, range_mm = 12000 }
+member = erupting_flame
+recipient = { cohort = base_party, order = cycling, movement = hold, absent_effect = erupting_flame, range_mm = 12000 }
 
 [state fire]
-policies = [policy.fire]
+policies = [fire]
 
 [policy/fixed fire]
-invoke = invoke.fire
+invoke = fire
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke fire]
-member = member.elemental_fire
+member = elemental_fire
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
 
 [state hold]
 
 [state wrath]
-policies = [policy.wrath]
+policies = [wrath]
 
 [policy/fixed wrath]
-invoke = invoke.wrath
+invoke = wrath
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke wrath]
-member = member.wrath
+member = wrath
 
 [transition/elapsed]
-from = state.erupting_flame
-to = state.hold
+from = erupting_flame
+to = hold
 after_ms = 1000
 
 [transition/window]
-from = state.fire
-to = state.wrath
+from = fire
+to = wrath
 after_ms = 1
 clock = combat_start
 first_after_ms = 12000
@@ -2986,8 +2986,8 @@ width_ms = 500
 count = 2
 
 [transition/window]
-from = state.fire
-to = state.wrath
+from = fire
+to = wrath
 after_ms = 1
 clock = combat_start
 first_after_ms = 90000
@@ -2996,8 +2996,8 @@ width_ms = 500
 count = 2
 
 [transition/window]
-from = state.hold
-to = state.fire
+from = hold
+to = fire
 after_ms = 1
 clock = combat_start
 first_after_ms = 8000
@@ -3006,8 +3006,8 @@ width_ms = 500
 count = 2
 
 [transition/window]
-from = state.hold
-to = state.fire
+from = hold
+to = fire
 after_ms = 1
 clock = combat_start
 first_after_ms = 86000
@@ -3016,8 +3016,8 @@ width_ms = 500
 count = 2
 
 [transition/window]
-from = state.hold
-to = state.erupting_flame
+from = hold
+to = erupting_flame
 after_ms = 1
 clock = combat_start
 first_after_ms = 22000
@@ -3026,8 +3026,8 @@ width_ms = 500
 count = 1
 
 [transition/window]
-from = state.hold
-to = state.erupting_flame
+from = hold
+to = erupting_flame
 after_ms = 1
 clock = combat_start
 first_after_ms = 98000
@@ -3036,12 +3036,12 @@ width_ms = 500
 count = 2
 
 [transition/elapsed]
-from = state.wrath
-to = state.hold
+from = wrath
+to = hold
 after_ms = 2000
 behavior shazzrah
-initial_state = state.pulse
-observe_arrival = navigation.destination
+initial_state = pulse
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -3050,75 +3050,75 @@ stop_distance_mm = 150
 [require/anchor turn_frontal]
 
 [state curse]
-policies = [policy.curse]
+policies = [curse]
 
 [policy/fixed curse]
-invoke = invoke.curse
+invoke = curse
 first_after_ms = 1
 repeat_ms = 1000
 
 [invoke curse]
-member = member.shazzrah_curse
+member = shazzrah_curse
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 3, group_humans_per_recipient = 2 }
 
 [state frontal]
 facing = { kind = stable, heading_128 = 64 }
-policies = [policy.frontal]
+policies = [frontal]
 
 [policy/fixed frontal]
-invoke = invoke.frontal
+invoke = frontal
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke frontal]
-member = member.counterspell
-variation = { kind = reference_turn, anchor = require.turn_frontal, after_ms = 44000, until_ms = 50000 }
+member = counterspell
+variation = { kind = reference_turn, anchor = turn_frontal, after_ms = 44000, until_ms = 50000 }
 
 [state pulse]
 facing = { kind = stable, heading_128 = 64 }
-policies = [policy.pulse]
+policies = [pulse]
 
 [policy/fixed pulse]
-invoke = invoke.pulse
+invoke = pulse
 first_after_ms = 2000
 repeat_ms = 6000
 
 [invoke pulse]
-member = member.arcane_explosion
+member = arcane_explosion
 
 [state recovery]
 
 [transition/condition]
-from = state.curse
-to = state.recovery
+from = curse
+to = recovery
 after_ms = 1
 condition = relocation.applied
 
 [transition/elapsed]
-from = state.curse
-to = state.pulse
+from = curse
+to = pulse
 after_ms = 3000
 
 [transition/condition]
-from = state.frontal
-to = state.recovery
+from = frontal
+to = recovery
 after_ms = 1
 condition = relocation.applied
 
 [transition/elapsed]
-from = state.frontal
-to = state.pulse
+from = frontal
+to = pulse
 after_ms = 1600
 
 [transition/condition]
-from = state.pulse
-to = state.recovery
+from = pulse
+to = recovery
 after_ms = 1
 condition = relocation.applied
 
 [transition/window]
-from = state.pulse
-to = state.frontal
+from = pulse
+to = frontal
 after_ms = 1
 clock = combat_start
 first_after_ms = 12000
@@ -3127,8 +3127,8 @@ width_ms = 500
 count = 1
 
 [transition/window]
-from = state.pulse
-to = state.curse
+from = pulse
+to = curse
 after_ms = 1
 clock = combat_start
 first_after_ms = 14000
@@ -3137,12 +3137,12 @@ width_ms = 2500
 count = 3
 
 [transition/elapsed]
-from = state.recovery
-to = state.frontal
+from = recovery
+to = frontal
 after_ms = 2000
 behavior shazzrah_proxy
-initial_state = state.route
-observe_arrival = navigation.destination
+initial_state = route
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -3158,10 +3158,10 @@ stall_ms = 1000
 stop_distance_mm = 150
 
 [state route]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }
 behavior son_of_flame
-initial_state = state.follow
-observe_arrival = navigation.destination
+initial_state = follow
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -3178,10 +3178,10 @@ speed_mm_per_second = 1200
 stop_distance_mm = 150
 
 [state follow]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }
 behavior sulfuron
-initial_state = state.hand
-observe_arrival = navigation.destination
+initial_state = hand
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -3199,77 +3199,77 @@ stop_distance_mm = 150
 [require/anchor face_pressure]
 
 [state hand]
-navigation = { profile = navigation.patrol }
-policies = [policy.hand]
+navigation = { profile = patrol }
+policies = [hand]
 
 [policy/fixed hand]
-invoke = invoke.hand
+invoke = hand
 first_after_ms = 1200
 repeat_ms = 30000
 
 [invoke hand]
-member = member.hand_of_ragnaros
+member = hand_of_ragnaros
 
 [state pressure]
-facing = { kind = anchor, anchor = require.face_pressure }
-navigation = { profile = navigation.patrol }
-policies = [policy.pressure]
+facing = { kind = anchor, anchor = face_pressure }
+navigation = { profile = patrol }
+policies = [pressure]
 
 [policy/fixed pressure]
-invoke = invoke.pressure
+invoke = pressure
 first_after_ms = 1000
 repeat_ms = 4000
 
 [invoke pressure]
-member = member.sulfuron_strike
+member = sulfuron_strike
 
 [state shout]
-navigation = { profile = navigation.patrol }
-policies = [policy.shout]
+navigation = { profile = patrol }
+policies = [shout]
 
 [policy/fixed shout]
-invoke = invoke.shout
+invoke = shout
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke shout]
-member = member.demoralizing_shout
+member = demoralizing_shout
 
 [state spear]
-navigation = { profile = navigation.patrol }
-policies = [policy.spear]
+navigation = { profile = patrol }
+policies = [spear]
 
 [policy/fixed spear]
-invoke = invoke.spear
+invoke = spear
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke spear]
-member = member.flame_spear
+member = flame_spear
 
 [transition/elapsed]
-from = state.hand
-to = state.shout
+from = hand
+to = shout
 after_ms = 4000
 
 [transition/elapsed]
-from = state.pressure
-to = state.hand
+from = pressure
+to = hand
 after_ms = 12000
 
 [transition/elapsed]
-from = state.shout
-to = state.spear
+from = shout
+to = spear
 after_ms = 2500
 
 [transition/elapsed]
-from = state.spear
-to = state.pressure
+from = spear
+to = pressure
 after_ms = 3500
 class core_rager
 player_selectable = false
 abilities = [
-    { id = mangle, definition = ability.mangle, resource = resource.energy },
+    { id = mangle, definition = mangle, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3279,7 +3279,7 @@ primary = true
 class elemental
 player_selectable = false
 abilities = [
-    { id = strike, definition = ability.elemental_strike, resource = resource.energy },
+    { id = strike, definition = elemental_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3289,8 +3289,8 @@ primary = true
 class firesworn
 player_selectable = false
 abilities = [
-    { id = firesworn_strike, definition = ability.firesworn_strike, resource = resource.energy },
-    { id = firesworn_immolate, definition = ability.firesworn_immolate, resource = resource.energy },
+    { id = firesworn_strike, definition = firesworn_strike, resource = energy },
+    { id = firesworn_immolate, definition = firesworn_immolate, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3300,7 +3300,7 @@ primary = true
 class flamewaker_guard
 player_selectable = false
 abilities = [
-    { id = fist_of_ragnaros, definition = ability.fist_of_ragnaros, resource = resource.energy },
+    { id = fist_of_ragnaros, definition = fist_of_ragnaros, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3310,9 +3310,9 @@ primary = true
 class flamewaker_guardian
 player_selectable = false
 abilities = [
-    { id = fire_blast, definition = ability.fire_blast, resource = resource.energy },
-    { id = blast_wave, definition = ability.blast_wave, resource = resource.energy },
-    { id = flamewaker_shadow_bolt, definition = ability.flamewaker_shadow_bolt, resource = resource.energy },
+    { id = fire_blast, definition = fire_blast, resource = energy },
+    { id = blast_wave, definition = blast_wave, resource = energy },
+    { id = flamewaker_shadow_bolt, definition = flamewaker_shadow_bolt, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3322,10 +3322,10 @@ primary = true
 class flamewaker_priest
 player_selectable = false
 abilities = [
-    { id = dark_mending, definition = ability.dark_mending, resource = resource.energy },
-    { id = immolate, definition = ability.immolate, resource = resource.energy },
-    { id = shadow_word_pain, definition = ability.shadow_word_pain, resource = resource.energy },
-    { id = priest_strike, definition = ability.priest_strike, resource = resource.energy },
+    { id = dark_mending, definition = dark_mending, resource = energy },
+    { id = immolate, definition = immolate, resource = energy },
+    { id = shadow_word_pain, definition = shadow_word_pain, resource = energy },
+    { id = priest_strike, definition = priest_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3335,9 +3335,9 @@ primary = true
 class garr
 player_selectable = false
 abilities = [
-    { id = garr_strike, definition = ability.garr_strike, resource = resource.energy },
-    { id = magma_shackles, definition = ability.magma_shackles, resource = resource.energy },
-    { id = antimagic_pulse, definition = ability.antimagic_pulse, resource = resource.energy },
+    { id = garr_strike, definition = garr_strike, resource = energy },
+    { id = magma_shackles, definition = magma_shackles, resource = energy },
+    { id = antimagic_pulse, definition = antimagic_pulse, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3347,9 +3347,9 @@ primary = true
 class geddon
 player_selectable = false
 abilities = [
-    { id = ignite, definition = ability.ignite, resource = resource.energy },
-    { id = living_bomb, definition = ability.living_bomb, resource = resource.energy },
-    { id = inferno, definition = ability.inferno, resource = resource.energy },
+    { id = ignite, definition = ignite, resource = energy },
+    { id = living_bomb, definition = living_bomb, resource = energy },
+    { id = inferno, definition = inferno, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3359,9 +3359,9 @@ primary = true
 class gehennas
 player_selectable = false
 abilities = [
-    { id = rain_of_fire, definition = ability.rain_of_fire, resource = resource.energy },
-    { id = gehennas_curse, definition = ability.gehennas_curse, resource = resource.energy },
-    { id = shadow_bolt, definition = ability.shadow_bolt, resource = resource.energy },
+    { id = rain_of_fire, definition = rain_of_fire, resource = energy },
+    { id = gehennas_curse, definition = gehennas_curse, resource = energy },
+    { id = shadow_bolt, definition = shadow_bolt, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3371,10 +3371,10 @@ primary = true
 class golemagg
 player_selectable = false
 abilities = [
-    { id = pyroblast, definition = ability.pyroblast, resource = resource.energy },
-    { id = earthquake, definition = ability.earthquake, resource = resource.energy },
-    { id = practice_durability, definition = ability.practice_durability, resource = resource.energy },
-    { id = magma_splash_response, definition = ability.magma_splash_response, install = passive },
+    { id = pyroblast, definition = pyroblast, resource = energy },
+    { id = earthquake, definition = earthquake, resource = energy },
+    { id = practice_durability, definition = practice_durability, resource = energy },
+    { id = magma_splash_response, definition = magma_splash_response, install = passive },
 ]
 
 [resource/bounded_int energy]
@@ -3384,12 +3384,12 @@ primary = true
 class lucifron_enemy
 player_selectable = false
 abilities = [
-    { id = cost_curse, definition = ability.cost_curse, resource = resource.energy },
-    { id = impending_doom, definition = ability.impending_doom, resource = resource.energy },
-    { id = shadow_shock, definition = ability.shadow_shock, resource = resource.energy },
-    { id = lucifron_cleave, definition = ability.lucifron_cleave, resource = resource.energy },
-    { id = protector_cleave, definition = ability.protector_cleave, resource = resource.energy },
-    { id = dominate, definition = ability.dominate, resource = resource.energy },
+    { id = cost_curse, definition = cost_curse, resource = energy },
+    { id = impending_doom, definition = impending_doom, resource = energy },
+    { id = shadow_shock, definition = shadow_shock, resource = energy },
+    { id = lucifron_cleave, definition = lucifron_cleave, resource = energy },
+    { id = protector_cleave, definition = protector_cleave, resource = energy },
+    { id = dominate, definition = dominate, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3399,8 +3399,8 @@ primary = true
 class lucifron_proxy
 player_selectable = false
 abilities = [
-    { id = proxy_strike, definition = ability.proxy_strike, resource = resource.energy },
-    { id = proxy_recover, definition = ability.proxy_recover, resource = resource.energy },
+    { id = proxy_strike, definition = proxy_strike, resource = energy },
+    { id = proxy_recover, definition = proxy_recover, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3410,10 +3410,10 @@ primary = true
 class magmadar
 player_selectable = false
 abilities = [
-    { id = lava_bomb, definition = ability.lava_bomb, resource = resource.energy },
-    { id = lava_breath, definition = ability.lava_breath, resource = resource.energy },
-    { id = panic, definition = ability.panic, resource = resource.energy },
-    { id = frenzy, definition = ability.frenzy, resource = resource.energy },
+    { id = lava_bomb, definition = lava_bomb, resource = energy },
+    { id = lava_breath, definition = lava_breath, resource = energy },
+    { id = panic, definition = panic, resource = energy },
+    { id = frenzy, definition = frenzy, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3423,11 +3423,11 @@ primary = true
 class majordomo_steward
 player_selectable = false
 abilities = [
-    { id = personal_aegis, definition = ability.personal_aegis, resource = resource.energy },
-    { id = coals, definition = ability.coals, resource = resource.energy },
-    { id = coal_teleport, definition = ability.coal_teleport, resource = resource.energy },
-    { id = damage_shield, definition = ability.damage_shield, resource = resource.energy },
-    { id = magic_reflection, definition = ability.magic_reflection, resource = resource.energy },
+    { id = personal_aegis, definition = personal_aegis, resource = energy },
+    { id = coals, definition = coals, resource = energy },
+    { id = coal_teleport, definition = coal_teleport, resource = energy },
+    { id = damage_shield, definition = damage_shield, resource = energy },
+    { id = magic_reflection, definition = magic_reflection, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3437,9 +3437,9 @@ primary = true
 class ragnaros
 player_selectable = false
 abilities = [
-    { id = elemental_fire, definition = ability.elemental_fire, resource = resource.energy },
-    { id = wrath, definition = ability.wrath, resource = resource.energy },
-    { id = erupting_flame, definition = ability.erupting_flame, resource = resource.energy },
+    { id = elemental_fire, definition = elemental_fire, resource = energy },
+    { id = wrath, definition = wrath, resource = energy },
+    { id = erupting_flame, definition = erupting_flame, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3449,12 +3449,12 @@ primary = true
 class shazzrah
 player_selectable = false
 abilities = [
-    { id = arcane_explosion, definition = ability.arcane_explosion, resource = resource.energy },
-    { id = counterspell, definition = ability.counterspell, resource = resource.energy },
-    { id = shazzrah_curse, definition = ability.shazzrah_curse, resource = resource.energy },
-    { id = deaden_magic, definition = ability.deaden_magic, resource = resource.energy },
-    { id = practice_durability, definition = ability.practice_durability, resource = resource.energy },
-    { id = blink, definition = ability.blink, resource = resource.energy },
+    { id = arcane_explosion, definition = arcane_explosion, resource = energy },
+    { id = counterspell, definition = counterspell, resource = energy },
+    { id = shazzrah_curse, definition = shazzrah_curse, resource = energy },
+    { id = deaden_magic, definition = deaden_magic, resource = energy },
+    { id = practice_durability, definition = practice_durability, resource = energy },
+    { id = blink, definition = blink, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3464,10 +3464,10 @@ primary = true
 class sulfuron
 player_selectable = false
 abilities = [
-    { id = hand_of_ragnaros, definition = ability.hand_of_ragnaros, resource = resource.energy },
-    { id = demoralizing_shout, definition = ability.demoralizing_shout, resource = resource.energy },
-    { id = flame_spear, definition = ability.flame_spear, resource = resource.energy },
-    { id = sulfuron_strike, definition = ability.sulfuron_strike, resource = resource.energy },
+    { id = hand_of_ragnaros, definition = hand_of_ragnaros, resource = energy },
+    { id = demoralizing_shout, definition = demoralizing_shout, resource = energy },
+    { id = flame_spear, definition = flame_spear, resource = energy },
+    { id = sulfuron_strike, definition = sulfuron_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3513,7 +3513,7 @@ duration_ms = 10000
 [require/role_set affected_roles]
 
 [shield/positive_damage]
-roles = require.affected_roles
+roles = affected_roles
 filter = { subject = damage_category, all = [{ is_a = physical }] }
 amount = 40
 
@@ -3581,7 +3581,7 @@ duration_ms = 6000
 [require/control_policy controller]
 
 [control/transfer]
-policy = require.controller
+policy = controller
 
 [presentation]
 persistent = ring
@@ -3597,7 +3597,7 @@ duration_ms = 1500
 refresh = reject_active
 
 [on/natural_expiry]
-invoke = { ability = ability.erupting_flame_expiry, entry = event.settle }
+invoke = { ability = erupting_flame_expiry, entry = settle }
 
 [presentation]
 persistent = ring
@@ -3615,7 +3615,7 @@ dispel_category = none
 duration_ms = 2000
 
 [constraint/stun]
-roles = require.affected_roles
+roles = affected_roles
 
 [presentation]
 persistent = ring
@@ -3688,7 +3688,7 @@ duration_ms = 12000
 interval_ms = 2000
 operation = damage
 amount = 20
-drain = { target = recipient, resource = resource.primary, amount = 10, no_resource = skip }
+drain = { target = recipient, resource = primary, amount = 10, no_resource = skip }
 
 [presentation]
 persistent = ring
@@ -3726,7 +3726,7 @@ duration_ms = 8000
 refresh = reject_active
 
 [on/natural_expiry]
-invoke = { ability = ability.living_bomb_expiry, entry = event.settle }
+invoke = { ability = living_bomb_expiry, entry = settle }
 
 [presentation]
 persistent = ring
@@ -3784,7 +3784,7 @@ duration_ms = 10000
 [require/role_set affected_roles]
 
 [shield/initial_packet]
-roles = require.affected_roles
+roles = affected_roles
 filter = { subject = ability_form, all = [spell] }
 
 [presentation]
@@ -3830,7 +3830,7 @@ filter = { subject = damage_category, all = [{ is_a = physical }] }
 
 [periodic]
 interval_ms = 3000
-invoke = { ability = ability.magma_splash_pulse, entry = pulse.tick }
+invoke = { ability = magma_splash_pulse, entry = tick }
 effect mangle_bleed
 disposition = harmful
 
@@ -4043,7 +4043,7 @@ reference_life = retain_defeat_frame
 
 [condition/defeated_roles garr_strengthening]
 subject = garr
-roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
+roles = [firesworn_1, firesworn_2, firesworn_3, firesworn_4, firesworn_5, firesworn_6, firesworn_7, firesworn_8]
 
 [composition/pull]
 roles = [garr, group.firesworn]
@@ -4075,8 +4075,8 @@ placement = supplemental
 cooldown_owner = entitlement
 
 [on/defeated eruption]
-roles = [role.firesworn_1, role.firesworn_2, role.firesworn_3, role.firesworn_4, role.firesworn_5, role.firesworn_6, role.firesworn_7, role.firesworn_8]
-invoke = { ability = ability.eruption_discharge, entry = event.discharge }
+roles = [firesworn_1, firesworn_2, firesworn_3, firesworn_4, firesworn_5, firesworn_6, firesworn_7, firesworn_8]
+invoke = { ability = eruption_discharge, entry = discharge }
 
 [cast_pool immolate]
 maximum_slots = 3
@@ -4089,17 +4089,17 @@ range_mm = 2500
 [interaction/grant banish]
 site = object_banish
 range_mm = 2500
-grant = grant.banish
+grant = banish
 
 [interaction/grant clear_shackles]
 site = object_clear_shackles
 range_mm = 2500
-grant = grant.clear_shackles
+grant = clear_shackles
 
 [interaction/grant practice_focus]
 site = object_practice_focus
 range_mm = 2500
-grant = grant.practice_focus
+grant = practice_focus
 encounter geddon
 map = geddon
 player_health = 1000
@@ -4150,12 +4150,12 @@ range_mm = 2500
 [interaction/grant dispel_magic]
 site = object_dispel_magic
 range_mm = 2500
-grant = grant.dispel_magic
+grant = dispel_magic
 
 [interaction/grant field_recovery]
 site = object_field_recovery
 range_mm = 2500
-grant = grant.field_recovery
+grant = field_recovery
 encounter gehennas
 map = gehennas
 player_health = 1000
@@ -4186,7 +4186,7 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.gehennas, role.guard_left, role.guard_right, role.gehennas_proxy]
+roles = [gehennas, guard_left, guard_right, gehennas_proxy]
 deadline_ms = 150000
 choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
 
@@ -4206,12 +4206,12 @@ cooldown_owner = entitlement
 uses_per_attempt = 2
 
 [role_set fist_stun_targets]
-members = [role.gehennas_proxy]
+members = [gehennas_proxy]
 
 [bind/effect_roles]
-effect = effect.fist_stun
-parameter = require.affected_roles
-value = role_set.fist_stun_targets
+effect = fist_stun
+parameter = affected_roles
+value = fist_stun_targets
 
 [interaction/pull pull]
 site = object_pull
@@ -4220,12 +4220,12 @@ range_mm = 2500
 [interaction/grant remove_curse]
 site = object_remove_curse
 range_mm = 2500
-grant = grant.remove_curse
+grant = remove_curse
 
 [interaction/grant field_recovery]
 site = object_field_recovery
 range_mm = 2500
-grant = grant.field_recovery
+grant = field_recovery
 encounter golemagg
 map = golemagg
 player_health = 1000
@@ -4277,7 +4277,7 @@ clock = combat_start
 first_after_ms = 30000
 alternate_delay_ms = 6000
 target = frozen_humans
-invoke = { ability = ability.practice_recovery_heal, entry = event.heal }
+invoke = { ability = practice_recovery_heal, entry = heal }
 
 [schedules durability]
 defaults = { request = { role = golemagg, member = practice_durability } }
@@ -4293,7 +4293,7 @@ range_mm = 2500
 [interaction/grant field_recovery]
 site = object_field_recovery
 range_mm = 2500
-grant = grant.field_recovery
+grant = field_recovery
 encounter lucifron
 map = lucifron
 player_health = 1000
@@ -4321,7 +4321,7 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.lucifron, role.protector_left, role.protector_right, role.lucifron_proxy]
+roles = [lucifron, protector_left, protector_right, lucifron_proxy]
 deadline_ms = 120000
 
 [grant/interaction remove_curse]
@@ -4345,12 +4345,12 @@ stop_distance_mm = 160
 [control_policy dominate]
 maximum_concurrent = 2
 humans_per_slot = 2
-solo_navigation = control_navigation.dominate
+solo_navigation = dominate
 
 [bind/effect_control]
-effect = effect.dominate
-parameter = require.controller
-value = control_policy.dominate
+effect = dominate
+parameter = controller
+value = dominate
 
 [interaction/pull pull]
 site = object_pull
@@ -4359,12 +4359,12 @@ range_mm = 2500
 [interaction/grant remove_curse]
 site = object_remove_curse
 range_mm = 2500
-grant = grant.remove_curse
+grant = remove_curse
 
 [interaction/grant dispel_magic]
 site = object_dispel_magic
 range_mm = 2500
-grant = grant.dispel_magic
+grant = dispel_magic
 encounter magmadar
 map = magmadar
 player_health = 1000
@@ -4384,7 +4384,7 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.magmadar, role.magmadar_proxy]
+roles = [magmadar, magmadar_proxy]
 deadline_ms = 150000
 choices = { seed = 74327, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
 
@@ -4409,12 +4409,12 @@ range_mm = 2500
 [interaction/grant fear_break]
 site = object_fear_break
 range_mm = 2500
-grant = grant.fear_break
+grant = fear_break
 
 [interaction/grant tranquilize]
 site = object_tranquilize
 range_mm = 2500
-grant = grant.tranquilize
+grant = tranquilize
 encounter majordomo
 map = majordomo
 player_health = 1000
@@ -4477,16 +4477,16 @@ minimum_humans = 3
 health_per_additional_human = 150
 
 [composition/pull]
-roles = [role.majordomo_steward, role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+roles = [majordomo_steward, elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 deadline_ms = 150000
-defeat_cohort = role_set.defeat_cohort
-polymorph_before_half = role_set.susceptible
+defeat_cohort = defeat_cohort
+polymorph_before_half = susceptible
 
 [role_set defeat_cohort]
-members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+members = [elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 
 [role_set susceptible]
-members = [role.healer_west, role.healer_east, role.healer_center, role.healer_north]
+members = [healer_west, healer_east, healer_center, healer_north]
 
 [grant/interaction polymorph]
 definition = polymorph
@@ -4559,25 +4559,25 @@ until_ms = 78000
 retain_result = false
 
 [role_set damage_shield_targets]
-members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+members = [elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 
 [bind/effect_roles]
-effect = effect.damage_shield
-parameter = require.affected_roles
-value = role_set.damage_shield_targets
+effect = damage_shield
+parameter = affected_roles
+value = damage_shield_targets
 
 [role_set magic_reflection_targets]
-members = [role.elite_west, role.healer_west, role.elite_east, role.healer_east, role.elite_center, role.healer_center, role.elite_north, role.healer_north]
+members = [elite_west, healer_west, elite_east, healer_east, elite_center, healer_center, elite_north, healer_north]
 
 [bind/effect_roles]
-effect = effect.magic_reflection
-parameter = require.affected_roles
-value = role_set.magic_reflection_targets
+effect = magic_reflection
+parameter = affected_roles
+value = magic_reflection_targets
 
 [bind/member_sites]
 class = majordomo_steward
-member = member.coals
-parameter = require.field_sites
+member = coals
+parameter = field_sites
 value = field_sites
 
 [interaction/pull pull]
@@ -4587,12 +4587,12 @@ range_mm = 2500
 [interaction/grant polymorph]
 site = object_polymorph
 range_mm = 2500
-grant = grant.polymorph
+grant = polymorph
 
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [bind/class]
 class = majordomo_steward
@@ -4634,11 +4634,11 @@ deadline_ms = 150000
 members = [group.son_of_flame]
 
 [aura/following]
-sources = role_set.aura_sources
+sources = aura_sources
 radius_mm = 3000
 height_mm = 4000
 interval_ms = 1000
-drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
+drain = { target = recipient, resource = primary, amount = 5, no_resource = skip }
 
 [floor/encounter_active]
 center = floor_center
@@ -4682,17 +4682,17 @@ range_mm = 2500
 [interaction/grant bind]
 site = object_bind
 range_mm = 2500
-grant = grant.bind
+grant = bind
 
 [interaction/grant release_bind]
 site = object_release_bind
 range_mm = 2500
-grant = grant.release_bind
+grant = release_bind
 
 [interaction/grant tempering_chill]
 site = object_tempering_chill
 range_mm = 2500
-grant = grant.tempering_chill
+grant = tempering_chill
 encounter shazzrah
 map = shazzrah
 player_health = 1000
@@ -4711,7 +4711,7 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.shazzrah, role.shazzrah_proxy]
+roles = [shazzrah, shazzrah_proxy]
 deadline_ms = 100000
 choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_ms = 20000 }
 
@@ -4767,12 +4767,12 @@ range_mm = 2500
 [interaction/grant remove_curse]
 site = object_remove_curse
 range_mm = 2500
-grant = grant.remove_curse
+grant = remove_curse
 
 [interaction/grant purge]
 site = object_purge
 range_mm = 2500
-grant = grant.purge
+grant = purge
 encounter sulfuron
 map = sulfuron
 player_health = 1000
@@ -4872,12 +4872,12 @@ range_mm = 2500
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [interaction/grant dispel_magic]
 site = object_dispel_magic
 range_mm = 2500
-grant = grant.dispel_magic
+grant = dispel_magic
 map garr
 
 [ground_region chamber]
@@ -5193,7 +5193,7 @@ radius_mm = 400
 height_mm = 1800
 health = 300
 class = core_rager
-abilities = [{ id = core_rager_trust_scale, definition = ability.core_rager_trust_scale, install = passive }]
+abilities = [{ id = core_rager_trust_scale, definition = core_rager_trust_scale, install = passive }]
 npc firesworn
 behavior = firesworn
 radius_mm = 400

@@ -7,7 +7,7 @@ duration_ms = 1500
 refresh = reject_active
 
 [on/natural_expiry]
-invoke = { ability = ability.erupting_flame_expiry, entry = event.settle }
+invoke = { ability = erupting_flame_expiry, entry = settle }
 
 [presentation]
 persistent = ring

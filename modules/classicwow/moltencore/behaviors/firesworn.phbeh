@@ -1,6 +1,6 @@
 behavior firesworn
-initial_state = state.immolate
-observe_arrival = navigation.destination
+initial_state = immolate
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -20,41 +20,41 @@ stop_distance_mm = 150
 [require/cast_pool immolate]
 
 [state immolate]
-navigation = { profile = navigation.patrol }
-policies = [policy.immolate]
+navigation = { profile = patrol }
+policies = [immolate]
 
 [policy/fixed immolate]
-invoke = invoke.immolate
+invoke = immolate
 first_after_ms = 2000
 repeat_ms = 30000
 admission_window_ms = 12000
-cast_pool = require.immolate
+cast_pool = immolate
 
 [invoke immolate]
-member = member.firesworn_immolate
-recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = effect.immolate, range_mm = 12000 }
+member = firesworn_immolate
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, absent_effect = immolate, range_mm = 12000 }
 
 [state pressure]
-navigation = { profile = navigation.patrol }
-policies = [policy.pressure]
+navigation = { profile = patrol }
+policies = [pressure]
 
 [policy/rate pressure]
-invoke = invoke.pressure
+invoke = pressure
 first_after_ms = 1000
-condition = require.anxiety
+condition = anxiety
 factor = 175%
 repeat_ms = 4000
 
 [invoke pressure]
-member = member.firesworn_strike
+member = firesworn_strike
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }
 
 [transition/elapsed]
-from = state.immolate
-to = state.pressure
+from = immolate
+to = pressure
 after_ms = 17000
 
 [transition/elapsed]
-from = state.pressure
-to = state.immolate
+from = pressure
+to = immolate
 after_ms = 10000

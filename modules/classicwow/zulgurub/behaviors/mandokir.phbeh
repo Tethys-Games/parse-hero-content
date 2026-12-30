@@ -1,19 +1,19 @@
 behavior mandokir
-initial_state = state.guard
+initial_state = guard
 
 [state guard]
-policies = [policy.first, policy.second]
+policies = [first, second]
 
 # Give the watched player one second to start moving before each warning.
 [policy/fixed first]
-invoke = invoke.spin
+invoke = spin
 clock = combat_start
 first_after_ms = 30000
 
 [policy/fixed second]
-invoke = invoke.spin
+invoke = spin
 clock = combat_start
 first_after_ms = 64000
 
 [invoke spin]
-member = member.whirlwind
+member = whirlwind

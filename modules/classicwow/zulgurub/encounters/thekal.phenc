@@ -54,20 +54,20 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.thekal, role.healer, role.rogue, role.tiger_form, group.opening, group.steps, group.rear]
+roles = [thekal, healer, rogue, tiger_form, group.opening, group.steps, group.rear]
 entry_sites = human_entries
 deadline_ms = 145000
 attack_requires_sight = true
 choices = { seed = 21841, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 16000 }
 
 [synchrony]
-members = [role.thekal, role.healer, role.rogue]
+members = [thekal, healer, rogue]
 window_ms = 12000
 solo_ms = 16000
-successor = role.tiger_form
+successor = tiger_form
 reinforcements = [
-    role.step_west, role.step_east, role.flank_west, role.flank_east,
-    role.rear_west, role.rear_east, role.arch_west, role.arch_east,
+    step_west, step_east, flank_west, flank_east,
+    rear_west, rear_east, arch_west, arch_east,
 ]
 arrivals_ms = [4000, 4000, 4000, 4000, 22000, 22000, 22000, 22000]
 finish_ms = 27000
@@ -77,16 +77,16 @@ role = tiger_form
 threshold = 30%
 
 [role_set shielded]
-members = [role.thekal]
+members = [thekal]
 
 [bind/effect_roles]
-effect = effect.lightning_shield
-parameter = require.shielded
-value = role_set.shielded
+effect = lightning_shield
+parameter = shielded
+value = shielded
 
 [schedule lightning]
 clock = combat_start
-request = { role = role.healer, member = member.lightning_shield }
+request = { role = healer, member = lightning_shield }
 first_after_ms = 1000
 until_ms = 1800
 repeat_ms = 22000
@@ -100,22 +100,8 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.interrupt, grant.purge_magic, grant.calm_frenzy]
-
-[grant/interaction interrupt]
-definition = interrupt
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction purge_magic]
-definition = purge_magic
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction calm_frenzy]
-definition = calm_frenzy
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = interrupt, slot = 1 },
+    { id = purge_magic, slot = 2 },
+    { id = calm_frenzy, slot = 3 },
+]

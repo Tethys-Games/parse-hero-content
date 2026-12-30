@@ -1,6 +1,6 @@
 behavior magmadar
-initial_state = state.bomb
-observe_arrival = navigation.destination
+initial_state = bomb
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -13,72 +13,72 @@ stop_distance_mm = 0
 [require/anchor face_bomb]
 
 [state bomb]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.bomb]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [bomb]
 
 [policy/fixed bomb]
-invoke = invoke.bomb
+invoke = bomb
 first_after_ms = 1000
 repeat_ms = 30000
 
 [invoke bomb]
-member = member.lava_bomb
-variation = { kind = proxy_offset, role = require.proxy_bomb, offset_slot = 3 }
+member = lava_bomb
+variation = { kind = proxy_offset, role = proxy_bomb, offset_slot = 3 }
 
 [state breath]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.breath]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [breath]
 
 [policy/rate breath]
-invoke = invoke.breath
+invoke = breath
 first_after_ms = 4000
-attachment = member.frenzy
+attachment = frenzy
 repeat_ms = 6000
 
 [invoke breath]
-member = member.lava_breath
-variation = { kind = reference_turn, anchor = require.turn_breath }
+member = lava_breath
+variation = { kind = reference_turn, anchor = turn_breath }
 
 [state frenzy]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.frenzy]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [frenzy]
 
 [policy/fixed frenzy]
-invoke = invoke.frenzy
+invoke = frenzy
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke frenzy]
-member = member.frenzy
+member = frenzy
 
 [state panic]
-facing = { kind = anchor, anchor = require.face_bomb }
-policies = [policy.panic]
+facing = { kind = anchor, anchor = face_bomb }
+policies = [panic]
 
 [policy/fixed panic]
-invoke = invoke.panic
+invoke = panic
 first_after_ms = 500
 repeat_ms = 30000
 
 [invoke panic]
-member = member.panic
+member = panic
 
 [transition/elapsed]
-from = state.bomb
-to = state.panic
+from = bomb
+to = panic
 after_ms = 4000
 
 [transition/elapsed]
-from = state.breath
-to = state.bomb
+from = breath
+to = bomb
 after_ms = 20500
 
 [transition/elapsed]
-from = state.frenzy
-to = state.breath
+from = frenzy
+to = breath
 after_ms = 2000
 
 [transition/elapsed]
-from = state.panic
-to = state.frenzy
+from = panic
+to = frenzy
 after_ms = 3500

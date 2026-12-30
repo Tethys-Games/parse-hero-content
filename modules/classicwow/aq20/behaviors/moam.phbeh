@@ -1,14 +1,14 @@
 behavior moam
-initial_state = state.active
+initial_state = active
 
 [state active]
-policies = [policy.trample]
+policies = [trample]
 
 [policy/fixed trample]
-invoke = invoke.trample
+invoke = trample
 clock = combat_start
 first_after_ms = 8000
 repeat_ms = 10000
 
 [invoke trample]
-member = member.trample
+member = trample

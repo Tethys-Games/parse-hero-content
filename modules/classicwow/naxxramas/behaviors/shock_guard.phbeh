@@ -1,14 +1,14 @@
 behavior shock_guard
-initial_state = state.guard
+initial_state = guard
 
 [state guard]
-policies = [policy.stomp]
+policies = [stomp]
 
 [policy/fixed stomp]
-invoke = invoke.stomp
+invoke = stomp
 clock = combat_start
 first_after_ms = 7000
 repeat_ms = 10000
 
 [invoke stomp]
-member = member.stomp
+member = stomp

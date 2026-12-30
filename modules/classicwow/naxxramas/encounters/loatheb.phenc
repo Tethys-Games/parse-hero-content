@@ -39,7 +39,7 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.keeper, role.ally, group.west_spores, group.east_spores]
+roles = [keeper, ally, group.west_spores, group.east_spores]
 entry_sites = human_entries
 deadline_ms = 118000
 attack_requires_sight = true
@@ -52,14 +52,14 @@ active_limit = 14
 required_packets = 2
 require_clear = false
 packets = [
-    { after_ms = 4000, size = "ceil_div(N + 5, 15)", members = [role.west_one, role.west_two, role.west_three, role.west_four, role.west_five, role.west_six, role.west_seven] },
-    { after_ms = 25000, size = "ceil_div(N, 15)", members = [role.east_one, role.east_two, role.east_three, role.east_four, role.east_five, role.east_six, role.east_seven] },
-    { after_ms = 46000, size = "ceil_div(1 + remaining(N, 6), 15)", members = [role.west_one, role.west_two, role.west_three, role.west_four, role.west_five, role.west_six, role.west_seven] },
+    { after_ms = 4000, size = "ceil_div(N + 5, 15)", members = [west_one, west_two, west_three, west_four, west_five, west_six, west_seven] },
+    { after_ms = 25000, size = "ceil_div(N, 15)", members = [east_one, east_two, east_three, east_four, east_five, east_six, east_seven] },
+    { after_ms = 46000, size = "ceil_div(1 + remaining(N, 6), 15)", members = [west_one, west_two, west_three, west_four, west_five, west_six, west_seven] },
 ]
 
 [allocation]
-role = role.keeper
-proxy = role.ally
+role = keeper
+proxy = ally
 recipient_radius_mm = 2600
 recipient_height_mm = 4000
 recipients = "min(5, ceil_div(N, 2))"
@@ -72,8 +72,8 @@ required_hits = 3
 aura_radius_mm = 2000
 aura_interval_ms = 2000
 aura_damage = 20
-recovery_grant = grant.timed_recovery
-protection_grant = grant.doom_protection
+recovery_grant = timed_recovery
+protection_grant = doom_protection
 
 [interaction/pull start]
 site = start
@@ -82,18 +82,7 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.timed_recovery, grant.doom_protection]
-
-[grant/interaction timed_recovery]
-definition = timed_recovery
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 2
-
-[grant/interaction doom_protection]
-definition = doom_protection
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-uses_per_attempt = 2
+personal_tools = [
+    { id = timed_recovery, slot = 1, uses_per_attempt = 2 },
+    { id = doom_protection, slot = 2, uses_per_attempt = 2 },
+]

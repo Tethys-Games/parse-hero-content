@@ -26,14 +26,14 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.blade, role.caster, group.scarabs]
+roles = [blade, caster, group.scarabs]
 entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
 [shared_vitality]
-physical = role.blade
-magical = role.caster
+physical = blade
+magical = caster
 
 [daises]
 sites = [west_pad, east_pad]
@@ -42,20 +42,20 @@ warning_ms = 3500
 release_ms = 2000
 grace_ms = 6000
 solo_extra_ms = 6000
-rebind_grant = grant.rebind
+rebind_grant = rebind
 healing = 55
 bolt_slot = 3
 ward_charges = 4
 
 [bugs]
-members = [role.scarab_a, role.scarab_b, role.scarab_c, role.scarab_d, role.scarab_e, role.scarab_f, role.scarab_g, role.scarab_h]
+members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
 mutation_ms = 17000
 fuse_ms = 47000
 warning_ms = 3000
 radius_mm = 6000
 damage = 220
 extra_ms = 78000
-control_grant = grant.control_bug
+control_grant = control_bug
 
 [interaction/pull start]
 site = start
@@ -64,28 +64,9 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supply
 range_mm = 2500
-grants = [grant.physical_strike, grant.arcane_strike, grant.rebind, grant.control_bug]
-
-[grant/interaction physical_strike]
-definition = physical_strike
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction arcane_strike]
-definition = arcane_strike
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction rebind]
-definition = rebind
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction control_bug]
-definition = control_bug
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [
+    { id = physical_strike, slot = 1 },
+    { id = arcane_strike, slot = 2 },
+    { id = rebind, slot = 3 },
+    { id = control_bug, slot = 4 },
+]

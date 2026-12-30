@@ -41,8 +41,8 @@ members = [
 
 [site_set wave_lanes]
 members = [
-    site.grate_one, site.grate_two, site.grate_three, site.grate_four,
-    site.grate_five, site.grate_six, site.grate_seven, site.grate_eight,
+    grate_one, grate_two, grate_three, grate_four,
+    grate_five, grate_six, grate_seven, grate_eight,
 ]
 
 [site_set human_entries]

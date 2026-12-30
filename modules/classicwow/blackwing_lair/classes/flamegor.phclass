@@ -1,8 +1,8 @@
 class flamegor
 player_selectable = false
 abilities = [
-    { id = fire_nova, definition = ability.fire_nova },
-    { id = shadow_flame, definition = ability.shadow_flame },
-    { id = wing_buffet, definition = ability.wing_buffet },
-    { id = frenzy, definition = ability.frenzy },
+    { id = fire_nova, definition = fire_nova },
+    { id = shadow_flame, definition = shadow_flame },
+    { id = wing_buffet, definition = wing_buffet },
+    { id = frenzy, definition = frenzy },
 ]

@@ -24,16 +24,16 @@ members = [
 ]
 
 [composition/pull]
-roles = [role.widow, group.worshippers, group.followers]
+roles = [widow, group.worshippers, group.followers]
 entry_sites = human_entries
 deadline_ms = 110000
 attack_requires_sight = true
 
 [remote_command]
-role = role.widow
-subjects = [role.worshipper_one, role.worshipper_two, role.worshipper_three, role.worshipper_four]
-command_grant = grant.command
-action_grant = grant.embrace
+role = widow
+subjects = [worshipper_one, worshipper_two, worshipper_three, worshipper_four]
+command_grant = command
+action_grant = embrace
 range_mm = 3000
 enrage_ms = [27000, 54000]
 escalation_ms = 90000
@@ -42,8 +42,8 @@ damage = 90
 suppression_ms = 12000
 
 [onslaught]
-role = role.widow
-followers = [role.follower_one, role.follower_two]
+role = widow
+followers = [follower_one, follower_two]
 volley_slot = 1
 rain_slot = 2
 silence_slot = 2
@@ -55,7 +55,7 @@ range_mm = 2500
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 2500
-grants = [grant.command, grant.antidote]
+grants = [command, antidote]
 
 [grant/interaction command]
 definition = guide_worshipper

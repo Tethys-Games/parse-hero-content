@@ -1,23 +1,23 @@
 behavior corrupted_whelp
-policies = [policy.scales, policy.bite]
-observe_arrival = navigation.destination
+policies = [scales, bite]
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed scales]
-invoke = invoke.scales
+invoke = scales
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
 
 [invoke scales]
-member = member.scales
+member = scales
 
 [policy/ready bite]
-candidates = [invoke.bite]
+candidates = [bite]
 
 [invoke bite]
-member = member.bite
+member = bite
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

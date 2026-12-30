@@ -94,12 +94,12 @@ members = [
 ]
 
 [site_set wave_lanes]
-members = [site.lane_1, site.lane_2, site.lane_3, site.lane_4]
+members = [lane_1, lane_2, lane_3, lane_4]
 
 [site_set eggs]
 members = [
-    site.egg_01, site.egg_02, site.egg_03, site.egg_04, site.egg_05, site.egg_06,
-    site.egg_07, site.egg_08, site.egg_09, site.egg_10, site.egg_11, site.egg_12,
+    egg_01, egg_02, egg_03, egg_04, egg_05, egg_06,
+    egg_07, egg_08, egg_09, egg_10, egg_11, egg_12,
 ]
 
 [site_set human_entries]

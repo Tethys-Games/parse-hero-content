@@ -14,4 +14,4 @@ filter = { subject = damage_category, all = [{ is_a = physical }] }
 
 [periodic]
 interval_ms = 3000
-invoke = { ability = ability.magma_splash_pulse, entry = pulse.tick }
+invoke = { ability = magma_splash_pulse, entry = tick }
