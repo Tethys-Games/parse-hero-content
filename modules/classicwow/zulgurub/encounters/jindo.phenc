@@ -24,7 +24,12 @@ npc = brain_wash_totem
 site = tether
 
 [roles shades]
-defaults = { npc = shade, required_for_victory = true }
+defaults = {
+    npc = shade,
+    required_for_victory = true,
+    direct_attacks_only = true,
+    attack_requires = { effect = delusions, from = keeper },
+}
 members = [
     { id = shade_one, site = shade_one },
     { id = shade_two, site = shade_two },

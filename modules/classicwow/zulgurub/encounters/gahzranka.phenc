@@ -5,6 +5,7 @@ player_health = 1000
 [role hydra]
 npc = gahzranka
 site = pool_head
+protect_until = first_support
 health = "min(1500 * N, 65000)"
 anchors = [
     { parameter = landing_stage, value = site.lure },
@@ -13,11 +14,12 @@ anchors = [
 
 [composition/pull]
 roles = [hydra]
+objectives = [first_support]
 entry_sites = human_entries
 deadline_ms = 90000
 
-[landing_objective]
-role = hydra
+[objective/landing first_support]
+from = hydra
 effect = massive_geyser
 
 [interaction/pull pull]

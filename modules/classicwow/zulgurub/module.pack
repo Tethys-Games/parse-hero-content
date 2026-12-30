@@ -1841,6 +1841,7 @@ player_health = 1000
 [role hydra]
 npc = gahzranka
 site = pool_head
+protect_until = first_support
 health = "min(1500 * N, 65000)"
 anchors = [
     { parameter = landing_stage, value = site.lure },
@@ -1849,11 +1850,12 @@ anchors = [
 
 [composition/pull]
 roles = [hydra]
+objectives = [first_support]
 entry_sites = human_entries
 deadline_ms = 90000
 
-[landing_objective]
-role = hydra
+[objective/landing first_support]
+from = hydra
 effect = massive_geyser
 
 [interaction/pull pull]
@@ -1885,7 +1887,12 @@ npc = brain_wash_totem
 site = tether
 
 [roles shades]
-defaults = { npc = shade, required_for_victory = true }
+defaults = {
+    npc = shade,
+    required_for_victory = true,
+    direct_attacks_only = true,
+    attack_requires = { effect = delusions, from = keeper },
+}
 members = [
     { id = shade_one, site = shade_one },
     { id = shade_two, site = shade_two },
