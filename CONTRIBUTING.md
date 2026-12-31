@@ -6,6 +6,33 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
+Use the application candidate on `codex/classic-v02-capability` for these
+files. The [source guide](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.md)
+and its [JSON view](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.json)
+show the editable fields and a checked example of each kind. The published
+compiler89 kit and its trusted workflow stay on their existing pins.
+Edit the individual source files here. If the module has a `module.pack`,
+[refresh the derived copy](#keeping-a-packed-module-current) after the edit.
+
+## Finding the right definition
+
+Use a standalone file for each ordinary ability and effect. Match its local
+name to its filename. Keep the directory and module in search results because
+the same local name can exist in different modules. For example, a change to Curse
+can start in three different places.
+
+| Change | Owner |
+| --- | --- |
+| Change the action bar or bind a resource | [Ranged class](modules/basic_classes/classes/ranged.phclass) |
+| Change the cost or legal targets | [Curse ability](modules/basic_classes/abilities/curse.phability) |
+| Change the duration, interval or tick amount | [Curse effect](modules/basic_classes/effects/curse.pheffect) |
+
+For an NPC, choose an installed member from its behavior. Mark only a
+genuinely class-private body with `[ability name]`. Keep encounter-specific
+tools on the encounter. Their costs must be free or paid by an encounter pool.
+Describe tactics in tooltips and leave variable timing, cost and allowances
+to the installed action.
+
 ## Local names and personal tools
 
 Use the name expected by the field. For example, `policies = [control]`
@@ -23,7 +50,7 @@ alternatives. A player class never has to pay from its own resources.
 
 ## Checking range and pursuit
 
-Use the matched local compiler114 candidate for this branch. The ordinary staged
+The ordinary staged
 `[target/actor]` default is `range_metric = body_edge_3d`. It measures the
 horizontal gap between body edges and keeps the vertical difference between
 body midpoints. Choose `body_midpoint_3d` explicitly when center distance is
@@ -315,7 +342,7 @@ Both Basic classes declare `[resource/bounded_int energy]`. Each includes this
 binding in its `abilities` list and places `recover` third in its `bar`.
 
 ```text
-{ id = recover, definition = recover, resource = energy },
+{ definition = recover, resource = energy },
 ```
 
 A `module` manifest declares `edition = workshop_3`, exports and dependency slots. Recognized files below
@@ -329,10 +356,13 @@ Export locally owned Class and Encounter roots with `exports = [class.melee]` or
 In a typed field, a direct dependency alias resolves a helper by its owning
 name. For example, `effect = basics/curse` applies the Basic Classes effect.
 An imported helper resolves its own dependencies where it was defined.
-Class `player_selectable` and encounter grants determine play eligibility.
+Set `player_selectable = true` to permit independent player selection.
+An encounter grant gives an additional action during play.
 
-Write reusable abilities in `.phability` files. A class binds a callable
-definition with an `abilities` record and places its `member.name` on the bar.
+Write reusable abilities in `.phability` files. Use a bare name for a plain
+installation such as `abilities = [chains]`. Add a record for a resource,
+restriction or real alias such as `{ id = bite, definition = hatchling_bite }`.
+Use the installed member name on the bar or in an invocation.
 A passive membership installs a subscription or contribution. A request
 declares its permitted controllers. Event and pulse entries take their
 captured context and payment from the installing occurrence. A reusable
@@ -365,7 +395,7 @@ The `training-dummy` play selects `basic_classes/class.melee`,
 `training_encounters/encounter.training_dummy` and the additional class `basic_classes/class.ranged`.
 The encounter owns its map. Two distinct eligible classes
 from one module may participate; repeated aliases resolving to the same root reject.
-See the [Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
+See the [Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/README.md)
 for the grammar, fixed encounter policy omissions and executable examples.
 
 ## Contribution rights
