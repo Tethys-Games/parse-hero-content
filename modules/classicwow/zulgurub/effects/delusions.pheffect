@@ -8,10 +8,8 @@ effect = [curse]
 
 [lifetime]
 duration_ms = 20000
-
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
+combat_pulse_ms = 2000
+pulse_damage = 12
 
 [presentation]
 persistent = ring

@@ -6,6 +6,7 @@ player_health = 1000
 npc = gluth
 site = station
 health = "min(1800 * N, 65000)"
+protect_until = first_packet
 
 [role chow]
 npc = zombie_chow
@@ -28,14 +29,21 @@ packets = [
     { after_ms = 53000, size = "min(N + 2, 8)", members = [chow, chow, chow, chow, chow, chow, chow, chow] },
 ]
 
-[feeding]
+[schedule reduce]
+schedule = reinforcements
+clock = packet
+after_ms = 35000
+invoke = { ability = decimate, entry = reduce }
+
+[on/arrival consume]
+schedule = reinforcements
 role = station
-reduce_after_ms = 35000
-human_permille = 250
-wave_permille = 50
-radius_mm = 2000
-heal_permille = 60
-fear_uses_cover = true
+pursue_after_ms = 35000
+invoke = { ability = consume_chow, entry = restore }
+
+[objective/packet_clear first_packet]
+schedule = reinforcements
+through = reduce
 
 [interaction/pull start]
 site = start

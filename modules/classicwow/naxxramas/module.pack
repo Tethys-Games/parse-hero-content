@@ -256,6 +256,19 @@ source_modifiers = definition_only
 impact = flash
 tint = cyan
 paint = ice
+ability consume_chow
+
+[entry/event restore]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2000
+
+[delivery/direct]
+
+[payload/heal]
+restore = 6%
 ability control_field
 controllers = [player]
 description = "Catch Zombie Chow within six metres now. They move at 10% speed for five seconds."
@@ -320,6 +333,19 @@ windup = beam
 impact = flash
 tint = green
 paint = poison
+ability decimate
+
+[entry/event reduce]
+context = contact
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/health_limit]
+humans = 25%
+entrants = 5%
 ability discharge
 [entry/event contact]
 context = contact
@@ -392,6 +418,18 @@ source_modifiers = definition_only
 impact = flash
 tint = cyan
 paint = holy
+ability enraged_lock
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 300
 ability frenzy
 controllers = [ai]
 description = "Gluth can use Furious Stomp for twelve seconds. Tranquilize stops new Stomps."
@@ -772,6 +810,18 @@ ability_form = [spell]
 [presentation]
 impact = flash
 tint = green
+ability poison_lock
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 120
 ability poison_shock
 controllers = [ai]
 description = "Leave the 7 m cone before the two and a half second warning ends. Return on a flank after the rescue."
@@ -1009,6 +1059,7 @@ height_band_mm = 3000
 facing_degrees = 360
 maximum_targets = 512
 escape_policy = none
+sight = opaque
 
 [delivery/direct]
 
@@ -1472,6 +1523,11 @@ repeat_ms = 10000
 member = remove_curse
 behavior maexxna
 initial_state = guard
+party_lock = {
+    starts_ms = [29000, 61000], warning_ms = 3000, duration_ms = 3000,
+    ability = poison_lock, entry = pulse,
+    crossed_ability = enraged_lock, crossed_entry = pulse,
+}
 
 [state guard]
 facing = { kind = stable, heading_128 = 64 }
@@ -1979,6 +2035,7 @@ player_health = 1000
 npc = gluth
 site = station
 health = "min(1800 * N, 65000)"
+protect_until = first_packet
 
 [role chow]
 npc = zombie_chow
@@ -2001,14 +2058,21 @@ packets = [
     { after_ms = 53000, size = "min(N + 2, 8)", members = [chow, chow, chow, chow, chow, chow, chow, chow] },
 ]
 
-[feeding]
+[schedule reduce]
+schedule = reinforcements
+clock = packet
+after_ms = 35000
+invoke = { ability = decimate, entry = reduce }
+
+[on/arrival consume]
+schedule = reinforcements
 role = station
-reduce_after_ms = 35000
-human_permille = 250
-wave_permille = 50
-radius_mm = 2000
-heal_permille = 60
-fear_uses_cover = true
+pursue_after_ms = 35000
+invoke = { ability = consume_chow, entry = restore }
+
+[objective/packet_clear first_packet]
+schedule = reinforcements
+through = reduce
 
 [interaction/pull start]
 site = start
@@ -2307,6 +2371,11 @@ player_health = 1000
 [role keeper]
 npc = maexxna
 site = keeper
+protect_until = rescue
+count_on_lock = [
+    spider_one, spider_two, spider_three, spider_four,
+    spider_five, spider_six, spider_seven, spider_eight,
+]
 health = "min(1200 * N, 65000)"
 
 [role ally]
@@ -2341,6 +2410,7 @@ members = [
 roles = [keeper, ally, group.cocoons, group.spiders]
 entry_sites = human_entries
 deadline_ms = 118000
+objectives = [rescue]
 attack_requires_sight = true
 
 # Every packet begins at the west cocoon. Later cycles reuse sites and roles.
@@ -2389,23 +2459,18 @@ packets = [
 role = keeper
 threshold = 30%
 
-[rescue]
-role = keeper
-proxy = ally
-cocoons = [cocoon_one, cocoon_two, cocoon_three]
-spiders = [
-    spider_one, spider_two, spider_three, spider_four,
-    spider_five, spider_six, spider_seven, spider_eight,
-]
-ledges = [ledge_one, ledge_two, ledge_three]
-cutter_grant = web_cutter
-rescue_ms = 9000
-extra_ms = 1500
-spray_ms = [29000, 61000]
-warning_ms = 3000
-lock_ms = 3000
-damage = 120
-enraged_damage = 300
+[link/capture webs]
+source = keeper
+solo = ally
+holders = [cocoon_one, cocoon_two, cocoon_three]
+sites = [ledge_one, ledge_two, ledge_three]
+deadline_ms = 9000
+per_additional_ms = 1500
+
+[objective/save rescue]
+capture = webs
+count = 1
+after_lock = true
 
 [interaction/pull start]
 site = start

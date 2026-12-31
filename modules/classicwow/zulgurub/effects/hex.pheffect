@@ -8,10 +8,9 @@ effect = [magic]
 
 [lifetime]
 duration_ms = 12000
-
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
+combat_pulse_ms = 2000
+pulse_damage = 60
+disable_actions_and_movement = true
 
 [presentation]
 persistent = ring

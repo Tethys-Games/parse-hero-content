@@ -5,6 +5,7 @@ player_health = 1000
 [role keeper]
 npc = jindo
 site = keeper
+protect_until = [escape, defenders]
 health = "min(1600 * N, 65000)"
 
 [role ally]
@@ -18,6 +19,7 @@ maximum_humans = 1
 [role ward]
 npc = healing_ward
 site = ward
+restore_to = keeper
 
 [role tether]
 npc = brain_wash_totem
@@ -52,6 +54,7 @@ members = [
 roles = [keeper, ally, ward, tether, group.shades, group.skeletons]
 entry_sites = human_entries
 deadline_ms = 130000
+objectives = [escape, defenders]
 attack_requires_sight = true
 
 # Each packet starts at the west lip. The last ward gets its own life.
@@ -78,27 +81,20 @@ packets = [
     { after_ms = 72000, size = 1, members = [ward] },
 ]
 
-[access]
+[link/capture leash]
+source = keeper
+solo = ally
+holders = [tether]
+while_held = hex
+
+[objective/defeats defenders]
+any = [ward]
+all = [shade_one, shade_two, shade_three, shade_four]
+
+[objective/return escape]
+after = pit
 role = keeper
-proxy = ally
-ward = ward
-tether = tether
-hidden = [shade_one, shade_two, shade_three, shade_four]
-pursuers = [
-    skeleton_one, skeleton_two, skeleton_three,
-    skeleton_four, skeleton_five, skeleton_six,
-]
-curse = delusions
-hex = hex
-strike_grant = focused_strike
-snare_grant = pit_snare
-magic_grant = cleanse_magic
-curse_grant = cleanse_curse
-pulse_ms = 2000
-restored = 40
-bound_damage = 60
-exposure_damage = 12
-return_radius_mm = 3500
+radius_mm = 3500
 
 [schedule pit]
 clock = combat_start

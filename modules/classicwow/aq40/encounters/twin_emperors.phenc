@@ -64,15 +64,31 @@ source = caster
 member = shadow_bolt
 charges = 4
 
-[bugs]
+[selection insects]
 members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
-mutation_ms = 17000
-fuse_ms = 47000
-warning_ms = 3000
-radius_mm = 6000
-damage = 220
-extra_ms = 78000
-control_grant = control_bug
+order = nearest_home
+wake_on_damage = true
+
+[schedule mutation]
+select = insects
+clock = combat_start
+first_after_ms = 17000
+redirect = pursuit
+label = "Mutant"
+outgoing = 200%
+incoming = 50%
+required_for_victory = true
+additional_after_ms = 78000
+additional_minimum_humans = 2
+
+[schedule detonation]
+select = insects
+clock = combat_start
+first_after_ms = 47000
+solo_after_defeat = mutation
+label = "Explosion"
+invoke = { ability = scarab_burst, entry = arm }
+required_for_victory = true
 
 [interaction/pull start]
 site = start

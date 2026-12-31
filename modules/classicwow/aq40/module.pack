@@ -338,6 +338,24 @@ windup = beam
 impact = flash
 tint = red
 paint = physical
+ability scarab_burst
+
+[entry/event arm]
+context = armed_life
+payment = none
+
+[target/captured_radius]
+cohort = frozen_humans
+escape_policy = none
+radius_mm = 6000
+
+[delivery/delayed]
+delay_ms = 3000
+after_defeat = resolve
+on_release = defeat
+
+[payload/damage]
+amount = 220
 ability seal
 controllers = [player]
 description = "Engage a Giant Claw at its present position before it burrows. 12 m. Deals 1 damage."
@@ -1018,15 +1036,31 @@ source = caster
 member = shadow_bolt
 charges = 4
 
-[bugs]
+[selection insects]
 members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
-mutation_ms = 17000
-fuse_ms = 47000
-warning_ms = 3000
-radius_mm = 6000
-damage = 220
-extra_ms = 78000
-control_grant = control_bug
+order = nearest_home
+wake_on_damage = true
+
+[schedule mutation]
+select = insects
+clock = combat_start
+first_after_ms = 17000
+redirect = pursuit
+label = "Mutant"
+outgoing = 200%
+incoming = 50%
+required_for_victory = true
+additional_after_ms = 78000
+additional_minimum_humans = 2
+
+[schedule detonation]
+select = insects
+clock = combat_start
+first_after_ms = 47000
+solo_after_defeat = mutation
+label = "Explosion"
+invoke = { ability = scarab_burst, entry = arm }
+required_for_victory = true
 
 [interaction/pull start]
 site = start
@@ -1073,12 +1107,18 @@ then_category = physical
 then_melee = true
 additional_cap = 2
 
-[globs]
+[wave_schedule fragments]
+roles = [glob]
+lanes = release_points
+entry_ms = 33
+batch_size = "min(8, N + 2)"
+account = core
+return_sites = [center]
+radius_mm = 1200
 on_complete = fracture
-glob = glob
-center = center
-radius_mm = 1500
-lanes = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]
+count = 8
+loss_batches = 2
+reform_ms = 19000
 
 [interaction/pull start]
 site = start
@@ -1183,18 +1223,18 @@ members = [
     { id = start, position_xz_mm = (0, 5200) },
     { id = supply, position_xz_mm = (1100, 5200) },
     { id = center, position_xz_mm = (0, 0) },
-    { id = lane_1, position_xz_mm = (0, 12400) },
-    { id = lane_2, position_xz_mm = (-10740, 6200) },
-    { id = lane_3, position_xz_mm = (10740, 6200) },
-    { id = lane_4, position_xz_mm = (0, -12400) },
-    { id = lane_5, position_xz_mm = (-10740, -6200) },
-    { id = lane_6, position_xz_mm = (10740, -6200) },
-    { id = lane_7, position_xz_mm = (-12400, 0) },
-    { id = lane_8, position_xz_mm = (12400, 0) },
 ]
 
 [sites/point]
 members = [
+    { id = lane_1, position_xyz_mm = (0, 0, 12400) },
+    { id = lane_2, position_xyz_mm = (-10740, 0, 6200) },
+    { id = lane_3, position_xyz_mm = (10740, 0, 6200) },
+    { id = lane_4, position_xyz_mm = (0, 0, -12400) },
+    { id = lane_5, position_xyz_mm = (-10740, 0, -6200) },
+    { id = lane_6, position_xyz_mm = (10740, 0, -6200) },
+    { id = lane_7, position_xyz_mm = (-12400, 0, 0) },
+    { id = lane_8, position_xyz_mm = (12400, 0, 0) },
     { id = boss, position_xyz_mm = (0, 0, 0) },
     { id = outlet, position_xyz_mm = (0, 0, 12400) },
 ]
@@ -1206,6 +1246,9 @@ rectangles = [
     { x_mm = (-11400, 11400, 19), z_mm = (6100, 12100, 5), y_mm = 0 },
 ]
 distance_from_xz_mm = (0, 5200)
+
+[site_set release_points]
+members = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]
 map twin_hall
 
 [ground_region floor]

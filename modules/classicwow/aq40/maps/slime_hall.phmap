@@ -22,18 +22,18 @@ members = [
     { id = start, position_xz_mm = (0, 5200) },
     { id = supply, position_xz_mm = (1100, 5200) },
     { id = center, position_xz_mm = (0, 0) },
-    { id = lane_1, position_xz_mm = (0, 12400) },
-    { id = lane_2, position_xz_mm = (-10740, 6200) },
-    { id = lane_3, position_xz_mm = (10740, 6200) },
-    { id = lane_4, position_xz_mm = (0, -12400) },
-    { id = lane_5, position_xz_mm = (-10740, -6200) },
-    { id = lane_6, position_xz_mm = (10740, -6200) },
-    { id = lane_7, position_xz_mm = (-12400, 0) },
-    { id = lane_8, position_xz_mm = (12400, 0) },
 ]
 
 [sites/point]
 members = [
+    { id = lane_1, position_xyz_mm = (0, 0, 12400) },
+    { id = lane_2, position_xyz_mm = (-10740, 0, 6200) },
+    { id = lane_3, position_xyz_mm = (10740, 0, 6200) },
+    { id = lane_4, position_xyz_mm = (0, 0, -12400) },
+    { id = lane_5, position_xyz_mm = (-10740, 0, -6200) },
+    { id = lane_6, position_xyz_mm = (10740, 0, -6200) },
+    { id = lane_7, position_xyz_mm = (-12400, 0, 0) },
+    { id = lane_8, position_xyz_mm = (12400, 0, 0) },
     { id = boss, position_xyz_mm = (0, 0, 0) },
     { id = outlet, position_xyz_mm = (0, 0, 12400) },
 ]
@@ -45,3 +45,6 @@ rectangles = [
     { x_mm = (-11400, 11400, 19), z_mm = (6100, 12100, 5), y_mm = 0 },
 ]
 distance_from_xz_mm = (0, 5200)
+
+[site_set release_points]
+members = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]

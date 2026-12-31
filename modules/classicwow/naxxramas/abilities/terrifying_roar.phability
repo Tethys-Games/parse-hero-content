@@ -16,6 +16,7 @@ height_band_mm = 3000
 facing_degrees = 360
 maximum_targets = 512
 escape_policy = none
+sight = opaque
 
 [delivery/direct]
 

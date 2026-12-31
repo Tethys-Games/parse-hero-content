@@ -1,0 +1,13 @@
+ability consume_chow
+
+[entry/event restore]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2000
+
+[delivery/direct]
+
+[payload/heal]
+restore = 6%

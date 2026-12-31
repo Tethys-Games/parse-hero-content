@@ -1,0 +1,14 @@
+ability egg_fragments
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2700
+height_mm = 2700
+
+[delivery/direct]
+
+[payload/damage]
+amount = 115

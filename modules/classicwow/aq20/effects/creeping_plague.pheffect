@@ -1,0 +1,7 @@
+effect creeping_plague
+
+[lifetime]
+until = phase_end
+combat_pulse_ms = 5000
+pulse_damage = 20
+pulse_damage_step = 12

@@ -1,0 +1,15 @@
+ability egg_rupture
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 3600
+height_mm = 3600
+
+[delivery/direct]
+lock_ms = 3000
+
+[payload/damage]
+amount = 150

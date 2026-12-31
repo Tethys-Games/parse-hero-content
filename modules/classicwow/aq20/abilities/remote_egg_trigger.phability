@@ -12,6 +12,7 @@ query = { subject = recipient, all = [buru_egg] }
 relation = hostile
 range_metric = body_edge_3d
 range_mm = 12000
+health_at_most = 35%
 
 [delivery/direct]
 

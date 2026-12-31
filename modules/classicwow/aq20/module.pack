@@ -83,6 +83,50 @@ windup = cone_sector
 impact = flash
 tint = cyan
 paint = arcane
+ability crushing_bite
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 1800
+height_mm = 1800
+
+[delivery/direct]
+interval_ms = 2000
+
+[payload/damage]
+amount = 135
+ability egg_fragments
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2700
+height_mm = 2700
+
+[delivery/direct]
+
+[payload/damage]
+amount = 115
+ability egg_rupture
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 3600
+height_mm = 3600
+
+[delivery/direct]
+lock_ms = 3000
+
+[payload/damage]
+amount = 150
 ability fiend_explosion
 controllers = [ai]
 description = "Interrupt this fiend or get outside the ring before it bursts."
@@ -281,6 +325,7 @@ query = { subject = recipient, all = [buru_egg] }
 relation = hostile
 range_metric = body_edge_3d
 range_mm = 12000
+health_at_most = 35%
 
 [delivery/direct]
 
@@ -385,6 +430,10 @@ pursuit_radius_mm = 60000
 pursuit_gap_mm = 100
 stall_ms = 1000
 speed_mm_per_second = 3200
+start_speed = 15%
+peak_speed = 120%
+ramp_ms = 85000
+final_degrees = 180
 stop_distance_mm = 1300
 
 [state pursue]
@@ -491,6 +540,13 @@ removal = fade
 tint = cyan
 paint = ice
 paint_aura = guard
+effect creeping_plague
+
+[lifetime]
+until = phase_end
+combat_pulse_ms = 5000
+pulse_damage = 20
+pulse_damage_step = 12
 effect discharge
 description = "One shared charge spent on energy denial."
 disposition = beneficial
@@ -508,6 +564,12 @@ persistent = ring
 removal = fade
 tint = cyan
 paint = arcane
+effect hardened_shell
+
+[lifetime]
+until = phase_end
+incoming_damage = 5%
+retaliate_damage = 35
 effect hatchling_snare
 disposition = harmful
 
@@ -530,8 +592,10 @@ player_health = 1000
 npc = buru
 site = deep_end
 health = "min(450 + 850 * N, 65000)"
+protect_until = cracks
+pursuit_contact = { ability = crushing_bite, entry = hit }
 
-# Keep this order in the Pull, shell and defeat schedule. A smaller party
+# Keep this order in the Pull, impact and defeat schedule. A smaller party
 # gets a prefix of the same ring, with one spare egg even when alone.
 [roles eggs]
 defaults = { npc = buru_egg, required_for_victory = false }
@@ -557,34 +621,32 @@ deadline_ms = 130000
 
 [wave_schedule hatchlings]
 roles = [hatchling]
-on_defeat = [egg_one, egg_two, egg_three, egg_four, egg_five, egg_six]
+on_defeat = [group.eggs]
 batch_size = "min(3, ceil_div(N, 2))"
 active_limit = 8
 entry_ms = 500
 
-[shell]
-role = pursuer
-objects = [egg_one, egg_two, egg_three, egg_four, egg_five, egg_six]
-trigger_grant = remote_trigger
-prime_percent = 35
-hits = 3
-radius_mm = 3600
-danger_mm = 2700
-damage = 115
-boss_damage = 150
-thorns = 35
-armor_permille = 50
-stun_ms = 3000
-start_speed_permille = 150
-peak_speed_permille = 1200
-ramp_ms = 85000
-contact_mm = 1800
-contact_damage = 135
-contact_interval_ms = 2000
-final_degrees = 180
-plague_ms = 5000
-plague_damage = 20
-plague_increase = 12
+[on/defeated rupture]
+roles = [group.eggs]
+target = pursuer
+invoke = { ability = egg_rupture, entry = hit }
+danger = { ability = egg_fragments, entry = hit }
+
+[objective/impacts cracks]
+from = rupture
+count = 3
+
+[phase armored]
+initial = true
+completed_objective = cracks
+next = exposed
+affected_role = pursuer
+apply = hardened_shell
+
+[phase exposed]
+until = encounter_end
+affected_role = pursuer
+apply = creeping_plague
 
 [interaction/pull pull]
 site = start
