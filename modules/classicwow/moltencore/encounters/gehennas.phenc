@@ -35,14 +35,12 @@ choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_
 [grant/interaction remove_curse]
 definition = remove_curse
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction field_recovery]
 definition = field_recovery
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2

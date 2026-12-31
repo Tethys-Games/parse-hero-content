@@ -1,7 +1,7 @@
 class firemaw
 player_selectable = false
 abilities = [
-    { id = flame_buffet, definition = flame_buffet },
-    { id = shadow_flame, definition = shadow_flame },
-    { id = wing_buffet, definition = wing_buffet },
+    flame_buffet,
+    shadow_flame,
+    wing_buffet,
 ]

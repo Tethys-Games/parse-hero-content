@@ -5,10 +5,10 @@ health = 500
 class = orb_dragon
 behavior = razorgore
 abilities = [
-    { id = final_cleave, definition = final_cleave },
-    { id = war_stomp, definition = war_stomp },
-    { id = final_fireball_volley, definition = final_fireball_volley },
-    { id = conflagration, definition = conflagration },
+    final_cleave,
+    war_stomp,
+    final_fireball_volley,
+    conflagration,
 ]
 
 [classification]

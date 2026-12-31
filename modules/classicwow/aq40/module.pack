@@ -1,6 +1,6 @@
 ability antivenom
 controllers = [player]
-description = "Remove one poison from yourself or an ally within 12 m. Three uses per attempt, 12 seconds apart."
+description = "Target yourself or an ally. Leave the cloud first to avoid another dose."
 
 [activation/instant]
 category = utility
@@ -1518,9 +1518,9 @@ height_mm = 2200
 health = 1400
 accent = "#9a78de"
 abilities = [
-    { id = arcane_burst, definition = arcane_burst },
-    { id = blizzard, definition = blizzard },
-    { id = shadow_bolt, definition = shadow_bolt },
+    arcane_burst,
+    blizzard,
+    shadow_bolt,
 ]
 
 [classification]
@@ -1532,7 +1532,7 @@ height_mm = 2200
 health = 1900
 accent = "#ed9e55"
 abilities = [
-    { id = uppercut, definition = uppercut },
+    uppercut,
 ]
 
 [classification]
@@ -1544,9 +1544,9 @@ height_mm = 2300
 health = 600
 accent = "#62ba7e"
 abilities = [
-    { id = venom_volley, definition = venom_volley },
-    { id = toxin_cloud, definition = toxin_cloud },
-    { id = poison_shock, definition = poison_shock },
+    venom_volley,
+    toxin_cloud,
+    poison_shock,
 ]
 npc watching_eye
 behavior = watching_eye

@@ -5,6 +5,6 @@ height_mm = 2100
 health = 1000
 accent = "#b5598f"
 abilities = [
-    { id = poison_bolt_volley, definition = poison_bolt_volley },
-    { id = rain_of_fire, definition = rain_of_fire },
+    poison_bolt_volley,
+    rain_of_fire,
 ]

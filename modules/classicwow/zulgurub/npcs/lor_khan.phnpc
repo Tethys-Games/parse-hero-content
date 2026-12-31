@@ -5,7 +5,7 @@ height_mm = 1850
 health = 300
 accent = "#50c298"
 abilities = [
-    { id = council_heal, definition = council_heal },
-    { id = lightning_shield, definition = lightning_shield },
-    { id = disarm, definition = disarm },
+    council_heal,
+    lightning_shield,
+    disarm,
 ]

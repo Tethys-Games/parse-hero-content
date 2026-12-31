@@ -10,14 +10,12 @@ stable_actor_key = actor.practice_opponent
 [grant/interaction interrupt]
 definition = interrupt
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel]
 definition = dispel
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

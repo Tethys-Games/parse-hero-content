@@ -1,5 +1,5 @@
 class instructor
 player_selectable = false
 abilities = [
-    { id = disrupting_shout, definition = disrupting_shout },
+    disrupting_shout,
 ]

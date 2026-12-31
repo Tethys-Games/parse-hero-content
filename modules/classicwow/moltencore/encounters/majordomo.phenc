@@ -74,14 +74,12 @@ members = [healer_west, healer_east, healer_center, healer_north]
 [grant/interaction polymorph]
 definition = polymorph
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction interrupt]
 definition = interrupt
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

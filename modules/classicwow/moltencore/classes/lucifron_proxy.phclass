@@ -1,8 +1,8 @@
 class lucifron_proxy
 player_selectable = false
 abilities = [
-    { id = proxy_strike, definition = proxy_strike, resource = energy },
-    { id = proxy_recover, definition = proxy_recover, resource = energy },
+    { definition = proxy_strike, resource = energy },
+    { definition = proxy_recover, resource = energy },
 ]
 
 [resource/bounded_int energy]

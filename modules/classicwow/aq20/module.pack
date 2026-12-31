@@ -259,7 +259,7 @@ impact = flash
 tint = cyan
 ability interrupt_transfer
 controllers = [player]
-description = "Stand within 2.5 m of the lit conduit. Spend one shared charge to stop this transfer only."
+description = "Stop the current transfer. The next conduit still activates."
 
 [activation/instant]
 category = utility
@@ -347,7 +347,7 @@ tint = amber
 paint = fire
 ability siphon
 controllers = [player]
-description = "Spend one shared charge and 1.5 seconds to remove up to 35 energy. You can Siphon during stone."
+description = "Deny the enemy a full bar, even during stone."
 
 [activation/cast]
 category = spell
@@ -516,7 +516,7 @@ member = trample
 class moam
 player_selectable = false
 abilities = [
-    { id = trample, definition = trample, resource = energy },
+    { definition = trample, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -548,7 +548,7 @@ combat_pulse_ms = 5000
 pulse_damage = 20
 pulse_damage_step = 12
 effect discharge
-description = "One shared charge spent on energy denial."
+description = "The shared supply paid for this action."
 disposition = beneficial
 
 [lifetime]
@@ -887,7 +887,7 @@ health = 190
 accent = "#9a72ea"
 abilities = [
     { id = explosion, definition = fiend_explosion },
-    { id = counterspell, definition = counterspell },
+    counterspell,
 ]
 
 [classification]

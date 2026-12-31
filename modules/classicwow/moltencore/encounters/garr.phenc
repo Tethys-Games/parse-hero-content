@@ -49,21 +49,18 @@ threshold = 25%
 [grant/interaction banish]
 definition = banish
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction clear_shackles]
 definition = clear_shackles
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction practice_focus]
 definition = practice_focus
 slot = 3
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

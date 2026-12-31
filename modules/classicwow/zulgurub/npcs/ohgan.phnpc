@@ -5,6 +5,6 @@ height_mm = 1500
 health = 240
 accent = "#4fb397"
 abilities = [
-    { id = sunder, definition = sunder },
-    { id = rend, definition = rend },
+    sunder,
+    rend,
 ]

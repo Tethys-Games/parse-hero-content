@@ -1,9 +1,9 @@
 class melee
 player_selectable = true
 abilities = [
-    { id = melee_attack, definition = melee_attack, resource = energy },
-    { id = cleave, definition = cleave, resource = energy },
-    { id = recover, definition = recover, resource = energy },
+    { definition = melee_attack, resource = energy },
+    { definition = cleave, resource = energy },
+    { definition = recover, resource = energy },
 ]
 bar = [melee_attack, cleave, recover]
 

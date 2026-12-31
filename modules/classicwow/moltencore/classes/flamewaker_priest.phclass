@@ -1,10 +1,10 @@
 class flamewaker_priest
 player_selectable = false
 abilities = [
-    { id = dark_mending, definition = dark_mending, resource = energy },
-    { id = immolate, definition = immolate, resource = energy },
-    { id = shadow_word_pain, definition = shadow_word_pain, resource = energy },
-    { id = priest_strike, definition = priest_strike, resource = energy },
+    { definition = dark_mending, resource = energy },
+    { definition = immolate, resource = energy },
+    { definition = shadow_word_pain, resource = energy },
+    { definition = priest_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]

@@ -1,8 +1,8 @@
 class firesworn
 player_selectable = false
 abilities = [
-    { id = firesworn_strike, definition = firesworn_strike, resource = energy },
-    { id = firesworn_immolate, definition = firesworn_immolate, resource = energy },
+    { definition = firesworn_strike, resource = energy },
+    { definition = firesworn_immolate, resource = energy },
 ]
 
 [resource/bounded_int energy]

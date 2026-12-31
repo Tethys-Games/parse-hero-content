@@ -3269,7 +3269,7 @@ after_ms = 3500
 class core_rager
 player_selectable = false
 abilities = [
-    { id = mangle, definition = mangle, resource = energy },
+    { definition = mangle, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3289,8 +3289,8 @@ primary = true
 class firesworn
 player_selectable = false
 abilities = [
-    { id = firesworn_strike, definition = firesworn_strike, resource = energy },
-    { id = firesworn_immolate, definition = firesworn_immolate, resource = energy },
+    { definition = firesworn_strike, resource = energy },
+    { definition = firesworn_immolate, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3300,7 +3300,7 @@ primary = true
 class flamewaker_guard
 player_selectable = false
 abilities = [
-    { id = fist_of_ragnaros, definition = fist_of_ragnaros, resource = energy },
+    { definition = fist_of_ragnaros, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3310,9 +3310,9 @@ primary = true
 class flamewaker_guardian
 player_selectable = false
 abilities = [
-    { id = fire_blast, definition = fire_blast, resource = energy },
-    { id = blast_wave, definition = blast_wave, resource = energy },
-    { id = flamewaker_shadow_bolt, definition = flamewaker_shadow_bolt, resource = energy },
+    { definition = fire_blast, resource = energy },
+    { definition = blast_wave, resource = energy },
+    { definition = flamewaker_shadow_bolt, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3322,10 +3322,10 @@ primary = true
 class flamewaker_priest
 player_selectable = false
 abilities = [
-    { id = dark_mending, definition = dark_mending, resource = energy },
-    { id = immolate, definition = immolate, resource = energy },
-    { id = shadow_word_pain, definition = shadow_word_pain, resource = energy },
-    { id = priest_strike, definition = priest_strike, resource = energy },
+    { definition = dark_mending, resource = energy },
+    { definition = immolate, resource = energy },
+    { definition = shadow_word_pain, resource = energy },
+    { definition = priest_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3335,9 +3335,9 @@ primary = true
 class garr
 player_selectable = false
 abilities = [
-    { id = garr_strike, definition = garr_strike, resource = energy },
-    { id = magma_shackles, definition = magma_shackles, resource = energy },
-    { id = antimagic_pulse, definition = antimagic_pulse, resource = energy },
+    { definition = garr_strike, resource = energy },
+    { definition = magma_shackles, resource = energy },
+    { definition = antimagic_pulse, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3347,9 +3347,9 @@ primary = true
 class geddon
 player_selectable = false
 abilities = [
-    { id = ignite, definition = ignite, resource = energy },
-    { id = living_bomb, definition = living_bomb, resource = energy },
-    { id = inferno, definition = inferno, resource = energy },
+    { definition = ignite, resource = energy },
+    { definition = living_bomb, resource = energy },
+    { definition = inferno, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3359,9 +3359,9 @@ primary = true
 class gehennas
 player_selectable = false
 abilities = [
-    { id = rain_of_fire, definition = rain_of_fire, resource = energy },
-    { id = gehennas_curse, definition = gehennas_curse, resource = energy },
-    { id = shadow_bolt, definition = shadow_bolt, resource = energy },
+    { definition = rain_of_fire, resource = energy },
+    { definition = gehennas_curse, resource = energy },
+    { definition = shadow_bolt, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3371,10 +3371,10 @@ primary = true
 class golemagg
 player_selectable = false
 abilities = [
-    { id = pyroblast, definition = pyroblast, resource = energy },
-    { id = earthquake, definition = earthquake, resource = energy },
-    { id = practice_durability, definition = practice_durability, resource = energy },
-    { id = magma_splash_response, definition = magma_splash_response, install = passive },
+    { definition = pyroblast, resource = energy },
+    { definition = earthquake, resource = energy },
+    { definition = practice_durability, resource = energy },
+    { definition = magma_splash_response, install = passive },
 ]
 
 [resource/bounded_int energy]
@@ -3384,12 +3384,12 @@ primary = true
 class lucifron_enemy
 player_selectable = false
 abilities = [
-    { id = cost_curse, definition = cost_curse, resource = energy },
-    { id = impending_doom, definition = impending_doom, resource = energy },
-    { id = shadow_shock, definition = shadow_shock, resource = energy },
-    { id = lucifron_cleave, definition = lucifron_cleave, resource = energy },
-    { id = protector_cleave, definition = protector_cleave, resource = energy },
-    { id = dominate, definition = dominate, resource = energy },
+    { definition = cost_curse, resource = energy },
+    { definition = impending_doom, resource = energy },
+    { definition = shadow_shock, resource = energy },
+    { definition = lucifron_cleave, resource = energy },
+    { definition = protector_cleave, resource = energy },
+    { definition = dominate, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3399,8 +3399,8 @@ primary = true
 class lucifron_proxy
 player_selectable = false
 abilities = [
-    { id = proxy_strike, definition = proxy_strike, resource = energy },
-    { id = proxy_recover, definition = proxy_recover, resource = energy },
+    { definition = proxy_strike, resource = energy },
+    { definition = proxy_recover, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3410,10 +3410,10 @@ primary = true
 class magmadar
 player_selectable = false
 abilities = [
-    { id = lava_bomb, definition = lava_bomb, resource = energy },
-    { id = lava_breath, definition = lava_breath, resource = energy },
-    { id = panic, definition = panic, resource = energy },
-    { id = frenzy, definition = frenzy, resource = energy },
+    { definition = lava_bomb, resource = energy },
+    { definition = lava_breath, resource = energy },
+    { definition = panic, resource = energy },
+    { definition = frenzy, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3423,11 +3423,11 @@ primary = true
 class majordomo_steward
 player_selectable = false
 abilities = [
-    { id = personal_aegis, definition = personal_aegis, resource = energy },
-    { id = coals, definition = coals, resource = energy },
-    { id = coal_teleport, definition = coal_teleport, resource = energy },
-    { id = damage_shield, definition = damage_shield, resource = energy },
-    { id = magic_reflection, definition = magic_reflection, resource = energy },
+    { definition = personal_aegis, resource = energy },
+    { definition = coals, resource = energy },
+    { definition = coal_teleport, resource = energy },
+    { definition = damage_shield, resource = energy },
+    { definition = magic_reflection, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3437,9 +3437,9 @@ primary = true
 class ragnaros
 player_selectable = false
 abilities = [
-    { id = elemental_fire, definition = elemental_fire, resource = energy },
-    { id = wrath, definition = wrath, resource = energy },
-    { id = erupting_flame, definition = erupting_flame, resource = energy },
+    { definition = elemental_fire, resource = energy },
+    { definition = wrath, resource = energy },
+    { definition = erupting_flame, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3449,12 +3449,12 @@ primary = true
 class shazzrah
 player_selectable = false
 abilities = [
-    { id = arcane_explosion, definition = arcane_explosion, resource = energy },
-    { id = counterspell, definition = counterspell, resource = energy },
-    { id = shazzrah_curse, definition = shazzrah_curse, resource = energy },
-    { id = deaden_magic, definition = deaden_magic, resource = energy },
-    { id = practice_durability, definition = practice_durability, resource = energy },
-    { id = blink, definition = blink, resource = energy },
+    { definition = arcane_explosion, resource = energy },
+    { definition = counterspell, resource = energy },
+    { definition = shazzrah_curse, resource = energy },
+    { definition = deaden_magic, resource = energy },
+    { definition = practice_durability, resource = energy },
+    { definition = blink, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -3464,10 +3464,10 @@ primary = true
 class sulfuron
 player_selectable = false
 abilities = [
-    { id = hand_of_ragnaros, definition = hand_of_ragnaros, resource = energy },
-    { id = demoralizing_shout, definition = demoralizing_shout, resource = energy },
-    { id = flame_spear, definition = flame_spear, resource = energy },
-    { id = sulfuron_strike, definition = sulfuron_strike, resource = energy },
+    { definition = hand_of_ragnaros, resource = energy },
+    { definition = demoralizing_shout, resource = energy },
+    { definition = flame_spear, resource = energy },
+    { definition = sulfuron_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -4056,21 +4056,18 @@ threshold = 25%
 [grant/interaction banish]
 definition = banish
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction clear_shackles]
 definition = clear_shackles
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction practice_focus]
 definition = practice_focus
 slot = 3
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -4131,14 +4128,12 @@ duration_ms = 8000
 [grant/interaction dispel_magic]
 definition = dispel_magic
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction field_recovery]
 definition = field_recovery
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2
@@ -4193,14 +4188,12 @@ choices = { seed = 16061, chance = 16%, maximum_deviations = 2, minimum_spacing_
 [grant/interaction remove_curse]
 definition = remove_curse
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction field_recovery]
 definition = field_recovery
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2
@@ -4267,7 +4260,6 @@ threshold = 10%
 [grant/interaction field_recovery]
 definition = field_recovery
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2
@@ -4327,14 +4319,12 @@ deadline_ms = 120000
 [grant/interaction remove_curse]
 definition = remove_curse
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel_magic]
 definition = dispel_magic
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -4391,14 +4381,12 @@ choices = { seed = 74327, chance = 16%, maximum_deviations = 2, minimum_spacing_
 [grant/interaction fear_break]
 definition = fear_break
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tranquilize]
 definition = tranquilize
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -4491,14 +4479,12 @@ members = [healer_west, healer_east, healer_center, healer_north]
 [grant/interaction polymorph]
 definition = polymorph
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction interrupt]
 definition = interrupt
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -4657,21 +4643,18 @@ late = [group.son_of_flame]
 [grant/interaction bind]
 definition = bind
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction release_bind]
 definition = release_bind
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tempering_chill]
 definition = tempering_chill
 slot = 3
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -4718,14 +4701,12 @@ choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_
 [grant/interaction remove_curse]
 definition = remove_curse
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction purge]
 definition = purge
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -4850,14 +4831,12 @@ deadline_ms = 180000
 [grant/interaction interrupt]
 definition = interrupt
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel_magic]
 definition = dispel_magic
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -5193,7 +5172,7 @@ radius_mm = 400
 height_mm = 1800
 health = 300
 class = core_rager
-abilities = [{ id = core_rager_trust_scale, definition = core_rager_trust_scale, install = passive }]
+abilities = [{ definition = core_rager_trust_scale, install = passive }]
 npc firesworn
 behavior = firesworn
 radius_mm = 400

@@ -1,6 +1,6 @@
 ability interrupt_transfer
 controllers = [player]
-description = "Stand within 2.5 m of the lit conduit. Spend one shared charge to stop this transfer only."
+description = "Stop the current transfer. The next conduit still activates."
 
 [activation/instant]
 category = utility

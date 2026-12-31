@@ -5,6 +5,6 @@ height_mm = 2050
 health = 350
 accent = "#e78b3e"
 abilities = [
-    { id = mortal_cleave, definition = mortal_cleave },
-    { id = disrupt, definition = disrupt },
+    mortal_cleave,
+    disrupt,
 ]

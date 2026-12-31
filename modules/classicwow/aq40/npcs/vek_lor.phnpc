@@ -5,9 +5,9 @@ height_mm = 2200
 health = 1400
 accent = "#9a78de"
 abilities = [
-    { id = arcane_burst, definition = arcane_burst },
-    { id = blizzard, definition = blizzard },
-    { id = shadow_bolt, definition = shadow_bolt },
+    arcane_burst,
+    blizzard,
+    shadow_bolt,
 ]
 
 [classification]

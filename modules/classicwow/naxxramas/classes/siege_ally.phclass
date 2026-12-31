@@ -1,3 +1,3 @@
 class siege_ally
 player_selectable = false
-abilities = [{ id = ally_strike, definition = ally_strike }]
+abilities = [ally_strike]

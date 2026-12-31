@@ -1,7 +1,7 @@
 class gahzranka
 player_selectable = false
 abilities = [
-    { id = frost_breath, definition = frost_breath },
-    { id = slam, definition = slam },
-    { id = massive_geyser, definition = massive_geyser },
+    frost_breath,
+    slam,
+    massive_geyser,
 ]

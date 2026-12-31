@@ -1,9 +1,9 @@
 class gehennas
 player_selectable = false
 abilities = [
-    { id = rain_of_fire, definition = rain_of_fire, resource = energy },
-    { id = gehennas_curse, definition = gehennas_curse, resource = energy },
-    { id = shadow_bolt, definition = shadow_bolt, resource = energy },
+    { definition = rain_of_fire, resource = energy },
+    { definition = gehennas_curse, resource = energy },
+    { definition = shadow_bolt, resource = energy },
 ]
 
 [resource/bounded_int energy]

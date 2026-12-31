@@ -31,14 +31,12 @@ deadline_ms = 120000
 [grant/interaction remove_curse]
 definition = remove_curse
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel_magic]
 definition = dispel_magic
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

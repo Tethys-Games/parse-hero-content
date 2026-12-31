@@ -4,4 +4,4 @@ radius_mm = 750
 height_mm = 2100
 health = 1200
 accent = "#8ac66b"
-abilities = [{ id = poison_shock, definition = poison_shock }]
+abilities = [poison_shock]

@@ -23,14 +23,12 @@ choices = { seed = 18106, chance = 25%, maximum_deviations = 1, minimum_spacing_
 [grant/interaction remove_curse]
 definition = remove_curse
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction purge]
 definition = purge
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

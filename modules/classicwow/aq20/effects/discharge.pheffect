@@ -1,5 +1,5 @@
 effect discharge
-description = "One shared charge spent on energy denial."
+description = "The shared supply paid for this action."
 disposition = beneficial
 
 [lifetime]

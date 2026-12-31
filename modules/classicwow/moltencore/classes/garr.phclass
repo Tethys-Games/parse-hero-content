@@ -1,9 +1,9 @@
 class garr
 player_selectable = false
 abilities = [
-    { id = garr_strike, definition = garr_strike, resource = energy },
-    { id = magma_shackles, definition = magma_shackles, resource = energy },
-    { id = antimagic_pulse, definition = antimagic_pulse, resource = energy },
+    { definition = garr_strike, resource = energy },
+    { definition = magma_shackles, resource = energy },
+    { definition = antimagic_pulse, resource = energy },
 ]
 
 [resource/bounded_int energy]

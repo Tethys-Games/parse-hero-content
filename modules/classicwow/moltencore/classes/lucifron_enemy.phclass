@@ -1,12 +1,12 @@
 class lucifron_enemy
 player_selectable = false
 abilities = [
-    { id = cost_curse, definition = cost_curse, resource = energy },
-    { id = impending_doom, definition = impending_doom, resource = energy },
-    { id = shadow_shock, definition = shadow_shock, resource = energy },
-    { id = lucifron_cleave, definition = lucifron_cleave, resource = energy },
-    { id = protector_cleave, definition = protector_cleave, resource = energy },
-    { id = dominate, definition = dominate, resource = energy },
+    { definition = cost_curse, resource = energy },
+    { definition = impending_doom, resource = energy },
+    { definition = shadow_shock, resource = energy },
+    { definition = lucifron_cleave, resource = energy },
+    { definition = protector_cleave, resource = energy },
+    { definition = dominate, resource = energy },
 ]
 
 [resource/bounded_int energy]

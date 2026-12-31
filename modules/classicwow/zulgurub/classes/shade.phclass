@@ -1,6 +1,6 @@
 class shade
 player_selectable = false
 abilities = [
-    { id = shadow_shock, definition = shadow_shock },
-    { id = disrupt, definition = disrupt },
+    shadow_shock,
+    disrupt,
 ]

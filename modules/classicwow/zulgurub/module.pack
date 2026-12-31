@@ -1628,16 +1628,16 @@ member = gouge
 class gahzranka
 player_selectable = false
 abilities = [
-    { id = frost_breath, definition = frost_breath },
-    { id = slam, definition = slam },
-    { id = massive_geyser, definition = massive_geyser },
+    frost_breath,
+    slam,
+    massive_geyser,
 ]
 class jindo
 player_selectable = false
 abilities = [
-    { id = hex, definition = hex, resource = energy },
-    { id = delusions, definition = delusions, resource = energy },
-    { id = pit_teleport, definition = pit_teleport, resource = energy },
+    { definition = hex, resource = energy },
+    { definition = delusions, resource = energy },
+    { definition = pit_teleport, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -1647,8 +1647,8 @@ primary = true
 class shade
 player_selectable = false
 abilities = [
-    { id = shadow_shock, definition = shadow_shock },
-    { id = disrupt, definition = disrupt },
+    shadow_shock,
+    disrupt,
 ]
 effect council_fury
 description = "Twin Blades deals 36 damage instead of 24 while this magic lasts."
@@ -2424,9 +2424,9 @@ height_mm = 1850
 health = 300
 accent = "#50c298"
 abilities = [
-    { id = council_heal, definition = council_heal },
-    { id = lightning_shield, definition = lightning_shield },
-    { id = disarm, definition = disarm },
+    council_heal,
+    lightning_shield,
+    disarm,
 ]
 npc mandokir
 behavior = mandokir
@@ -2434,7 +2434,7 @@ radius_mm = 620
 height_mm = 2150
 health = 1150
 accent = "#c84239"
-abilities = [{ id = whirlwind, definition = whirlwind }]
+abilities = [whirlwind]
 npc observer
 behavior = observer
 radius_mm = 350
@@ -2448,8 +2448,8 @@ height_mm = 1500
 health = 240
 accent = "#4fb397"
 abilities = [
-    { id = sunder, definition = sunder },
-    { id = rend, definition = rend },
+    sunder,
+    rend,
 ]
 npc shade
 behavior = shade
@@ -2464,7 +2464,7 @@ radius_mm = 350
 height_mm = 1450
 health = 80
 accent = "#f7dfae"
-abilities = [{ id = claw, definition = claw }]
+abilities = [claw]
 
 [classification]
 actor = [skeleton]
@@ -2474,7 +2474,7 @@ radius_mm = 350
 height_mm = 1250
 health = 80
 accent = "#e8ba72"
-abilities = [{ id = tiger_claw, definition = tiger_claw }]
+abilities = [tiger_claw]
 npc thekal
 behavior = thekal
 radius_mm = 470
@@ -2482,8 +2482,8 @@ height_mm = 2050
 health = 350
 accent = "#e78b3e"
 abilities = [
-    { id = mortal_cleave, definition = mortal_cleave },
-    { id = disrupt, definition = disrupt },
+    mortal_cleave,
+    disrupt,
 ]
 npc tiger_form
 behavior = tiger_form
@@ -2492,11 +2492,11 @@ height_mm = 2350
 health = 850
 accent = "#d86824"
 abilities = [
-    { id = force_punch, definition = force_punch },
-    { id = tiger_frenzy, definition = tiger_frenzy },
-    { id = rake, definition = rake },
-    { id = pounce, definition = pounce },
-    { id = final_enrage, definition = final_enrage },
+    force_punch,
+    tiger_frenzy,
+    rake,
+    pounce,
+    final_enrage,
 ]
 npc zath
 behavior = zath
@@ -2505,7 +2505,7 @@ height_mm = 1850
 health = 300
 accent = "#9d78d7"
 abilities = [
-    { id = twin_blades, definition = twin_blades },
-    { id = council_fury, definition = council_fury },
-    { id = gouge, definition = gouge },
+    twin_blades,
+    council_fury,
+    gouge,
 ]

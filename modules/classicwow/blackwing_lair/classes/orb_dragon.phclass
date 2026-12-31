@@ -1,9 +1,9 @@
 class orb_dragon
 player_selectable = false
 abilities = [
-    { id = destroy_egg, definition = destroy_egg },
-    { id = calm_dragonkin, definition = calm_dragonkin },
-    { id = possessed_cleave, definition = possessed_cleave },
-    { id = possessed_fireball_volley, definition = possessed_fireball_volley },
+    destroy_egg,
+    calm_dragonkin,
+    possessed_cleave,
+    possessed_fireball_volley,
 ]
 bar = [destroy_egg, calm_dragonkin, possessed_cleave, possessed_fireball_volley]

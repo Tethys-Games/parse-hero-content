@@ -4,7 +4,7 @@ radius_mm = 400
 height_mm = 1800
 health = 85
 movement_slow_immune = true
-abilities = [{ id = heavy_strike, definition = heavy_strike }]
+abilities = [heavy_strike]
 
 [classification]
 actor = [dragonkin, wave_attacker]

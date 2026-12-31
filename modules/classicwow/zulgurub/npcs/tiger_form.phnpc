@@ -5,9 +5,9 @@ height_mm = 2350
 health = 850
 accent = "#d86824"
 abilities = [
-    { id = force_punch, definition = force_punch },
-    { id = tiger_frenzy, definition = tiger_frenzy },
-    { id = rake, definition = rake },
-    { id = pounce, definition = pounce },
-    { id = final_enrage, definition = final_enrage },
+    force_punch,
+    tiger_frenzy,
+    rake,
+    pounce,
+    final_enrage,
 ]

@@ -1,11 +1,11 @@
 class majordomo_steward
 player_selectable = false
 abilities = [
-    { id = personal_aegis, definition = personal_aegis, resource = energy },
-    { id = coals, definition = coals, resource = energy },
-    { id = coal_teleport, definition = coal_teleport, resource = energy },
-    { id = damage_shield, definition = damage_shield, resource = energy },
-    { id = magic_reflection, definition = magic_reflection, resource = energy },
+    { definition = personal_aegis, resource = energy },
+    { definition = coals, resource = energy },
+    { definition = coal_teleport, resource = energy },
+    { definition = damage_shield, resource = energy },
+    { definition = magic_reflection, resource = energy },
 ]
 
 [resource/bounded_int energy]

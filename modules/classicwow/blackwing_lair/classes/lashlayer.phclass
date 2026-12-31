@@ -2,6 +2,6 @@ class lashlayer
 player_selectable = false
 abilities = [
     { id = cleave, definition = lashlayer_cleave },
-    { id = blast_wave, definition = blast_wave },
-    { id = knock_away, definition = knock_away },
+    blast_wave,
+    knock_away,
 ]

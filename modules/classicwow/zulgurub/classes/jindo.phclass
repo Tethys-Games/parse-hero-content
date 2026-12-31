@@ -1,9 +1,9 @@
 class jindo
 player_selectable = false
 abilities = [
-    { id = hex, definition = hex, resource = energy },
-    { id = delusions, definition = delusions, resource = energy },
-    { id = pit_teleport, definition = pit_teleport, resource = energy },
+    { definition = hex, resource = energy },
+    { definition = delusions, resource = energy },
+    { definition = pit_teleport, resource = energy },
 ]
 
 [resource/bounded_int energy]

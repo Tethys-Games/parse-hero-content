@@ -57,7 +57,6 @@ classification = { damage_category = [magical.fire], damage_contact = [non_conta
 [grant/interaction steady_footing]
 definition = steady_footing
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

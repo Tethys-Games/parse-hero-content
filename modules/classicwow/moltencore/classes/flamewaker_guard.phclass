@@ -1,7 +1,7 @@
 class flamewaker_guard
 player_selectable = false
 abilities = [
-    { id = fist_of_ragnaros, definition = fist_of_ragnaros, resource = energy },
+    { definition = fist_of_ragnaros, resource = energy },
 ]
 
 [resource/bounded_int energy]

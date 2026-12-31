@@ -1,9 +1,9 @@
 class flamewaker_guardian
 player_selectable = false
 abilities = [
-    { id = fire_blast, definition = fire_blast, resource = energy },
-    { id = blast_wave, definition = blast_wave, resource = energy },
-    { id = flamewaker_shadow_bolt, definition = flamewaker_shadow_bolt, resource = energy },
+    { definition = fire_blast, resource = energy },
+    { definition = blast_wave, resource = energy },
+    { definition = flamewaker_shadow_bolt, resource = energy },
 ]
 
 [resource/bounded_int energy]

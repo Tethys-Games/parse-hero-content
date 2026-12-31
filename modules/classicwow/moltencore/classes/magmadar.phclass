@@ -1,10 +1,10 @@
 class magmadar
 player_selectable = false
 abilities = [
-    { id = lava_bomb, definition = lava_bomb, resource = energy },
-    { id = lava_breath, definition = lava_breath, resource = energy },
-    { id = panic, definition = panic, resource = energy },
-    { id = frenzy, definition = frenzy, resource = energy },
+    { definition = lava_bomb, resource = energy },
+    { definition = lava_breath, resource = energy },
+    { definition = panic, resource = energy },
+    { definition = frenzy, resource = energy },
 ]
 
 [resource/bounded_int energy]

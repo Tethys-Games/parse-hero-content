@@ -456,13 +456,13 @@ recipient = { cohort = enrolled_humans, order = nearest, movement = approach, ra
 class broodmother
 player_selectable = false
 abilities = [
-    { id = cleave, definition = cleave, resource = energy },
-    { id = flame_breath, definition = flame_breath, resource = energy },
-    { id = wing_buffet, definition = wing_buffet, resource = energy },
-    { id = tail_sweep, definition = tail_sweep, resource = energy },
-    { id = fireball, definition = fireball, resource = energy },
-    { id = deep_breath, definition = deep_breath, resource = energy },
-    { id = bellowing_roar, definition = bellowing_roar, resource = energy },
+    { definition = cleave, resource = energy },
+    { definition = flame_breath, resource = energy },
+    { definition = wing_buffet, resource = energy },
+    { definition = tail_sweep, resource = energy },
+    { definition = fireball, resource = energy },
+    { definition = deep_breath, resource = energy },
+    { definition = bellowing_roar, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -472,7 +472,7 @@ primary = true
 class whelp
 player_selectable = false
 abilities = [
-    { id = whelp_bite, definition = whelp_bite, resource = energy },
+    { definition = whelp_bite, resource = energy },
 ]
 
 [resource/bounded_int energy]
@@ -552,7 +552,6 @@ classification = { damage_category = [magical.fire], damage_contact = [non_conta
 [grant/interaction steady_footing]
 definition = steady_footing
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

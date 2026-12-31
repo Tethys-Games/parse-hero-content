@@ -1,9 +1,9 @@
 class ranged
 player_selectable = true
 abilities = [
-    { id = ranged_attack, definition = ranged_attack, resource = energy },
-    { id = curse, definition = curse, resource = energy },
-    { id = recover, definition = recover, resource = energy },
+    { definition = ranged_attack, resource = energy },
+    { definition = curse, resource = energy },
+    { definition = recover, resource = energy },
 ]
 bar = [ranged_attack, curse, recover]
 

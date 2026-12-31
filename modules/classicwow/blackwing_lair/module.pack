@@ -3006,48 +3006,48 @@ recipient = { cohort = enrolled_humans, order = nearest, movement = approach, ra
 class chromatic_dragon
 player_selectable = false
 abilities = [
-    { id = incinerate, definition = incinerate },
-    { id = frost_burn, definition = frost_burn },
-    { id = corrosive_acid, definition = corrosive_acid },
-    { id = ignite_flesh, definition = ignite_flesh },
-    { id = time_lapse, definition = time_lapse },
-    { id = affliction_black, definition = affliction_black },
-    { id = affliction_blue, definition = affliction_blue },
-    { id = affliction_green, definition = affliction_green },
-    { id = affliction_red, definition = affliction_red },
-    { id = affliction_bronze, definition = affliction_bronze },
-    { id = frenzy, definition = frenzy },
-    { id = chromatic_claw, definition = chromatic_claw },
+    incinerate,
+    frost_burn,
+    corrosive_acid,
+    ignite_flesh,
+    time_lapse,
+    affliction_black,
+    affliction_blue,
+    affliction_green,
+    affliction_red,
+    affliction_bronze,
+    frenzy,
+    chromatic_claw,
 ]
 class firemaw
 player_selectable = false
 abilities = [
-    { id = flame_buffet, definition = flame_buffet },
-    { id = shadow_flame, definition = shadow_flame },
-    { id = wing_buffet, definition = wing_buffet },
+    flame_buffet,
+    shadow_flame,
+    wing_buffet,
 ]
 class flamegor
 player_selectable = false
 abilities = [
-    { id = fire_nova, definition = fire_nova },
-    { id = shadow_flame, definition = shadow_flame },
-    { id = wing_buffet, definition = wing_buffet },
-    { id = frenzy, definition = frenzy },
+    fire_nova,
+    shadow_flame,
+    wing_buffet,
+    frenzy,
 ]
 class lashlayer
 player_selectable = false
 abilities = [
     { id = cleave, definition = lashlayer_cleave },
-    { id = blast_wave, definition = blast_wave },
-    { id = knock_away, definition = knock_away },
+    blast_wave,
+    knock_away,
 ]
 class orb_dragon
 player_selectable = false
 abilities = [
-    { id = destroy_egg, definition = destroy_egg },
-    { id = calm_dragonkin, definition = calm_dragonkin },
-    { id = possessed_cleave, definition = possessed_cleave },
-    { id = possessed_fireball_volley, definition = possessed_fireball_volley },
+    destroy_egg,
+    calm_dragonkin,
+    possessed_cleave,
+    possessed_fireball_volley,
 ]
 bar = [destroy_egg, calm_dragonkin, possessed_cleave, possessed_fireball_volley]
 effect add_bind
@@ -4991,7 +4991,7 @@ radius_mm = 400
 height_mm = 1800
 health = 85
 movement_slow_immune = true
-abilities = [{ id = heavy_strike, definition = heavy_strike }]
+abilities = [heavy_strike]
 
 [classification]
 actor = [dragonkin, wave_attacker]
@@ -5004,7 +5004,7 @@ height_mm = 2000
 health = 160
 behavior = death_talon_hatcher
 accent = "#ff8a37"
-abilities = [{ id = growing_flames, definition = growing_flames }]
+abilities = [growing_flames]
 
 [classification]
 actor = [dragonkin]
@@ -5100,8 +5100,8 @@ behavior = ebonroc
 accent = "#8774bf"
 visual_scale = 115%
 abilities = [
-    { id = shadow_flame, definition = shadow_flame },
-    { id = wing_buffet, definition = wing_buffet },
+    shadow_flame,
+    wing_buffet,
 ]
 
 [classification]
@@ -5140,7 +5140,7 @@ height_mm = 1800
 health = 220
 abilities = [
     { id = missiles, definition = arcane_missiles },
-    { id = slow, definition = slow },
+    slow,
     { id = dominate, definition = dominate_mind },
     { id = polymorph, definition = greater_polymorph },
 ]
@@ -5172,10 +5172,10 @@ health = 500
 class = orb_dragon
 behavior = razorgore
 abilities = [
-    { id = final_cleave, definition = final_cleave },
-    { id = war_stomp, definition = war_stomp },
-    { id = final_fireball_volley, definition = final_fireball_volley },
-    { id = conflagration, definition = conflagration },
+    final_cleave,
+    war_stomp,
+    final_fireball_volley,
+    conflagration,
 ]
 
 [classification]

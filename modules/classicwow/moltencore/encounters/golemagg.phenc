@@ -39,7 +39,6 @@ threshold = 10%
 [grant/interaction field_recovery]
 definition = field_recovery
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 uses_per_attempt = 2

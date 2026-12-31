@@ -1,12 +1,12 @@
 class shazzrah
 player_selectable = false
 abilities = [
-    { id = arcane_explosion, definition = arcane_explosion, resource = energy },
-    { id = counterspell, definition = counterspell, resource = energy },
-    { id = shazzrah_curse, definition = shazzrah_curse, resource = energy },
-    { id = deaden_magic, definition = deaden_magic, resource = energy },
-    { id = practice_durability, definition = practice_durability, resource = energy },
-    { id = blink, definition = blink, resource = energy },
+    { definition = arcane_explosion, resource = energy },
+    { definition = counterspell, resource = energy },
+    { definition = shazzrah_curse, resource = energy },
+    { definition = deaden_magic, resource = energy },
+    { definition = practice_durability, resource = energy },
+    { definition = blink, resource = energy },
 ]
 
 [resource/bounded_int energy]

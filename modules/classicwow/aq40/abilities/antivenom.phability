@@ -1,6 +1,6 @@
 ability antivenom
 controllers = [player]
-description = "Remove one poison from yourself or an ally within 12 m. Three uses per attempt, 12 seconds apart."
+description = "Target yourself or an ally. Leave the cloud first to avoid another dose."
 
 [activation/instant]
 category = utility

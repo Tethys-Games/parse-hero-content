@@ -1,6 +1,6 @@
 ability siphon
 controllers = [player]
-description = "Spend one shared charge and 1.5 seconds to remove up to 35 energy. You can Siphon during stone."
+description = "Deny the enemy a full bar, even during stone."
 
 [activation/cast]
 category = spell

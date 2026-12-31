@@ -58,21 +58,18 @@ late = [group.son_of_flame]
 [grant/interaction bind]
 definition = bind
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction release_bind]
 definition = release_bind
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tempering_chill]
 definition = tempering_chill
 slot = 3
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

@@ -1,10 +1,10 @@
 class sulfuron
 player_selectable = false
 abilities = [
-    { id = hand_of_ragnaros, definition = hand_of_ragnaros, resource = energy },
-    { id = demoralizing_shout, definition = demoralizing_shout, resource = energy },
-    { id = flame_spear, definition = flame_spear, resource = energy },
-    { id = sulfuron_strike, definition = sulfuron_strike, resource = energy },
+    { definition = hand_of_ragnaros, resource = energy },
+    { definition = demoralizing_shout, resource = energy },
+    { definition = flame_spear, resource = energy },
+    { definition = sulfuron_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]

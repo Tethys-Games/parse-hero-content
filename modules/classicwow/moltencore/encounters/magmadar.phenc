@@ -24,14 +24,12 @@ choices = { seed = 74327, chance = 16%, maximum_deviations = 2, minimum_spacing_
 [grant/interaction fear_break]
 definition = fear_break
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tranquilize]
 definition = tranquilize
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 

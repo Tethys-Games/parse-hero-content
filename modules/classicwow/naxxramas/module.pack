@@ -1821,29 +1821,29 @@ recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_
 class gluth
 player_selectable = false
 abilities = [
-    { id = frenzy, definition = frenzy },
-    { id = furious_stomp, definition = furious_stomp },
-    { id = terrifying_roar, definition = terrifying_roar },
+    frenzy,
+    furious_stomp,
+    terrifying_roar,
 ]
 class grobbulus
 player_selectable = false
 abilities = [
-    { id = mutating_injection, definition = mutating_injection },
+    mutating_injection,
 ]
 class instructor
 player_selectable = false
 abilities = [
-    { id = disrupting_shout, definition = disrupting_shout },
+    disrupting_shout,
 ]
 class lich
 player_selectable = false
-abilities = [{ id = chains, definition = chains }]
+abilities = [chains]
 class loatheb
 player_selectable = false
-abilities = [{ id = remove_curse, definition = remove_curse }]
+abilities = [remove_curse]
 class siege_ally
 player_selectable = false
-abilities = [{ id = ally_strike, definition = ally_strike }]
+abilities = [ally_strike]
 effect chains
 disposition = harmful
 dispel_category = magic
@@ -3485,8 +3485,8 @@ height_mm = 2100
 health = 1000
 accent = "#b5598f"
 abilities = [
-    { id = poison_bolt_volley, definition = poison_bolt_volley },
-    { id = rain_of_fire, definition = rain_of_fire },
+    poison_bolt_volley,
+    rain_of_fire,
 ]
 npc fallout_slime
 behavior = fallout_slime
@@ -3494,7 +3494,7 @@ radius_mm = 350
 height_mm = 1300
 health = 80
 accent = "#beeb42"
-abilities = [{ id = corrosive_touch, definition = corrosive_touch }]
+abilities = [corrosive_touch]
 npc feugen
 radius_mm = 500
 height_mm = 1950
@@ -3507,8 +3507,8 @@ height_mm = 1800
 health = 80
 accent = "#e55e40"
 abilities = [
-    { id = charge, definition = charge },
-    { id = silencing_shout, definition = silencing_shout },
+    charge,
+    silencing_shout,
 ]
 npc gluth
 behavior = gluth
@@ -3564,7 +3564,7 @@ radius_mm = 750
 height_mm = 2100
 health = 1200
 accent = "#8ac66b"
-abilities = [{ id = poison_shock, definition = poison_shock }]
+abilities = [poison_shock]
 npc patchwerk
 radius_mm = 600
 height_mm = 2000
@@ -3643,7 +3643,7 @@ radius_mm = 350
 height_mm = 1300
 health = 600
 accent = "#8cc961"
-abilities = [{ id = bite, definition = bite }]
+abilities = [bite]
 
 [classification]
 actor = [zombie_chow]

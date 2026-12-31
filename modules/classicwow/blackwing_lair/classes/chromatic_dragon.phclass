@@ -1,16 +1,16 @@
 class chromatic_dragon
 player_selectable = false
 abilities = [
-    { id = incinerate, definition = incinerate },
-    { id = frost_burn, definition = frost_burn },
-    { id = corrosive_acid, definition = corrosive_acid },
-    { id = ignite_flesh, definition = ignite_flesh },
-    { id = time_lapse, definition = time_lapse },
-    { id = affliction_black, definition = affliction_black },
-    { id = affliction_blue, definition = affliction_blue },
-    { id = affliction_green, definition = affliction_green },
-    { id = affliction_red, definition = affliction_red },
-    { id = affliction_bronze, definition = affliction_bronze },
-    { id = frenzy, definition = frenzy },
-    { id = chromatic_claw, definition = chromatic_claw },
+    incinerate,
+    frost_burn,
+    corrosive_acid,
+    ignite_flesh,
+    time_lapse,
+    affliction_black,
+    affliction_blue,
+    affliction_green,
+    affliction_red,
+    affliction_bronze,
+    frenzy,
+    chromatic_claw,
 ]

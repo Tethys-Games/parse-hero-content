@@ -4,7 +4,7 @@ radius_mm = 350
 height_mm = 1450
 health = 80
 accent = "#f7dfae"
-abilities = [{ id = claw, definition = claw }]
+abilities = [claw]
 
 [classification]
 actor = [skeleton]

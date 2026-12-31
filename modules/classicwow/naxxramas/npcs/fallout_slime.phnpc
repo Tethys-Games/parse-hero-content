@@ -4,4 +4,4 @@ radius_mm = 350
 height_mm = 1300
 health = 80
 accent = "#beeb42"
-abilities = [{ id = corrosive_touch, definition = corrosive_touch }]
+abilities = [corrosive_touch]

@@ -1,7 +1,7 @@
 class moam
 player_selectable = false
 abilities = [
-    { id = trample, definition = trample, resource = energy },
+    { definition = trample, resource = energy },
 ]
 
 [resource/bounded_int energy]
