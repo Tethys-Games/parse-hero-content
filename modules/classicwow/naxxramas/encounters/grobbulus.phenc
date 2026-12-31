@@ -7,6 +7,8 @@ npc = grobbulus
 site = east
 health = "min(1800 * N, 65000)"
 paths = [{ parameter = circuit, value = circuit }]
+place_on_end = { effect = mutating_injection, also = proxy, cleanse = release_injection }
+protect_until = safe_return
 
 [role starter]
 npc = fallout_slime
@@ -32,40 +34,38 @@ roles = [grobbulus, starter, proxy, fallout]
 entry_sites = human_entries
 deadline_ms = 110000
 attack_requires_sight = true
+objectives = [safe_return]
 
-[deposition]
+[schedule trail]
 role = grobbulus
-effect = mutating_injection
-proxy = proxy
-release_grant = release_injection
-route_interval_ms = 12000
-route_first_ms = 6000
-warning_ms = 1000
-duration_ms = 58000
-growth_ms = 12000
-pulse_ms = 1000
-radius_mm = 1000
-final_radius_mm = 3800
-height_mm = 4000
-poison_damage = 35
-blast_radius_mm = 2500
-blast_damage = 70
-return_radius_mm = 4000
-return_delay_ms = 6000
-spray_first_ms = 23000
-spray_interval_ms = 22000
-spray_warning_ms = 2000
-spray_radius_mm = 8000
-spray_damage = 140
-spray_turn = 3
+clock = combat_start
+first_after_ms = 6000
+repeat_ms = 12000
+count = 9
+invoke = { ability = growing_cloud, entry = place }
+
+[objective/return safe_return]
+role = grobbulus
+count = 2
+radius_mm = 4000
+after_ms = 6000
+
+[schedule spray]
+role = grobbulus
+clock = combat_start
+first_after_ms = 21000
+repeat_ms = 22000
+count = 4
+nearest = 8
+turn_at = 3
+invoke = { ability = slime_spray, entry = hit }
 
 [wave_schedule fallout]
 lanes = wave_lanes
 entry_ms = 500
 active_limit = 6
+from = spray
 on_hit = fallout
-hit_windows = 4
-targets_per_window = 8
 
 [interaction/pull start]
 site = start

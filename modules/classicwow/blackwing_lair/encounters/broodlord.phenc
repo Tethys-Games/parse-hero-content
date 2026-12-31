@@ -60,6 +60,7 @@ site = start
 range_mm = 2500
 
 [grant/interaction disarm_trap]
+on_commit = { disable = suppression_traps, range_mm = 8000, duration_ms = 10000 }
 definition = disarm_trap
 slot = 1
 placement = supplemental
@@ -84,13 +85,10 @@ cooldown_owner = entitlement
 site = release_rack
 range_mm = 2500
 
-[suppression]
+[floor/presence]
 phase = approach
 sites = suppression_traps
 radius_mm = 6100
-reach_mm = 8000
-disarm_grant = disarm_trap
-disable_ms = 10000
 speed_permille = 175
 cast_permille = 2000
 melee_recovery_permille = 2000

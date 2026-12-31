@@ -1,0 +1,21 @@
+ability icebolt
+
+[entry/event freeze]
+context = placement
+payment = live_source
+cost = 0
+cooldown_ms = 0
+
+[target/bound_point]
+
+[delivery/direct]
+
+[payload/place_shelter]
+half_width_mm = 1150
+half_depth_mm = 1150
+height_mm = 3600
+duration_ms = 7000
+blocks = [blast]
+movement = passable
+splash_mm = 3200
+splash_damage = 90

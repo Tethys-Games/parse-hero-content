@@ -23,6 +23,8 @@ members = [
     { id = supply, position_xz_mm = (1100, 4200) },
     { id = west_pad, position_xz_mm = (-8000, 0) },
     { id = east_pad, position_xz_mm = (8000, 0) },
+    { id = west_goal, position_xz_mm = (-1200, 0) },
+    { id = east_goal, position_xz_mm = (1200, 0) },
 ]
 
 [sites/point]

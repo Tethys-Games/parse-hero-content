@@ -21,6 +21,18 @@ yaw_centi_deg = 0
 members = [
     { id = start, position_xz_mm = (0, 7200) },
     { id = supplies, position_xz_mm = (1200, 7200) },
+    { id = blast, position_xz_mm = (0, 0) },
+    { id = far_bank, position_xz_mm = (-5000, 3500) },
+    { id = lower_west, position_xz_mm = (-10000, 0) },
+    { id = lower_east, position_xz_mm = (10000, 0) },
+    { id = upper_west, position_xz_mm = (-10000, 3500) },
+    { id = upper_east, position_xz_mm = (10000, 3500) },
+    { id = left_south, position_xz_mm = (-2200, 10000) },
+    { id = left_north, position_xz_mm = (-2200, -10000) },
+    { id = right_south, position_xz_mm = (2200, 10000) },
+    { id = right_north, position_xz_mm = (2200, -10000) },
+    { id = flight_west, position_xz_mm = (-10000, 3300) },
+    { id = flight_east, position_xz_mm = (10000, 3300) },
 ]
 
 [sites/point]

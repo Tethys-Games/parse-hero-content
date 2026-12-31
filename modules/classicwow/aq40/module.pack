@@ -196,6 +196,17 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability heal_brother
+[entry/event restore]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 55
 ability physical_strike
 controllers = [player]
 description = "Strike one target within 9 m for 44 physical damage. Only the blade accepts it."
@@ -979,17 +990,33 @@ attack_requires_sight = true
 [link/health vitality]
 members = [blade, caster]
 
-[daises]
+[link/occupancy posts]
+members = [blade, caster]
 sites = [west_pad, east_pad]
-exchanges_ms = [24000, 70000]
-warning_ms = 3500
+drift_sites = [west_goal, east_goal]
+drift_speed_mm_per_second = 1200
 release_ms = 2000
 grace_ms = 6000
 solo_extra_ms = 6000
-rebind_grant = rebind
-healing = 55
-bolt_slot = 3
-ward_charges = 4
+reclaim_ms = 24000
+reclaim = rebind
+site_radius_mm = 6000
+exclude_mm = 3000
+entry_damage = 120
+proximity_mm = 8700
+proximity_interval_ms = 2000
+invoke = { ability = heal_brother, entry = restore }
+
+[schedule change]
+swap_occupants = posts
+starts_ms = [24000, 70000]
+warning_ms = 3500
+required_for_victory = true
+
+[link/ward shelter]
+source = caster
+member = shadow_bolt
+charges = 4
 
 [bugs]
 members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
@@ -1204,6 +1231,8 @@ members = [
     { id = supply, position_xz_mm = (1100, 4200) },
     { id = west_pad, position_xz_mm = (-8000, 0) },
     { id = east_pad, position_xz_mm = (8000, 0) },
+    { id = west_goal, position_xz_mm = (-1200, 0) },
+    { id = east_goal, position_xz_mm = (1200, 0) },
 ]
 
 [sites/point]

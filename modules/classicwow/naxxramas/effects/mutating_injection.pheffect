@@ -9,9 +9,13 @@ effect = [disease]
 [lifetime]
 duration_ms = 8000
 
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
+[on/natural_expiry]
+invoke = { ability = growing_cloud, entry = place }
+burst = { ability = injection_blast, entry = hit }
+
+[on/cleansed]
+invoke = { ability = growing_cloud, entry = place }
+burst = { ability = injection_blast, entry = hit }
 
 [presentation]
 persistent = ring

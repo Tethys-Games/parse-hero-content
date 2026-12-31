@@ -1,0 +1,19 @@
+ability growing_cloud
+
+[entry/event place]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 1000
+final_radius_mm = 3800
+height_mm = 4000
+
+[delivery/direct]
+warning_ms = 1000
+duration_ms = 58000
+growth_ms = 12000
+interval_ms = 1000
+
+[payload/damage]
+amount = 35

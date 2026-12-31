@@ -41,9 +41,10 @@ until = encounter_end
 enter = thaddius
 protect_ms = 61000
 
-[exchange]
+[schedule crossing]
+participants = nearest_humans
 until = guards
-sites = [left_pad, right_pad]
+swap_sites = [left_pad, right_pad]
 starts_ms = [15000, 33000]
 warning_ms = 3000
 

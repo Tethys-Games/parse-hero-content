@@ -20,16 +20,89 @@ entry_sites = human_entries
 deadline_ms = 140000
 attack_requires_sight = true
 
-[cover]
-role = sapphiron
-proxy = ice_target
-first_after_ms = 30000
-second_after_ms = 80000
+[schedule airborne]
+lift_role = sapphiron
+label = "Flight"
+starts_ms = [30000, 80000]
 altitude_mm = 4800
-half_width_mm = 1150
-height_mm = 3600
-splash_mm = 3200
-storm_radius_mm = 2100
+rise_ms = 1000
+hold_ms = 10000
+fall_ms = 1000
+protect_percent = 25
+
+[schedule ice]
+place_for = selected_feet
+caster = sapphiron
+label = "Icebolt"
+starts_ms = [31000, 81000]
+warning_ms = 3000
+proxy = ice_target
+relocate = far_bank
+blast_origin = blast
+blast_label = "Frost Breath"
+invoke = { ability = icebolt, entry = freeze }
+
+[schedule aura]
+role = sapphiron
+clock = combat_start
+shape = circle
+label = "Frost Aura"
+first_after_ms = 1500
+repeat_ms = 2000
+count = 70
+radius_mm = 17000
+invoke = { ability = frost_aura, entry = hit }
+
+[schedule flanks]
+role = sapphiron
+clock = combat_start
+shape = opposed_sectors
+label = "Cleave"
+opposite_label = "Tail"
+heading = 64
+angle_degrees = 90
+warning_ms = 1500
+radius_mm = 7000
+after_ms = [
+    5000, 11000, 17000, 23000, 29000,
+    47000, 53000, 59000, 65000, 71000, 77000,
+    97000, 103000, 109000, 115000, 121000, 127000, 133000, 139000,
+]
+invoke = { ability = frost_strike, entry = hit }
+
+[schedule storm]
+role = sapphiron
+clock = combat_start
+shape = moving_circle
+label = "Blizzard"
+radius_mm = 2100
+duration_ms = 8000
+paths = [
+    { after_ms = 2000, from = lower_west, to = lower_east },
+    { after_ms = 16000, from = left_south, to = left_north },
+    { after_ms = 31000, from = flight_west, to = flight_east },
+    { after_ms = 44000, from = left_south, to = left_north },
+    { after_ms = 58000, from = upper_east, to = upper_west },
+    { after_ms = 72000, from = right_north, to = right_south },
+    { after_ms = 81000, from = flight_east, to = flight_west },
+    { after_ms = 94000, from = upper_east, to = upper_west },
+    { after_ms = 108000, from = right_north, to = right_south },
+    { after_ms = 122000, from = lower_west, to = lower_east },
+    { after_ms = 136000, from = left_south, to = left_north },
+]
+invoke = { ability = frost_strike, entry = hit }
+
+[schedule drain]
+role = sapphiron
+clock = combat_start
+shape = drain
+label = "Life Drain"
+after_ms = [6000, 20000, 48000, 68000, 98000, 118000]
+interval_ms = 2000
+pulses = 3
+alternate = ice_target
+cleanse = lift_drain
+invoke = { ability = life_drain, entry = hit }
 
 [interaction/pull start]
 site = start

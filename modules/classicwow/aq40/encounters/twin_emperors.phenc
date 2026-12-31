@@ -36,17 +36,33 @@ attack_requires_sight = true
 [link/health vitality]
 members = [blade, caster]
 
-[daises]
+[link/occupancy posts]
+members = [blade, caster]
 sites = [west_pad, east_pad]
-exchanges_ms = [24000, 70000]
-warning_ms = 3500
+drift_sites = [west_goal, east_goal]
+drift_speed_mm_per_second = 1200
 release_ms = 2000
 grace_ms = 6000
 solo_extra_ms = 6000
-rebind_grant = rebind
-healing = 55
-bolt_slot = 3
-ward_charges = 4
+reclaim_ms = 24000
+reclaim = rebind
+site_radius_mm = 6000
+exclude_mm = 3000
+entry_damage = 120
+proximity_mm = 8700
+proximity_interval_ms = 2000
+invoke = { ability = heal_brother, entry = restore }
+
+[schedule change]
+swap_occupants = posts
+starts_ms = [24000, 70000]
+warning_ms = 3500
+required_for_victory = true
+
+[link/ward shelter]
+source = caster
+member = shadow_bolt
+charges = 4
 
 [bugs]
 members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]

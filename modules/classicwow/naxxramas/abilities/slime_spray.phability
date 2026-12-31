@@ -1,0 +1,16 @@
+ability slime_spray
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+range_mm = 8000
+height_mm = 4000
+degrees = 90
+
+[delivery/direct]
+warning_ms = 2000
+
+[payload/damage]
+amount = 140

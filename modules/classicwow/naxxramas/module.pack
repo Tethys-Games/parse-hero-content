@@ -415,6 +415,18 @@ source_modifiers = definition_only
 impact = flash
 tint = red
 paint = blood
+ability frost_aura
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 15
 ability frost_recovery
 controllers = [player]
 description = "Restore 300 of your own health. Two uses per attempt. This cannot protect you from Breath."
@@ -438,6 +450,18 @@ source_modifiers = definition_only
 impact = flash
 tint = green
 paint = holy
+ability frost_strike
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 48
 ability furious_stomp
 controllers = [ai]
 description = "Leave ten metres or take cover. Removing Frenzy cannot stop a Stomp already in progress."
@@ -472,6 +496,25 @@ damage_contact = [non_contact]
 impact = flash
 tint = amber
 paint = earth
+ability growing_cloud
+
+[entry/event place]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 1000
+final_radius_mm = 3800
+height_mm = 4000
+
+[delivery/direct]
+warning_ms = 1000
+duration_ms = 58000
+growth_ms = 12000
+interval_ms = 1000
+
+[payload/damage]
+amount = 35
 ability guide_worshipper
 controllers = [player]
 description = "Send one living Worshipper to Faerlina. Repeat on your Worshipper to switch between following you and approaching Faerlina."
@@ -497,6 +540,27 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability icebolt
+
+[entry/event freeze]
+context = placement
+payment = live_source
+cost = 0
+cooldown_ms = 0
+
+[target/bound_point]
+
+[delivery/direct]
+
+[payload/place_shelter]
+half_width_mm = 1150
+half_depth_mm = 1150
+height_mm = 3600
+duration_ms = 7000
+blocks = [blast]
+movement = passable
+splash_mm = 3200
+splash_damage = 90
 ability inevitable_doom
 [entry/event hit]
 context = selected_life
@@ -508,6 +572,20 @@ payment = none
 
 [payload/damage]
 amount = 370
+ability injection_blast
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2500
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
 ability interception_strike
 controllers = [player]
 description = "Hit an approaching Soldier for 100 damage within 12 m. Two uses per attempt."
@@ -572,6 +650,18 @@ damage_contact = [weapon_contact]
 impact = flash
 tint = cyan
 paint = neutral
+ability life_drain
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 18
 ability lift_drain
 controllers = [player]
 description = "Remove Life Drain from yourself or a friendly target within 12 m. This stops its next heal."
@@ -836,6 +926,22 @@ ability_form = [weapon]
 [presentation]
 impact = flash
 tint = cyan
+ability slime_spray
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+range_mm = 8000
+height_mm = 4000
+degrees = 90
+
+[delivery/direct]
+warning_ms = 2000
+
+[payload/damage]
+amount = 140
 ability spider_claw
 controllers = [ai]
 description = "Step beyond 2 m to dodge. A living spider can strike you for 16 damage even during Web Spray."
@@ -1711,9 +1817,13 @@ effect = [disease]
 [lifetime]
 duration_ms = 8000
 
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
+[on/natural_expiry]
+invoke = { ability = growing_cloud, entry = place }
+burst = { ability = injection_blast, entry = hit }
+
+[on/cleansed]
+invoke = { ability = growing_cloud, entry = place }
+burst = { ability = injection_blast, entry = hit }
 
 [presentation]
 persistent = ring
@@ -1922,6 +2032,8 @@ npc = grobbulus
 site = east
 health = "min(1800 * N, 65000)"
 paths = [{ parameter = circuit, value = circuit }]
+place_on_end = { effect = mutating_injection, also = proxy, cleanse = release_injection }
+protect_until = safe_return
 
 [role starter]
 npc = fallout_slime
@@ -1947,40 +2059,38 @@ roles = [grobbulus, starter, proxy, fallout]
 entry_sites = human_entries
 deadline_ms = 110000
 attack_requires_sight = true
+objectives = [safe_return]
 
-[deposition]
+[schedule trail]
 role = grobbulus
-effect = mutating_injection
-proxy = proxy
-release_grant = release_injection
-route_interval_ms = 12000
-route_first_ms = 6000
-warning_ms = 1000
-duration_ms = 58000
-growth_ms = 12000
-pulse_ms = 1000
-radius_mm = 1000
-final_radius_mm = 3800
-height_mm = 4000
-poison_damage = 35
-blast_radius_mm = 2500
-blast_damage = 70
-return_radius_mm = 4000
-return_delay_ms = 6000
-spray_first_ms = 23000
-spray_interval_ms = 22000
-spray_warning_ms = 2000
-spray_radius_mm = 8000
-spray_damage = 140
-spray_turn = 3
+clock = combat_start
+first_after_ms = 6000
+repeat_ms = 12000
+count = 9
+invoke = { ability = growing_cloud, entry = place }
+
+[objective/return safe_return]
+role = grobbulus
+count = 2
+radius_mm = 4000
+after_ms = 6000
+
+[schedule spray]
+role = grobbulus
+clock = combat_start
+first_after_ms = 21000
+repeat_ms = 22000
+count = 4
+nearest = 8
+turn_at = 3
+invoke = { ability = slime_spray, entry = hit }
 
 [wave_schedule fallout]
 lanes = wave_lanes
 entry_ms = 500
 active_limit = 6
+from = spray
 on_hit = fallout
-hit_windows = 4
-targets_per_window = 8
 
 [interaction/pull start]
 site = start
@@ -2392,16 +2502,89 @@ entry_sites = human_entries
 deadline_ms = 140000
 attack_requires_sight = true
 
-[cover]
-role = sapphiron
-proxy = ice_target
-first_after_ms = 30000
-second_after_ms = 80000
+[schedule airborne]
+lift_role = sapphiron
+label = "Flight"
+starts_ms = [30000, 80000]
 altitude_mm = 4800
-half_width_mm = 1150
-height_mm = 3600
-splash_mm = 3200
-storm_radius_mm = 2100
+rise_ms = 1000
+hold_ms = 10000
+fall_ms = 1000
+protect_percent = 25
+
+[schedule ice]
+place_for = selected_feet
+caster = sapphiron
+label = "Icebolt"
+starts_ms = [31000, 81000]
+warning_ms = 3000
+proxy = ice_target
+relocate = far_bank
+blast_origin = blast
+blast_label = "Frost Breath"
+invoke = { ability = icebolt, entry = freeze }
+
+[schedule aura]
+role = sapphiron
+clock = combat_start
+shape = circle
+label = "Frost Aura"
+first_after_ms = 1500
+repeat_ms = 2000
+count = 70
+radius_mm = 17000
+invoke = { ability = frost_aura, entry = hit }
+
+[schedule flanks]
+role = sapphiron
+clock = combat_start
+shape = opposed_sectors
+label = "Cleave"
+opposite_label = "Tail"
+heading = 64
+angle_degrees = 90
+warning_ms = 1500
+radius_mm = 7000
+after_ms = [
+    5000, 11000, 17000, 23000, 29000,
+    47000, 53000, 59000, 65000, 71000, 77000,
+    97000, 103000, 109000, 115000, 121000, 127000, 133000, 139000,
+]
+invoke = { ability = frost_strike, entry = hit }
+
+[schedule storm]
+role = sapphiron
+clock = combat_start
+shape = moving_circle
+label = "Blizzard"
+radius_mm = 2100
+duration_ms = 8000
+paths = [
+    { after_ms = 2000, from = lower_west, to = lower_east },
+    { after_ms = 16000, from = left_south, to = left_north },
+    { after_ms = 31000, from = flight_west, to = flight_east },
+    { after_ms = 44000, from = left_south, to = left_north },
+    { after_ms = 58000, from = upper_east, to = upper_west },
+    { after_ms = 72000, from = right_north, to = right_south },
+    { after_ms = 81000, from = flight_east, to = flight_west },
+    { after_ms = 94000, from = upper_east, to = upper_west },
+    { after_ms = 108000, from = right_north, to = right_south },
+    { after_ms = 122000, from = lower_west, to = lower_east },
+    { after_ms = 136000, from = left_south, to = left_north },
+]
+invoke = { ability = frost_strike, entry = hit }
+
+[schedule drain]
+role = sapphiron
+clock = combat_start
+shape = drain
+label = "Life Drain"
+after_ms = [6000, 20000, 48000, 68000, 98000, 118000]
+interval_ms = 2000
+pulses = 3
+alternate = ice_target
+cleanse = lift_drain
+invoke = { ability = life_drain, entry = hit }
 
 [interaction/pull start]
 site = start
@@ -2457,9 +2640,10 @@ until = encounter_end
 enter = thaddius
 protect_ms = 61000
 
-[exchange]
+[schedule crossing]
+participants = nearest_humans
 until = guards
-sites = [left_pad, right_pad]
+swap_sites = [left_pad, right_pad]
 starts_ms = [15000, 33000]
 warning_ms = 3000
 
@@ -2646,6 +2830,18 @@ yaw_centi_deg = 0
 members = [
     { id = start, position_xz_mm = (0, 7200) },
     { id = supplies, position_xz_mm = (1200, 7200) },
+    { id = blast, position_xz_mm = (0, 0) },
+    { id = far_bank, position_xz_mm = (-5000, 3500) },
+    { id = lower_west, position_xz_mm = (-10000, 0) },
+    { id = lower_east, position_xz_mm = (10000, 0) },
+    { id = upper_west, position_xz_mm = (-10000, 3500) },
+    { id = upper_east, position_xz_mm = (10000, 3500) },
+    { id = left_south, position_xz_mm = (-2200, 10000) },
+    { id = left_north, position_xz_mm = (-2200, -10000) },
+    { id = right_south, position_xz_mm = (2200, 10000) },
+    { id = right_north, position_xz_mm = (2200, -10000) },
+    { id = flight_west, position_xz_mm = (-10000, 3300) },
+    { id = flight_east, position_xz_mm = (10000, 3300) },
 ]
 
 [sites/point]
