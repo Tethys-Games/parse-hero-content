@@ -3,11 +3,13 @@ map = twin_hall
 player_health = 1000
 
 [role blade]
+damage_accepts = [physical, holy_only]
 npc = vek_nilash
 site = blade
 health = "min(1900 * N, 64000)"
 
 [role caster]
+damage_accepts = [magic]
 npc = vek_lor
 site = caster
 health = "min(1400 * N, 50000)"
@@ -31,9 +33,8 @@ entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
-[shared_vitality]
-physical = blade
-magical = caster
+[link/health vitality]
+members = [blade, caster]
 
 [daises]
 sites = [west_pad, east_pad]

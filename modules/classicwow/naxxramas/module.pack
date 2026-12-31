@@ -157,6 +157,17 @@ windup = beam
 impact = flash
 tint = red
 paint = physical
+ability chain_lightning
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
 ability chains
 controllers = [ai]
 
@@ -309,6 +320,20 @@ windup = beam
 impact = flash
 tint = green
 paint = poison
+ability discharge
+[entry/event contact]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 1750
+
+[delivery/direct]
+interval_ms = 2000
+pulses = 4
+
+[payload/damage]
+amount = 85
 ability disrupting_shout
 controllers = [ai]
 description = "Take full cover behind a pillar before release to avoid damage, resource loss and a short stun."
@@ -472,6 +497,17 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability inevitable_doom
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 370
 ability interception_strike
 controllers = [player]
 description = "Hit an approaching Soldier for 100 damage within 12 m. Two uses per attempt."
@@ -836,6 +872,19 @@ windup = beam
 impact = flash
 tint = red
 paint = physical
+ability static_field
+[entry/event drain]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2600
+
+[delivery/direct]
+interval_ms = 3000
+
+[payload/apply_effect]
+effect = static_loss
 ability terrifying_roar
 controllers = [ai]
 description = "Get behind a pillar or beyond eight metres before the warning ends to avoid fear."
@@ -894,6 +943,20 @@ windup = beam
 impact = flash
 tint = green
 paint = holy
+ability toxic_aura
+[entry/event pulse_hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2000
+height_mm = 4000
+
+[delivery/direct]
+interval_ms = 2000
+
+[payload/damage]
+amount = 20
 ability tranquilize
 controllers = [player]
 description = "Remove Gluth's Frenzy to prevent further Stomps."
@@ -1012,6 +1075,9 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/command_action]
+response = sacrifice
+range_mm = 3000
+suppression_ms = 12000
 
 [calculation]
 source_modifiers = definition_only
@@ -1058,6 +1124,7 @@ stop_distance_mm = 100
 navigation = { profile = patrol }
 behavior faerlina
 initial_state = rain
+escalation = { windows_ms = [27000, 54000], final_ms = 90000, pulse_ms = 3000, damage = 90 }
 
 [state rain]
 policies = [fire]
@@ -1589,6 +1656,23 @@ persistent = ring
 removal = fade
 tint = red
 paint = blood
+effect generosity
+description = "Deal 80% more damage to the keeper for one minute."
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 180%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature
 effect infected_wound
 description = "Further bites from this Chow refresh the wound. Three stacks cause extra damage when it expires."
 disposition = harmful
@@ -1658,6 +1742,22 @@ pulse = flash
 removal = fade
 tint = green
 paint = poison
+effect resonance
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 2000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 140%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = lightning
 effect roar_fear
 disposition = harmful
 dispel_category = none
@@ -1685,6 +1785,19 @@ silence = true
 persistent = ring
 removal = fade
 tint = cyan
+effect static_loss
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+resource_loss = 4
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = lightning
 encounter faerlina
 map = venom_hall
 player_health = 1000
@@ -1716,17 +1829,11 @@ entry_sites = human_entries
 deadline_ms = 110000
 attack_requires_sight = true
 
-[remote_command]
-role = widow
+[link/command intervention]
+goal = widow
 subjects = [worshipper_one, worshipper_two, worshipper_three, worshipper_four]
-command_grant = command
-action_grant = embrace
-range_mm = 3000
-enrage_ms = [27000, 54000]
-escalation_ms = 90000
-pulse_ms = 3000
-damage = 90
-suppression_ms = 12000
+claim = command
+action = embrace
 
 [interaction/pull start]
 site = start
@@ -1988,6 +2095,8 @@ player_health = 1000
 [role keeper]
 npc = loatheb
 site = keeper
+protect_until = harvest
+local_pulse = { ability = toxic_aura, entry = pulse_hit }
 health = "min(1800 * N, 65000)"
 
 [role ally]
@@ -2025,6 +2134,7 @@ members = [
 roles = [keeper, ally, group.west_spores, group.east_spores]
 entry_sites = human_entries
 deadline_ms = 118000
+objectives = [harvest]
 attack_requires_sight = true
 
 # Each packet starts at the first inlet. Its roles select the far side.
@@ -2040,23 +2150,34 @@ packets = [
     { after_ms = 46000, size = "ceil_div(1 + remaining(N, 6), 15)", members = [west_one, west_two, west_three, west_four, west_five, west_six, west_seven] },
 ]
 
-[allocation]
+[schedule doom]
 role = keeper
-proxy = ally
-recipient_radius_mm = 2600
-recipient_height_mm = 4000
-recipients = "min(5, ceil_div(N, 2))"
-duration_ms = 60000
-damage_permille = 1800
-doom_ms = [26000, 52000, 78000, 96000, 109000]
-doom_warning_ms = 5000
-doom_damage = 370
-required_hits = 3
-aura_radius_mm = 2000
-aura_interval_ms = 2000
-aura_damage = 20
-recovery_grant = timed_recovery
-protection_grant = doom_protection
+clock = combat_start
+after_ms = [26000, 52000, 78000, 96000, 109000]
+warning_ms = 5000
+protect_through = 3
+invoke = { ability = inevitable_doom, entry = hit }
+
+[objective/defeats harvest]
+schedule = spores
+spare = 1
+
+[selection nearest]
+cohort = enrolled_humans
+order = nearest
+ties = enrollment
+sample = defeat
+follow = frozen
+also = ally
+radius_mm = 2600
+height_mm = 4000
+count = "min(5, ceil_div(N, 2))"
+
+[on/defeated spores_fall]
+schedule = spores
+selection = nearest
+effect = generosity
+applies_to = keeper
 
 [interaction/pull start]
 site = start
@@ -2305,11 +2426,13 @@ health = "min(300 * N, 30000)"
 [role feugen]
 npc = feugen
 site = feugen
+drain = { ability = static_field, entry = drain }
 health = "min(300 * N, 30000)"
 
 [role thaddius]
 npc = thaddius
 site = thaddius
+party_pulse = { interval_ms = 12000, ability = chain_lightning, entry = hit }
 health = "min(1100 * N, 65000)"
 
 [composition/pull]
@@ -2318,33 +2441,45 @@ entry_sites = human_entries
 deadline_ms = 145000
 attack_requires_sight = true
 
-[synchrony]
+[objective/defeat_together guards]
 members = [stalagg, feugen]
 window_ms = 4000
 solo_ms = 7500
-successor = thaddius
-finish_ms = 61000
+on_miss = revive
+
+[phase opening]
+initial = true
+completed_objective = guards
+next = release
+
+[phase release]
+until = encounter_end
+enter = thaddius
+protect_ms = 61000
 
 [exchange]
+until = guards
 sites = [left_pad, right_pad]
 starts_ms = [15000, 33000]
 warning_ms = 3000
 
-[polarity]
-drain_role = feugen
-role = thaddius
+[selection charge_order]
+cohort = enrolled_humans
+order = balanced
+ties = enrollment
+sample = assignment
+follow = live
+count = all
+
+[mark/groups charges]
+source = thaddius
+selection = charge_order
 sites = [positive, negative, north_lane, south_lane]
 shifts_ms = [6000, 28000, 50000]
 warning_ms = 4000
-pulse_ms = 2000
-radius_mm = 1750
-damage = 85
-bonus_permille = 400
-lightning_ms = 12000
-lightning_damage = 50
-drain_pulse_ms = 3000
-drain_radius_mm = 2600
-drain = 4
+opposing = { ability = discharge, entry = contact }
+matching = resonance
+stack_limit = 2
 
 [interaction/pull start]
 site = start

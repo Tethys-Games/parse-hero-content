@@ -5,6 +5,8 @@ player_health = 1000
 [role keeper]
 npc = loatheb
 site = keeper
+protect_until = harvest
+local_pulse = { ability = toxic_aura, entry = pulse_hit }
 health = "min(1800 * N, 65000)"
 
 [role ally]
@@ -42,6 +44,7 @@ members = [
 roles = [keeper, ally, group.west_spores, group.east_spores]
 entry_sites = human_entries
 deadline_ms = 118000
+objectives = [harvest]
 attack_requires_sight = true
 
 # Each packet starts at the first inlet. Its roles select the far side.
@@ -57,23 +60,34 @@ packets = [
     { after_ms = 46000, size = "ceil_div(1 + remaining(N, 6), 15)", members = [west_one, west_two, west_three, west_four, west_five, west_six, west_seven] },
 ]
 
-[allocation]
+[schedule doom]
 role = keeper
-proxy = ally
-recipient_radius_mm = 2600
-recipient_height_mm = 4000
-recipients = "min(5, ceil_div(N, 2))"
-duration_ms = 60000
-damage_permille = 1800
-doom_ms = [26000, 52000, 78000, 96000, 109000]
-doom_warning_ms = 5000
-doom_damage = 370
-required_hits = 3
-aura_radius_mm = 2000
-aura_interval_ms = 2000
-aura_damage = 20
-recovery_grant = timed_recovery
-protection_grant = doom_protection
+clock = combat_start
+after_ms = [26000, 52000, 78000, 96000, 109000]
+warning_ms = 5000
+protect_through = 3
+invoke = { ability = inevitable_doom, entry = hit }
+
+[objective/defeats harvest]
+schedule = spores
+spare = 1
+
+[selection nearest]
+cohort = enrolled_humans
+order = nearest
+ties = enrollment
+sample = defeat
+follow = frozen
+also = ally
+radius_mm = 2600
+height_mm = 4000
+count = "min(5, ceil_div(N, 2))"
+
+[on/defeated spores_fall]
+schedule = spores
+selection = nearest
+effect = generosity
+applies_to = keeper
 
 [interaction/pull start]
 site = start

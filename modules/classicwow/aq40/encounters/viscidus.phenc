@@ -5,6 +5,7 @@ player_health = 1000
 [role core]
 npc = viscidus
 site = boss
+protect_until = fracture
 health = "min(400 + 200 * N, 1600)"
 
 [role glob]
@@ -19,15 +20,18 @@ entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
-[freeze]
-role = core
-frost_hits = 8
-shatter_hits = 6
-frozen_ms = 14000
-cloud_slot = 2
-speed_permille = 500
+[objective/contacts fracture]
+target = core
+count = 8
+category = frost
+effect = brittle
+then_count = 6
+then_category = physical
+then_melee = true
+additional_cap = 2
 
 [globs]
+on_complete = fracture
 glob = glob
 center = center
 radius_mm = 1500

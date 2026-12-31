@@ -5,6 +5,8 @@ player_health = 1000
 [role bloodlord]
 npc = mandokir
 site = bloodlord
+protect_until = vigilance
+after_defeat = raptor
 health = "min(1150 * N, 65000)"
 
 [role raptor]
@@ -14,22 +16,18 @@ health = "min(240 * N, 18000)"
 
 [composition/pull]
 roles = [bloodlord, raptor]
+objectives = [vigilance]
 entry_sites = human_entries
 deadline_ms = 112000
 attack_requires_sight = true
 
-[watch]
-role = bloodlord
-companion = raptor
+[objective/restraint vigilance]
+from = bloodlord
 starts_ms = [24000, 58000]
 warning_ms = 3000
 duration_ms = 5000
-penalty = 300
-swing_ms = 6000
-enraged_ms = 3000
-damage = 28
-level_damage = 12
-revive_ms = 4000
+recovery_ms = 3000
+invoke = { ability = rebuke, entry = retaliate }
 
 [interaction/pull start]
 site = start
@@ -37,4 +35,5 @@ range_mm = 2500
 
 [interaction/pact spirit]
 site = spirit
+return_after_ms = 4000
 range_mm = 2500

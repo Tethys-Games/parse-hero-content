@@ -1,0 +1,14 @@
+ability toxic_aura
+[entry/event pulse_hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2000
+height_mm = 4000
+
+[delivery/direct]
+interval_ms = 2000
+
+[payload/damage]
+amount = 20

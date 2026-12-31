@@ -60,17 +60,31 @@ deadline_ms = 145000
 attack_requires_sight = true
 choices = { seed = 21841, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 16000 }
 
-[synchrony]
+[objective/defeat_together council]
 members = [thekal, healer, rogue]
 window_ms = 12000
 solo_ms = 16000
-successor = tiger_form
-reinforcements = [
-    step_west, step_east, flank_west, flank_east,
-    rear_west, rear_east, arch_west, arch_east,
+on_miss = revive
+
+[phase opening]
+initial = true
+completed_objective = council
+next = release
+
+[phase release]
+until = encounter_end
+enter = tiger_form
+protect_ms = 27000
+arrivals = [
+    { role = step_west, after_ms = 4000 },
+    { role = step_east, after_ms = 4000 },
+    { role = flank_west, after_ms = 4000 },
+    { role = flank_east, after_ms = 4000 },
+    { role = rear_west, after_ms = 22000 },
+    { role = rear_east, after_ms = 22000 },
+    { role = arch_west, after_ms = 22000 },
+    { role = arch_east, after_ms = 22000 },
 ]
-arrivals_ms = [4000, 4000, 4000, 4000, 22000, 22000, 22000, 22000]
-finish_ms = 27000
 
 [condition/health_crossed tiger_enrage]
 role = tiger_form

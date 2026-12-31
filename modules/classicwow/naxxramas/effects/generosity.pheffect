@@ -1,0 +1,17 @@
+effect generosity
+description = "Deal 80% more damage to the keeper for one minute."
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 180%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature

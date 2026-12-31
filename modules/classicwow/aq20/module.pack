@@ -1,3 +1,23 @@
+ability arcane_eruption
+
+[entry/event erupt]
+context = frozen_humans
+payment = full_balance
+
+[target/bound_cohort]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 640
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 8400
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
 ability bind_fiend
 controllers = [player]
 description = "Stop one fiend for 12 seconds. It is immune to damage until the hold expires or you release it."
@@ -431,6 +451,7 @@ admission_window_ms = 11000
 member = counterspell
 behavior moam
 initial_state = active
+resource_drain = { every_ms = 5000, amount = 10, split_at = 4 }
 
 [state active]
 policies = [trample]
@@ -626,20 +647,19 @@ reuse_interval_ms = 3000
 maximum_slots = 1
 reuse_interval_ms = 2400
 
-[pool]
-role = moam
-drain_interval_ms = 5000
-drain_amount = 10
-conduits = [east, west, north]
-intervals_ms = [7000, 9000, 8000]
-transfer_amount = 23
-range_mm = 2500
-interrupt_grant = interrupt_transfer
-siphon_grant = siphon
-siphon_amount = 35
+[schedule wells]
+supply = {
+    role = moam,
+    resource = energy,
+    amount = 23,
+    sites = [
+        { site = east, after_ms = 7000 },
+        { site = west, after_ms = 9000 },
+        { site = north, after_ms = 8000 },
+    ],
+}
 warning_ms = 2000
-damage = 640
-vertical_impulse_mm_per_tick = 280
+invoke = { ability = arcane_eruption, entry = erupt }
 
 # Only the two paid tools draw from this attempt's supply.
 [resource/bounded_int charges]
@@ -654,8 +674,10 @@ range_mm = 2500
 site = supplies
 range_mm = 2500
 personal_tools = [
-    { id = siphon, slot = 1, resource = encounter/resource.charges },
-    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges },
+    { id = siphon, slot = 1, resource = encounter/resource.charges,
+      on_commit = { drain = wells, amount = 35 } },
+    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges,
+      on_commit = { interrupt = wells, range_mm = 2500 } },
     { id = bind_fiend, slot = 3 },
     { id = release_bind, slot = 4 },
     { id = interrupt, slot = 5 },

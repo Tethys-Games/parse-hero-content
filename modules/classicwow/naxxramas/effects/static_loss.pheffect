@@ -1,0 +1,13 @@
+effect static_loss
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+resource_loss = 4
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = lightning

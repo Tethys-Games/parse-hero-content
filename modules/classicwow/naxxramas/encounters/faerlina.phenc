@@ -29,17 +29,11 @@ entry_sites = human_entries
 deadline_ms = 110000
 attack_requires_sight = true
 
-[remote_command]
-role = widow
+[link/command intervention]
+goal = widow
 subjects = [worshipper_one, worshipper_two, worshipper_three, worshipper_four]
-command_grant = command
-action_grant = embrace
-range_mm = 3000
-enrage_ms = [27000, 54000]
-escalation_ms = 90000
-pulse_ms = 3000
-damage = 90
-suppression_ms = 12000
+claim = command
+action = embrace
 
 [interaction/pull start]
 site = start

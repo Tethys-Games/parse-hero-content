@@ -1,5 +1,9 @@
 behavior mandokir
 initial_state = guard
+strike = {
+    ability = pursue, entry = hit, every_ms = 6000,
+    faster_ms = 3000, per_return = 12, focus_violation = true,
+}
 
 [state guard]
 policies = [first, second]

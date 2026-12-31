@@ -48,20 +48,19 @@ reuse_interval_ms = 3000
 maximum_slots = 1
 reuse_interval_ms = 2400
 
-[pool]
-role = moam
-drain_interval_ms = 5000
-drain_amount = 10
-conduits = [east, west, north]
-intervals_ms = [7000, 9000, 8000]
-transfer_amount = 23
-range_mm = 2500
-interrupt_grant = interrupt_transfer
-siphon_grant = siphon
-siphon_amount = 35
+[schedule wells]
+supply = {
+    role = moam,
+    resource = energy,
+    amount = 23,
+    sites = [
+        { site = east, after_ms = 7000 },
+        { site = west, after_ms = 9000 },
+        { site = north, after_ms = 8000 },
+    ],
+}
 warning_ms = 2000
-damage = 640
-vertical_impulse_mm_per_tick = 280
+invoke = { ability = arcane_eruption, entry = erupt }
 
 # Only the two paid tools draw from this attempt's supply.
 [resource/bounded_int charges]
@@ -76,8 +75,10 @@ range_mm = 2500
 site = supplies
 range_mm = 2500
 personal_tools = [
-    { id = siphon, slot = 1, resource = encounter/resource.charges },
-    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges },
+    { id = siphon, slot = 1, resource = encounter/resource.charges,
+      on_commit = { drain = wells, amount = 35 } },
+    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges,
+      on_commit = { interrupt = wells, range_mm = 2500 } },
     { id = bind_fiend, slot = 3 },
     { id = release_bind, slot = 4 },
     { id = interrupt, slot = 5 },

@@ -1,0 +1,13 @@
+ability static_field
+[entry/event drain]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2600
+
+[delivery/direct]
+interval_ms = 3000
+
+[payload/apply_effect]
+effect = static_loss

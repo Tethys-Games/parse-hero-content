@@ -16,6 +16,9 @@ range_mm = 12000
 [delivery/direct]
 
 [payload/command_action]
+response = sacrifice
+range_mm = 3000
+suppression_ms = 12000
 
 [calculation]
 source_modifiers = definition_only

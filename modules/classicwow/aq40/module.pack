@@ -509,6 +509,7 @@ radius_mm = 2600
 height_mm = 3000
 duration_ms = 6000
 pulse_ms = 1200
+speed_permille = 500
 warning_ms = 2000
 
 [payload/damage]
@@ -793,6 +794,14 @@ stop_distance_mm = 120
 
 [state route]
 navigation = { profile = patrol }
+effect brittle
+description = "Follow up with physical weapon hits before the shell recovers."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 14000
+marker = true
 effect caustic_blood
 description = "Take 29 poison damage every two seconds for three pulses. Antivenom removes one poison from you or an ally."
 disposition = harmful
@@ -937,11 +946,13 @@ map = twin_hall
 player_health = 1000
 
 [role blade]
+damage_accepts = [physical, holy_only]
 npc = vek_nilash
 site = blade
 health = "min(1900 * N, 64000)"
 
 [role caster]
+damage_accepts = [magic]
 npc = vek_lor
 site = caster
 health = "min(1400 * N, 50000)"
@@ -965,9 +976,8 @@ entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
-[shared_vitality]
-physical = blade
-magical = caster
+[link/health vitality]
+members = [blade, caster]
 
 [daises]
 sites = [west_pad, east_pad]
@@ -1011,6 +1021,7 @@ player_health = 1000
 [role core]
 npc = viscidus
 site = boss
+protect_until = fracture
 health = "min(400 + 200 * N, 1600)"
 
 [role glob]
@@ -1025,15 +1036,18 @@ entry_sites = human_entries
 deadline_ms = 150000
 attack_requires_sight = true
 
-[freeze]
-role = core
-frost_hits = 8
-shatter_hits = 6
-frozen_ms = 14000
-cloud_slot = 2
-speed_permille = 500
+[objective/contacts fracture]
+target = core
+count = 8
+category = frost
+effect = brittle
+then_count = 6
+then_category = physical
+then_melee = true
+additional_cap = 2
 
 [globs]
+on_complete = fracture
 glob = glob
 center = center
 radius_mm = 1500

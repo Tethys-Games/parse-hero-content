@@ -1,5 +1,6 @@
 behavior faerlina
 initial_state = rain
+escalation = { windows_ms = [27000, 54000], final_ms = 90000, pulse_ms = 3000, damage = 90 }
 
 [state rain]
 policies = [fire]
