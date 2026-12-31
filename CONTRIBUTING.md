@@ -6,7 +6,7 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
-Use the compiler123 application candidate on `codex/classic-v02-capability` for these
+Use the compiler124 application candidate on `codex/classic-v02-capability` for these
 files. The [source guide](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.md)
 and its [JSON view](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.json)
 show the editable fields and a checked example of each kind. The published
