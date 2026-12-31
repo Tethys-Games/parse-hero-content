@@ -480,24 +480,18 @@ facing = { kind = anchor, anchor = aisle }
 policies = [explosion, counterspell]
 
 [policy/fixed explosion]
-invoke = explosion
+member = explosion
 cast_pool = explosions
 first_after_ms = 1200
 repeat_ms = 12000
 admission_window_ms = 7000
 
-[invoke explosion]
-member = explosion
-
 [policy/fixed counterspell]
-invoke = counterspell
+member = counterspell
 cast_pool = counters
 first_after_ms = 7200
 repeat_ms = 12000
 admission_window_ms = 11000
-
-[invoke counterspell]
-member = counterspell
 behavior moam
 initial_state = active
 resource_drain = { every_ms = 5000, amount = 10, split_at = 4 }
@@ -506,13 +500,10 @@ resource_drain = { every_ms = 5000, amount = 10, split_at = 4 }
 policies = [trample]
 
 [policy/fixed trample]
-invoke = trample
+member = trample
 clock = combat_start
 first_after_ms = 8000
 repeat_ms = 10000
-
-[invoke trample]
-member = trample
 class moam
 player_selectable = false
 abilities = [
@@ -763,12 +754,8 @@ members = [
 [movement_zone silt]
 shape = circle
 position_xz_mm = (0, 0)
-half_extents_xz_mm = (0, 0)
 radius_mm = 4000
 height_mm = 2000
-yaw_centi_deg = 0
-offset_xz_mm = (0, 0)
-half_period_ms = 1000
 durability = invulnerable
 
 [movement_zone_effect]
@@ -779,7 +766,7 @@ multiplier = 55%
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 13000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -823,7 +810,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 6500)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

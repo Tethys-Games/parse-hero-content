@@ -36,12 +36,9 @@ recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_
 policies = [inferno]
 
 [policy/fixed inferno]
-invoke = inferno
+member = inferno
 first_after_ms = 1
 repeat_ms = 600000
-
-[invoke inferno]
-member = inferno
 
 [transition/elapsed]
 from = bomb

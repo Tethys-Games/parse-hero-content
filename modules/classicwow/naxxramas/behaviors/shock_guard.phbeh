@@ -5,10 +5,7 @@ initial_state = guard
 policies = [stomp]
 
 [policy/fixed stomp]
-invoke = stomp
+member = stomp
 clock = combat_start
 first_after_ms = 7000
 repeat_ms = 10000
-
-[invoke stomp]
-member = stomp

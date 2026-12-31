@@ -30,9 +30,6 @@ member = shadow_shock
 recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6000 }
 
 [policy/fixed disrupt]
-invoke = disrupt
+member = disrupt
 first_after_ms = 2000
 repeat_ms = 6000
-
-[invoke disrupt]
-member = disrupt

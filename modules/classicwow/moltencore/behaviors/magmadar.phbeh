@@ -44,24 +44,18 @@ facing = { kind = anchor, anchor = face_bomb }
 policies = [frenzy]
 
 [policy/fixed frenzy]
-invoke = frenzy
+member = frenzy
 first_after_ms = 500
 repeat_ms = 30000
-
-[invoke frenzy]
-member = frenzy
 
 [state panic]
 facing = { kind = anchor, anchor = face_bomb }
 policies = [panic]
 
 [policy/fixed panic]
-invoke = panic
+member = panic
 first_after_ms = 500
 repeat_ms = 30000
-
-[invoke panic]
-member = panic
 
 [transition/elapsed]
 from = bomb

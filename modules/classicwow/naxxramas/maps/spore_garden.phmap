@@ -15,7 +15,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (600, 0, 2300)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

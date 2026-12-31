@@ -12,7 +12,7 @@ members = [
 ]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 7000) },
     { id = player_two, position_xyz_mm = (600, 0, 7000) },

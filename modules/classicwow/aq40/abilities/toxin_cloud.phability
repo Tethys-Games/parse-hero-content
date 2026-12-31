@@ -19,7 +19,7 @@ radius_mm = 2600
 height_mm = 3000
 duration_ms = 6000
 pulse_ms = 1200
-speed_permille = 500
+speed = 50%
 warning_ms = 2000
 
 [payload/damage]

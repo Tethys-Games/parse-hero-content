@@ -21,12 +21,9 @@ member = cleave
 variation = { kind = reference_turn, anchor = correction }
 
 [policy/fixed blast_wave]
-invoke = blast_wave
+member = blast_wave
 first_after_ms = 9000
 repeat_ms = 20000
-
-[invoke blast_wave]
-member = blast_wave
 
 [policy/fixed knock_away]
 invoke = knock_away

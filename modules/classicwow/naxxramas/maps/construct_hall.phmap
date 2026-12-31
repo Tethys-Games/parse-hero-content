@@ -6,7 +6,7 @@ points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 1200
 
 [spawn arrival]
 position_xyz_mm = (-600, 0, -1800)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/point]
 members = [

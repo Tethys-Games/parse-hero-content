@@ -24,7 +24,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (600, 0, 7800)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [site/point pool_head]
 position_xyz_mm = (0, 0, 0)

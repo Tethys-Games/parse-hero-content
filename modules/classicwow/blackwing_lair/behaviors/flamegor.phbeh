@@ -12,13 +12,10 @@ facing = { kind = captured }
 policies = [frenzy, nova, wing, shadow]
 
 [policy/fixed frenzy]
-invoke = frenzy
+member = frenzy
 first_after_ms = 15000
 repeat_ms = 30000
 admission_window_ms = 1800
-
-[invoke frenzy]
-member = frenzy
 
 [policy/fixed nova]
 invoke = nova

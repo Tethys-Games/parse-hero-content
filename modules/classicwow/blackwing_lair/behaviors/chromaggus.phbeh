@@ -61,12 +61,9 @@ member = affliction_bronze
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [policy/fixed frenzy]
-invoke = frenzy
+member = frenzy
 first_after_ms = 13000
 repeat_ms = 30000
-
-[invoke frenzy]
-member = frenzy
 
 [policy/rate claw]
 invoke = claw

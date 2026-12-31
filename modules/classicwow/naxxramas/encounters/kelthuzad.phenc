@@ -8,7 +8,7 @@ site = kelthuzad
 health = "min(200 + 1500 * N, 65000)"
 responses = {
     solo_partner = siege_ally, interrupt = interrupt_frostbolt, restrain = bind_controlled_ally,
-    require = [interrupt, restrain, separate, isolate], release_floor_permille = 350,
+    require = [interrupt, restrain, separate, isolate], release_floor = 35%,
 }
 
 [role siege_ally]

@@ -7,7 +7,7 @@ target_xz_mm = (0, 0)
 stop_distance_mm = 0
 
 [state fist]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [fist]
 
 [policy/fixed fist]

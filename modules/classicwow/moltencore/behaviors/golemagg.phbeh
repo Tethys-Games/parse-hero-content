@@ -12,12 +12,9 @@ stop_distance_mm = 150
 policies = [earthquake]
 
 [policy/fixed earthquake]
-invoke = earthquake
+member = earthquake
 first_after_ms = 1
 repeat_ms = 3000
-
-[invoke earthquake]
-member = earthquake
 
 [state pyroblast]
 policies = [pyroblast]

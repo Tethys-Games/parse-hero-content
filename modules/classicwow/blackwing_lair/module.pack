@@ -2492,13 +2492,10 @@ target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed armor]
-invoke = armor
+member = armor
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
-
-[invoke armor]
-member = armor
 
 [policy/ready attack]
 candidates = [attack]
@@ -2543,12 +2540,9 @@ member = cleave
 variation = { kind = reference_turn, anchor = correction }
 
 [policy/fixed blast_wave]
-invoke = blast_wave
+member = blast_wave
 first_after_ms = 9000
 repeat_ms = 20000
-
-[invoke blast_wave]
-member = blast_wave
 
 [policy/fixed knock_away]
 invoke = knock_away
@@ -2621,12 +2615,9 @@ member = affliction_bronze
 recipient = { cohort = base_party, order = cycling, movement = hold, range_mm = 12000 }
 
 [policy/fixed frenzy]
-invoke = frenzy
+member = frenzy
 first_after_ms = 13000
 repeat_ms = 30000
-
-[invoke frenzy]
-member = frenzy
 
 [policy/rate claw]
 invoke = claw
@@ -2669,13 +2660,10 @@ target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed scales]
-invoke = scales
+member = scales
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
-
-[invoke scales]
-member = scales
 
 [policy/ready bite]
 candidates = [bite]
@@ -2814,13 +2802,10 @@ facing = { kind = captured }
 policies = [frenzy, nova, wing, shadow]
 
 [policy/fixed frenzy]
-invoke = frenzy
+member = frenzy
 first_after_ms = 15000
 repeat_ms = 30000
 admission_window_ms = 1800
-
-[invoke frenzy]
-member = frenzy
 
 [policy/fixed nova]
 invoke = nova
@@ -2936,7 +2921,7 @@ after_ms = 1
 condition = navigation.arrived
 
 [state final_combat]
-facing = { kind = stable, heading_128 = 0 }
+facing = { kind = stable, heading_degrees = 0 }
 policies = [cleave, stomp, volley, conflagration]
 
 [policy/fixed cleave]
@@ -2980,22 +2965,16 @@ target_xz_mm = (0, 0)
 stop_distance_mm = 150
 
 [policy/fixed armor]
-invoke = armor
+member = armor
 first_after_ms = 1
 admission_window_ms = 2000
 repeat_ms = 50000
 
-[invoke armor]
-member = armor
-
 [policy/fixed stomp]
-invoke = stomp
+member = stomp
 first_after_ms = 3500
 admission_window_ms = 1200
 repeat_ms = 9000
-
-[invoke stomp]
-member = stomp
 
 [policy/ready attack]
 candidates = [attack]
@@ -3954,9 +3933,9 @@ range_mm = 2500
 phase = approach
 sites = suppression_traps
 radius_mm = 6100
-speed_permille = 175
-cast_permille = 2000
-melee_recovery_permille = 2000
+speed = 17.5%
+cast = 200%
+melee_recovery = 200%
 encounter chromaggus
 map = chromatic_sanctum
 player_health = 1200
@@ -4206,8 +4185,8 @@ range_mm = 13500
 first_after_ms = 14000
 repeat_ms = 25000
 warning_ms = 3000
-braced_permille = 500
-exposed_permille = 2000
+braced = 50%
+exposed = 200%
 invoke = { ability = shadow_flame_front, entry = hit }
 
 [schedule claw]
@@ -4271,7 +4250,7 @@ duration_ms = 2000
 from_milestone = landing
 control = reduce_healing
 answer = lift_curse
-healing_permille = 500
+healing = 50%
 first_after_ms = 5000
 repeat_ms = 25000
 duration_ms = 12000
@@ -4309,7 +4288,7 @@ deploy = [wind, fire]
 labels = ["Windfury", "Fire Nova"]
 sites = [tempest, nova]
 empower = wind
-power_permille = 2000
+power = 200%
 hint = "Kill Fire Nova and Windfury"
 
 [call hunter]
@@ -4341,7 +4320,7 @@ hint = "Dodge impact · Bind or use non-fire hits"
 [call warrior]
 label = "Warrior"
 action = scale_damage_taken
-damage_permille = 2000
+damage = 200%
 answer = defensive_guard
 tool = "Defensive Guard"
 source = "Recovery"
@@ -4651,7 +4630,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (-21000, 2000, -2000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/point]
 members = [
@@ -4735,7 +4714,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 6500)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/point]
 members = [
@@ -4776,7 +4755,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 6500)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [site/point lair]
 position_xyz_mm = (0, 0, 0)
@@ -4817,7 +4796,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 32000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/point]
 members = [
@@ -4876,7 +4855,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 7200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

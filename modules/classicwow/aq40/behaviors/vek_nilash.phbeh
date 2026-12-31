@@ -5,10 +5,7 @@ initial_state = dais
 policies = [uppercut]
 
 [policy/fixed uppercut]
-invoke = uppercut
+member = uppercut
 clock = combat_start
 first_after_ms = 5400
 repeat_ms = 10000
-
-[invoke uppercut]
-member = uppercut

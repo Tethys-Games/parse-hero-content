@@ -21,7 +21,7 @@ member = shazzrah_curse
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 3, group_humans_per_recipient = 2 }
 
 [state frontal]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [frontal]
 
 [policy/fixed frontal]
@@ -34,7 +34,7 @@ member = counterspell
 variation = { kind = reference_turn, anchor = turn_frontal, after_ms = 44000, until_ms = 50000 }
 
 [state pulse]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [pulse]
 
 [policy/fixed pulse]

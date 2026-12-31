@@ -17,12 +17,8 @@ members = [
 [movement_zone silt]
 shape = circle
 position_xz_mm = (0, 0)
-half_extents_xz_mm = (0, 0)
 radius_mm = 4000
 height_mm = 2000
-yaw_centi_deg = 0
-offset_xz_mm = (0, 0)
-half_period_ms = 1000
 durability = invulnerable
 
 [movement_zone_effect]
@@ -33,7 +29,7 @@ multiplier = 55%
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 13000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

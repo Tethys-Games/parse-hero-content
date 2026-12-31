@@ -10,12 +10,9 @@ stop_distance_mm = 150
 policies = [coals]
 
 [policy/fixed coals]
-invoke = coals
+member = coals
 first_after_ms = 1
 repeat_ms = 40000
-
-[invoke coals]
-member = coals
 
 [state observe]
 

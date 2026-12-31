@@ -36,12 +36,9 @@ recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_
 policies = [wrath]
 
 [policy/fixed wrath]
-invoke = wrath
+member = wrath
 first_after_ms = 1
 repeat_ms = 600000
-
-[invoke wrath]
-member = wrath
 
 [transition/elapsed]
 from = erupting_flame

@@ -19,7 +19,7 @@ after_ms = 1
 condition = navigation.arrived
 
 [state final_combat]
-facing = { kind = stable, heading_128 = 0 }
+facing = { kind = stable, heading_degrees = 0 }
 policies = [cleave, stomp, volley, conflagration]
 
 [policy/fixed cleave]

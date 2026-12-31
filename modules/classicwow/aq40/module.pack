@@ -604,7 +604,7 @@ radius_mm = 2600
 height_mm = 3000
 duration_ms = 6000
 pulse_ms = 1200
-speed_permille = 500
+speed = 50%
 warning_ms = 2000
 
 [payload/damage]
@@ -816,22 +816,16 @@ initial_state = dais
 policies = [arcane_burst, blizzard, shadow_bolt]
 
 [policy/fixed arcane_burst]
-invoke = arcane_burst
+member = arcane_burst
 clock = combat_start
 first_after_ms = 3400
 repeat_ms = 10000
 
-[invoke arcane_burst]
-member = arcane_burst
-
 [policy/fixed blizzard]
-invoke = blizzard
+member = blizzard
 clock = combat_start
 first_after_ms = 6800
 repeat_ms = 15000
-
-[invoke blizzard]
-member = blizzard
 
 [policy/fixed shadow_bolt]
 invoke = shadow_bolt
@@ -849,13 +843,10 @@ initial_state = dais
 policies = [uppercut]
 
 [policy/fixed uppercut]
-invoke = uppercut
+member = uppercut
 clock = combat_start
 first_after_ms = 5400
 repeat_ms = 10000
-
-[invoke uppercut]
-member = uppercut
 behavior viscidus
 initial_state = active
 
@@ -1070,7 +1061,7 @@ cohort = flesh
 expose = carapace
 substitutes = [western_echo, eastern_echo]
 window_ms = 30000
-protected_permille = 50
+protected = 5%
 channel_after_ms = 21000
 contact_after_ms = 27000
 repeat_ms = 10000
@@ -1300,7 +1291,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 7200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -1369,7 +1360,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 5200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -1419,7 +1410,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 4200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

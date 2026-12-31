@@ -15,7 +15,7 @@ duration_ms = 18000
 
 [payload/damage]
 amount = 95
-incoming_permille = 1500
+incoming = 150%
 ability ally_strike
 
 [activation/instant]
@@ -1641,13 +1641,10 @@ initial_state = guard
 policies = [remove_curse]
 
 [policy/fixed remove_curse]
-invoke = remove_curse
+member = remove_curse
 clock = combat_start
 first_after_ms = 10000
 repeat_ms = 10000
-
-[invoke remove_curse]
-member = remove_curse
 behavior maexxna
 initial_state = guard
 party_lock = {
@@ -1657,7 +1654,7 @@ party_lock = {
 }
 
 [state guard]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [shock]
 
 [policy/fixed shock]
@@ -1689,13 +1686,10 @@ initial_state = guard
 policies = [stomp]
 
 [policy/fixed stomp]
-invoke = stomp
+member = stomp
 clock = combat_start
 first_after_ms = 7000
 repeat_ms = 10000
-
-[invoke stomp]
-member = stomp
 behavior siege_ally
 initial_state = route
 observe_arrival = destination
@@ -2307,7 +2301,7 @@ site = kelthuzad
 health = "min(200 + 1500 * N, 65000)"
 responses = {
     solo_partner = siege_ally, interrupt = interrupt_frostbolt, restrain = bind_controlled_ally,
-    require = [interrupt, restrain, separate, isolate], release_floor_permille = 350,
+    require = [interrupt, restrain, separate, isolate], release_floor = 35%,
 }
 
 [role siege_ally]
@@ -2956,7 +2950,7 @@ points_xz_mm = [(-12000, -12000), (12000, -12000), (12000, 12000), (-12000, 1200
 
 [spawn arrival]
 position_xyz_mm = (-600, 0, -1800)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/point]
 members = [
@@ -2997,7 +2991,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (3850, 0, 1200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3072,7 +3066,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 6500)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [site/point work_station]
 position_xyz_mm = (0, 0, 0)
@@ -3104,7 +3098,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 7200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3154,7 +3148,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 6500)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3212,7 +3206,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (600, 0, 2300)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3260,7 +3254,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (600, 0, 2300)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3326,7 +3320,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 2250)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3370,7 +3364,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 2000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -3418,7 +3412,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 2000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

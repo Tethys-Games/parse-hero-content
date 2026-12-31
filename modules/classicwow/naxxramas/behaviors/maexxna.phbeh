@@ -7,7 +7,7 @@ party_lock = {
 }
 
 [state guard]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [shock]
 
 [policy/fixed shock]

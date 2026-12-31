@@ -1254,13 +1254,10 @@ member = council_heal
 recipient = { cohort = eligible_actors, order = lowest_health_fraction, movement = hold, range_mm = 12000, exclude_self = false }
 
 [policy/fixed disarm]
-invoke = disarm
+member = disarm
 clock = combat_start
 first_after_ms = 16200
 repeat_ms = 22000
-
-[invoke disarm]
-member = disarm
 behavior mandokir
 initial_state = guard
 strike = {
@@ -1361,12 +1358,9 @@ member = shadow_shock
 recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6000 }
 
 [policy/fixed disrupt]
-invoke = disrupt
+member = disrupt
 first_after_ms = 2000
 repeat_ms = 6000
-
-[invoke disrupt]
-member = disrupt
 behavior skeleton
 initial_state = pursue
 observe_arrival = destination
@@ -1435,7 +1429,7 @@ initial_state = front
 [require/anchor correction]
 
 [state front]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [cleave, disrupt]
 
 [policy/fixed cleave]
@@ -1449,13 +1443,10 @@ member = mortal_cleave
 variation = { kind = reference_turn, anchor = correction }
 
 [policy/fixed disrupt]
-invoke = disrupt
+member = disrupt
 clock = combat_start
 first_after_ms = 11200
 repeat_ms = 14000
-
-[invoke disrupt]
-member = disrupt
 behavior tiger_form
 initial_state = opening
 observe_arrival = destination
@@ -1618,13 +1609,10 @@ member = twin_blades
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 3500 }
 
 [policy/fixed gouge]
-invoke = gouge
+member = gouge
 clock = combat_start
 first_after_ms = 13000
 repeat_ms = 22000
-
-[invoke gouge]
-member = gouge
 class gahzranka
 player_selectable = false
 abilities = [
@@ -2202,7 +2190,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 2000)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -2249,7 +2237,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (600, 0, 7800)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [site/point pool_head]
 position_xyz_mm = (0, 0, 0)
@@ -2296,7 +2284,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, -2600)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [
@@ -2354,7 +2342,7 @@ members = [
 
 [spawn arrival]
 position_xyz_mm = (0, 0, 2200)
-yaw_centi_deg = 0
+yaw_degrees = 0
 
 [sites/surface_point]
 members = [

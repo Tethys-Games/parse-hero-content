@@ -2256,7 +2256,7 @@ target_xz_mm = (0, 0)
 stop_distance_mm = 0
 
 [state fist]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [fist]
 
 [policy/fixed fist]
@@ -2275,7 +2275,7 @@ target_xz_mm = (0, 0)
 stop_distance_mm = 0
 
 [state fist]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [fist]
 
 [policy/fixed fist]
@@ -2519,12 +2519,9 @@ recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_
 policies = [inferno]
 
 [policy/fixed inferno]
-invoke = inferno
+member = inferno
 first_after_ms = 1
 repeat_ms = 600000
-
-[invoke inferno]
-member = inferno
 
 [transition/elapsed]
 from = bomb
@@ -2684,12 +2681,9 @@ stop_distance_mm = 150
 policies = [earthquake]
 
 [policy/fixed earthquake]
-invoke = earthquake
+member = earthquake
 first_after_ms = 1
 repeat_ms = 3000
-
-[invoke earthquake]
-member = earthquake
 
 [state pyroblast]
 policies = [pyroblast]
@@ -2798,24 +2792,18 @@ facing = { kind = anchor, anchor = face_bomb }
 policies = [frenzy]
 
 [policy/fixed frenzy]
-invoke = frenzy
+member = frenzy
 first_after_ms = 500
 repeat_ms = 30000
-
-[invoke frenzy]
-member = frenzy
 
 [state panic]
 facing = { kind = anchor, anchor = face_bomb }
 policies = [panic]
 
 [policy/fixed panic]
-invoke = panic
+member = panic
 first_after_ms = 500
 repeat_ms = 30000
-
-[invoke panic]
-member = panic
 
 [transition/elapsed]
 from = bomb
@@ -2866,12 +2854,9 @@ stop_distance_mm = 150
 policies = [coals]
 
 [policy/fixed coals]
-invoke = coals
+member = coals
 first_after_ms = 1
 repeat_ms = 40000
-
-[invoke coals]
-member = coals
 
 [state observe]
 
@@ -2963,12 +2948,9 @@ recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_
 policies = [wrath]
 
 [policy/fixed wrath]
-invoke = wrath
+member = wrath
 first_after_ms = 1
 repeat_ms = 600000
-
-[invoke wrath]
-member = wrath
 
 [transition/elapsed]
 from = erupting_flame
@@ -3062,7 +3044,7 @@ member = shazzrah_curse
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000, group_maximum = 3, group_humans_per_recipient = 2 }
 
 [state frontal]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [frontal]
 
 [policy/fixed frontal]
@@ -3075,7 +3057,7 @@ member = counterspell
 variation = { kind = reference_turn, anchor = turn_frontal, after_ms = 44000, until_ms = 50000 }
 
 [state pulse]
-facing = { kind = stable, heading_128 = 64 }
+facing = { kind = stable, heading_degrees = 180 }
 policies = [pulse]
 
 [policy/fixed pulse]
@@ -4864,7 +4846,7 @@ top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 8000) },
     { id = player_two, position_xyz_mm = (600, 0, 8000) },
@@ -4905,7 +4887,7 @@ members = [
 ]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 7000) },
     { id = player_two, position_xyz_mm = (600, 0, 7000) },
@@ -4931,7 +4913,7 @@ top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-700, 0, 8000) },
     { id = player_two, position_xyz_mm = (700, 0, 8000) },
@@ -4959,7 +4941,7 @@ top_height_mm = 0
 points_xz_mm = [(-8000, -8000), (8000, -8000), (8000, 8000), (-8000, 8000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 7000) },
     { id = player_two, position_xyz_mm = (600, 0, 7000) },
@@ -4984,7 +4966,7 @@ top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 8000) },
     { id = player_two, position_xyz_mm = (600, 0, 8000) },
@@ -5012,7 +4994,7 @@ top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-700, 0, 8000) },
     { id = player_two, position_xyz_mm = (700, 0, 8000) },
@@ -5039,7 +5021,7 @@ top_height_mm = 0
 points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 7000) },
     { id = player_two, position_xyz_mm = (600, 0, 7000) },
@@ -5083,7 +5065,7 @@ top_height_mm = 0
 points_xz_mm = [(-12000, -4000), (12000, -4000), (12000, 12000), (-12000, 12000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-700, 0, 7000) },
     { id = player_two, position_xyz_mm = (700, 0, 7000) },
@@ -5118,7 +5100,7 @@ top_height_mm = 0
 points_xz_mm = [(-10000, -10000), (10000, -10000), (10000, 10000), (-10000, 10000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-600, 0, 7000) },
     { id = player_two, position_xyz_mm = (600, 0, 7000) },
@@ -5144,7 +5126,7 @@ top_height_mm = 0
 points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
 
 [spawns]
-defaults = { yaw_centi_deg = 0 }
+defaults = { yaw_degrees = 0 }
 members = [
     { id = player_one, position_xyz_mm = (-700, 0, 8000) },
     { id = player_two, position_xyz_mm = (700, 0, 8000) },

@@ -10,21 +10,15 @@ facing = { kind = anchor, anchor = aisle }
 policies = [explosion, counterspell]
 
 [policy/fixed explosion]
-invoke = explosion
+member = explosion
 cast_pool = explosions
 first_after_ms = 1200
 repeat_ms = 12000
 admission_window_ms = 7000
 
-[invoke explosion]
-member = explosion
-
 [policy/fixed counterspell]
-invoke = counterspell
+member = counterspell
 cast_pool = counters
 first_after_ms = 7200
 repeat_ms = 12000
 admission_window_ms = 11000
-
-[invoke counterspell]
-member = counterspell

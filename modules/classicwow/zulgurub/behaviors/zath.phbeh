@@ -24,10 +24,7 @@ member = twin_blades
 recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 3500 }
 
 [policy/fixed gouge]
-invoke = gouge
+member = gouge
 clock = combat_start
 first_after_ms = 13000
 repeat_ms = 22000
-
-[invoke gouge]
-member = gouge
