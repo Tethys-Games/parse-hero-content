@@ -1,0 +1,14 @@
+ability mana_detonation
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 3400
+
+[delivery/direct]
+
+[payload/damage]
+amount = 165
+drain = 12

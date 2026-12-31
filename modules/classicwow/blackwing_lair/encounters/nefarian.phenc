@@ -55,22 +55,211 @@ entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
-[doors]
-role = nefarian
-ally = companion
-left = left
-right = right
-chromatic = chromatic
-bone = bone
-wind = wind
-fire = fire
-infernal = infernal
-sites = [west, east, tempest, nova, meteor, origin, rally]
-radius_mm = 4400
+[wave_schedule gates]
+roles = [left, right]
+entrances = [west, east]
+label = "Doors"
+headline = "Claim tools · Door Strike + Ward"
+hint = "Right-click Supplies for Door Strike and Ward. Right-click Pull to begin."
+labels = ["Red", "Blue"]
+hints = ["West Red · Half fire · Leave the burn ring", "East Blue · Half frost · Lift Magic on the drain"]
 first_after_ms = 1000
 repeat_ms = 4000
-landing_ms = 8000
-rise_percent = 20
+quota = "min(18, 4 * N + 2)"
+active_limit = "min(8, N + 3)"
+solo_active_limit = 3
+simultaneous = "min(2, N)"
+reinforcement = chromatic
+cadence = 3
+reinforcement_limit = "min(2, ceil_div(N, 2))"
+
+[schedule landing]
+after_quota = gates
+protect = nefarian
+companion = companion
+label = "Landing"
+ward = landing_ward
+ward_label = "Landing Ward"
+shelter = rally
+radius_mm = 4400
+after_ms = 8000
+uncovered_after_ms = 2000
+invoke = { ability = landing_shock, entry = hit }
+
+[schedule reanimate]
+after_crossing = landing
+below_percent = 20
+as_role = bone
+
+[schedule shadows]
+from_milestone = landing
+label = "Shadow Bolt"
+target = next
+first_after_ms = 9000
+repeat_ms = 9000
+disrupt_ms = 800
+invoke = { ability = shadow_harassment, entry = hit }
+
+[schedule breath]
+from_milestone = landing
+label = "Shadow Flame"
+target = front
+range_mm = 13500
+first_after_ms = 14000
+repeat_ms = 25000
+warning_ms = 3000
+braced_permille = 500
+exposed_permille = 2000
+invoke = { ability = shadow_flame_front, entry = hit }
+
+[schedule claw]
+from_milestone = landing
+label = "Claw"
+target = front
+range_mm = 4400
+first_after_ms = 4000
+repeat_ms = 4000
+invoke = { ability = dragon_claw, entry = hit }
+
+[schedule tail]
+from_milestone = landing
+label = "Tail"
+target = rear
+range_mm = 5700
+first_after_ms = 7000
+repeat_ms = 7000
+invoke = { ability = dragon_tail, entry = hit }
+
+[schedule volley]
+from_milestone = landing
+label = "Shadow Volley"
+target = party
+first_after_ms = 9000
+repeat_ms = 9000
+invoke = { ability = throne_volley, entry = hit }
+
+[schedule fire_nova]
+from_milestone = landing
+label = "Fire Nova"
+target = support
+while_active = fire
+first_after_ms = 6000
+repeat_ms = 8000
+invoke = { ability = nova_pulse, entry = hit }
+
+[schedule infernal_impact]
+from_milestone = landing
+impact_of = infernal
+radius_mm = 3100
+disrupt_ms = 800
+immune_to = fire
+invoke = { ability = infernal_shock, entry = hit }
+
+[schedule fear]
+from_milestone = landing
+control = fear
+first_after_ms = 24000
+repeat_ms = 25000
+duration_ms = 2000
+
+[schedule silence]
+from_milestone = landing
+control = silence
+first_after_ms = 28000
+repeat_ms = 25000
+duration_ms = 2000
+
+[schedule veil]
+from_milestone = landing
+control = reduce_healing
+answer = lift_curse
+healing_permille = 500
+first_after_ms = 5000
+repeat_ms = 25000
+duration_ms = 12000
+
+[schedule class_calls]
+from_milestone = landing
+calls = [druid, mage, shaman, hunter, rogue, warlock, warrior, paladin, priest]
+draw = 3
+first_after_ms = 10000
+repeat_ms = 25000
+warning_ms = 4000
+duration_ms = 10000
+
+[call druid]
+label = "Druid"
+action = restrict_action
+answer = feral_technique
+tool = "Feral Technique"
+source = "Supplies"
+hint = "Feral Technique only · Face within 2.8 m"
+missing_hint = "Only Feral Technique works · Reposition"
+
+[call mage]
+label = "Mage"
+action = disorient
+duration_ms = 10000
+answer = lift_magic
+tool = "Lift Magic"
+hint = "Lift Magic before the next flame"
+
+[call shaman]
+label = "Shaman"
+action = deploy
+deploy = [wind, fire]
+labels = ["Windfury", "Fire Nova"]
+sites = [tempest, nova]
+empower = wind
+power_permille = 2000
+hint = "Kill Fire Nova and Windfury"
+
+[call hunter]
+label = "Hunter"
+action = block_ranged_weapon
+answer = safeguard
+tool = "Safeguard"
+source = "Techniques"
+hint = "Use Safeguard for ranged weapons"
+missing_hint = "Ranged weapons locked · Move in or use spells"
+
+[call rogue]
+label = "Rogue"
+action = relocate_root
+duration_ms = 6000
+sites = [flank_1, flank_2, flank_3, flank_4, flank_5, flank_6, flank_7, flank_8]
+answer = escape_root
+tool = "Escape Root"
+hint = "Escape Root · Move to the flank"
+
+[call warlock]
+label = "Warlock"
+action = deploy_impact
+deploy = [infernal]
+labels = ["Infernal"]
+sites = [meteor]
+hint = "Dodge impact · Bind or use non-fire hits"
+
+[call warrior]
+label = "Warrior"
+action = scale_damage_taken
+damage_permille = 2000
+answer = defensive_guard
+tool = "Defensive Guard"
+source = "Recovery"
+hint = "Double damage taken · Use Defensive Guard"
+missing_hint = "Double damage taken · Leave hazards"
+
+[call paladin]
+label = "Paladin"
+action = prevent_damage
+block = physical
+hint = "Physical blocked · Door Strike or magic"
+
+[call priest]
+label = "Priest"
+action = invert_healing
+hint = "Direct heals hurt · Hold Field Recovery"
 
 [interaction/pull start]
 site = start

@@ -6,6 +6,10 @@ player_health = 1500
 npc = kelthuzad
 site = kelthuzad
 health = "min(200 + 1500 * N, 65000)"
+responses = {
+    solo_partner = siege_ally, interrupt = interrupt_frostbolt, restrain = bind_controlled_ally,
+    require = [interrupt, restrain, separate, isolate], release_floor_permille = 350,
+}
 
 [role siege_ally]
 npc = siege_ally
@@ -53,15 +57,99 @@ roles = [kelthuzad, siege_ally, group.soldiers, group.weavers, group.brutes, gro
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
+approach_hint = "Choose tools at Supplies. Right-click Pull. Use Interception Strike on moving Soldiers."
+approach_limit = "min(N + 1, 6)"
 
-[siege]
-boss = kelthuzad
-ally = siege_ally
-attackers = [soldier_west, soldier_east, weaver_west, weaver_east, brute_west, brute_east]
-guardians = [guard_one, guard_two, guard_three, guard_four, guard_five, guard_six, guard_seven, guard_eight]
-center = center
-integrity = 4
-burn_after_ms = 120000
+[objective/integrity hall]
+allowance = 4
+
+[on/arrival soldier_west]
+role = soldier_west
+label = "Soldier A"
+goal = center
+radius_mm = 1200
+after_ms = 2000
+speed_mm_per_second = 1200
+objective = hall
+cost = 2
+wake_on_loss = true
+intercept = interception_strike
+invoke = { ability = soldier_blast, entry = hit }
+
+[on/arrival soldier_east]
+role = soldier_east
+label = "Soldier B"
+goal = center
+radius_mm = 1200
+after_ms = 6000
+speed_mm_per_second = 1200
+objective = hall
+cost = 2
+wake_on_loss = true
+intercept = interception_strike
+invoke = { ability = soldier_blast, entry = hit }
+
+[on/arrival weaver_west]
+role = weaver_west
+label = "Weaver A"
+goal = center
+radius_mm = 1200
+after_ms = 12000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = weaver_cry, entry = hit }
+
+[on/arrival weaver_east]
+role = weaver_east
+label = "Weaver B"
+goal = center
+radius_mm = 1200
+after_ms = 17000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = weaver_cry, entry = hit }
+
+[on/arrival brute_west]
+role = brute_west
+label = "Abomination A"
+goal = center
+radius_mm = 1200
+after_ms = 23000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = abomination_swipe, entry = hit }
+
+[on/arrival brute_east]
+role = brute_east
+label = "Abomination B"
+goal = center
+radius_mm = 1200
+after_ms = 28000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = abomination_swipe, entry = hit }
+
+[phase opening]
+initial = true
+cleared = hall
+minimum_ms = 120000
+next = guardians
+
+[phase guardians]
+until = encounter_end
+release_roles = [guard_one, guard_two, guard_three, guard_four, guard_five, guard_six, guard_seven, guard_eight]
+pursuit = {
+    until = kelthuzad, bind = bind_guardian, maximum_bound = 3,
+    speed_mm_per_second = 2200, ability = guardian_strike, entry = hit,
+}
 
 [control_navigation/world_goal chains]
 destination = chain_goal

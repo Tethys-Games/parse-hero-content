@@ -1,6 +1,11 @@
 behavior lich
 policies = [readiness]
 observe_arrival = destination
+interruptible = { ability = frostbolt_cast, entry = hit, label = "Frostbolt" }
+party_hit = { ability = frost_volley, entry = hit, label = "Volley" }
+eruption = { ability = shadow_fissure, entry = hit, label = "Fissure" }
+discharge = { ability = mana_detonation, entry = hit, label = "Detonation" }
+isolation = { ability = frost_blast, entry = hit, label = "Frost Blast" }
 
 [navigation/point destination]
 target_xz_mm = (0, -2400)

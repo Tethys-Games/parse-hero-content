@@ -1,3 +1,21 @@
+ability abomination_swipe
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+range_mm = 2700
+height_mm = 2000
+degrees = 90
+
+[delivery/direct]
+warning_ms = 1300
+duration_ms = 18000
+
+[payload/damage]
+amount = 95
+incoming_permille = 1500
 ability ally_strike
 
 [activation/instant]
@@ -70,8 +88,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = restrain
 
 [calculation]
 source_modifiers = definition_only
@@ -79,8 +97,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash
@@ -102,8 +118,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = bind
 
 [calculation]
 source_modifiers = definition_only
@@ -111,8 +127,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash
@@ -465,6 +479,21 @@ payment = none
 
 [payload/damage]
 amount = 15
+ability frost_blast
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2700
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+cluster_damage = 180
+splash_damage = 190
 ability frost_recovery
 controllers = [player]
 description = "Restore 300 of your own health. Two uses per attempt. This cannot protect you from Breath."
@@ -500,6 +529,30 @@ payment = none
 
 [payload/damage]
 amount = 48
+ability frost_volley
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 28
+ability frostbolt_cast
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 110
 ability furious_stomp
 controllers = [ai]
 description = "Leave ten metres or take cover. Removing Frenzy cannot stop a Stomp already in progress."
@@ -553,6 +606,19 @@ interval_ms = 1000
 
 [payload/damage]
 amount = 35
+ability guardian_strike
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 32
+increase = 10
 ability guide_worshipper
 controllers = [player]
 description = "Send one living Worshipper to Faerlina. Repeat on your Worshipper to switch between following you and approaching Faerlina."
@@ -672,8 +738,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = interrupt
 
 [calculation]
 source_modifiers = definition_only
@@ -681,8 +747,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash
@@ -726,6 +790,20 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability mana_detonation
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 3400
+
+[delivery/direct]
+
+[payload/damage]
+amount = 165
+drain = 12
 ability mutating_injection
 controllers = [ai]
 description = "Carry the disease away from the route. It explodes and leaves poison after eight seconds or on removal."
@@ -947,6 +1025,19 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability shadow_fissure
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2200
+
+[delivery/direct]
+
+[payload/damage]
+amount = 65535
 ability silencing_shout
 controllers = [ai]
 description = "Silence the nearest player within 2.2 m for two seconds."
@@ -992,6 +1083,21 @@ warning_ms = 2000
 
 [payload/damage]
 amount = 140
+ability soldier_blast
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 3600
+height_mm = 2000
+maximum_targets = 3
+
+[delivery/direct]
+
+[payload/damage]
+amount = 180
 ability spider_claw
 controllers = [ai]
 description = "Step beyond 2 m to dodge. A living spider can strike you for 16 damage even during Web Spray."
@@ -1181,6 +1287,22 @@ windup = cone_sector
 impact = flash
 tint = amber
 paint = physical
+ability weaver_cry
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 5000
+height_mm = 2000
+maximum_targets = 3
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+push_mm = 220
 ability web_cutter
 controllers = [player]
 description = "Deal 80 damage to one cocoon within 4.5 m. Break the matching cocoon before the rescue timer runs out."
@@ -1496,6 +1618,11 @@ after_ms = 5000
 behavior lich
 policies = [readiness]
 observe_arrival = destination
+interruptible = { ability = frostbolt_cast, entry = hit, label = "Frostbolt" }
+party_hit = { ability = frost_volley, entry = hit, label = "Volley" }
+eruption = { ability = shadow_fissure, entry = hit, label = "Fissure" }
+discharge = { ability = mana_detonation, entry = hit, label = "Detonation" }
+isolation = { ability = frost_blast, entry = hit, label = "Frost Blast" }
 
 [navigation/point destination]
 target_xz_mm = (0, -2400)
@@ -2178,6 +2305,10 @@ player_health = 1500
 npc = kelthuzad
 site = kelthuzad
 health = "min(200 + 1500 * N, 65000)"
+responses = {
+    solo_partner = siege_ally, interrupt = interrupt_frostbolt, restrain = bind_controlled_ally,
+    require = [interrupt, restrain, separate, isolate], release_floor_permille = 350,
+}
 
 [role siege_ally]
 npc = siege_ally
@@ -2225,15 +2356,99 @@ roles = [kelthuzad, siege_ally, group.soldiers, group.weavers, group.brutes, gro
 entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
+approach_hint = "Choose tools at Supplies. Right-click Pull. Use Interception Strike on moving Soldiers."
+approach_limit = "min(N + 1, 6)"
 
-[siege]
-boss = kelthuzad
-ally = siege_ally
-attackers = [soldier_west, soldier_east, weaver_west, weaver_east, brute_west, brute_east]
-guardians = [guard_one, guard_two, guard_three, guard_four, guard_five, guard_six, guard_seven, guard_eight]
-center = center
-integrity = 4
-burn_after_ms = 120000
+[objective/integrity hall]
+allowance = 4
+
+[on/arrival soldier_west]
+role = soldier_west
+label = "Soldier A"
+goal = center
+radius_mm = 1200
+after_ms = 2000
+speed_mm_per_second = 1200
+objective = hall
+cost = 2
+wake_on_loss = true
+intercept = interception_strike
+invoke = { ability = soldier_blast, entry = hit }
+
+[on/arrival soldier_east]
+role = soldier_east
+label = "Soldier B"
+goal = center
+radius_mm = 1200
+after_ms = 6000
+speed_mm_per_second = 1200
+objective = hall
+cost = 2
+wake_on_loss = true
+intercept = interception_strike
+invoke = { ability = soldier_blast, entry = hit }
+
+[on/arrival weaver_west]
+role = weaver_west
+label = "Weaver A"
+goal = center
+radius_mm = 1200
+after_ms = 12000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = weaver_cry, entry = hit }
+
+[on/arrival weaver_east]
+role = weaver_east
+label = "Weaver B"
+goal = center
+radius_mm = 1200
+after_ms = 17000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = weaver_cry, entry = hit }
+
+[on/arrival brute_west]
+role = brute_west
+label = "Abomination A"
+goal = center
+radius_mm = 1200
+after_ms = 23000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = abomination_swipe, entry = hit }
+
+[on/arrival brute_east]
+role = brute_east
+label = "Abomination B"
+goal = center
+radius_mm = 1200
+after_ms = 28000
+speed_mm_per_second = 1200
+objective = hall
+cost = 1
+wake_on_loss = true
+invoke = { ability = abomination_swipe, entry = hit }
+
+[phase opening]
+initial = true
+cleared = hall
+minimum_ms = 120000
+next = guardians
+
+[phase guardians]
+until = encounter_end
+release_roles = [guard_one, guard_two, guard_three, guard_four, guard_five, guard_six, guard_seven, guard_eight]
+pursuit = {
+    until = kelthuzad, bind = bind_guardian, maximum_bound = 3,
+    speed_mm_per_second = 2200, ability = guardian_strike, entry = hit,
+}
 
 [control_navigation/world_goal chains]
 destination = chain_goal

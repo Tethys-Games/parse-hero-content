@@ -58,21 +58,45 @@ entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
-[chamber]
-eye = watching_eye
-body = carapace
-first_echo = western_echo
-second_echo = eastern_echo
-small_eye = small_eye
-small_claw = small_claw
-giant_eye = giant_eye
-giant_claw = giant_claw
-flesh = flesh
-sites = [release_1, release_2, release_3, release_4, release_5, release_6, release_7, release_8, release_9, release_10, release_11]
-window_ms = 30000
+[objective/integrity stability]
+allowance = "min(65 * N, 260)"
+
+[room]
+outer = outer
+inner = inner
+inbound = swallowed
+outbound = returned
+after_defeat = watching_eye
+open_delay_ms = 6000
+loss_ability = stomach_acid
+loss_entry = pulse
 allowance_ms = 10000
-integrity = 65
-direction = 1
+integrity = stability
+
+[wave_schedule defenders]
+roles = [small_eye, small_claw, giant_eye, giant_claw]
+cohort = flesh
+expose = carapace
+substitutes = [western_echo, eastern_echo]
+window_ms = 30000
+protected_permille = 50
+channel_after_ms = 21000
+contact_after_ms = 27000
+repeat_ms = 10000
+chain_after_unlock_ms = 3000
+relocate_after_unlock_ms = 11000
+repeat_after_unlock_ms = 16000
+channel_sites = [release_1, release_2, release_3, release_4]
+contact_sites = [release_5, release_6, release_7]
+chain_site = release_8
+relocate_site = release_9
+cohort_sites = [release_10, release_11]
+relocation_sites = [burrow_1, burrow_2, burrow_3, burrow_4, burrow_5, burrow_6, burrow_7, burrow_8]
+interrupt = stop_channel
+stun = stun_beam
+seal = seal
+on_spawn_ability = rupture
+on_spawn_entry = pulse
 
 [interaction/pull start]
 site = start

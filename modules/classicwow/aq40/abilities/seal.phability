@@ -1,6 +1,6 @@
 ability seal
 controllers = [player]
-description = "Engage a Giant Claw at its present position before it burrows. 12 m. Deals 1 damage."
+description = "Engage a Giant Claw at its present position before it burrows. 12 m."
 
 [activation/instant]
 category = melee
@@ -14,8 +14,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = seal
 
 [calculation]
 source_modifiers = definition_only
@@ -23,8 +23,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash

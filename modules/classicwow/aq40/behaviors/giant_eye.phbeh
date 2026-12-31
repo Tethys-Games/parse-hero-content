@@ -1,0 +1,8 @@
+behavior giant_eye
+initial_state = waiting
+jump_attack = {
+    ability = giant_beam, entry = pulse, radius_mm = 3200, height_mm = 6000, count = 3, per_hop = 95,
+    first_after_ms = 6500, every_ms = 10000, warning_ms = 5000,
+}
+
+[state waiting]

@@ -1,0 +1,13 @@
+ability guardian_strike
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 32
+increase = 10

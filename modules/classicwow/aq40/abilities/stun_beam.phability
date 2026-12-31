@@ -1,6 +1,6 @@
 ability stun_beam
 controllers = [player]
-description = "Stun a Giant Eye before its protected beam fires. 12 m. Deals 1 damage."
+description = "Stun a Giant Eye before its protected beam fires. 12 m."
 
 [activation/instant]
 category = melee
@@ -14,8 +14,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = stun
 
 [calculation]
 source_modifiers = definition_only
@@ -23,8 +23,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash

@@ -1,0 +1,15 @@
+ability frost_blast
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2700
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+cluster_damage = 180
+splash_damage = 190

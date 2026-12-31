@@ -28,7 +28,14 @@ members = [
     { id = tempest, position_xz_mm = (-4100, -2800) },
     { id = nova, position_xz_mm = (4100, -2800) },
     { id = meteor, position_xz_mm = (0, 6600) },
-    { id = origin, position_xz_mm = (0, 0) },
+    { id = flank_1, position_xz_mm = (-1400, 3300) },
+    { id = flank_2, position_xz_mm = (1400, 3300) },
+    { id = flank_3, position_xz_mm = (-800, 2200) },
+    { id = flank_4, position_xz_mm = (800, 2200) },
+    { id = flank_5, position_xz_mm = (-500, 3600) },
+    { id = flank_6, position_xz_mm = (500, 3600) },
+    { id = flank_7, position_xz_mm = (-1700, 4600) },
+    { id = flank_8, position_xz_mm = (1700, 4600) },
     { id = rally, position_xz_mm = (0, 7200) },
 ]
 

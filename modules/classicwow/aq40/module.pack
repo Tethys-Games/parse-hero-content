@@ -136,6 +136,18 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability claw
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 45
 ability control_bug
 controllers = [player]
 description = "Slow one scarab to 10% speed for six seconds. Keep moving to avoid its bite. The explosion still goes off."
@@ -163,6 +175,30 @@ source_modifiers = definition_only
 impact = flash
 tint = cyan
 paint = ice
+ability eye_beam
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 38
+ability flay
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 46
 ability frost_pulse
 controllers = [player]
 description = "Land one direct frost hit from up to 12 m every 1.6 seconds. Change attacks when the target freezes."
@@ -196,6 +232,18 @@ damage_contact = [non_contact]
 impact = flash
 tint = cyan
 paint = ice
+ability giant_beam
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 95
 ability heal_brother
 [entry/event restore]
 context = selected_life
@@ -302,6 +350,18 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = violet
+ability rupture
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
 ability scarab_bite
 controllers = [ai]
 description = "The scarab bites a nearby player. Move beyond two metres before it lands. A mutant bites twice as hard."
@@ -358,7 +418,7 @@ on_release = defeat
 amount = 220
 ability seal
 controllers = [player]
-description = "Engage a Giant Claw at its present position before it burrows. 12 m. Deals 1 damage."
+description = "Engage a Giant Claw at its present position before it burrows. 12 m."
 
 [activation/instant]
 category = melee
@@ -372,8 +432,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = seal
 
 [calculation]
 source_modifiers = definition_only
@@ -381,8 +441,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash
@@ -453,9 +511,21 @@ damage_contact = [weapon_contact]
 impact = flash
 tint = amber
 paint = physical
+ability stomach_acid
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 25
 ability stop_channel
 controllers = [player]
-description = "Interrupt a small Eye during its active channel. Giant beams resist this. 12 m. Deals 1 damage."
+description = "Interrupt a small Eye during its active channel. Giant beams resist this. 12 m."
 
 [activation/instant]
 category = melee
@@ -469,8 +539,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = interrupt
 
 [calculation]
 source_modifiers = definition_only
@@ -478,8 +548,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash
@@ -487,7 +555,7 @@ tint = cyan
 paint = neutral
 ability stun_beam
 controllers = [player]
-description = "Stun a Giant Eye before its protected beam fires. 12 m. Deals 1 damage."
+description = "Stun a Giant Eye before its protected beam fires. 12 m."
 
 [activation/instant]
 category = melee
@@ -501,8 +569,8 @@ range_mm = 12000
 
 [delivery/direct]
 
-[payload/damage]
-amount = 1
+[payload/respond]
+action = stun
 
 [calculation]
 source_modifiers = definition_only
@@ -510,8 +578,6 @@ source_modifiers = definition_only
 [classification]
 activation = [melee]
 ability_form = [weapon]
-damage_category = [neutral]
-damage_contact = [weapon_contact]
 
 [presentation]
 impact = flash
@@ -557,6 +623,18 @@ damage_contact = [non_contact]
 impact = flash
 tint = green
 paint = poison
+ability tremor
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 78
 ability uppercut
 controllers = [ai]
 description = "Uppercut pushes nearby players away. Clear the three metre circle before the strike lands."
@@ -646,6 +724,22 @@ stop_distance_mm = 120
 
 [state route]
 navigation = { profile = patrol }
+behavior giant_claw
+initial_state = waiting
+area_attack = {
+    kind = relocate, ability = tremor, entry = pulse,
+    first_after_ms = 3500, every_ms = 8000, warning_ms = 2000, radius_mm = 3800,
+}
+
+[state waiting]
+behavior giant_eye
+initial_state = waiting
+jump_attack = {
+    ability = giant_beam, entry = pulse, radius_mm = 3200, height_mm = 6000, count = 3, per_hop = 95,
+    first_after_ms = 6500, every_ms = 10000, warning_ms = 5000,
+}
+
+[state waiting]
 behavior glob
 initial_state = wait
 observe_arrival = destination
@@ -666,6 +760,22 @@ stop_distance_mm = 900
 
 [state wait]
 navigation = { profile = attend }
+behavior small_claw
+initial_state = waiting
+area_attack = {
+    kind = contact, ability = claw, entry = pulse,
+    first_after_ms = 3000, every_ms = 6400, warning_ms = 2000, radius_mm = 2600,
+}
+
+[state waiting]
+behavior small_eye
+initial_state = waiting
+area_attack = {
+    kind = channel, ability = flay, entry = pulse,
+    first_after_ms = 5700, every_ms = 12800, warning_ms = 4000,
+}
+
+[state waiting]
 behavior temple_scarab
 initial_state = hunt
 observe_arrival = destination
@@ -803,6 +913,15 @@ count = 7
 from = volley
 to = active
 after_ms = 700
+behavior watching_eye
+initial_state = waiting
+sweep = { first_after_ms = 10000, duration_ms = 9000, every_ms = 32000, direction = 1, half_width_mm = 550 }
+jump_attack = {
+    ability = eye_beam, entry = pulse, first_after_ms = 5000, warning_ms = 3000,
+    radius_mm = 3200, height_mm = 6000, count = 3, per_hop = 38,
+}
+
+[state waiting]
 behavior western_echo
 initial_state = route
 observe_arrival = destination
@@ -930,21 +1049,45 @@ entry_sites = human_entries
 deadline_ms = 180000
 attack_requires_sight = true
 
-[chamber]
-eye = watching_eye
-body = carapace
-first_echo = western_echo
-second_echo = eastern_echo
-small_eye = small_eye
-small_claw = small_claw
-giant_eye = giant_eye
-giant_claw = giant_claw
-flesh = flesh
-sites = [release_1, release_2, release_3, release_4, release_5, release_6, release_7, release_8, release_9, release_10, release_11]
-window_ms = 30000
+[objective/integrity stability]
+allowance = "min(65 * N, 260)"
+
+[room]
+outer = outer
+inner = inner
+inbound = swallowed
+outbound = returned
+after_defeat = watching_eye
+open_delay_ms = 6000
+loss_ability = stomach_acid
+loss_entry = pulse
 allowance_ms = 10000
-integrity = 65
-direction = 1
+integrity = stability
+
+[wave_schedule defenders]
+roles = [small_eye, small_claw, giant_eye, giant_claw]
+cohort = flesh
+expose = carapace
+substitutes = [western_echo, eastern_echo]
+window_ms = 30000
+protected_permille = 50
+channel_after_ms = 21000
+contact_after_ms = 27000
+repeat_ms = 10000
+chain_after_unlock_ms = 3000
+relocate_after_unlock_ms = 11000
+repeat_after_unlock_ms = 16000
+channel_sites = [release_1, release_2, release_3, release_4]
+contact_sites = [release_5, release_6, release_7]
+chain_site = release_8
+relocate_site = release_9
+cohort_sites = [release_10, release_11]
+relocation_sites = [burrow_1, burrow_2, burrow_3, burrow_4, burrow_5, burrow_6, burrow_7, burrow_8]
+interrupt = stop_channel
+stun = stun_beam
+seal = seal
+on_spawn_ability = rupture
+on_spawn_entry = pulse
 
 [interaction/pull start]
 site = start
@@ -1163,6 +1306,16 @@ yaw_centi_deg = 0
 members = [
     { id = start, position_xz_mm = (-1200, 7200) },
     { id = supplies, position_xz_mm = (950, 7200) },
+    { id = swallowed, position_xz_mm = (160000, 2400) },
+    { id = returned, position_xz_mm = (0, 9200) },
+    { id = burrow_1, position_xz_mm = (-1800, 7500) },
+    { id = burrow_2, position_xz_mm = (1800, 7300) },
+    { id = burrow_3, position_xz_mm = (-5000, 3700) },
+    { id = burrow_4, position_xz_mm = (5100, 3500) },
+    { id = burrow_5, position_xz_mm = (-4100, -1600) },
+    { id = burrow_6, position_xz_mm = (4600, -2800) },
+    { id = burrow_7, position_xz_mm = (-1300, -7200) },
+    { id = burrow_8, position_xz_mm = (1200, -6900) },
     { id = devour, position_xz_mm = (0, 7200) },
     { id = escape, position_xz_mm = (160000, 4600) },
     { id = hold, position_xz_mm = (160000, -1800) },
@@ -1316,11 +1469,13 @@ height_mm = 1350
 health = 62
 accent = "#da655a"
 npc giant_claw
+behavior = giant_claw
 radius_mm = 680
 height_mm = 2100
 health = 97
 accent = "#7651b5"
 npc giant_eye
+behavior = giant_eye
 radius_mm = 680
 height_mm = 2100
 health = 97
@@ -1335,11 +1490,13 @@ accent = "#b0e479"
 [classification]
 actor = [ooze]
 npc small_claw
+behavior = small_claw
 radius_mm = 450
 height_mm = 1350
 health = 34
 accent = "#9d7dbc"
 npc small_eye
+behavior = small_eye
 radius_mm = 450
 height_mm = 1350
 health = 34
@@ -1392,6 +1549,7 @@ abilities = [
     { id = poison_shock, definition = poison_shock },
 ]
 npc watching_eye
+behavior = watching_eye
 radius_mm = 850
 height_mm = 2800
 health = 610
