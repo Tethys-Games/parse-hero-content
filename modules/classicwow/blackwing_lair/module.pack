@@ -4150,7 +4150,7 @@ reinforcement = chromatic
 cadence = 3
 reinforcement_limit = "min(2, ceil_div(N, 2))"
 
-[schedule landing]
+[schedule/landing landing]
 after_quota = gates
 protect = nefarian
 companion = companion
@@ -4163,12 +4163,12 @@ after_ms = 8000
 uncovered_after_ms = 2000
 invoke = { ability = landing_shock, entry = hit }
 
-[schedule reanimate]
+[schedule/reanimation reanimate]
 after_crossing = landing
 below_percent = 20
 as_role = bone
 
-[schedule shadows]
+[schedule/repeat shadows]
 from_milestone = landing
 label = "Shadow Bolt"
 target = next
@@ -4177,7 +4177,7 @@ repeat_ms = 9000
 disrupt_ms = 800
 invoke = { ability = shadow_harassment, entry = hit }
 
-[schedule breath]
+[schedule/repeat breath]
 from_milestone = landing
 label = "Shadow Flame"
 target = front
@@ -4189,7 +4189,7 @@ braced = 50%
 exposed = 200%
 invoke = { ability = shadow_flame_front, entry = hit }
 
-[schedule claw]
+[schedule/repeat claw]
 from_milestone = landing
 label = "Claw"
 target = front
@@ -4198,7 +4198,7 @@ first_after_ms = 4000
 repeat_ms = 4000
 invoke = { ability = dragon_claw, entry = hit }
 
-[schedule tail]
+[schedule/repeat tail]
 from_milestone = landing
 label = "Tail"
 target = rear
@@ -4207,7 +4207,7 @@ first_after_ms = 7000
 repeat_ms = 7000
 invoke = { ability = dragon_tail, entry = hit }
 
-[schedule volley]
+[schedule/repeat volley]
 from_milestone = landing
 label = "Shadow Volley"
 target = party
@@ -4215,7 +4215,7 @@ first_after_ms = 9000
 repeat_ms = 9000
 invoke = { ability = throne_volley, entry = hit }
 
-[schedule fire_nova]
+[schedule/repeat fire_nova]
 from_milestone = landing
 label = "Fire Nova"
 target = support
@@ -4224,7 +4224,7 @@ first_after_ms = 6000
 repeat_ms = 8000
 invoke = { ability = nova_pulse, entry = hit }
 
-[schedule infernal_impact]
+[schedule/impact infernal_impact]
 from_milestone = landing
 impact_of = infernal
 radius_mm = 3100
@@ -4232,21 +4232,21 @@ disrupt_ms = 800
 immune_to = fire
 invoke = { ability = infernal_shock, entry = hit }
 
-[schedule fear]
+[schedule/control fear]
 from_milestone = landing
 control = fear
 first_after_ms = 24000
 repeat_ms = 25000
 duration_ms = 2000
 
-[schedule silence]
+[schedule/control silence]
 from_milestone = landing
 control = silence
 first_after_ms = 28000
 repeat_ms = 25000
 duration_ms = 2000
 
-[schedule veil]
+[schedule/control veil]
 from_milestone = landing
 control = reduce_healing
 answer = lift_curse
@@ -4255,7 +4255,7 @@ first_after_ms = 5000
 repeat_ms = 25000
 duration_ms = 12000
 
-[schedule class_calls]
+[schedule/calls class_calls]
 from_milestone = landing
 calls = [druid, mage, shaman, hunter, rogue, warlock, warrior, paladin, priest]
 draw = 3

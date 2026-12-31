@@ -11,11 +11,7 @@ cooldown_ms = 4000
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = discharge
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]
 
 [classification]
 activation = [utility]

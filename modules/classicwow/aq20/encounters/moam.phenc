@@ -48,7 +48,7 @@ reuse_interval_ms = 3000
 maximum_slots = 1
 reuse_interval_ms = 2400
 
-[schedule wells]
+[schedule/supply wells]
 supply = {
     role = moam,
     resource = energy,

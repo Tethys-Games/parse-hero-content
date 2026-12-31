@@ -13,11 +13,7 @@ locomotion = unrestricted
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = discharge
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]
 
 [classification]
 activation = [spell]

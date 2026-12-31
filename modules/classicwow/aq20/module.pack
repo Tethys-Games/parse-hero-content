@@ -270,11 +270,7 @@ cooldown_ms = 4000
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = discharge
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]
 
 [classification]
 activation = [utility]
@@ -360,11 +356,7 @@ locomotion = unrestricted
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = discharge
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]
 
 [classification]
 activation = [spell]
@@ -538,23 +530,6 @@ until = phase_end
 combat_pulse_ms = 5000
 pulse_damage = 20
 pulse_damage_step = 12
-effect discharge
-description = "The shared supply paid for this action."
-disposition = beneficial
-
-[lifetime]
-duration_ms = 500
-
-# A brief visual cue on the user. Neither tool reduces incoming damage.
-[modifier/scale]
-quantity = incoming_damage
-factor = 100%
-
-[presentation]
-persistent = ring
-removal = fade
-tint = cyan
-paint = arcane
 effect hardened_shell
 
 [lifetime]
@@ -700,7 +675,7 @@ reuse_interval_ms = 3000
 maximum_slots = 1
 reuse_interval_ms = 2400
 
-[schedule wells]
+[schedule/supply wells]
 supply = {
     role = moam,
     resource = energy,
