@@ -6,7 +6,7 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
-Use the application candidate on `codex/classic-v02-capability` for these
+Use the compiler123 application candidate on `codex/classic-v02-capability` for these
 files. The [source guide](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.md)
 and its [JSON view](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.json)
 show the editable fields and a checked example of each kind. The published
@@ -33,12 +33,27 @@ tools on the encounter. Their costs must be free or paid by an encounter pool.
 Describe tactics in tooltips and leave variable timing, cost and allowances
 to the installed action.
 
+Start a health-bearing NPC with a direct member for a self-contained free
+action. Choose a class if the NPC needs a pool, a reusable kit or a specific
+control or work contract. [Razorgore](modules/classicwow/blackwing_lair/npcs/razorgore.phnpc)
+adds four actions to a shared installation. Check the effective order before
+changing a binding. The [workshop commands](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/runbooks/authoring-workshop.md#find-an-authoring-rule-and-preview-a-change)
+show the editable source, the members and grants in a linked play, and a
+read-only preflight for exports, workspace plays and optional catalog listings.
+
 ## Local names and personal tools
 
 Use the name expected by the field. For example, `policies = [control]`
 selects a policy and `initial_state = control` selects a state. Keep
 `group.shades` when a Pull can also name a single role. Keep dependency
 aliases, labels such as `magical.fire` and keywords such as `self`.
+
+For a single plain request, name the installed `member` directly on a
+fixed policy as in [Mana Fiend](modules/classicwow/aq20/behaviors/mana_fiend.phbeh).
+Use an explicit invocation for a recipient, shared choice or override.
+Prefer exact percentages and degrees where supported. A stationary circular
+movement zone needs its radius and height. Omit inactive box extents and
+both motion fields as in [Brood Pool](modules/classicwow/aq20/maps/brood_pool.phmap).
 
 A supply point can offer two to eight personal tools. Each record names a
 local supplemental grant with an entitlement cooldown. See the
@@ -251,16 +266,18 @@ including pack freshness. Publication requires a separate release decision.
 ## Energy denial and reference handoffs
 
 [Moam](modules/classicwow/aq20/encounters/moam.phenc) binds three surface
-points to the transfer schedule. Pair each entry in `conduits` with the
-interval at that position in `intervals_ms`. Keep those points separate from the five
+points to `[schedule/supply wells]`. Each record in `supply.sites` pairs a
+`site` with its own `after_ms`. Keep those points separate from the five
 fiend spawn sites. The encounter's private charges pay for Siphon and
 Interrupt Transfer. Only the boss's [kit](modules/classicwow/aq20/classes/moam.phclass)
-owns its energy. Keep `primary = false` and name `resource.energy` explicitly on
+owns its energy. Keep `primary = false` and set `resource = energy` on
 Trample. This keeps the pool out of ordinary primary-resource drains. Only the
 encounter's scheduled sources and denial tools can change it before release.
 Players can claim both tools with a depleted or absent native resource.
-Neither claim adds a charge. The brief discharge ring has a neutral
-damage factor so that it gives no protection against a full pool.
+Neither claim adds a charge. The [Siphon action](modules/classicwow/aq20/abilities/siphon.phability)
+declares `[payload/encounter]`. The grant supplies the drain or interrupt
+in `on_commit`. An optional impact flash confirms payment without installing
+a status or changing the user's incoming damage.
 
 The Pull selects two through five fiends. Keep each one in both the late
 group and the victory roster. The two [fiend cast pools](modules/classicwow/aq20/behaviors/mana_fiend.phbeh)
@@ -278,7 +295,8 @@ that reach Moam in stone spend the resource without earning damage.
 
 [Ebonroc](modules/classicwow/blackwing_lair/encounters/ebonroc.phenc) reuses
 the drake roost, Shadow Flame, Wing Buffet and Threat Release. The handoff
-uses the reference from `[reference_attention]`. The swap and attack times
+uses the [behavior's](modules/classicwow/blackwing_lair/behaviors/ebonroc.phbeh)
+`contributors` and `handoffs` records. The swap and attack times
 are offsets from each mark. Moving the swap past the attack changes which
 reference takes that attack. A player's burst affects the facing decision.
 See [practice notes](docs/energy-and-handoffs.md) for the timing and solo route.
