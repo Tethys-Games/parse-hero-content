@@ -1,0 +1,77 @@
+behavior anara
+initial_state = moon
+
+[state moon]
+policies = [lunar_fire, marks, strike]
+
+[state crescent]
+policies = [lunar_fire, marks, strike]
+
+[state eclipse]
+policies = [umbral_fire, marks, strike]
+
+[state dark]
+policies = [umbral_fire, marks, strike]
+
+[transition/elapsed]
+from = moon
+to = crescent
+after_ms = 34000
+
+[transition/elapsed]
+from = crescent
+to = eclipse
+after_ms = 22000
+
+[transition/elapsed]
+from = eclipse
+to = dark
+after_ms = 57000
+
+[transition/elapsed]
+from = dark
+to = moon
+after_ms = 42000
+
+[policy/fixed lunar_fire]
+invoke = lunar_fire
+clock = combat_start
+first_after_ms = 8000
+second_after_ms = 32000
+repeat_ms = 155000
+
+[invoke lunar_fire]
+member = moonfire
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 60000 }
+
+[policy/fixed umbral_fire]
+invoke = umbral_fire
+clock = combat_start
+first_after_ms = 91000
+second_after_ms = 123000
+repeat_ms = 155000
+
+[invoke umbral_fire]
+member = moonfire
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 60000 }
+
+[policy/ready marks]
+candidates = [stars, voids]
+
+[invoke stars]
+member = lunar_mark
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000, group_maximum = 3, reference_humans = 18 }
+
+[invoke voids]
+member = umbral_mark
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000, group_maximum = 3, reference_humans = 18 }
+
+[policy/fixed strike]
+invoke = strike
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 2000
+
+[invoke strike]
+member = strike
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }

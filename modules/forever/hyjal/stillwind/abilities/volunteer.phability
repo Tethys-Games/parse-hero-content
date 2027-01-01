@@ -1,0 +1,18 @@
+ability volunteer
+controllers = [player]
+description = "Send the spare defender into a player trap. The call lasts ten seconds and ends on consumption."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = volunteer_grace
+
+[calculation]
+source_modifiers = definition_only

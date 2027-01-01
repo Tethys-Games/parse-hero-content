@@ -1,0 +1,6 @@
+npc tangleclaw
+behavior = tangleclaw
+radius_mm = 940
+height_mm = 2900
+health = 1610
+abilities = [claw]

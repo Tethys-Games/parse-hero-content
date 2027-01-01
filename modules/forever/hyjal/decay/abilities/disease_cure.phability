@@ -1,0 +1,18 @@
+ability disease_cure
+controllers = [player]
+description = "Move to the side you are leaving before curing. Your discarded infection spreads again on contact."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = disease_cure_grace
+
+[calculation]
+source_modifiers = definition_only

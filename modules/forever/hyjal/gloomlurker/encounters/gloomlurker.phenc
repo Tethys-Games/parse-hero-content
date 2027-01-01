@@ -1,0 +1,250 @@
+encounter gloomlurker
+map = gloomlurker
+player_health = 1000
+
+# H5U, H5T, H5M. Find the Horror through fog and weigh its next raid pulse against a possible boss finish.
+# Use visual fog. Do not invalidate a released action when its target vanishes from view.
+[role gloomlurker]
+npc = gloomlurker
+site = front
+work_per_human = 1900
+defenders = [first, second]
+contact_threat = 200
+taunt_ms = 3000
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 85
+station = brace
+stations = [{ during = separate, site = back }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 85
+station = side
+
+[role fog_lurker]
+npc = fog_lurker
+site = fog_lurker
+work_per_human = 970
+required_for_victory = false
+defenders = [second]
+contact_threat = 200
+taunt_ms = 3000
+
+# The bank appears first, then rotate through six valid clearings. Each life can outlast the next summon.
+[role bank]
+npc = horror
+site = bank
+work_per_human = 155
+required_for_victory = false
+available_during = [bank]
+renew_near = { role = gloomlurker, range_mm = 20571, percent = 10 }
+
+[role east]
+npc = horror
+site = east
+work_per_human = 155
+required_for_victory = false
+available_during = [east]
+renew_near = { role = gloomlurker, range_mm = 20571, percent = 10 }
+
+[role west]
+npc = horror
+site = west
+work_per_human = 155
+required_for_victory = false
+available_during = [west]
+renew_near = { role = gloomlurker, range_mm = 20571, percent = 10 }
+
+[role south]
+npc = horror
+site = south
+work_per_human = 155
+required_for_victory = false
+available_during = [south]
+renew_near = { role = gloomlurker, range_mm = 20571, percent = 10 }
+
+[role bend]
+npc = horror
+site = bend
+work_per_human = 155
+required_for_victory = false
+available_during = [bend]
+renew_near = { role = gloomlurker, range_mm = 20571, percent = 10 }
+
+[role edge]
+npc = horror
+site = edge
+work_per_human = 155
+required_for_victory = false
+available_during = [edge]
+renew_near = { role = gloomlurker, range_mm = 20571, percent = 10 }
+
+[composition/pull]
+roles = [gloomlurker, first, second, fog_lurker, bank, east, west, south, bend, edge]
+deadline_ms = 276000
+human_recovery = 34
+
+[visit mist]
+offset_ms = 33
+duration_ms = 275967
+sight_mm = 15771
+
+[field leave_water]
+visit = mist
+site = shore
+radius_mm = 100000
+height_mm = 4000
+pulse_ms = 33
+damage = 65535
+include_party = true
+
+[visit beseech]
+signal_from = gloomlurker
+signal = find_target
+offset_ms = 30000
+duration_ms = 3000
+repeat_ms = 44000
+count = 6
+
+[visit separate]
+offset_ms = 35700
+duration_ms = 17200
+
+# Mournful Blow pays against the original holder. Normal targeting and real trunk collision remain in force.
+[visit blow]
+offset_ms = 35000
+duration_ms = 100
+repeat_ms = 35000
+count = 7
+
+[selection blow]
+visit = blow
+source = gloomlurker
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = mournful_blow, entry = hit }
+throw_mm = 17143
+throw_ms = 700
+
+[visit wail]
+offset_ms = 18000
+duration_ms = 100
+repeat_ms = 18000
+count = 15
+
+[field wail]
+visit = wail
+role = gloomlurker
+radius_mm = 15771
+damage = 270
+lifetime_ms = 33
+include_party = true
+
+# The first pulse is due three seconds after admission. The cry can be heard through fog.
+[visit bank]
+offset_ms = 33000
+
+[field agony_bank]
+visit = bank
+role = bank
+while_alive = bank
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true
+signal_grant = call
+
+[visit east]
+offset_ms = 77000
+
+[field agony_east]
+visit = east
+role = east
+while_alive = east
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true
+signal_grant = call
+
+[visit west]
+offset_ms = 121000
+
+[field agony_west]
+visit = west
+role = west
+while_alive = west
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true
+signal_grant = call
+
+[visit south]
+offset_ms = 165000
+
+[field agony_south]
+visit = south
+role = south
+while_alive = south
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true
+signal_grant = call
+
+[visit bend]
+offset_ms = 209000
+
+[field agony_bend]
+visit = bend
+role = bend
+while_alive = bend
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true
+signal_grant = call
+
+[visit edge]
+offset_ms = 253000
+
+[field agony_edge]
+visit = edge
+role = edge
+while_alive = edge
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true
+signal_grant = call
+
+[grant/interaction call]
+definition = call
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant call]
+site = offer_call
+range_mm = 3500
+grant = call
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

@@ -1,0 +1,6 @@
+npc gloomlurker
+behavior = gloomlurker
+radius_mm = 880
+height_mm = 2450
+health = 1900
+abilities = [slam]

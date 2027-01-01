@@ -1,0 +1,487 @@
+encounter sonya
+map = sonya
+player_health = 1000
+
+# B8U, B8T, B8M. Place nine lasting pools while navigating darkness, then split the tanks and race the Avatar’s growing spirit pressure.
+# Veils start at least 41 s apart. Start Avatar 30 s from the third veil. Spheres pay 60 after the reduction.
+
+[role sonya]
+npc = sonya
+site = front
+work_per_human = 2880
+station = braced
+defenders = [first, second]
+contact_threat = 250
+taunt_ms = 2800
+stun_during = [stunned]
+guard_windows = [{ during = guard, until = stunned, incoming_percent = 100, minimum_work = 1 }, { during = summon, until = stunned, incoming_percent = 1 }, { during = stunned, incoming_percent = 115 }]
+
+[role avatar]
+npc = avatar
+site = image
+work_per_human = 640
+station = image
+available_during = [summon]
+defenders = [second, first]
+contact_threat = 250
+taunt_ms = 2800
+
+[roles defenders]
+defaults = { npc = defender, required_for_victory = false, alliance = party, recovery = 88 }
+members = [
+    { id = first, site = first, stations = [
+        { during = veil_1, site = first, assigned = true },
+        { during = veil_1, site = wait_first, assigned = false },
+        { during = first_watch, site = first, assigned = true },
+        { during = first_watch, site = wait_first, assigned = false },
+        { during = veil_2, site = first, assigned = true },
+        { during = veil_2, site = wait_first, assigned = false },
+        { during = second_watch, site = first, assigned = true },
+        { during = second_watch, site = wait_first, assigned = false },
+        { during = veil_3, site = first, assigned = true },
+        { during = veil_3, site = wait_first, assigned = false },
+    ] },
+    { id = second, site = second, stations = [
+        { during = veil_1, site = relief, assigned = true },
+        { during = veil_1, site = wait_second, assigned = false },
+        { during = first_watch, site = relief, assigned = true },
+        { during = first_watch, site = wait_second, assigned = false },
+        { during = veil_2, site = relief, assigned = true },
+        { during = veil_2, site = wait_second, assigned = false },
+        { during = second_watch, site = relief, assigned = true },
+        { during = second_watch, site = wait_second, assigned = false },
+        { during = veil_3, site = relief, assigned = true },
+        { during = veil_3, site = wait_second, assigned = false },
+    ] },
+]
+
+[role guide]
+npc = defender
+site = runner
+station = runner
+stations = [{ during = second_watch, site = waypoint }, { during = flee, site = trail }]
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+recovery = 33
+
+[role dusk]
+npc = dusk
+site = dusk
+work_per_human = 900
+available_during = [dusk]
+required_for_victory = false
+guard_windows = [{ during = guard, incoming_percent = 0 }]
+member_windows = [{ member = shadow_sphere, during = [dusk] }]
+
+[role night]
+npc = night
+site = night
+work_per_human = 900
+available_during = [night]
+required_for_victory = false
+guard_windows = [{ during = guard, incoming_percent = 0 }]
+member_windows = [{ member = shadow_sphere, during = [night] }]
+
+[role midnight]
+npc = midnight
+site = midnight
+work_per_human = 900
+available_during = [midnight]
+required_for_victory = false
+guard_windows = [{ during = guard, incoming_percent = 0 }]
+member_windows = [{ member = shadow_sphere, during = [midnight] }]
+
+[composition/pull]
+roles = [sonya, avatar, group.defenders, guide, dusk, night, midnight]
+deadline_ms = 390000
+human_recovery = 33
+
+[visit guard]
+
+[visit veil_1]
+duration_ms = 25000
+signal_from = sonya
+signal = keep_moving
+at_work = { role = sonya, remaining = 2160 }
+
+[visit veil_2]
+duration_ms = 25000
+signal_from = sonya
+signal = keep_moving
+at_work = { role = sonya, remaining = 1440 }
+queue_after = veil_1
+minimum_spacing_ms = 41000
+
+[visit veil_3]
+duration_ms = 25000
+signal_from = sonya
+signal = keep_moving
+at_work = { role = sonya, remaining = 720 }
+queue_after = veil_2
+minimum_spacing_ms = 41000
+
+[visit summon]
+offset_ms = 30000
+after_visit = veil_3
+
+[visit stunned]
+after_defeat = avatar
+duration_ms = 10000
+
+[visit dusk]
+after_visit = summon
+until_visit = stunned
+
+[visit night]
+offset_ms = 15000
+after_visit = summon
+until_visit = stunned
+
+[visit midnight]
+offset_ms = 30000
+after_visit = summon
+until_visit = stunned
+
+[visit first_kick]
+offset_ms = 16000
+
+[selection first_kick]
+visit = first_kick
+source = sonya
+action = strike
+order = focus
+allies = [first, second]
+hit = { ability = kick, entry = hit }
+unless_during = [veil_1, veil_2, veil_3, stunned]
+throw_mm = 8914
+throw_ms = 650
+exchange = true
+
+[visit first_strike]
+offset_ms = 17000
+
+[selection first_strike]
+visit = first_strike
+source = sonya
+action = strike
+repeat_aim = first_kick
+allies = [first, second]
+hit = { ability = shadow_strike, entry = hit }
+
+[field first_strike]
+after_selection = first_strike
+place = contact
+carry_ms = 14000
+carry_pulse_ms = 2000
+carry_damage = 92
+
+[visit later_kick]
+offset_ms = 32000
+repeat_ms = 20000
+count = 18
+duration_ms = 1000
+
+[selection later_kick]
+visit = later_kick
+source = sonya
+action = strike
+order = focus
+allies = [first, second]
+hit = { ability = kick, entry = hit }
+unless_during = [veil_1, veil_2, veil_3, stunned]
+throw_mm = 8914
+throw_ms = 650
+exchange = true
+
+[visit later_strike]
+offset_ms = 33000
+repeat_ms = 20000
+count = 18
+duration_ms = 1000
+
+[selection later_strike]
+visit = later_strike
+source = sonya
+action = strike
+repeat_aim = later_kick
+allies = [first, second]
+hit = { ability = shadow_strike, entry = hit }
+
+[field later_strike]
+after_selection = later_strike
+place = contact
+carry_ms = 14000
+carry_pulse_ms = 2000
+carry_damage = 92
+
+[link/tempo exposed]
+trigger = contact
+selection = first_strike
+second_selection = later_strike
+percent = 95
+limit = 1
+duration_ms = 14000
+
+[visit blink]
+offset_ms = 22000
+repeat_ms = 27000
+count = 14
+duration_ms = 1000
+
+[selection blink]
+visit = blink
+source = sonya
+order = farthest
+travel_ms = 1500
+range_mm = 90000
+rush = true
+unless_during = [veil_1, veil_2, veil_3, stunned]
+
+[visit fan]
+offset_ms = 23500
+repeat_ms = 27000
+count = 14
+duration_ms = 1000
+
+[selection fan]
+visit = fan
+source = sonya
+action = frontal
+repeat_aim = blink
+warning_ms = 1000
+range_mm = 6857
+angle_cdeg = 36000
+allies = [first, second]
+share = false
+hit = { ability = fan, entry = hit }
+
+[field knives]
+after_selection = fan
+place = contact
+carry_ms = 15000
+carry_pulse_ms = 2000
+carry_damage = 85
+
+[visit shadow_1]
+offset_ms = 3000
+after_visit = veil_1
+duration_ms = 22000
+sight_mm = 8229
+
+[field shadow_1]
+visit = shadow_1
+role = sonya
+radius_mm = 100000
+lifetime_ms = 22000
+pulse_ms = 2000
+damage = 36
+include_party = true
+
+[visit dive_1]
+offset_ms = 4000
+repeat_ms = 6000
+count = 3
+after_visit = veil_1
+duration_ms = 1000
+
+[selection dive_1]
+visit = dive_1
+source = sonya
+order = seeded
+seed = 24
+warning_ms = 3000
+
+[field dive_1]
+after_selection = dive_1
+place = impact
+radius_mm = 6857
+lifetime_ms = 30
+damage = 410
+consume = group
+freeze_ms = 6000
+
+[field pool_1]
+after_selection = dive_1
+place = impact
+radius_mm = 4114
+pulse_ms = 1000
+damage = 150
+include_party = true
+
+[visit shadow_2]
+offset_ms = 3000
+after_visit = veil_2
+duration_ms = 22000
+sight_mm = 8229
+
+[field shadow_2]
+visit = shadow_2
+role = sonya
+radius_mm = 100000
+lifetime_ms = 22000
+pulse_ms = 2000
+damage = 36
+include_party = true
+
+[visit dive_2]
+offset_ms = 4000
+repeat_ms = 6000
+count = 3
+after_visit = veil_2
+duration_ms = 1000
+
+[selection dive_2]
+visit = dive_2
+source = sonya
+order = seeded
+seed = 25
+warning_ms = 3000
+
+[field dive_2]
+after_selection = dive_2
+place = impact
+radius_mm = 6857
+lifetime_ms = 30
+damage = 410
+consume = group
+freeze_ms = 6000
+
+[field pool_2]
+after_selection = dive_2
+place = impact
+radius_mm = 4114
+pulse_ms = 1000
+damage = 150
+include_party = true
+
+[visit shadow_3]
+offset_ms = 3000
+after_visit = veil_3
+duration_ms = 22000
+sight_mm = 8229
+
+[field shadow_3]
+visit = shadow_3
+role = sonya
+radius_mm = 100000
+lifetime_ms = 22000
+pulse_ms = 2000
+damage = 36
+include_party = true
+
+[visit dive_3]
+offset_ms = 4000
+repeat_ms = 6000
+count = 3
+after_visit = veil_3
+duration_ms = 1000
+
+[selection dive_3]
+visit = dive_3
+source = sonya
+order = seeded
+seed = 26
+warning_ms = 3000
+
+[field dive_3]
+after_selection = dive_3
+place = impact
+radius_mm = 6857
+lifetime_ms = 30
+damage = 410
+consume = group
+freeze_ms = 6000
+
+[field pool_3]
+after_selection = dive_3
+place = impact
+radius_mm = 4114
+pulse_ms = 1000
+damage = 150
+include_party = true
+
+[visit first_watch]
+offset_ms = 26000
+after_visit = veil_1
+duration_ms = 13000
+
+[visit second_watch]
+offset_ms = 26000
+after_visit = veil_2
+duration_ms = 13000
+
+[visit flee]
+offset_ms = 31000
+after_visit = veil_2
+duration_ms = 8000
+
+[selection hawk]
+visit = first_watch
+source = sonya
+order = seeded
+seed = 87
+
+[field hawk]
+after_selection = hawk
+place = lock
+tracking_site = hawk
+warning_ms = 3000
+lifetime_ms = 10000
+beam_length_mm = 69000
+radius_mm = 840
+requires_sight = true
+damage = 410
+pulse_ms = 2000
+include_party = true
+
+[selection raven]
+visit = second_watch
+source = sonya
+order = seeded
+seed = 87
+
+[field raven]
+after_selection = raven
+place = lock
+tracking_site = raven
+warning_ms = 3000
+lifetime_ms = 10000
+beam_length_mm = 69000
+radius_mm = 840
+requires_sight = true
+damage = 410
+pulse_ms = 2000
+include_party = true
+
+[selection crow]
+visit = second_watch
+source = sonya
+order = seeded
+seed = 87
+allies = [guide]
+exclude_selection = raven
+
+[field crow]
+after_selection = crow
+place = lock
+tracking_site = crow
+warning_ms = 3000
+lifetime_ms = 10000
+beam_length_mm = 69000
+radius_mm = 840
+requires_sight = true
+damage = 410
+pulse_ms = 2000
+include_party = true
+
+[visit call_avatar]
+signal_from = avatar
+signal = find_target
+offset_ms = 1
+duration_ms = 3000
+after_visit = summon
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

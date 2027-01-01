@@ -1,0 +1,14 @@
+effect shriek
+disposition = harmful
+dispel_category = none
+description = "Silences spells for six seconds. Interrupt during the two second cast."
+
+[lifetime]
+duration_ms = 6000
+silence = true
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow

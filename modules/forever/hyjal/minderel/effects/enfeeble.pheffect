@@ -1,0 +1,19 @@
+effect enfeeble
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 70%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane

@@ -1,0 +1,43 @@
+map gloomlurker
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-22629, -30171), (22629, -30171), (39771, -13029), (39771, 13029), (22629, 30171), (-22629, 30171), (-39771, 13029), (-39771, -13029)]
+
+[obstacles]
+members = [
+    { id = pier_1, position_xz_mm = (686, -24000), half_extents_xz_mm = (9600, 1714), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (15771, 18514), half_extents_xz_mm = (3086, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_3, position_xz_mm = (-19886, -4114), half_extents_xz_mm = (2400, 3086), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (186, 0, -2743) },
+    { id = player_two, position_xyz_mm = (1186, 0, -2743) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (686, 0, -11657) },
+    { id = first, position_xyz_mm = (686, 0, -19200) },
+    { id = second, position_xyz_mm = (-9600, 0, -10286) },
+    { id = bank, position_xyz_mm = (17143, 0, -6857) },
+    { id = east, position_xyz_mm = (26743, 0, 10971) },
+    { id = west, position_xyz_mm = (-26057, 0, 8229) },
+    { id = south, position_xyz_mm = (-16457, 0, 19200) },
+    { id = bend, position_xyz_mm = (15086, 0, 2743) },
+    { id = edge, position_xyz_mm = (-10286, 0, -4800) },
+    { id = brace, position_xyz_mm = (686, 0, -21257) },
+    { id = back, position_xyz_mm = (-11657, 0, -21257) },
+    { id = side, position_xyz_mm = (-5486, 0, -14400) },
+    { id = fog_lurker, position_xyz_mm = (-8914, 0, -9600) },
+    { id = shore, position_xyz_mm = (0, -5000, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (686, -2743) },
+    { id = offer_call, position_xz_mm = (2057, -2057) },
+]

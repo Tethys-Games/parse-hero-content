@@ -1,0 +1,15 @@
+effect terror
+disposition = harmful
+dispel_category = none
+description = "Fear takes hold within eight yards of the center."
+
+[lifetime]
+duration_ms = 1500
+
+[constraint/fear]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow

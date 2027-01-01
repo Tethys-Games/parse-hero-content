@@ -1,0 +1,51 @@
+map council
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-38400, -10971), (-32229, -19886), (-17143, -21257), (-6857, -12343), (-6171, -5486), (7543, -5486), (7543, -24686), (41143, -24686), (41143, 24686), (7543, 24686), (7543, 5486), (-6171, 5486), (-6857, 12343), (-17143, 21257), (-32229, 19886), (-38400, 10971)]
+
+[obstacles]
+defaults = { sight = opaque }
+members = [
+    { id = pier_1, position_xz_mm = (26057, -16457), half_extents_xz_mm = (1714, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (26057, 16457), half_extents_xz_mm = (1714, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 91 }
+members = [
+    { id = player_one, position_xyz_mm = (15271, 0, -2057) },
+    { id = player_two, position_xyz_mm = (16271, 0, -2057) },
+]
+
+[sites/point]
+members = [
+    { id = first, position_xyz_mm = (-22629, 0, -1371) },
+    { id = second, position_xyz_mm = (15771, 0, -13029) },
+    { id = third, position_xyz_mm = (15771, 0, 8229) },
+    { id = fourth, position_xyz_mm = (30171, 0, 2743) },
+    { id = orchard, position_xyz_mm = (-22629, 0, -3429) },
+    { id = den, position_xyz_mm = (15771, 0, -10971) },
+    { id = sanctuary, position_xyz_mm = (15771, 0, 6171) },
+    { id = spire, position_xyz_mm = (30171, 0, 686) },
+    { id = tree_1, position_xyz_mm = (-24686, 0, -8229) },
+    { id = tree_2, position_xyz_mm = (-23314, 0, -8229) },
+    { id = tree_3, position_xyz_mm = (-21943, 0, -8229) },
+    { id = tree_4, position_xyz_mm = (-20571, 0, -8229) },
+    { id = tree_5, position_xyz_mm = (-19200, 0, -8229) },
+    { id = tree_6, position_xyz_mm = (-17829, 0, -8229) },
+    { id = west, position_xyz_mm = (-28800, 0, -3429) },
+    { id = north, position_xyz_mm = (-21943, 0, -13029) },
+    { id = east, position_xyz_mm = (-13714, 0, 2057) },
+    { id = south, position_xyz_mm = (-21943, 0, 10286) },
+    { id = flank, position_xyz_mm = (15771, 0, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (15771, -2057) },
+    { id = supplies, position_xz_mm = (16457, -686) },
+]
+
+[site_set grove]
+members = [tree_1, tree_2, tree_3, tree_4, tree_5, tree_6]

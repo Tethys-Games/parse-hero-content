@@ -1,0 +1,18 @@
+ability cure
+controllers = [player]
+description = "Clear Ruinous Blight while moving."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = release
+
+[calculation]
+source_modifiers = definition_only

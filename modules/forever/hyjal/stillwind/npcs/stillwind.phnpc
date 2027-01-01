@@ -1,0 +1,6 @@
+npc stillwind
+behavior = stillwind
+radius_mm = 760
+height_mm = 2100
+health = 2520
+abilities = [attack, enrage]

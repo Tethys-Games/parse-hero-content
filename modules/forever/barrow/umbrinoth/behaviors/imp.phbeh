@@ -1,0 +1,40 @@
+behavior imp
+initial_state = fight
+
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (4800, 0)
+stop_distance_mm = 150
+
+[navigation/route seek]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state fight]
+navigation = { profile = seek }
+policies = [desperation, claw]
+
+[policy/fixed desperation]
+invoke = desperation
+first_after_ms = 400
+repeat_ms = 4800
+
+[invoke desperation]
+member = desperation
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 4000, issuer_at_most_percent = 35, lunge_mm = 1600 }
+
+[policy/fixed claw]
+invoke = claw
+first_after_ms = 900
+repeat_ms = 2200
+
+[invoke claw]
+member = claw
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 2000 }

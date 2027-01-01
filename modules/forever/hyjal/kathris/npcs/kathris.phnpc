@@ -1,0 +1,6 @@
+npc kathris
+behavior = kathris
+radius_mm = 750
+height_mm = 2850
+health = 4500
+abilities = [claw, shriek, terror]

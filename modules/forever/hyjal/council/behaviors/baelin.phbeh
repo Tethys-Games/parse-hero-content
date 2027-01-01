@@ -1,0 +1,48 @@
+behavior baelin
+initial_state = fight
+
+[state fight]
+policies = [roar, rake, maul, cut]
+
+[policy/ready roar]
+candidates = [roar, roar_two, roar_three]
+
+[invoke roar_two]
+member = roar_two
+
+[invoke roar_three]
+member = roar_three
+
+[invoke roar]
+member = roar
+
+
+[policy/fixed rake]
+invoke = rake
+clock = combat_start
+first_after_ms = 500
+repeat_ms = 1400
+
+[invoke rake]
+member = rake
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+
+[policy/fixed maul]
+invoke = maul
+clock = combat_start
+first_after_ms = 500
+repeat_ms = 6000
+
+[invoke maul]
+member = maul
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+
+[policy/fixed cut]
+invoke = cut
+clock = combat_start
+first_after_ms = 600
+repeat_ms = 1700
+
+[invoke cut]
+member = cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }

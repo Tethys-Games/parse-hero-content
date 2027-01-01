@@ -1,0 +1,19 @@
+behavior dusksong
+initial_state = guard
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (-7543, 2057)
+stop_distance_mm = 150
+
+[state guard]
+policies = [swing]
+
+[policy/fixed swing]
+invoke = swing
+first_after_ms = 1400
+repeat_ms = 2000
+
+[invoke swing]
+member = swing
+recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }

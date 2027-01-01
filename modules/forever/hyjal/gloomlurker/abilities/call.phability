@@ -1,0 +1,18 @@
+ability call
+controllers = [player]
+description = "Call for help at a visible pulsing source. Allies hear your direction in the fog."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = call_grace
+
+[calculation]
+source_modifiers = definition_only

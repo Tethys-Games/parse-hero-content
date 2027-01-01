@@ -1,0 +1,6 @@
+npc fog_lurker
+behavior = lurk
+radius_mm = 690
+height_mm = 1850
+health = 970
+abilities = [snap, burst]

@@ -1,0 +1,49 @@
+map battalion
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-24000, -26057), (24000, -26057), (34286, -15771), (34286, 15771), (24000, 26057), (-24000, 26057), (-34286, 15771), (-34286, -15771)]
+
+[obstacles]
+members = [
+    { id = pier_1, position_xz_mm = (24686, 0), half_extents_xz_mm = (3086, 4114), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (-27429, 11657), half_extents_xz_mm = (2057, 3429), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_3, position_xz_mm = (-27429, -11657), half_extents_xz_mm = (2057, 3429), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 291 }
+members = [
+    { id = player_one, position_xyz_mm = (-8043, 0, 3429) },
+    { id = player_two, position_xyz_mm = (-7043, 0, 3429) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (1371, 0, 0) },
+    { id = first, position_xyz_mm = (8229, 0, -4114) },
+    { id = second, position_xyz_mm = (8914, 0, 5486) },
+    { id = third, position_xyz_mm = (-19200, 0, -10971) },
+    { id = basaltus, position_xyz_mm = (6857, 0, 3429) },
+    { id = astraea, position_xyz_mm = (4114, 0, -4800) },
+    { id = line, position_xyz_mm = (8229, 0, 0) },
+    { id = backline, position_xyz_mm = (-7543, 0, 686) },
+    { id = guard, position_xyz_mm = (-8229, 0, 6857) },
+    { id = fire_exit, position_xyz_mm = (4800, 0, -16457) },
+    { id = far_exit, position_xyz_mm = (-17143, 0, 15086) },
+    { id = march_1, position_xyz_mm = (-32914, 0, -4114) },
+    { id = march_2, position_xyz_mm = (-32914, 0, -2057) },
+    { id = march_3, position_xyz_mm = (-32914, 0, 0) },
+    { id = march_4, position_xyz_mm = (-32914, 0, 2057) },
+    { id = march_5, position_xyz_mm = (-32914, 0, 4114) },
+    { id = march_6, position_xyz_mm = (-32914, 0, 6171) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (-7543, 3429) },
+    { id = supplies, position_xz_mm = (-6857, 4800) },
+]
+
+[site_set gap]
+members = [march_1, march_2, march_3, march_4, march_5, march_6]

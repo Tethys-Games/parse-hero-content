@@ -1,0 +1,22 @@
+ability cleanse_magic
+controllers = [player]
+description = "Clear a Kindling or pass your Bloom after two seconds. Bloom transfers at most four times."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = cleanse_magic
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

@@ -1,0 +1,215 @@
+encounter kathris
+map = kathris
+player_health = 1000
+
+# H7U, H7T, H7M. Choose the origin of each soul. Create travel time for the raid, then decide if the final wave can be beaten by killing Kathris first.
+# One Malady per soul. A surviving unarrived soul also discharges when Tether closes.
+# Center change uses an interruptible collision-checked rush. Bolt reduces healing for 15 s.
+[role kathris]
+npc = kathris
+site = front
+work_per_human = 4500
+opening_work = 1800
+defenders = [first]
+contact_threat = 200
+taunt_ms = 2200
+stations = [{ during = first_tether, site = channel, rush_ms = 1100 }, { during = second_tether, site = channel, rush_ms = 1100 }, { during = last_tether, site = channel, rush_ms = 1100 }]
+member_windows = [{ member = terror, during = [first_tether, second_tether, last_tether] }, { member = claw, unless_during = [first_tether, second_tether, last_tether] }, { member = shriek, unless_during = [first_tether, second_tether, last_tether] }]
+
+[role first]
+npc = defender
+site = first
+alliance = party
+recovery = 77
+required_for_victory = false
+station = first
+stations = [{ during = first_tether, site = east }, { during = second_tether, site = west }, { during = last_tether, site = north }]
+
+[role faint_soul]
+npc = faint_soul
+site = west_home
+work_per_human = 170
+split_work_by = rip_five
+
+[role lost_soul]
+npc = lost_soul
+site = high_home
+work_per_human = 210
+split_work_by = rip_eight
+
+[role dark_soul]
+npc = dark_soul
+site = east_home
+work_per_human = 260
+split_work_by = rip_ten
+
+[composition/pull]
+roles = [kathris, first, faint_soul, lost_soul, dark_soul]
+deadline_ms = 235000
+human_recovery = 25
+
+[visit bolt]
+offset_ms = 5000
+duration_ms = 100
+repeat_ms = 51000
+count = 5
+
+[selection shrouding_bolt]
+visit = bolt
+source = kathris
+order = focus
+allies = [first]
+action = strike
+hit = { ability = shroud, entry = hit }
+unless_during = [first_tether, second_tether, last_tether]
+
+[field shrouded]
+after_selection = shrouding_bolt
+place = contact
+carry_ms = 15000
+healing_loss_percent = 10
+
+[visit curse]
+offset_ms = 16000
+duration_ms = 100
+repeat_ms = 51000
+count = 5
+
+[selection minds]
+visit = curse
+source = kathris
+order = seeded
+count = 5
+reference_humans = 19
+unless_during = [first_tether, second_tether, last_tether]
+
+[field tortured_minds]
+after_selection = minds
+place = carrier
+carry_ms = 10000
+carry_damage = 40
+carry_pulse_ms = 2000
+cure_grant = release_curse
+
+[visit haunt]
+offset_ms = 21000
+duration_ms = 100
+repeat_ms = 51000
+count = 5
+
+[selection haunted]
+visit = haunt
+source = kathris
+order = seeded
+count = 100
+unless_during = [first_tether, second_tether, last_tether]
+
+[field haunt]
+after_selection = haunted
+place = carrier
+carry_ms = 5000
+carry_pulse_ms = 1000
+carry_damage = 106
+
+[visit first_tether]
+duration_ms = 30000
+at_work = { role = kathris, remaining = 1350 }
+
+[selection rip_five]
+visit = first_tether
+source = kathris
+order = seeded
+count = 5
+reference_humans = 19
+
+[field drop_rip_five]
+after_selection = rip_five
+place = carrier
+carry_ms = 5000
+lifetime_ms = 33
+radius_mm = 3429
+damage = 300
+freeze_ms = 1000
+residue_ms = 230000
+reentry_ms = 1000
+include_party = true
+
+[wave_schedule faint_soul]
+at_field = drop_rip_five
+roles = [faint_soul]
+lanes = west_lane
+entry_ms = 100
+count = 5
+
+[visit second_tether]
+duration_ms = 30000
+at_work = { role = kathris, remaining = 900 }
+queue_after = first_tether
+minimum_spacing_ms = 36000
+
+[selection rip_eight]
+visit = second_tether
+source = kathris
+order = seeded
+count = 8
+reference_humans = 19
+
+[field drop_rip_eight]
+after_selection = rip_eight
+place = carrier
+carry_ms = 5000
+lifetime_ms = 33
+radius_mm = 3429
+damage = 300
+freeze_ms = 1000
+residue_ms = 230000
+reentry_ms = 1000
+include_party = true
+
+[wave_schedule lost_soul]
+at_field = drop_rip_eight
+roles = [lost_soul]
+lanes = high_lane
+entry_ms = 100
+count = 8
+
+[visit last_tether]
+duration_ms = 30000
+at_work = { role = kathris, remaining = 450 }
+queue_after = second_tether
+minimum_spacing_ms = 36000
+
+[selection rip_ten]
+visit = last_tether
+source = kathris
+order = seeded
+count = 10
+reference_humans = 19
+
+[field drop_rip_ten]
+after_selection = rip_ten
+place = carrier
+carry_ms = 5000
+lifetime_ms = 33
+radius_mm = 3429
+damage = 300
+freeze_ms = 1000
+residue_ms = 230000
+reentry_ms = 1000
+include_party = true
+
+[wave_schedule dark_soul]
+at_field = drop_rip_ten
+roles = [dark_soul]
+lanes = east_lane
+entry_ms = 100
+count = 10
+
+[interaction/grant_choices supplies]
+site = offer_interrupt
+range_mm = 3500
+personal_tools = [{ id = interrupt, slot = 1 }, { id = release_curse, slot = 2 }, { id = shock, slot = 3 }, { id = sweep, slot = 4 }]
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

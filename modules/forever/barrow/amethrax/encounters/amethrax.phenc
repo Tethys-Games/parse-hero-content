@@ -1,0 +1,247 @@
+encounter amethrax
+map = amethrax
+player_health = 1000
+
+# B5U, B5T, B5M. Use the wall to limit the throw, wait for the new defender and walk the boss off each permanent crystal.
+# Use three Breakers, +33% wounds and two Geode pulses per cycle. Fragments share the pulse cost.
+
+[role amethrax]
+npc = amethrax
+site = front
+defenders = [first, second]
+contact_threat = 110
+taunt_ms = 2400
+work_per_human = 2070
+
+[role first]
+npc = defender
+site = first
+station = first
+stations = [{ during = walk_1, site = spare_1, assigned = false }, { during = walk_1, site = hold_1, assigned = true }, { during = walk_2, site = spare_2, assigned = false }, { during = walk_2, site = hold_2, assigned = true }, { during = walk_3, site = spare_3, assigned = false }, { during = walk_3, site = hold_3, assigned = true }, { during = walk_4, site = spare_4, assigned = false }, { during = walk_4, site = hold_4, assigned = true }, { during = walk_5, site = spare_5, assigned = false }, { during = walk_5, site = hold_5, assigned = true }, { during = walk_6, site = spare_6, assigned = false }, { during = walk_6, site = hold_6, assigned = true }, { during = walk_7, site = spare_7, assigned = false }, { during = walk_7, site = hold_7, assigned = true }]
+required_for_victory = false
+alliance = party
+recovery = 91
+
+[role second]
+npc = defender
+site = second
+station = second
+stations = [{ during = walk_1, site = wait_1, assigned = false }, { during = walk_1, site = relief_1, assigned = true }, { during = walk_2, site = wait_2, assigned = false }, { during = walk_2, site = relief_2, assigned = true }, { during = walk_3, site = wait_3, assigned = false }, { during = walk_3, site = relief_3, assigned = true }, { during = walk_4, site = wait_4, assigned = false }, { during = walk_4, site = relief_4, assigned = true }, { during = walk_5, site = wait_5, assigned = false }, { during = walk_5, site = relief_5, assigned = true }, { during = walk_6, site = wait_6, assigned = false }, { during = walk_6, site = relief_6, assigned = true }, { during = walk_7, site = wait_7, assigned = false }, { during = walk_7, site = relief_7, assigned = true }]
+required_for_victory = false
+alliance = party
+recovery = 91
+
+[composition/pull]
+roles = [amethrax, first, second]
+deadline_ms = 244000
+human_recovery = 34
+
+[visit walk_1]
+offset_ms = 30000
+duration_ms = 31000
+
+[visit walk_2]
+offset_ms = 61000
+duration_ms = 31000
+
+[visit walk_3]
+offset_ms = 91000
+duration_ms = 31000
+
+[visit walk_4]
+offset_ms = 122000
+duration_ms = 31000
+
+[visit walk_5]
+offset_ms = 152000
+duration_ms = 31000
+
+[visit walk_6]
+offset_ms = 183000
+duration_ms = 31000
+
+[visit walk_7]
+offset_ms = 213000
+duration_ms = 31000
+
+[visit geode_opening]
+offset_ms = 6000
+repeat_ms = 61000
+count = 4
+duration_ms = 1000
+
+[field geode_opening]
+visit = geode_opening
+role = amethrax
+radius_mm = 100000
+lifetime_ms = 30
+damage = 200
+include_party = true
+
+[field fragments_opening]
+marker = scatter
+visit = geode_opening
+role = amethrax
+radius_mm = 100000
+lifetime_ms = 5000
+arm_ms = 1000
+pulse_ms = 1000
+damage = 56
+include_party = true
+
+[visit geode_echo]
+offset_ms = 18000
+repeat_ms = 61000
+count = 4
+duration_ms = 1000
+
+[field geode_echo]
+visit = geode_echo
+role = amethrax
+radius_mm = 100000
+lifetime_ms = 30
+damage = 200
+include_party = true
+
+[field fragments_echo]
+marker = scatter
+visit = geode_echo
+role = amethrax
+radius_mm = 100000
+lifetime_ms = 5000
+arm_ms = 1000
+pulse_ms = 1000
+damage = 56
+include_party = true
+
+[visit attunement]
+offset_ms = 30000
+repeat_ms = 61000
+count = 4
+duration_ms = 1000
+
+[field attunement]
+marker = gather
+visit = attunement
+role = amethrax
+radius_mm = 17143
+warning_ms = 3000
+arm_ms = 1000
+pulse_ms = 1000
+damage = 220
+include_party = true
+
+[visit expulsion]
+offset_ms = 61000
+repeat_ms = 61000
+count = 3
+duration_ms = 1000
+
+[field expulsion]
+marker = scatter
+visit = expulsion
+role = amethrax
+radius_mm = 17143
+warning_ms = 3000
+arm_ms = 1000
+pulse_ms = 1000
+damage = 220
+include_party = true
+
+[visit breaker_one]
+offset_ms = 40000
+repeat_ms = 61000
+count = 4
+duration_ms = 1000
+
+[selection breaker_one]
+visit = breaker_one
+source = amethrax
+action = frontal
+order = focus
+allies = [first, second]
+range_mm = 8229
+angle_cdeg = 8500
+requires_sight = true
+warning_ms = 1000
+hit = { ability = crystal_breaker, entry = hit }
+share = false
+throw_mm = 20571
+throw_ms = 1000
+clear_threat = true
+exchange = true
+
+[visit breaker_two]
+offset_ms = 50000
+repeat_ms = 61000
+count = 4
+duration_ms = 1000
+
+[selection breaker_two]
+visit = breaker_two
+source = amethrax
+action = frontal
+order = focus
+allies = [first, second]
+range_mm = 8229
+angle_cdeg = 8500
+requires_sight = true
+warning_ms = 1000
+hit = { ability = crystal_breaker, entry = hit }
+share = false
+throw_mm = 20571
+throw_ms = 1000
+clear_threat = true
+exchange = true
+
+[visit breaker_three]
+offset_ms = 60000
+repeat_ms = 61000
+count = 4
+duration_ms = 1000
+
+[selection breaker_three]
+visit = breaker_three
+source = amethrax
+action = frontal
+order = focus
+allies = [first, second]
+range_mm = 8229
+angle_cdeg = 8500
+requires_sight = true
+warning_ms = 1000
+hit = { ability = crystal_breaker, entry = hit }
+share = false
+throw_mm = 20571
+throw_ms = 1000
+clear_threat = true
+exchange = true
+
+[link/tempo jagged_wounds]
+trigger = contact
+selection = breaker_one
+second_selection = breaker_two
+third_selection = breaker_three
+duration_ms = 15000
+percent = 33
+limit = 1
+
+[visit first_geode_tell]
+signal_from = amethrax
+signal = brace
+offset_ms = 3000
+duration_ms = 3000
+repeat_ms = 61000
+count = 4
+
+[visit second_geode_tell]
+signal_from = amethrax
+signal = brace
+offset_ms = 15000
+duration_ms = 3000
+repeat_ms = 61000
+count = 4
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

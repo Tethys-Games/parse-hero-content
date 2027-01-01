@@ -1,0 +1,9 @@
+npc heart
+behavior = hold
+radius_mm = 450
+height_mm = 1800
+health = 85
+
+
+[classification]
+actor = [enchanted]

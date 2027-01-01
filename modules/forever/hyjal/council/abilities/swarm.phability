@@ -1,0 +1,24 @@
+ability swarm
+controllers = [ai]
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 60000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = swarm
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

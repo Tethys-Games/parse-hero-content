@@ -1,0 +1,39 @@
+map sorrow
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(30171, 0), (29589, 5883), (27874, 11547), (25083, 16766), (21333, 21333), (16766, 25083), (11547, 27874), (5883, 29589), (0, 30171), (-5883, 29589), (-11547, 27874), (-16766, 25083), (-21333, 21333), (-25083, 16766), (-27874, 11547), (-29589, 5883), (-30171, 0), (-29589, -5883), (-27874, -11547), (-25083, -16766), (-21333, -21333), (-16766, -25083), (-11547, -27874), (-5883, -29589), (0, -30171), (5883, -29589), (11547, -27874), (16766, -25083), (21333, -21333), (25083, -16766), (27874, -11547), (29589, -5883)]
+
+[spawns]
+defaults = { yaw_degrees = 100 }
+members = [
+    { id = player_one, position_xyz_mm = (11157, 0, -2057) },
+    { id = player_two, position_xyz_mm = (12157, 0, -2057) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 0) },
+    { id = first, position_xyz_mm = (0, 0, -7543) },
+    { id = second, position_xyz_mm = (-17143, 0, 686) },
+    { id = west, position_xyz_mm = (-26743, 0, 1371) },
+    { id = south, position_xyz_mm = (-25371, 0, 10286) },
+    { id = north, position_xyz_mm = (-25371, 0, -7543) },
+    { id = guard, position_xyz_mm = (0, 0, -4114) },
+    { id = inlet, position_xyz_mm = (-17143, 0, 686) },
+    { id = curve, position_xyz_mm = (-16457, 0, 12343) },
+    { id = shore, position_xyz_mm = (-6171, 0, 19200) },
+    { id = rim, position_xyz_mm = (6857, 0, 19200) },
+    { id = alternate, position_xyz_mm = (-15086, 0, 1371) },
+    { id = west_approach, position_xyz_mm = (-14400, 0, 12343) },
+    { id = bend, position_xyz_mm = (-4114, 0, 19200) },
+    { id = returning, position_xyz_mm = (8914, 0, 19200) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (11657, -2057) },
+]
+
+[site_set inlets]
+members = [west, south, north]

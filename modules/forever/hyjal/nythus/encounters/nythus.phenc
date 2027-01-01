@@ -1,0 +1,182 @@
+encounter nythus
+map = nythus
+player_health = 1000
+
+# H12U, H12T, H12M. Isolate the farthest player, break real brambles and spend the Waking window. End with the dragon alive.
+# The supported head reaches the designed eastern contact edge at -3 yd.
+# Jereman is the relief defender. He guards the survivor on withdrawal if still alive.
+# One observed Dream. The 25 s includes the initial stun. Outburst trigger remains uncertain.
+[role nythus]
+npc = nythus
+site = front
+work_per_human = 3600
+exit_work = 360
+station = front
+defenders = [first, second]
+contact_threat = 180
+taunt_ms = 2200
+exchange_ms = 18000
+stun_during = [dream, waking]
+guard_windows = [{ during = waking, incoming_percent = 200 }]
+member_windows = [{ member = claw, during = [awake, resume] }, { member = breath, during = [awake, resume] }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 93
+station = contain
+
+[role second]
+npc = jereman
+site = second
+required_for_victory = false
+alliance = party
+recovery = 93
+station = second
+stations = [{ during = refuge, site = guard }]
+
+[role bait]
+npc = defender
+site = support
+required_for_victory = false
+alliance = party
+recovery = 39
+maximum_humans = 1
+station = support
+
+[role bramble]
+npc = bramble
+site = plant_0
+
+[composition/pull]
+roles = [nythus, first, second, bait, bramble]
+deadline_ms = 330000
+human_recovery = 39
+success_after_ms = 3000
+protect_after_credit = true
+
+[visit awake]
+duration_ms = 56000
+
+[visit sleep]
+offset_ms = 51000
+duration_ms = 5000
+signal_from = nythus
+signal = brace
+
+[visit drift]
+offset_ms = 56000
+duration_ms = 1000
+push_from = nythus
+speed_mm_per_second = 6857
+
+[visit dream]
+offset_ms = 56000
+duration_ms = 30000
+primary_per_second = 10
+
+[visit waking]
+offset_ms = 86000
+duration_ms = 10000
+
+[visit resume]
+offset_ms = 96000
+
+[visit lightning]
+offset_ms = 12000
+duration_ms = 2100
+repeat_ms = 16500
+count = 3
+
+[visit reawakened]
+offset_ms = 108000
+duration_ms = 2100
+repeat_ms = 16500
+count = 14
+
+[selection arc_lightning]
+visit = lightning
+source = nythus
+order = farthest
+allies = [first, second, bait]
+action = chain
+warning_ms = 2000
+hit = { ability = spark, entry = hit }
+jumps = 20
+jump_radius_mm = 8229
+numerator = 6
+denominator = 5
+rounding = nearest
+damage_cap = 4000
+
+[selection arc_reawakened]
+visit = reawakened
+source = nythus
+order = farthest
+allies = [first, second, bait]
+action = chain
+warning_ms = 2000
+hit = { ability = spark, entry = hit }
+jumps = 20
+jump_radius_mm = 8229
+numerator = 6
+denominator = 5
+rounding = nearest
+damage_cap = 4000
+
+[visit agony]
+offset_ms = 2000
+
+[field agony]
+visit = agony
+role = nythus
+radius_mm = 100000
+damage = 40
+pulse_ms = 2000
+include_party = true
+
+[visit embrace]
+offset_ms = 30000
+duration_ms = 100
+repeat_ms = 51000
+count = 6
+
+[link/restraint vines]
+visit = embrace
+source = nythus
+control = root
+release = bramble
+count = 5
+stun_ms = 3000
+duration_ms = 25000
+fatal = true
+pulse_ms = 1500
+pulse_damage = 114
+include_party = true
+reference_humans = 18
+
+[wave_schedule bindings]
+lanes = bindings
+entry_ms = 100
+release = bramble
+
+[visit refuge]
+duration_ms = 3000
+at_work = { role = nythus, remaining = 360 }
+
+[grant/interaction briar_cut]
+definition = briar_cut
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant briar_cut]
+site = offer_briar_cut
+range_mm = 3500
+grant = briar_cut
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

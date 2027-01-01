@@ -1,0 +1,10 @@
+effect volunteer_grace
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 10000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%

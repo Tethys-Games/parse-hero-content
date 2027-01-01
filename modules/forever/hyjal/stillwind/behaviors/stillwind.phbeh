@@ -1,0 +1,25 @@
+behavior stillwind
+initial_state = fight
+
+[state fight]
+policies = [enrage, attack]
+
+[policy/fixed enrage]
+invoke = enrage
+clock = combat_start
+first_after_ms = 2000
+repeat_ms = 2000
+
+[invoke enrage]
+member = enrage
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+
+[policy/fixed attack]
+invoke = attack
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 2000
+
+[invoke attack]
+member = attack
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }

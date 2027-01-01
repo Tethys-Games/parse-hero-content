@@ -1,0 +1,19 @@
+effect malady
+disposition = harmful
+dispel_category = none
+description = "Each escaped soul inflicts 48 damage every second for five seconds."
+
+[lifetime]
+duration_ms = 5000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 48
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = violet
+paint = shadow

@@ -1,0 +1,4 @@
+npc horror
+radius_mm = 620
+height_mm = 1900
+health = 155

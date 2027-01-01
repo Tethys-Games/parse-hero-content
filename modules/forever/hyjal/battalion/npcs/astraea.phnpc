@@ -1,0 +1,6 @@
+npc astraea
+behavior = astraea
+radius_mm = 640
+height_mm = 2400
+health = 715
+abilities = [cut, bolt]

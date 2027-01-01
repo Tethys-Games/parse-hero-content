@@ -1,0 +1,139 @@
+encounter khalith
+map = khalith
+player_health = 1000
+
+# B3U, B3T, B3M. Circle Arrax without letting Khalith touch the pursued player. Balance two independent bars before the survivor enrages.
+# Pursuit is held for the full selection. A catch within eight yards ends that chase.
+# Enrage grants the survivor a damaging pulse rather than an instant wipe.
+[role arrax]
+npc = arrax
+site = front
+work_per_human = 1290
+defenders = [first]
+contact_threat = 200
+taunt_ms = 2000
+
+[role khalith]
+npc = khalith
+site = support
+work_per_human = 860
+station = front
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 87
+station = hold
+
+[role cocoon]
+npc = cocoon
+site = bond
+
+[composition/pull]
+roles = [arrax, khalith, first, cocoon]
+deadline_ms = 216000
+human_recovery = 26
+
+[visit run]
+offset_ms = 1000
+duration_ms = 21000
+repeat_ms = 21000
+count = 11
+
+[selection chase]
+visit = run
+source = khalith
+order = nearest
+allies = [first]
+count = 1
+exclude_recent_ms = 22000
+fallback = nearest
+warning_ms = 1000
+
+[link/restraint wrap]
+visit = run
+source = khalith
+control = stun
+release = cocoon
+duration_ms = 20000
+pursue = chase
+kite_mm = 16457
+include_party = true
+catch_mm = 5486
+rise_after_ms = 4000
+rise_mm_per_tick = 50
+rise_mm = 7000
+fatal = true
+
+[wave_schedule silk]
+lanes = silk
+entry_ms = 100
+release = cocoon
+
+[visit skirts]
+offset_ms = 33
+duration_ms = 215967
+
+[field woven_web]
+visit = skirts
+site = front
+radius_mm = 32229
+inner_radius_mm = 22629
+lifetime_ms = 215967
+speed_permille = 450
+
+[visit plague]
+offset_ms = 20000
+duration_ms = 500
+repeat_ms = 25000
+count = 8
+
+[selection ruinous_blight]
+visit = plague
+source = arrax
+order = nearest
+count = 100
+action = strike
+hit = { ability = blight, entry = hit }
+
+[field venom]
+after_selection = ruinous_blight
+place = carrier
+carry_ms = 15000
+carry_damage = 130
+carry_pulse_ms = 3000
+cure_grant = cure
+
+[visit enrage]
+offset_ms = 10000
+duration_ms = 100
+repeat_ms = 3000
+count = 69
+first_defeat = [arrax, khalith]
+
+[selection arrax_fury]
+visit = enrage
+source = arrax
+order = nearest
+count = 1
+action = strike
+hit = { ability = fury, entry = hit }
+
+[selection khalith_fury]
+visit = enrage
+source = khalith
+order = nearest
+count = 1
+action = strike
+hit = { ability = fury, entry = hit }
+
+[interaction/grant_choices supplies]
+site = offer_slow
+range_mm = 3500
+personal_tools = [{ id = slow, slot = 1 }, { id = cure, slot = 2 }, { id = web_shot, slot = 3 }]
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

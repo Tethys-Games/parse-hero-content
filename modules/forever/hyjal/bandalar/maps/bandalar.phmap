@@ -1,0 +1,39 @@
+map bandalar
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(27429, 0), (26901, 5349), (25344, 10498), (22807, 15237), (19392, 19392), (15237, 22807), (10498, 25344), (5349, 26901), (0, 27429), (-5349, 26901), (-10498, 25344), (-15237, 22807), (-19392, 19392), (-22807, 15237), (-25344, 10498), (-26901, 5349), (-27429, 0), (-26901, -5349), (-25344, -10498), (-22807, -15237), (-19392, -19392), (-15237, -22807), (-10498, -25344), (-5349, -26901), (0, -27429), (5349, -26901), (10498, -25344), (15237, -22807), (19392, -19392), (22807, -15237), (25344, -10498), (26901, -5349)]
+
+[spawns]
+defaults = { yaw_degrees = 270 }
+members = [
+    { id = player_one, position_xyz_mm = (4300, 0, 0) },
+    { id = player_two, position_xyz_mm = (5300, 0, 0) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (12343, 0, 0) },
+    { id = first, position_xyz_mm = (19200, 0, 0) },
+    { id = second, position_xyz_mm = (2743, 0, 8229) },
+    { id = bark_1, position_xyz_mm = (23424, 0, 5239) },
+    { id = bark_2, position_xyz_mm = (10505, 0, 21579) },
+    { id = bark_3, position_xyz_mm = (-10320, 0, 21669) },
+    { id = bark_4, position_xyz_mm = (-23376, 0, 5445) },
+    { id = bark_5, position_xyz_mm = (-18830, 0, -14880) },
+    { id = bark_6, position_xyz_mm = (-103, 0, -24000) },
+    { id = bark_7, position_xyz_mm = (18699, 0, -15045) },
+    { id = guard, position_xyz_mm = (15086, 0, 0) },
+    { id = pack, position_xyz_mm = (4800, 0, 1371) },
+    { id = nearby, position_xyz_mm = (3429, 0, -686) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (4800, 0) },
+    { id = offer_magic_cleanse, position_xz_mm = (5486, 686) },
+    { id = offer_sweep, position_xz_mm = (4114, 686) },
+]
+
+[site_set grove]
+members = [bark_1, bark_2, bark_3, bark_4, bark_5, bark_6, bark_7]

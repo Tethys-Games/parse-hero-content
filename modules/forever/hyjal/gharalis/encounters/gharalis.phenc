@@ -1,0 +1,557 @@
+encounter gharalis
+map = gharalis
+player_health = 1000
+
+# H6U, H6T, H6M. Cross the waterline only after the boil. Preserve Kathris’s actual remaining health across each new husk.
+# Four pearl sockets already filled (one original, three returned). No attunement chore on Retry.
+# The first window can finish the practice. Allow three exposures in sequence up to the local deadline.
+# Provisionally, the waterline is 32 yd from the center, unsafe for two seconds after the scream.
+[role husk]
+npc = gharalis
+site = front
+work_per_human = 950
+required_for_victory = false
+defenders = [first, second]
+contact_threat = 220
+taunt_ms = 2400
+member_windows = [{ member = claw, during = [husk] }]
+
+[role renewal]
+npc = gharalis
+site = return_west
+work_per_human = 950
+required_for_victory = false
+defenders = [first, second]
+contact_threat = 220
+taunt_ms = 2400
+available_during = [renewal]
+guard_windows = [{ during = renewal, incoming_percent = 120 }]
+member_windows = [{ member = claw, during = [renewal] }]
+
+[role last_shell]
+npc = gharalis
+site = return_south
+work_per_human = 950
+required_for_victory = false
+defenders = [first, second]
+contact_threat = 220
+taunt_ms = 2400
+available_during = [last_shell]
+guard_windows = [{ during = last_shell, incoming_percent = 120 }]
+member_windows = [{ member = claw, during = [last_shell] }]
+
+[role ghost]
+npc = kathris
+site = shoal
+work_per_human = 1050
+station = shoal
+stations = [{ during = flight, site = exit_east, rush_ms = 2500 }]
+exit_work = 420
+defenders = [second, first]
+contact_threat = 180
+taunt_ms = 2500
+available_during = [breach_1, breach_2, breach_3]
+member_windows = [{ member = wail, during = [breach_1, breach_2, breach_3] }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 83
+station = stand_0
+stations = [{ during = bath_1, site = wash_1 }, { during = bath_2, site = wash_2 }, { during = bath_3, site = wash_3 }, { during = turn_1, site = stand_1 }, { during = turn_2, site = stand_2 }, { during = turn_3, site = stand_3 }, { during = bath_renewal, site = wash_0 }, { during = bath_last, site = wash_2 }, { during = renewal, site = stand_2 }, { during = last_shell, site = stand_3 }, { during = western, site = stand_4 }, { during = central, site = stand_0 }, { during = northern, site = stand_1 }, { during = breach_1, site = mid_east }, { during = breach_2, site = mid_east }, { during = breach_3, site = mid_east }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 83
+station = reserve
+stations = [{ during = bath_1, site = rinse_1 }, { during = bath_2, site = rinse_2 }, { during = bath_3, site = rinse_3 }, { during = turn_1, site = rest_1 }, { during = turn_2, site = rest_2 }, { during = turn_3, site = rest_3 }, { during = bath_renewal, site = rinse_0 }, { during = bath_last, site = rinse_2 }, { during = renewal, site = rest_2 }, { during = last_shell, site = rest_3 }, { during = western, site = rest_4 }, { during = central, site = rest_0 }, { during = northern, site = rest_1 }, { during = breach_1, site = mid_west }, { during = breach_2, site = mid_west }, { during = breach_3, site = mid_west }]
+
+[composition/pull]
+roles = [husk, renewal, last_shell, ghost, first, second]
+deadline_ms = 210000
+human_recovery = 30
+deadline_at_end_of = breach_3
+success_after_ms = 3000
+
+[visit husk]
+
+[visit breach_1]
+duration_ms = 30000
+after_defeat = husk
+
+[visit renewal]
+after_visit = breach_1
+offset_ms = 30000
+
+[visit breach_2]
+duration_ms = 30000
+after_defeat = renewal
+
+[visit last_shell]
+after_visit = breach_2
+offset_ms = 30000
+
+[visit breach_3]
+duration_ms = 30000
+after_defeat = last_shell
+
+[visit flight]
+duration_ms = 3000
+at_work = { role = ghost, remaining = 420 }
+
+[field piercing_wail]
+visit = flight
+site = shoal
+radius_mm = 100000
+lifetime_ms = 33
+damage = 150
+include_party = true
+
+[visit scream_1]
+after_visit = husk
+offset_ms = 14000
+duration_ms = 2200
+repeat_ms = 30000
+count = 7
+until_visit = breach_1
+signal_from = husk
+signal = brace
+
+[field shock_1]
+visit = scream_1
+site = shoal
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 160
+lifetime_ms = 33
+
+[field bleed_1]
+visit = scream_1
+site = shoal
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 41
+arm_ms = 2000
+lifetime_ms = 30000
+pulse_ms = 2000
+
+[visit boil_1]
+after_visit = husk
+offset_ms = 16000
+duration_ms = 2000
+repeat_ms = 30000
+count = 7
+until_visit = breach_1
+
+[visit miasma_1]
+after_visit = husk
+offset_ms = 14000
+duration_ms = 9000
+repeat_ms = 18000
+count = 11
+until_visit = breach_1
+
+[selection taint_1]
+visit = miasma_1
+source = husk
+order = seeded
+seed = 3013
+allies = [first, second]
+count = 3
+reference_humans = 18
+
+[field sickness_1]
+after_selection = taint_1
+place = carrier
+carry_ms = 18000
+carry_pulse_ms = 2000
+carry_damage = 260
+splash_mm = 5486
+include_party = true
+speed_permille = 700
+
+[field water_1]
+visit = husk
+site = shoal
+radius_mm = 50000
+inner_radius_mm = 21943
+wash = sickness_1
+unsafe_during = boil_1
+damage = 160
+pulse_ms = 500
+include_party = true
+
+[selection spit_1]
+visit = miasma_1
+source = husk
+order = farthest
+allies = [first, second]
+count = 3
+
+[field acid_1]
+after_selection = spit_1
+place = lock
+warning_ms = 2700
+lifetime_ms = 40000
+pulse_ms = 1000
+damage = 150
+radius_mm = 4800
+include_party = true
+
+[visit bite_1]
+after_visit = husk
+offset_ms = 20000
+duration_ms = 100
+repeat_ms = 20000
+count = 10
+until_visit = breach_1
+
+[selection bite_1]
+visit = bite_1
+source = husk
+order = focus
+fallback = nearest
+allies = [first, second]
+action = strike
+exchange = true
+range_mm = 5000
+hit = { ability = vicious_bite, entry = hit }
+
+[field wound_1]
+after_selection = bite_1
+place = carrier
+include_party = true
+carry_ms = 10100
+carry_damage = 30
+carry_pulse_ms = 2000
+
+[visit scream_2]
+after_visit = renewal
+offset_ms = 14000
+duration_ms = 2200
+repeat_ms = 30000
+count = 6
+until_visit = breach_2
+signal_from = renewal
+signal = brace
+
+[field shock_2]
+visit = scream_2
+site = shoal
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 160
+lifetime_ms = 33
+
+[field bleed_2]
+visit = scream_2
+site = shoal
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 41
+arm_ms = 2000
+lifetime_ms = 30000
+pulse_ms = 2000
+
+[visit boil_2]
+after_visit = renewal
+offset_ms = 16000
+duration_ms = 2000
+repeat_ms = 30000
+count = 6
+until_visit = breach_2
+
+[visit miasma_2]
+after_visit = renewal
+offset_ms = 14000
+duration_ms = 9000
+repeat_ms = 18000
+count = 10
+until_visit = breach_2
+
+[selection taint_2]
+visit = miasma_2
+source = renewal
+order = seeded
+seed = 3008
+allies = [first, second]
+count = 3
+reference_humans = 18
+
+[field sickness_2]
+after_selection = taint_2
+place = carrier
+carry_ms = 18000
+carry_pulse_ms = 2000
+carry_damage = 260
+splash_mm = 5486
+include_party = true
+speed_permille = 700
+
+[field water_2]
+visit = renewal
+site = shoal
+radius_mm = 50000
+inner_radius_mm = 21943
+wash = sickness_2
+unsafe_during = boil_2
+damage = 160
+pulse_ms = 500
+include_party = true
+
+[selection spit_2]
+visit = miasma_2
+source = renewal
+order = farthest
+allies = [first, second]
+count = 3
+
+[field acid_2]
+after_selection = spit_2
+place = lock
+warning_ms = 2700
+lifetime_ms = 40000
+pulse_ms = 1000
+damage = 150
+radius_mm = 4800
+include_party = true
+
+[visit bite_2]
+after_visit = renewal
+offset_ms = 20000
+duration_ms = 100
+repeat_ms = 20000
+count = 8
+until_visit = breach_2
+
+[selection bite_2]
+visit = bite_2
+source = renewal
+order = focus
+fallback = nearest
+allies = [first, second]
+action = strike
+exchange = true
+range_mm = 5000
+hit = { ability = vicious_bite, entry = hit }
+
+[field wound_2]
+after_selection = bite_2
+place = carrier
+include_party = true
+carry_ms = 10100
+carry_damage = 30
+carry_pulse_ms = 2000
+
+[visit scream_3]
+after_visit = last_shell
+offset_ms = 14000
+duration_ms = 2200
+repeat_ms = 30000
+count = 5
+until_visit = breach_3
+signal_from = last_shell
+signal = brace
+
+[field shock_3]
+visit = scream_3
+site = shoal
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 160
+lifetime_ms = 33
+
+[field bleed_3]
+visit = scream_3
+site = shoal
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 41
+arm_ms = 2000
+lifetime_ms = 30000
+pulse_ms = 2000
+
+[visit boil_3]
+after_visit = last_shell
+offset_ms = 16000
+duration_ms = 2000
+repeat_ms = 30000
+count = 5
+until_visit = breach_3
+
+[visit miasma_3]
+after_visit = last_shell
+offset_ms = 14000
+duration_ms = 9000
+repeat_ms = 18000
+count = 8
+until_visit = breach_3
+
+[selection taint_3]
+visit = miasma_3
+source = last_shell
+order = seeded
+seed = 3010
+allies = [first, second]
+count = 3
+reference_humans = 18
+
+[field sickness_3]
+after_selection = taint_3
+place = carrier
+carry_ms = 18000
+carry_pulse_ms = 2000
+carry_damage = 260
+splash_mm = 5486
+include_party = true
+speed_permille = 700
+
+[field water_3]
+visit = last_shell
+site = shoal
+radius_mm = 50000
+inner_radius_mm = 21943
+wash = sickness_3
+unsafe_during = boil_3
+damage = 160
+pulse_ms = 500
+include_party = true
+
+[selection spit_3]
+visit = miasma_3
+source = last_shell
+order = farthest
+allies = [first, second]
+count = 3
+
+[field acid_3]
+after_selection = spit_3
+place = lock
+warning_ms = 2700
+lifetime_ms = 40000
+pulse_ms = 1000
+damage = 150
+radius_mm = 4800
+include_party = true
+
+[visit bite_3]
+after_visit = last_shell
+offset_ms = 20000
+duration_ms = 100
+repeat_ms = 20000
+count = 7
+until_visit = breach_3
+
+[selection bite_3]
+visit = bite_3
+source = last_shell
+order = focus
+fallback = nearest
+allies = [first, second]
+action = strike
+exchange = true
+range_mm = 5000
+hit = { ability = vicious_bite, entry = hit }
+
+[field wound_3]
+after_selection = bite_3
+place = carrier
+include_party = true
+carry_ms = 10100
+carry_damage = 30
+carry_pulse_ms = 2000
+
+[visit bath_1]
+offset_ms = 14100
+duration_ms = 7350
+repeat_ms = 54000
+count = 4
+until_visit = breach_1
+
+[visit turn_1]
+offset_ms = 21450
+duration_ms = 10650
+repeat_ms = 54000
+count = 4
+until_visit = breach_1
+
+[visit bath_2]
+offset_ms = 32100
+duration_ms = 7350
+repeat_ms = 54000
+count = 4
+until_visit = breach_1
+
+[visit turn_2]
+offset_ms = 39450
+duration_ms = 8300
+repeat_ms = 54000
+count = 4
+until_visit = breach_1
+
+[visit bath_3]
+offset_ms = 50100
+duration_ms = 7350
+repeat_ms = 54000
+count = 3
+until_visit = breach_1
+
+[visit turn_3]
+offset_ms = 57450
+duration_ms = 10650
+repeat_ms = 54000
+count = 3
+until_visit = breach_1
+
+[visit bath_renewal]
+after_visit = miasma_2
+offset_ms = 100
+duration_ms = 8500
+each_visit = true
+until_visit = breach_2
+
+[visit bath_last]
+after_visit = miasma_3
+offset_ms = 100
+duration_ms = 8500
+each_visit = true
+until_visit = breach_3
+
+[visit western]
+after_visit = renewal
+offset_ms = 22500
+duration_ms = 9600
+repeat_ms = 54000
+count = 3
+until_visit = breach_2
+
+[visit central]
+after_visit = renewal
+offset_ms = 40500
+duration_ms = 9600
+repeat_ms = 54000
+count = 3
+until_visit = breach_2
+
+[visit northern]
+after_visit = renewal
+offset_ms = 58500
+duration_ms = 9600
+repeat_ms = 54000
+count = 3
+until_visit = breach_2
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

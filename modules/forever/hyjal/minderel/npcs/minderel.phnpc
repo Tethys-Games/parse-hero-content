@@ -1,0 +1,6 @@
+npc minderel
+behavior = minderel
+radius_mm = 640
+height_mm = 2400
+health = 1670
+abilities = [cut, moonfire, bloom, wither, enfeeble, faerie_fire]

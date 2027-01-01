@@ -1,0 +1,32 @@
+map khalith
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(29486, 0), (28917, 5753), (27243, 11287), (24514, 16382), (20853, 20853), (16382, 24514), (11287, 27243), (5753, 28917), (0, 29486), (-5753, 28917), (-11287, 27243), (-16382, 24514), (-20853, 20853), (-24514, 16382), (-27243, 11287), (-28917, 5753), (-29486, 0), (-28917, -5753), (-27243, -11287), (-24514, -16382), (-20853, -20853), (-16382, -24514), (-11287, -27243), (-5753, -28917), (0, -29486), (5753, -28917), (11287, -27243), (16382, -24514), (20853, -20853), (24514, -16382), (27243, -11287), (28917, -5753)]
+
+[spawns]
+defaults = { yaw_degrees = 319 }
+members = [
+    { id = player_one, position_xyz_mm = (-9414, 0, 10286) },
+    { id = player_two, position_xyz_mm = (-8414, 0, 10286) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 0) },
+    { id = first, position_xyz_mm = (0, 0, -6857) },
+    { id = support, position_xyz_mm = (-14400, 0, -3429) },
+    { id = hold, position_xyz_mm = (0, 0, -2743) },
+    { id = bond, position_xyz_mm = (-18514, 0, -5486) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (-8914, 10286) },
+    { id = offer_slow, position_xz_mm = (-8914, 10286) },
+    { id = offer_cure, position_xz_mm = (-8229, 10286) },
+    { id = offer_web_shot, position_xz_mm = (-7543, 10286) },
+]
+
+[site_set silk]
+members = [bond]

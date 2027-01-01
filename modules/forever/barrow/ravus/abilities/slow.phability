@@ -1,0 +1,27 @@
+ability slow
+controllers = [player]
+description = "Slow the charms on marked allies in 12 m by 65% for 6 s."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/facing_cone]
+query = { subject = recipient, all = [enchanted] }
+range_mm = 12000
+facing_degrees = 360
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = slow
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice

@@ -1,0 +1,6 @@
+npc songwood
+behavior = songwood
+radius_mm = 550
+height_mm = 2200
+health = 2940
+class = songwood

@@ -1,0 +1,6 @@
+npc arrax
+behavior = arrax
+radius_mm = 1120
+height_mm = 2600
+health = 1290
+abilities = [claw, pierce]

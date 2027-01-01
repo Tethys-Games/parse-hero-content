@@ -1,0 +1,6 @@
+npc treant
+behavior = treant
+radius_mm = 450
+height_mm = 1700
+health = 32
+abilities = [limb]

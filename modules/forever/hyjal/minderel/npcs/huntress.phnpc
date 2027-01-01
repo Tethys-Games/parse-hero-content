@@ -1,0 +1,6 @@
+npc huntress
+behavior = huntress
+radius_mm = 640
+height_mm = 2400
+health = 720
+abilities = [cut]

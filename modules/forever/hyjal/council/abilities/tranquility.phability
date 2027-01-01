@@ -1,0 +1,33 @@
+ability tranquility
+controllers = [ai]
+description = "Interrupt before the first heal, or stop the remaining pulses."
+
+[activation/paid_channel]
+category = spell
+cost = 0
+cooldown_ms = 0
+windup_ms = 1500
+duration_ms = 11533
+pulse_count = 10
+first_pulse_ms = 2500
+pulse_interval_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 86
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = green
+paint = nature

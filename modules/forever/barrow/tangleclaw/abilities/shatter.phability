@@ -1,0 +1,33 @@
+ability shatter
+controllers = [player]
+description = "Break a prison within 12 m for 45 damage."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+query = { subject = recipient, all = [encased] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 45
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [neutral]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral

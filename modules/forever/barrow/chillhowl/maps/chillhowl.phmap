@@ -1,0 +1,36 @@
+map chillhowl
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-24000, -29829), (24000, -29829), (37714, -16114), (37714, 16114), (24000, 29829), (-24000, 29829), (-37714, 16114), (-37714, -16114)]
+
+[obstacles]
+members = [
+    { id = pier_1, position_xz_mm = (686, 18514), half_extents_xz_mm = (3086, 4800), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (-30171, 5486), half_extents_xz_mm = (2400, 3771), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 25 }
+members = [
+    { id = player_one, position_xyz_mm = (-10100, 0, -4114) },
+    { id = player_two, position_xyz_mm = (-9100, 0, -4114) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (-16457, 0, -18514) },
+    { id = first, position_xyz_mm = (-16457, 0, -24686) },
+    { id = second, position_xyz_mm = (-6171, 0, -19200) },
+    { id = row_one, position_xyz_mm = (8914, 0, -18514) },
+    { id = row_two, position_xyz_mm = (26057, 0, -8229) },
+    { id = row_three, position_xyz_mm = (26057, 0, 12343) },
+    { id = guard_one, position_xyz_mm = (8914, 0, -20571) },
+    { id = guard_two, position_xyz_mm = (28114, 0, -8229) },
+    { id = guard_three, position_xyz_mm = (28114, 0, 12343) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (-9600, -4114) },
+]

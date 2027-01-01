@@ -1,0 +1,310 @@
+encounter council
+map = council
+player_health = 1000
+
+# H11U, H11T, H11M. Separate overlapping auras. Prevent actual healing of the shared pool while the western tank holds the Treants.
+# Each council member retains its own mitigation and cast clock on the shared balance.
+# Provisional Barkskin rotation begins on Sendariel. Tranquility pays ten separate pulses.
+[role sendariel]
+npc = sendariel
+site = orchard
+work_per_human = 4150
+guard_windows = [{ during = bark_sendariel, incoming_percent = 25 }]
+defenders = [first]
+contact_threat = 500
+taunt_ms = 3500
+
+[role baelin]
+npc = baelin
+site = den
+share_work_with = sendariel
+guard_windows = [{ during = bark_baelin, incoming_percent = 25 }, { during = compact, near = mave, within_mm = 13714, incoming_percent = 80 }, { during = exposed, incoming_percent = 125 }]
+defenders = [second]
+contact_threat = 500
+taunt_ms = 3500
+member_windows = [{ member = roar, during = [cry] }, { member = roar_two, during = [cry_two] }, { member = roar_three, during = [cry_three] }, { member = maul, during = [bear] }, { member = rake, during = [cat] }, { member = cut, unless_during = [cat, bear] }]
+
+[role mave]
+npc = mave
+site = sanctuary
+share_work_with = sendariel
+guard_windows = [{ during = bark_mave, incoming_percent = 25 }, { during = compact, near = baelin, within_mm = 13714, incoming_percent = 80 }]
+defenders = [third]
+contact_threat = 500
+taunt_ms = 3500
+
+[role starsong]
+npc = starsong
+site = spire
+share_work_with = sendariel
+guard_windows = [{ during = bark_starsong, incoming_percent = 25 }]
+defenders = [fourth]
+contact_threat = 500
+taunt_ms = 3500
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 89
+station = first
+gather = [treant]
+stations = [{ during = turn_west, site = west }, { during = turn_north, site = north }, { during = turn_east, site = east }, { during = turn_south, site = south }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 89
+station = second
+stations = [{ during = cat, site = flank }]
+
+[role third]
+npc = defender
+site = third
+required_for_victory = false
+alliance = party
+recovery = 89
+station = third
+
+[role fourth]
+npc = defender
+site = fourth
+required_for_victory = false
+alliance = party
+recovery = 89
+station = fourth
+
+[role treant]
+npc = treant
+site = tree_1
+work_per_human = 32
+
+[composition/pull]
+roles = [sendariel, baelin, mave, starsong, first, second, third, fourth, treant]
+deadline_ms = 355000
+human_recovery = 34
+
+[visit bark_sendariel]
+offset_ms = 11000
+duration_ms = 30000
+repeat_ms = 84000
+count = 5
+
+[visit bark_baelin]
+offset_ms = 32000
+duration_ms = 30000
+repeat_ms = 84000
+count = 4
+
+[visit bark_mave]
+offset_ms = 53000
+duration_ms = 30000
+repeat_ms = 84000
+count = 4
+
+[visit bark_starsong]
+offset_ms = 74000
+duration_ms = 30000
+repeat_ms = 84000
+count = 4
+
+# Four-second posts let the west tank outrun a rooted 1.5 s swing. A stalled kite can still be lethal.
+[visit turn_west]
+offset_ms = 20000
+duration_ms = 4000
+repeat_ms = 16000
+count = 21
+
+[visit turn_north]
+offset_ms = 24000
+duration_ms = 4000
+repeat_ms = 16000
+count = 21
+
+[visit turn_east]
+offset_ms = 28000
+duration_ms = 4000
+repeat_ms = 16000
+count = 21
+
+[visit turn_south]
+offset_ms = 32000
+duration_ms = 4000
+repeat_ms = 16000
+count = 21
+
+[visit plant]
+offset_ms = 16000
+duration_ms = 7000
+repeat_ms = 40000
+count = 9
+
+[wave_schedule seeds]
+lanes = grove
+entry_ms = 100
+active_limit = 54
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_visit = plant, occurrence = 1, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 2, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 3, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 4, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 5, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 6, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 7, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 8, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+    { after_visit = plant, occurrence = 9, after_ms = 6000, start_lane = 1, members = [treant, treant, treant, treant, treant, treant], size = 6 },
+]
+
+[visit hurricane]
+offset_ms = 33000
+duration_ms = 13000
+repeat_ms = 49000
+count = 7
+
+[selection hurricane]
+visit = hurricane
+source = sendariel
+order = seeded
+seed = 544
+
+[field hurricane]
+after_selection = hurricane
+place = lock
+radius_mm = 6857
+warning_ms = 2350
+lifetime_ms = 10500
+pulse_ms = 3000
+damage = 200
+include_party = true
+
+[visit cat]
+offset_ms = 36000
+duration_ms = 15000
+repeat_ms = 70000
+count = 5
+
+[visit bear]
+offset_ms = 51000
+duration_ms = 15000
+repeat_ms = 70000
+count = 5
+
+[visit exposed]
+offset_ms = 66000
+duration_ms = 10000
+repeat_ms = 70000
+count = 5
+
+[visit compact]
+
+[visit cry]
+offset_ms = 61800
+duration_ms = 33
+repeat_ms = 70000
+count = 5
+
+[visit cry_two]
+offset_ms = 63800
+duration_ms = 33
+repeat_ms = 70000
+count = 5
+
+[visit cry_three]
+offset_ms = 65800
+duration_ms = 33
+repeat_ms = 70000
+count = 5
+
+[visit influence]
+offset_ms = 19000
+duration_ms = 600
+repeat_ms = 20000
+count = 17
+
+[field astral_influence]
+visit = influence
+role = starsong
+radius_mm = 13714
+damage = 90
+lifetime_ms = 33
+include_party = true
+
+[visit wrath]
+offset_ms = 12000
+duration_ms = 2300
+repeat_ms = 18000
+count = 20
+
+[selection arcane_wrath]
+visit = wrath
+source = starsong
+order = farthest
+warning_ms = 1850
+action = strike
+hit = { ability = wrath, entry = hit }
+
+[visit surge]
+offset_ms = 25500
+duration_ms = 2300
+repeat_ms = 27000
+count = 13
+
+[selection starsurge]
+visit = surge
+source = starsong
+order = seeded
+seed = 220
+
+[field surge]
+after_selection = starsurge
+place = lock
+radius_mm = 3429
+warning_ms = 2100
+lifetime_ms = 33
+damage = 325
+include_party = true
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 3500
+grants = [interrupt, cleanse_poison, cleanse_magic, slow, purge]
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_poison]
+definition = cleanse_poison
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction cleanse_magic]
+definition = cleanse_magic
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction slow]
+definition = slow
+slot = 4
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction purge]
+definition = purge
+slot = 5
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

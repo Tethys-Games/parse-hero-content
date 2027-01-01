@@ -1,0 +1,19 @@
+behavior dryad
+initial_state = fight
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (-7543, 3429)
+stop_distance_mm = 150
+
+[state fight]
+policies = [dryad_hit]
+
+[policy/fixed dryad_hit]
+invoke = dryad_hit
+first_after_ms = 1250
+repeat_ms = 2600
+
+[invoke dryad_hit]
+member = dryad_hit
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }

@@ -1,0 +1,14 @@
+effect shock
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+
+[constraint/bind]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = lightning

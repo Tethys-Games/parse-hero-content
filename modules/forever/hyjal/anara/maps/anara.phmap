@@ -1,0 +1,37 @@
+map anara
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(35657, 0), (34971, 6953), (32942, 13646), (29650, 19810), (25214, 25214), (19810, 29650), (13646, 32942), (6953, 34971), (0, 35657), (-6953, 34971), (-13646, 32942), (-19810, 29650), (-25214, 25214), (-29650, 19810), (-32942, 13646), (-34971, 6953), (-35657, 0), (-34971, -6953), (-32942, -13646), (-29650, -19810), (-25214, -25214), (-19810, -29650), (-13646, -32942), (-6953, -34971), (0, -35657), (6953, -34971), (13646, -32942), (19810, -29650), (25214, -25214), (29650, -19810), (32942, -13646), (34971, -6953)]
+
+[spawns]
+defaults = { yaw_degrees = 180 }
+members = [
+    { id = player_one, position_xyz_mm = (-500, 0, -25371) },
+    { id = player_two, position_xyz_mm = (500, 0, -25371) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, -16457) },
+    { id = first, position_xyz_mm = (0, 0, -8914) },
+    { id = second, position_xyz_mm = (8229, 0, -15086) },
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = south, position_xyz_mm = (0, 0, 16457) },
+    { id = north_hold, position_xyz_mm = (0, 0, -13714) },
+    { id = south_hold, position_xyz_mm = (0, 0, 13714) },
+    { id = one_hold, position_xyz_mm = (0, 0, 2743) },
+    { id = in_west, position_xyz_mm = (-6171, 0, -3429) },
+    { id = in_east, position_xyz_mm = (6171, 0, -3429) },
+    { id = out_west, position_xyz_mm = (-5486, 0, 2743) },
+    { id = out_east, position_xyz_mm = (5486, 0, 2743) },
+    { id = center_east, position_xyz_mm = (7543, 0, 3429) },
+    { id = center_west, position_xyz_mm = (-7543, 0, 3429) },
+    { id = rim, position_xyz_mm = (0, -5000, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (0, -25371) },
+    { id = offer_magic_cleanse, position_xz_mm = (2057, -25371) },
+]

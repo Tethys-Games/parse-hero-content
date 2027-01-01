@@ -1,0 +1,6 @@
+npc valdrus
+behavior = valdrus
+radius_mm = 950
+height_mm = 3000
+health = 3720
+abilities = [claw, cosmic_wrath]

@@ -1,0 +1,10 @@
+effect cleanse_magic
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 100
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%

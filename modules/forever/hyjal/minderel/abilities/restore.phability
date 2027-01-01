@@ -1,0 +1,22 @@
+ability restore
+controllers = [player]
+description = "Pause or resume the last point of restoration before the Elder awakens."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = restore
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

@@ -1,0 +1,6 @@
+npc felguard
+behavior = felguard
+radius_mm = 350
+height_mm = 1450
+health = 170
+abilities = [mending, claw]

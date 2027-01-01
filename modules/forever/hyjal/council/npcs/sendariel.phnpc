@@ -1,0 +1,6 @@
+npc sendariel
+behavior = sendariel
+radius_mm = 640
+height_mm = 2400
+health = 4150
+abilities = [cut]

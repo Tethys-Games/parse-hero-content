@@ -1,0 +1,6 @@
+npc vaelorian
+behavior = vaelorian
+radius_mm = 640
+height_mm = 2400
+health = 810
+abilities = [cut, fel_cut]

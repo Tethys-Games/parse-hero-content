@@ -1,0 +1,25 @@
+behavior astraea
+initial_state = fight
+
+[state fight]
+policies = [cut, bolt]
+
+[policy/fixed cut]
+invoke = cut
+clock = combat_start
+first_after_ms = 650
+repeat_ms = 1800
+
+[invoke cut]
+member = cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+
+[policy/fixed bolt]
+invoke = bolt
+clock = combat_start
+first_after_ms = 300
+repeat_ms = 1400
+
+[invoke bolt]
+member = bolt
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 12000 }

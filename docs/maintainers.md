@@ -10,9 +10,9 @@ Neither these generated docs nor candidate YAML establish what is currently acti
 
 ## Candidate and public compatibility
 
-The Classic candidate uses the matching application branch, compiler and
-semantic compiler 113, identity4, package26, workspace7, catalog2, archive4 and
-the workshop_3 edition. Use that branch's local author reader for all 40 plays,
+The Classic and Forever candidate uses the matching application branch, compiler and
+semantic compiler 125, identity4, package26, workspace7, catalog2, archive4 and
+the workshop_3 edition. Use that branch's local author reader for all 62 plays,
 including both starters and the default training-dummy. Validate unused
 definitions too and review the cold acquisition plan for each entry.
 

@@ -1,0 +1,19 @@
+effect roar
+disposition = beneficial
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 14500
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 105%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = nature

@@ -1,0 +1,48 @@
+map minderel
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-26743, -30514), (26743, -30514), (36343, -20914), (36343, 20914), (26743, 30514), (-26743, 30514), (-36343, 20914), (-36343, -20914)]
+
+[spawns]
+defaults = { yaw_degrees = 180 }
+members = [
+    { id = player_one, position_xyz_mm = (-500, 0, -15086) },
+    { id = player_two, position_xyz_mm = (500, 0, -15086) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 8914) },
+    { id = first, position_xyz_mm = (-10971, 0, -6857) },
+    { id = second, position_xyz_mm = (10971, 0, -6857) },
+    { id = support, position_xyz_mm = (0, 0, 19200) },
+    { id = west, position_xyz_mm = (-10971, 0, -4800) },
+    { id = east, position_xyz_mm = (10971, 0, -4800) },
+    { id = left, position_xyz_mm = (-27429, 0, -14400) },
+    { id = right, position_xyz_mm = (27429, 0, -14400) },
+    { id = shelf_w, position_xyz_mm = (-21943, 0, 17143) },
+    { id = shelf_e, position_xyz_mm = (21943, 0, 17143) },
+    { id = den, position_xyz_mm = (-1371, 0, 23314) },
+    { id = west_safe, position_xyz_mm = (-10971, 0, -16457) },
+    { id = east_safe, position_xyz_mm = (10971, 0, -16457) },
+    { id = bear_w, position_xyz_mm = (-1371, 0, 9600) },
+    { id = bear_e, position_xyz_mm = (1371, 0, 9600) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (0, -15086) },
+    { id = supplies, position_xz_mm = (0, -13714) },
+]
+
+[site_set canopy]
+members = [left, right]
+
+
+[site_set ravine]
+members = [shelf_w, shelf_e]
+
+
+[site_set lair]
+members = [den]

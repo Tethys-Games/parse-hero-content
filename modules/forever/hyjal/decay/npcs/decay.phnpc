@@ -1,0 +1,6 @@
+npc decay
+behavior = decay
+radius_mm = 950
+height_mm = 3600
+health = 1670
+abilities = [strike, putrid_strike]

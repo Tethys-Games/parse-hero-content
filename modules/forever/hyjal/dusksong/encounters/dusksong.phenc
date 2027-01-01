@@ -1,0 +1,255 @@
+encounter dusksong
+map = dusksong
+player_health = 1000
+
+# H4U, H4T, H4M. Track the shared health bar through landing and mounting. Spread to shorten the arrow chain, then exploit two valid targets.
+# Grace pays 1% per archer hit. Keep the mounted centers 2 yd apart. Ruination repeats every 32 s.
+
+[role archer]
+npc = dusksong
+site = front
+work_per_human = 3220
+station = front
+defenders = [first, second]
+contact_threat = 110
+taunt_ms = 2200
+guard_windows = [{ during = landing, until = mounted, incoming_percent = 1 }]
+stations = [{ during = mounted, site = mounted_archer }]
+
+[role storm]
+npc = stormwraith
+site = support
+share_work_with = archer
+available_during = [landing]
+defenders = [second, first]
+contact_threat = 110
+taunt_ms = 2200
+member_windows = [{ member = ruination, during = [landing] }, { member = swing, during = [landing] }]
+stations = [{ during = mounted, site = mounted_wing }]
+
+[roles defenders]
+defaults = { npc = defender, required_for_victory = false, alliance = party, recovery = 90 }
+members = [
+    { id = first, site = first },
+    { id = second, site = second },
+]
+
+[composition/pull]
+roles = [archer, storm, group.defenders]
+deadline_ms = 300000
+human_recovery = 32
+
+[visit landing]
+at_work = { role = archer, remaining = 2576 }
+
+[visit mounted]
+at_work = { role = archer, remaining = 1932 }
+
+[visit opening_ricochet]
+offset_ms = 11000
+repeat_ms = 11000
+count = 27
+duration_ms = 1000
+
+[selection opening_ricochet]
+visit = opening_ricochet
+source = archer
+action = chain
+order = nearest
+allies = [first, second]
+hit = { ability = ricochet, entry = hit }
+jumps = 20
+jump_radius_mm = 6857
+until = landing
+
+[visit opening_shot]
+offset_ms = 13000
+repeat_ms = 18000
+count = 16
+duration_ms = 1000
+
+[selection opening_shot]
+visit = opening_shot
+source = archer
+action = strike
+order = focus
+allies = [first, second]
+hit = { ability = charged_shot, entry = hit }
+warning_ms = 4000
+throw_mm = 6857
+throw_ms = 600
+clear_threat = true
+exchange = true
+until = landing
+
+[visit opening_rain]
+offset_ms = 25000
+repeat_ms = 25000
+count = 12
+duration_ms = 1000
+
+[selection opening_rain]
+visit = opening_rain
+source = archer
+order = farthest
+warning_ms = 1000
+travel_ms = 1500
+until = landing
+
+[field opening_rain]
+after_selection = opening_rain
+place = impact
+radius_mm = 6171
+lifetime_ms = 5000
+pulse_ms = 1000
+damage = 210
+include_party = true
+
+[visit opening_leap]
+offset_ms = 13000
+repeat_ms = 32000
+count = 9
+after_visit = landing
+duration_ms = 1000
+
+[selection opening_leap]
+visit = opening_leap
+source = storm
+order = farthest
+warning_ms = 900
+travel_ms = 1300
+range_mm = 75000
+rush = true
+until = mounted
+
+[field opening_leap]
+after_selection = opening_leap
+place = impact
+radius_mm = 6857
+lifetime_ms = 6000
+pulse_ms = 1000
+damage = 36
+include_party = true
+
+[visit mounted_ricochet]
+offset_ms = 11000
+repeat_ms = 11000
+count = 27
+after_visit = mounted
+duration_ms = 1000
+
+[selection mounted_ricochet]
+visit = mounted_ricochet
+source = archer
+action = chain
+order = nearest
+allies = [first, second]
+hit = { ability = ricochet, entry = hit }
+jumps = 20
+jump_radius_mm = 6857
+
+[visit mounted_shot]
+offset_ms = 13000
+repeat_ms = 18000
+count = 16
+after_visit = mounted
+duration_ms = 1000
+
+[selection mounted_shot]
+visit = mounted_shot
+source = archer
+action = strike
+order = focus
+allies = [first, second]
+hit = { ability = charged_shot, entry = hit }
+warning_ms = 4000
+throw_mm = 6857
+throw_ms = 600
+clear_threat = true
+exchange = true
+
+[visit mounted_rain]
+offset_ms = 25000
+repeat_ms = 25000
+count = 12
+after_visit = mounted
+duration_ms = 1000
+
+[selection mounted_rain]
+visit = mounted_rain
+source = archer
+order = farthest
+warning_ms = 1000
+travel_ms = 1500
+
+[field mounted_rain]
+after_selection = mounted_rain
+place = impact
+radius_mm = 6171
+lifetime_ms = 5000
+pulse_ms = 1000
+damage = 210
+include_party = true
+
+[visit mounted_leap]
+offset_ms = 16000
+repeat_ms = 16000
+count = 18
+after_visit = mounted
+duration_ms = 1000
+
+[selection mounted_leap]
+visit = mounted_leap
+source = storm
+order = farthest
+warning_ms = 900
+travel_ms = 1300
+range_mm = 75000
+rush = true
+
+[field mounted_leap]
+after_selection = mounted_leap
+place = impact
+radius_mm = 6857
+lifetime_ms = 6000
+pulse_ms = 1000
+damage = 36
+include_party = true
+
+[field lightning_aura]
+visit = mounted
+role = storm
+radius_mm = 100000
+pulse_ms = 2000
+damage = 30
+include_party = true
+
+[grant/interaction cleanse]
+definition = remove_curse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[visit clear_links]
+signal_from = archer
+signal = spread
+offset_ms = 8000
+duration_ms = 3000
+repeat_ms = 11000
+count = 27
+after_visit = mounted
+
+[visit opening_links]
+signal_from = archer
+signal = spread
+offset_ms = 8000
+duration_ms = 3000
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500
+
+[interaction/grant cleanse]
+site = cleanse
+range_mm = 2500
+grant = cleanse

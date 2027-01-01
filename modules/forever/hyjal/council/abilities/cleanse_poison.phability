@@ -1,0 +1,26 @@
+ability cleanse_poison
+controllers = [player]
+description = "Remove a poison effect from a friendly target."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 3000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [poison] }
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

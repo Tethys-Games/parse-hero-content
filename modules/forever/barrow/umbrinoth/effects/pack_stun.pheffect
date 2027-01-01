@@ -1,0 +1,17 @@
+effect pack_stun
+disposition = harmful
+dispel_category = none
+
+[require/role_set affected_roles]
+
+[lifetime]
+duration_ms = 3500
+
+[constraint/stun]
+roles = affected_roles
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = wind

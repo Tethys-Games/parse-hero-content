@@ -1,0 +1,185 @@
+encounter bandalar
+map = bandalar
+player_health = 1000
+
+# H1U, H1T, H1M. Break roots before Wrath. Turn seven approaching Treants into a cleave opportunity without pointing Slash at the group.
+# Wrath selects human homes. Defenders can be struck by a nearby blast.
+[role bandalar]
+npc = bandalar
+site = front
+work_per_human = 1840
+defenders = [first, second]
+contact_threat = 160
+taunt_ms = 2200
+station = front
+guard_windows = [{ during = thorns, incoming_percent = 100, return_damage = 17, return_on = melee, return_school = nature }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 75
+station = guard
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 75
+station = pack
+gather = [treant]
+
+[role nearby]
+npc = defender
+site = nearby
+required_for_victory = false
+alliance = party
+recovery = 23
+maximum_humans = 1
+station = nearby
+
+[role treant]
+npc = treant
+site = bark_1
+work_per_human = 30
+
+[composition/pull]
+roles = [bandalar, first, second, nearby, treant]
+deadline_ms = 213000
+human_recovery = 23
+
+[visit thorns]
+
+[visit slash]
+offset_ms = 13000
+duration_ms = 1100
+repeat_ms = 21000
+count = 10
+
+[selection wild_slash]
+visit = slash
+source = bandalar
+action = frontal
+order = focus
+allies = [first, second, nearby]
+warning_ms = 1000
+range_mm = 10286
+angle_cdeg = 9000
+share = false
+hit = { ability = slash, entry = hit }
+
+[visit wake]
+offset_ms = 20000
+duration_ms = 7000
+repeat_ms = 61000
+count = 4
+
+[wave_schedule force_of_nature]
+lanes = grove
+entry_ms = 100
+active_limit = 28
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_visit = wake, occurrence = 1, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 1, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 1, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 1, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 1, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 1, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 1, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 2, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 3, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
+    { after_visit = wake, occurrence = 4, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
+]
+
+[visit vines]
+offset_ms = 46000
+duration_ms = 3100
+repeat_ms = 61000
+count = 3
+
+[selection entangling_roots]
+visit = vines
+source = bandalar
+order = seeded
+count = 5
+reference_humans = 18
+warning_ms = 3000
+
+[field roots]
+after_selection = entangling_roots
+place = carrier
+carry_ms = 9000
+speed_permille = 0
+cure_grant = magic_cleanse
+
+[visit mark]
+offset_ms = 52000
+duration_ms = 100
+repeat_ms = 61000
+count = 3
+
+[selection heavens_wrath]
+visit = mark
+source = bandalar
+order = seeded
+count = 3
+reference_humans = 18
+
+[field blast]
+after_selection = heavens_wrath
+place = carrier
+carry_ms = 6000
+lifetime_ms = 33
+radius_mm = 6857
+damage = 480
+reentry_ms = 1000
+include_party = true
+
+[grant/interaction magic_cleanse]
+definition = magic_cleanse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant magic_cleanse]
+site = offer_magic_cleanse
+range_mm = 3500
+grant = magic_cleanse
+
+[grant/interaction sweep]
+definition = sweep
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant sweep]
+site = offer_sweep
+range_mm = 3500
+grant = sweep
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

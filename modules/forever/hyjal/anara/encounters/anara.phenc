@@ -1,0 +1,318 @@
+encounter anara
+map = anara
+player_health = 1000
+
+# H8U, H8T, H8M. Move marked players outward and a burning tank inward. Every removal changes where the next push can safely end.
+[role anara]
+npc = anara
+site = front
+work_per_human = 1880
+defenders = [first, second]
+contact_threat = 200
+taunt_ms = 3000
+member_windows = [{ member = lunar_mark, during = [lunar_one, lunar_two, lunar_three] }, { member = umbral_mark, during = [umbral_one, umbral_two] }]
+stations = [{ during = lunar, site = front }, { during = bulwark, site = center, rush_ms = 700 }, { during = umbral, site = south }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 82
+stations = [{ during = lunar, site = north_hold, assigned = true }, { during = lunar, site = in_west, assigned = false }, { during = bulwark, site = one_hold, assigned = true }, { during = bulwark, site = center_west, assigned = false }, { during = umbral, site = south_hold, assigned = true }, { during = umbral, site = out_west, assigned = false }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 82
+stations = [{ during = lunar, site = north_hold, assigned = true }, { during = lunar, site = in_east, assigned = false }, { during = bulwark, site = one_hold, assigned = true }, { during = bulwark, site = center_east, assigned = false }, { during = umbral, site = south_hold, assigned = true }, { during = umbral, site = out_east, assigned = false }]
+
+[composition/pull]
+roles = [anara, first, second]
+deadline_ms = 205000
+human_recovery = 37
+
+# The center remains damageable. Return to the lunar side as Singularity ends.
+[visit lunar]
+offset_ms = 33
+duration_ms = 64967
+repeat_ms = 155000
+count = 2
+
+[visit bulwark]
+signal_from = anara
+signal = gather
+offset_ms = 65000
+duration_ms = 10100
+
+[visit umbral]
+offset_ms = 75100
+duration_ms = 79900
+
+[visit lunar_one]
+offset_ms = 12000
+duration_ms = 500
+repeat_ms = 155000
+count = 2
+
+[visit lunar_two]
+offset_ms = 34000
+duration_ms = 500
+repeat_ms = 155000
+count = 2
+
+[visit lunar_three]
+offset_ms = 56000
+duration_ms = 500
+
+[visit umbral_one]
+offset_ms = 81000
+duration_ms = 500
+
+[visit umbral_two]
+offset_ms = 113000
+duration_ms = 500
+
+# The direct hit exchanges the hold. The periodic Fire vents at Anara, but the final splash follows the former tank.
+[visit ignition_1]
+offset_ms = 8000
+duration_ms = 100
+repeat_ms = 155000
+count = 2
+
+[selection fire_1]
+visit = ignition_1
+source = anara
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = ignition, entry = hit }
+exchange = true
+
+[visit ignition_2]
+offset_ms = 32000
+duration_ms = 100
+repeat_ms = 155000
+count = 2
+
+[selection fire_2]
+visit = ignition_2
+source = anara
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = ignition, entry = hit }
+exchange = true
+
+[visit ignition_3]
+offset_ms = 91000
+
+[selection fire_3]
+visit = ignition_3
+source = anara
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = ignition, entry = hit }
+exchange = true
+
+[visit ignition_4]
+offset_ms = 123000
+
+[selection fire_4]
+visit = ignition_4
+source = anara
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = ignition, entry = hit }
+exchange = true
+
+[field vent]
+after_pulse = moonfire_burn
+role = anara
+placement_limit = 24
+lifetime_ms = 33
+radius_mm = 6857
+damage = 145
+include_party = true
+damage_category = [magical.fire]
+
+[field release]
+after_removal = moonfire_burn
+role = anara
+placement_limit = 6
+lifetime_ms = 33
+radius_mm = 6857
+damage = 270
+include_party = true
+damage_category = [magical.fire]
+
+[field star]
+after_removal = lunar_mark_burn
+role = anara
+placement_limit = 18
+radius_mm = 3429
+speed_permille = 600
+pulse_ms = 1000
+damage = 180
+include_party = true
+damage_category = [magical.frost]
+
+[field void]
+after_removal = umbral_mark_burn
+role = anara
+placement_limit = 6
+radius_mm = 6857
+lifetime_ms = 60000
+pull_start_mm_per_tick = 70
+pull_end_mm_per_tick = 70
+include_party = true
+
+# Lock at the end of the 2.5 s cast. Sample up to three player footprints independently of the Mark.
+[visit cast_fall_1]
+signal_from = anara
+signal = spread
+offset_ms = 18000
+duration_ms = 2500
+repeat_ms = 155000
+count = 2
+
+[visit fall_1]
+offset_ms = 20500
+duration_ms = 100
+repeat_ms = 155000
+count = 2
+
+[selection fall_1]
+visit = fall_1
+source = anara
+order = seeded
+count = 3
+seed = 181
+
+[field fall_1]
+after_selection = fall_1
+place = lock
+radius_mm = 2057
+warning_ms = 3000
+lifetime_ms = 33
+damage = 390
+damage_category = [magical.frost]
+
+[visit cast_fall_2]
+signal_from = anara
+signal = spread
+offset_ms = 38000
+duration_ms = 2500
+repeat_ms = 155000
+count = 2
+
+[visit fall_2]
+offset_ms = 40500
+duration_ms = 100
+repeat_ms = 155000
+count = 2
+
+[selection fall_2]
+visit = fall_2
+source = anara
+order = seeded
+count = 3
+seed = 182
+
+[field fall_2]
+after_selection = fall_2
+place = lock
+radius_mm = 2057
+warning_ms = 3000
+lifetime_ms = 33
+damage = 390
+damage_category = [magical.frost]
+
+[visit cast_fall_3]
+signal_from = anara
+signal = spread
+offset_ms = 56000
+duration_ms = 2500
+
+[visit fall_3]
+offset_ms = 58500
+
+[selection fall_3]
+visit = fall_3
+source = anara
+order = seeded
+count = 3
+seed = 183
+
+[field fall_3]
+after_selection = fall_3
+place = lock
+radius_mm = 2057
+warning_ms = 3000
+lifetime_ms = 33
+damage = 390
+damage_category = [magical.frost]
+
+[visit cascade]
+offset_ms = 69000
+duration_ms = 100
+repeat_ms = 3000
+count = 3
+
+[field cascade]
+visit = cascade
+role = anara
+radius_mm = 100000
+lifetime_ms = 66
+pulse_ms = 1000
+pull_start_mm_per_tick = -4200
+pull_end_mm_per_tick = -4200
+damage = 60
+include_party = true
+
+[visit singularity]
+offset_ms = 140000
+duration_ms = 15000
+pull_toward = anara
+speed_mm_per_second = 2700
+force_radius_mm = 100000
+
+[field singularity]
+visit = singularity
+role = anara
+radius_mm = 100000
+lifetime_ms = 15000
+pulse_ms = 1000
+damage = 65
+include_party = true
+
+[visit edge]
+offset_ms = 33
+
+[field outside]
+visit = edge
+site = rim
+radius_mm = 100000
+height_mm = 4000
+pulse_ms = 33
+damage = 65535
+include_party = true
+
+[grant/interaction magic_cleanse]
+definition = magic_cleanse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant magic_cleanse]
+site = offer_magic_cleanse
+range_mm = 3500
+grant = magic_cleanse
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

@@ -1,0 +1,48 @@
+map sonya
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19886, -36000), (19886, -36000), (36343, -19543), (36343, 19543), (19886, 36000), (-19886, 36000), (-36343, 19543), (-36343, -19543)]
+
+[obstacles]
+defaults = { sight = opaque }
+members = [
+    { id = pier_1, position_xz_mm = (-10286, -9600), half_extents_xz_mm = (2057, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (10286, -9600), half_extents_xz_mm = (2057, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_3, position_xz_mm = (-10286, 10971), half_extents_xz_mm = (2057, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_4, position_xz_mm = (10286, 10971), half_extents_xz_mm = (2057, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_5, position_xz_mm = (0, 32914), half_extents_xz_mm = (15429, 1029), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 165 }
+members = [
+    { id = player_one, position_xyz_mm = (-16957, 0, -2057) },
+    { id = player_two, position_xyz_mm = (-15957, 0, -2057) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (-19200, 0, 8229) },
+    { id = first, position_xyz_mm = (-27429, 0, 8229) },
+    { id = second, position_xyz_mm = (-27429, 0, 0) },
+    { id = midnight, position_xyz_mm = (24686, 0, 17829) },
+    { id = night, position_xyz_mm = (21257, 0, -20571) },
+    { id = dusk, position_xyz_mm = (-21257, 0, -20571) },
+    { id = waypoint, position_xyz_mm = (27429, 0, 6857) },
+    { id = trail, position_xyz_mm = (22629, 0, -16457) },
+    { id = runner, position_xyz_mm = (15771, 0, 17829) },
+    { id = crow, position_xyz_mm = (-32229, 0, 0) },
+    { id = raven, position_xyz_mm = (32229, 0, 0) },
+    { id = hawk, position_xyz_mm = (0, 0, -31543) },
+    { id = image, position_xyz_mm = (15086, 0, -1371) },
+    { id = relief, position_xyz_mm = (-27429, 0, 9600) },
+    { id = wait_first, position_xyz_mm = (-33100, 0, 11100) },
+    { id = wait_second, position_xyz_mm = (-33100, 0, 7100) },
+    { id = braced, position_xyz_mm = (-25371, 0, 8229) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (-16457, -2057) },
+]

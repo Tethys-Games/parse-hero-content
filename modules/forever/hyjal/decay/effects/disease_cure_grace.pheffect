@@ -1,0 +1,10 @@
+effect disease_cure_grace
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 500
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 100%

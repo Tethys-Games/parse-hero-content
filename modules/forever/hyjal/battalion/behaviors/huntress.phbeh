@@ -1,0 +1,19 @@
+behavior huntress
+initial_state = fight
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (-7543, 3429)
+stop_distance_mm = 150
+
+[state fight]
+policies = [huntress_hit]
+
+[policy/fixed huntress_hit]
+invoke = huntress_hit
+first_after_ms = 1000
+repeat_ms = 2600
+
+[invoke huntress_hit]
+member = huntress_hit
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }

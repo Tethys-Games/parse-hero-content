@@ -1,0 +1,9 @@
+behavior hold
+initial_state = wait
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (7543, 6857)
+stop_distance_mm = 150
+
+[state wait]

@@ -1,0 +1,397 @@
+encounter wild_king
+map = wild_king
+player_health = 1000
+
+# H13U, H13T, H13M. Change formation by beast, then keep killing pursuing spirits while the final form layers fear, poison, chains and healing pools.
+# Draw without repeats. The 20 s change includes the 15 s cast. A committed web or spirit survives it.
+# Each pool costs 235 per second. Overlap shares a one-second lockout. Only charged loss heals.
+[role valdrus]
+npc = valdrus
+site = front
+work_per_human = 3720
+station = front
+defenders = [first, second]
+contact_threat = 220
+taunt_ms = 2000
+stun_during = [transition]
+guard_windows = [{ during = transition, incoming_percent = 0 }]
+member_windows = [{ member = cosmic_wrath, during = [opening, gap] }, { member = claw, unless_during = [opening, gap, transition] }]
+
+[role first]
+npc = defender
+site = first
+alliance = party
+required_for_victory = false
+recovery = 101
+station = brace
+
+[role second]
+npc = defender
+site = second
+alliance = party
+required_for_victory = false
+recovery = 101
+station = guard
+
+[role helper]
+npc = defender
+site = aid
+alliance = party
+required_for_victory = false
+recovery = 44
+maximum_humans = 1
+station = aid
+
+[role tomb]
+npc = tomb
+site = silk
+work_per_human = 80
+
+[role spirit]
+npc = spirit
+site = shade
+work_per_human = 52
+
+[composition/pull]
+roles = [valdrus, first, second, helper, tomb, spirit]
+deadline_ms = 300000
+human_recovery = 44
+
+[visit opening]
+duration_ms = 20000
+
+[visit dream]
+at_work = { role = valdrus, remaining = 3162 }
+
+[visit convoke]
+offset_ms = 11000
+duration_ms = 100
+repeat_ms = 8000
+count = 37
+at_work = { role = valdrus, remaining = 2418 }
+
+[visit transition]
+duration_ms = 20000
+at_work = { role = valdrus, remaining = 1674 }
+signal_from = valdrus
+signal = prepare
+
+[visit skins]
+offset_ms = 20000
+duration_ms = 30000
+repeat_ms = 37000
+count = 8
+shuffle = [spider, lizard, raven]
+shuffle_seed = 4362
+until_visit = transition
+
+[visit spider]
+during_shuffle = skins
+
+[visit lizard]
+during_shuffle = skins
+
+[visit raven]
+during_shuffle = skins
+
+[visit gap]
+offset_ms = 50000
+duration_ms = 7000
+repeat_ms = 37000
+count = 7
+until_visit = transition
+
+[visit venom]
+after_visit = spider
+offset_ms = 10000
+duration_ms = 100
+repeat_ms = 11000
+count = 2
+each_visit = true
+
+[visit webs]
+after_visit = spider
+offset_ms = 16000
+duration_ms = 100
+each_visit = true
+
+[visit charge]
+after_visit = lizard
+offset_ms = 11000
+duration_ms = 4600
+repeat_ms = 11000
+count = 2
+each_visit = true
+
+[visit arc]
+after_visit = lizard
+offset_ms = 4000
+duration_ms = 100
+repeat_ms = 13000
+count = 2
+each_visit = true
+
+[visit rake]
+after_visit = raven
+offset_ms = 13000
+duration_ms = 100
+repeat_ms = 15000
+count = 2
+each_visit = true
+
+[visit fear]
+after_visit = raven
+offset_ms = 15000
+duration_ms = 100
+each_visit = true
+
+[visit tempest]
+after_visit = transition
+offset_ms = 22000
+duration_ms = 100
+repeat_ms = 60000
+count = 5
+
+[visit storm]
+after_visit = transition
+offset_ms = 27000
+duration_ms = 100
+repeat_ms = 13000
+count = 22
+
+[visit wound]
+after_visit = transition
+offset_ms = 31000
+duration_ms = 100
+repeat_ms = 18000
+count = 15
+
+[visit wells]
+after_visit = transition
+offset_ms = 20000
+duration_ms = 100
+repeat_ms = 10000
+count = 28
+
+[field dreamfall]
+visit = dream
+site = front
+lifetime_ms = 300000
+radius_mm = 33600
+damage = 54
+pulse_ms = 2000
+
+[visit scatter_cost]
+after_visit = spider
+offset_ms = 3000
+duration_ms = 100
+repeat_ms = 3000
+count = 9
+each_visit = true
+
+[field spider_bite]
+visit = scatter_cost
+role = valdrus
+radius_mm = 33600
+inner_radius_mm = 6857
+damage = 195
+lifetime_ms = 33
+
+[selection rend_rake]
+visit = rake
+action = strike
+hit = { ability = dire_laceration, entry = hit }
+cohort = roles
+exchange = true
+order = focus
+allies = [first, second]
+source = valdrus
+
+[field cut_rake]
+after_selection = rend_rake
+place = contact
+carry_ms = 6000
+carry_damage = 40
+carry_pulse_ms = 2000
+
+[selection rend_wound]
+visit = wound
+action = strike
+hit = { ability = dire_laceration, entry = hit }
+cohort = roles
+exchange = true
+order = focus
+allies = [first, second]
+source = valdrus
+
+[field cut_wound]
+after_selection = rend_wound
+place = contact
+carry_ms = 6000
+carry_damage = 40
+carry_pulse_ms = 2000
+
+[selection spark_arc]
+visit = arc
+action = chain
+hit = { ability = lightning, entry = hit }
+jumps = 5
+jump_radius_mm = 6857
+order = focus
+allies = [first, second]
+source = valdrus
+
+[selection spark_storm]
+visit = storm
+action = chain
+hit = { ability = lightning, entry = hit }
+jumps = 5
+jump_radius_mm = 6857
+order = focus
+allies = [first, second]
+source = valdrus
+
+[selection poison_venom]
+visit = venom
+order = seeded
+seed = 712
+reference_humans = 18
+count = 5
+source = valdrus
+
+[field poison_venom]
+after_selection = poison_venom
+place = carrier
+cure_grant = cure
+carry_ms = 8000
+carry_damage = 110
+carry_pulse_ms = 2000
+
+[selection overlap]
+visit = tempest
+order = seeded
+seed = 712
+reference_humans = 18
+count = 5
+source = valdrus
+
+[field poison_tempest]
+after_selection = overlap
+place = carrier
+cure_grant = cure
+carry_ms = 8000
+carry_damage = 110
+carry_pulse_ms = 2000
+
+[selection panic_fear]
+visit = fear
+order = seeded
+seed = 917
+reference_humans = 18
+count = 5
+source = valdrus
+
+[field panic_fear]
+after_selection = panic_fear
+place = carrier
+cure_grant = break_fear
+carry_ms = 3000
+flee_mm_per_tick = 110
+
+[field panic_tempest]
+after_selection = overlap
+place = carrier
+cure_grant = break_fear
+carry_ms = 3000
+flee_mm_per_tick = 110
+
+[selection leap]
+visit = charge
+order = farthest
+range_mm = 85000
+travel_ms = 1500
+rush = true
+source = valdrus
+
+[field slam]
+after_selection = leap
+place = impact
+warning_ms = 3000
+lifetime_ms = 33
+radius_mm = 10286
+damage = 610
+include_party = true
+marker = scatter
+
+[link/restraint snare]
+visit = webs
+source = valdrus
+control = stun
+release = tomb
+count = 5
+reference_humans = 18
+duration_ms = 14000
+external_only = true
+alternate = helper
+
+[wave_schedule cocoons]
+lanes = silk
+release = tomb
+entry_ms = 100
+
+[selection fixate]
+visit = convoke
+order = seeded
+seed = 313
+range_mm = 90000
+allies = [first, second]
+source = valdrus
+
+[wave_schedule hunt]
+roles = [spirit]
+lanes = edges
+entry_ms = 100
+pursue = fixate
+contact_mm = 6857
+contact_damage = 490
+
+[field drain_pool_1]
+visit = wells
+site = pool_1
+radius_mm = 4114
+lifetime_ms = 20000
+damage = 235
+pulse_ms = 1000
+lockout_ms = 1000
+heal_role = valdrus
+
+[field drain_pool_2]
+visit = wells
+site = pool_2
+radius_mm = 4114
+lifetime_ms = 20000
+damage = 235
+pulse_ms = 1000
+lockout_ms = 1000
+lockout_with = drain_pool_1
+heal_role = valdrus
+
+[field drain_pool_3]
+visit = wells
+site = pool_3
+radius_mm = 4114
+lifetime_ms = 20000
+damage = 235
+pulse_ms = 1000
+lockout_ms = 1000
+lockout_with = drain_pool_1
+heal_role = valdrus
+
+[interaction/grant_choices supplies]
+site = offer_cure
+range_mm = 3500
+personal_tools = [{ id = cure, slot = 1 }, { id = break_fear, slot = 2 }, { id = intercept, slot = 3 }, { id = volley, slot = 4 }]
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

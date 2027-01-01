@@ -5,7 +5,9 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The local Classic candidate uses the matching application branch and `workshop_3`.
+The local candidate uses compiler125 on the matching application branch and `workshop_3`.
+It includes the previous 40 plays and [22 Forever practices](docs/forever/README.md)
+across Hyjal and Barrow. The guide links each design ID to its editable encounter.
 The published compiler89 validator covers the frozen public content.
 The [release catalog](release-workspace.json) lists the available practices.
 Each play in [the workspace](workspace.json) selects a named Encounter and
@@ -233,7 +235,7 @@ application development fixtures, outside this production repository.
 Only locally owned classes and encounters can be exported for the chooser.
 A declared direct dependency alias permits typed references to helpers owned by that exact module. Private helper
 definitions are validated even when the current play leaves them unused.
-The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
+The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/README.md)
 contains the language reference.
 
 The compiler68 migration compared the previous editable tree `f9f4015b` using

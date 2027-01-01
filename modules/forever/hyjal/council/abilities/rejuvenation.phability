@@ -1,0 +1,24 @@
+ability rejuvenation
+controllers = [ai]
+
+[activation/cast]
+category = spell
+cast_ms = 400
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 75
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = nature

@@ -1,0 +1,6 @@
+npc bandalar
+behavior = bandalar
+radius_mm = 1100
+height_mm = 3200
+health = 1840
+abilities = [claw]

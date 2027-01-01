@@ -1,0 +1,161 @@
+encounter tangleclaw
+map = tangleclaw
+player_health = 1000
+
+# B2U, B2T, B2M. Pick the dangerous pair before the 30% surge. A standing totem has an independent effect and can be worth more than boss damage.
+# Stable seeded draws refresh the health of surviving totems without restarting them.
+# Twelve-yard hops and a maximum of five distinct lives include the initial target.
+[role tangleclaw]
+npc = tangleclaw
+site = front
+work_per_human = 1610
+defenders = [first, second]
+contact_threat = 160
+taunt_ms = 2200
+station = front
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 88
+station = guard
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 88
+station = second
+gather = [rumbler]
+
+[role fire]
+npc = fire
+site = fire
+work_per_human = 90
+direct_attacks_only = true
+
+[role water]
+npc = water
+site = water
+work_per_human = 90
+direct_attacks_only = true
+
+[role wind]
+npc = wind
+site = wind
+work_per_human = 90
+direct_attacks_only = true
+
+[role earth]
+npc = earth
+site = earth
+work_per_human = 90
+direct_attacks_only = true
+
+[role rumbler]
+npc = rumbler
+site = rumble
+work_per_human = 30
+
+[role prison]
+npc = prison
+site = prison
+
+[composition/pull]
+roles = [tangleclaw, first, second, fire, water, wind, earth, rumbler, prison]
+deadline_ms = 195000
+human_recovery = 34
+
+[visit arc]
+offset_ms = 6000
+duration_ms = 3100
+repeat_ms = 14500
+count = 13
+
+[selection chain_lightning]
+visit = arc
+source = tangleclaw
+action = chain
+order = seeded
+allies = [first, second]
+warning_ms = 3000
+jumps = 5
+jump_radius_mm = 8229
+hit = { ability = lightning, entry = hit }
+
+[visit pairs]
+offset_ms = 14000
+duration_ms = 100
+repeat_ms = 46000
+count = 4
+
+[visit surge]
+at_work = { role = tangleclaw, remaining = 483 }
+
+[wave_schedule altars]
+lanes = sockets
+roles = [fire, water, wind, earth]
+entry_ms = 100
+draw = 2
+seed = 1
+visit = pairs
+replenish_at = surge
+pulse_from = fire
+pulse_ms = 3000
+pulse_damage = 120
+pulse_damage_step = 24
+
+[wave_schedule tremors]
+lanes = quake
+roles = [rumbler]
+entry_ms = 100
+while_alive = earth
+initial = 4
+repeat_ms = 5000
+count = 58
+
+[link/tempo gale]
+trigger = melee
+source = tangleclaw
+while_alive = wind
+percent = 10
+limit = 30
+
+[visit trap]
+offset_ms = 12000
+duration_ms = 100
+repeat_ms = 12000
+count = 16
+
+[link/restraint bubble]
+visit = trap
+source = water
+control = stun
+release = prison
+duration_ms = 12000
+external_only = true
+alternate = first
+from_birth = true
+
+[wave_schedule glass]
+lanes = glass
+entry_ms = 100
+release = prison
+
+[grant/interaction shatter]
+definition = shatter
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant shatter]
+site = offer_shatter
+range_mm = 3500
+grant = shatter
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

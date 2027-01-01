@@ -1,0 +1,9 @@
+npc cocoon
+behavior = hold
+radius_mm = 500
+height_mm = 1500
+health = 65
+
+
+[classification]
+actor = [cocooned]

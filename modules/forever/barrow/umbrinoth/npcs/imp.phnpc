@@ -1,0 +1,6 @@
+npc imp
+behavior = imp
+radius_mm = 350
+height_mm = 1450
+health = 40
+abilities = [desperation, claw]

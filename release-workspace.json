@@ -200,6 +200,116 @@
       "id": "classicwow-naxxramas-kelthuzad",
       "workspace": "workspace.json",
       "play": "classicwow-naxxramas-kelthuzad"
+    },
+    {
+      "id": "forever-hyjal-bandalar",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-bandalar"
+    },
+    {
+      "id": "forever-hyjal-decay",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-decay"
+    },
+    {
+      "id": "forever-hyjal-battalion",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-battalion"
+    },
+    {
+      "id": "forever-hyjal-dusksong",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-dusksong"
+    },
+    {
+      "id": "forever-hyjal-gloomlurker",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-gloomlurker"
+    },
+    {
+      "id": "forever-hyjal-gharalis",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-gharalis"
+    },
+    {
+      "id": "forever-hyjal-kathris",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-kathris"
+    },
+    {
+      "id": "forever-hyjal-anara",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-anara"
+    },
+    {
+      "id": "forever-hyjal-minderel",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-minderel"
+    },
+    {
+      "id": "forever-hyjal-stillwind",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-stillwind"
+    },
+    {
+      "id": "forever-hyjal-council",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-council"
+    },
+    {
+      "id": "forever-hyjal-nythus",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-nythus"
+    },
+    {
+      "id": "forever-hyjal-wild-king",
+      "workspace": "workspace.json",
+      "play": "forever-hyjal-wild-king"
+    },
+    {
+      "id": "forever-barrow-chillhowl",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-chillhowl"
+    },
+    {
+      "id": "forever-barrow-tangleclaw",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-tangleclaw"
+    },
+    {
+      "id": "forever-barrow-khalith",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-khalith"
+    },
+    {
+      "id": "forever-barrow-sorrow",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-sorrow"
+    },
+    {
+      "id": "forever-barrow-amethrax",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-amethrax"
+    },
+    {
+      "id": "forever-barrow-songwood",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-songwood"
+    },
+    {
+      "id": "forever-barrow-ravus",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-ravus"
+    },
+    {
+      "id": "forever-barrow-sonya",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-sonya"
+    },
+    {
+      "id": "forever-barrow-umbrinoth",
+      "workspace": "workspace.json",
+      "play": "forever-barrow-umbrinoth"
     }
   ]
 }

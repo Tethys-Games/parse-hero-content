@@ -1,0 +1,6 @@
+npc ravus
+behavior = ravus
+radius_mm = 810
+height_mm = 2500
+health = 2150
+abilities = [claw]

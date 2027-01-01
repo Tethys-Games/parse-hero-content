@@ -1,0 +1,19 @@
+behavior archer
+initial_state = fight
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (-7543, 3429)
+stop_distance_mm = 150
+
+[state fight]
+policies = [archer_hit]
+
+[policy/fixed archer_hit]
+invoke = archer_hit
+first_after_ms = 950
+repeat_ms = 2600
+
+[invoke archer_hit]
+member = archer_hit
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }

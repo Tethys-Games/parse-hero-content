@@ -1,0 +1,68 @@
+map amethrax
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-27429, -32914), (27429, -32914), (41143, -19200), (41143, 19200), (27429, 32914), (-27429, 32914), (-41143, 19200), (-41143, -19200)]
+
+[obstacles]
+defaults = { sight = opaque }
+members = [
+    { id = pier_1, position_xz_mm = (34971, -5486), half_extents_xz_mm = (1371, 5486), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (30857, 19886), half_extents_xz_mm = (2057, 2057), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_3, position_xz_mm = (-34971, 0), half_extents_xz_mm = (1714, 4457), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = north_west, position_xz_mm = (-15086, -32914), half_extents_xz_mm = (12343, 686), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = north_east, position_xz_mm = (15086, -32914), half_extents_xz_mm = (12343, 686), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = south_west, position_xz_mm = (-15086, 32914), half_extents_xz_mm = (12343, 686), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = south_east, position_xz_mm = (15086, 32914), half_extents_xz_mm = (12343, 686), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = west_upper, position_xz_mm = (-41143, -10971), half_extents_xz_mm = (686, 8229), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = west_lower, position_xz_mm = (-41143, 10971), half_extents_xz_mm = (686, 8229), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = east_upper, position_xz_mm = (41143, -10971), half_extents_xz_mm = (686, 8229), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = east_lower, position_xz_mm = (41143, 10971), half_extents_xz_mm = (686, 8229), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 25 }
+members = [
+    { id = player_one, position_xyz_mm = (-12157, 0, -6171) },
+    { id = player_two, position_xyz_mm = (-11157, 0, -6171) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (-17829, 0, -19200) },
+    { id = first, position_xyz_mm = (-17829, 0, -27429) },
+    { id = second, position_xyz_mm = (-8914, 0, -26057) },
+    { id = spare_7, position_xyz_mm = (-8914, 0, -26057) },
+    { id = spare_6, position_xyz_mm = (-29486, 0, 13029) },
+    { id = spare_5, position_xyz_mm = (-7543, 0, 23314) },
+    { id = spare_4, position_xyz_mm = (15771, 0, 23314) },
+    { id = spare_3, position_xyz_mm = (28114, 0, 4800) },
+    { id = spare_2, position_xyz_mm = (28114, 0, -5486) },
+    { id = spare_1, position_xyz_mm = (11657, 0, -21943) },
+    { id = hold_7, position_xyz_mm = (-17829, 0, -27429) },
+    { id = hold_6, position_xyz_mm = (-35657, 0, 8914) },
+    { id = hold_5, position_xyz_mm = (-11657, 0, 29486) },
+    { id = hold_4, position_xyz_mm = (10971, 0, 29486) },
+    { id = hold_3, position_xyz_mm = (34286, 0, 10286) },
+    { id = hold_2, position_xyz_mm = (33600, 0, -11657) },
+    { id = hold_1, position_xyz_mm = (6171, 0, -27429) },
+    { id = wait_7, position_xyz_mm = (-7543, 0, -26057) },
+    { id = wait_6, position_xyz_mm = (-28114, 0, 13029) },
+    { id = wait_5, position_xyz_mm = (-6171, 0, 23314) },
+    { id = wait_4, position_xyz_mm = (17143, 0, 23314) },
+    { id = wait_3, position_xyz_mm = (29486, 0, 4800) },
+    { id = wait_2, position_xyz_mm = (29486, 0, -5486) },
+    { id = wait_1, position_xyz_mm = (13029, 0, -21943) },
+    { id = relief_7, position_xyz_mm = (-16457, 0, -27429) },
+    { id = relief_6, position_xyz_mm = (-34286, 0, 8914) },
+    { id = relief_5, position_xyz_mm = (-10286, 0, 29486) },
+    { id = relief_4, position_xyz_mm = (12343, 0, 29486) },
+    { id = relief_3, position_xyz_mm = (35657, 0, 10286) },
+    { id = relief_2, position_xyz_mm = (34971, 0, -11657) },
+    { id = relief_1, position_xyz_mm = (7543, 0, -27429) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (-11657, -6171) },
+]

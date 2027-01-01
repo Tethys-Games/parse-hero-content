@@ -1,0 +1,30 @@
+behavior claw
+initial_state = fight
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (0, -15086)
+stop_distance_mm = 150
+
+[navigation/route seek]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 2800
+stop_distance_mm = 150
+
+[state fight]
+navigation = { profile = seek }
+policies = [maul]
+
+[policy/fixed maul]
+invoke = maul
+first_after_ms = 500
+repeat_ms = 1800
+
+[invoke maul]
+member = maul
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 1800 }

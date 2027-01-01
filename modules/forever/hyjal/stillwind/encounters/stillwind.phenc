@@ -1,0 +1,445 @@
+encounter stillwind
+map = stillwind
+player_health = 1000
+
+# H10U, H10T, H10M. Spring one center trap deliberately. Preserve its ice for both winds while keeping free of the tank’s fire.
+# 5 s from launch. Light air moves away from the marked owl before the hard push.
+[role stillwind]
+npc = stillwind
+site = front
+station = front
+work_per_human = 2520
+defenders = [first, second]
+contact_threat = 200
+taunt_ms = 3000
+member_windows = [{ member = enrage, during = [enrage] }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 86
+stations = [{ during = center, site = tank, assigned = true }, { during = center, site = west, assigned = false }, { during = dodge_one, site = near, assigned = true }, { during = dodge_one, site = west, assigned = false }, { during = dodge_two, site = near, assigned = true }, { during = dodge_two, site = west, assigned = false }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 86
+stations = [{ during = center, site = tank, assigned = true }, { during = center, site = east, assigned = false }, { during = dodge_one, site = away, assigned = true }, { during = dodge_one, site = east, assigned = false }, { during = dodge_two, site = away, assigned = true }, { during = dodge_two, site = east, assigned = false }]
+
+[composition/pull]
+roles = [stillwind, first, second]
+deadline_ms = 270000
+human_recovery = 37
+
+[visit center]
+offset_ms = 33
+duration_ms = 269967
+
+[visit enrage]
+at_work = { role = stillwind, remaining = 378 }
+
+[field fall]
+visit = center
+site = abyss
+radius_mm = 100000
+height_mm = 4000
+pulse_ms = 33
+damage = 65535
+include_party = true
+
+[field exit]
+visit = center
+site = threshold
+contact = swept
+beam_length_mm = 13714
+lifetime_ms = 270000
+heading_degrees = 270
+radius_mm = 360
+height_mm = 100000
+pulse_ms = 33
+damage = 65535
+include_party = true
+
+# Pierce and the second Chilling Blade order a relief. Close contact still gates the actual takeover.
+[visit piercing]
+offset_ms = 19000
+duration_ms = 100
+repeat_ms = 92000
+count = 3
+
+[selection pierce]
+visit = piercing
+source = stillwind
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = piercing, entry = hit }
+exchange = true
+
+[visit frost]
+offset_ms = 46000
+duration_ms = 46000
+repeat_ms = 92000
+count = 3
+
+[visit chilling]
+offset_ms = 48000
+duration_ms = 100
+repeat_ms = 23000
+count = 10
+
+[selection chilling]
+visit = chilling
+source = stillwind
+order = focus
+allies = [first, second]
+action = strike
+hit = { ability = chilling, entry = hit }
+gate = frost
+exchange_every = 2
+
+[visit burning_1]
+offset_ms = 8000
+duration_ms = 100
+repeat_ms = 92000
+count = 3
+
+[selection burning_1]
+visit = burning_1
+source = stillwind
+order = focus
+allies = [first, second]
+
+[field burning_1]
+after_selection = burning_1
+place = lock
+radius_mm = 3429
+lifetime_ms = 33
+damage = 450
+include_party = true
+damage_category = [magical.fire]
+
+[visit burning_2]
+offset_ms = 26000
+duration_ms = 100
+repeat_ms = 92000
+count = 3
+
+[selection burning_2]
+visit = burning_2
+source = stillwind
+order = focus
+allies = [first, second]
+
+[field burning_2]
+after_selection = burning_2
+place = lock
+radius_mm = 3429
+lifetime_ms = 33
+damage = 450
+include_party = true
+damage_category = [magical.fire]
+
+[visit volley_1]
+offset_ms = 11000
+duration_ms = 4000
+repeat_ms = 92000
+count = 3
+
+[selection volley_1]
+visit = volley_1
+source = stillwind
+order = seeded
+seed = 311
+
+[field volley_1]
+after_selection = volley_1
+place = lock
+sweep_site = front
+angle_cdeg = 1450
+heading_degrees = 340
+turn_degrees = 40
+radius_mm = 25000
+lifetime_ms = 4000
+damage = 410
+lockout_ms = 4000
+
+[visit volley_2]
+offset_ms = 32000
+duration_ms = 4000
+repeat_ms = 92000
+count = 3
+
+[selection volley_2]
+visit = volley_2
+source = stillwind
+order = seeded
+seed = 312
+
+[field volley_2]
+after_selection = volley_2
+place = lock
+sweep_site = front
+angle_cdeg = 1450
+heading_degrees = 340
+turn_degrees = 40
+radius_mm = 25000
+lifetime_ms = 4000
+damage = 410
+lockout_ms = 4000
+
+[visit barb]
+offset_ms = 16000
+duration_ms = 100
+repeat_ms = 92000
+count = 3
+
+[selection barb]
+visit = barb
+source = stillwind
+order = seeded
+count = 5
+reference_humans = 18
+seed = 211
+action = strike
+hit = { ability = piercing_barb, entry = hit }
+
+[field bleed]
+after_selection = barb
+place = contact
+carry_damage = 132
+carry_ms = 15000
+carry_pulse_ms = 3000
+
+# Two arrows even solo. The call directs the relieved defender to a player trap. Anyone can get there first.
+[visit trap_1]
+offset_ms = 54000
+duration_ms = 100
+repeat_ms = 92000
+count = 3
+
+[visit dodge_one]
+offset_ms = 54200
+duration_ms = 7200
+repeat_ms = 92000
+count = 3
+
+[selection guard_trap_1]
+visit = trap_1
+source = stillwind
+order = focus
+allies = [first, second]
+
+[field guard_trap_1]
+after_selection = guard_trap_1
+place = lock
+radius_mm = 2057
+contact = swept
+arm_ms = 5000
+include_party = true
+consume = group
+freeze_ms = 6000
+residue_ms = 60000
+residue_radius_mm = 5486
+push_permille = 333
+
+[selection player_trap_1]
+visit = trap_1
+source = stillwind
+order = seeded
+seed = 78
+
+[field player_trap_1]
+after_selection = player_trap_1
+place = lock
+radius_mm = 2057
+contact = swept
+arm_ms = 5000
+include_party = true
+consume = group
+freeze_ms = 6000
+residue_ms = 60000
+residue_radius_mm = 5486
+push_permille = 333
+call_grant = volunteer
+
+[visit trap_2]
+offset_ms = 91000
+duration_ms = 100
+repeat_ms = 92000
+count = 2
+
+[visit dodge_two]
+offset_ms = 91200
+duration_ms = 7200
+repeat_ms = 92000
+count = 2
+
+[selection guard_trap_2]
+visit = trap_2
+source = stillwind
+order = focus
+allies = [first, second]
+
+[field guard_trap_2]
+after_selection = guard_trap_2
+place = lock
+radius_mm = 2057
+contact = swept
+arm_ms = 5000
+include_party = true
+consume = group
+freeze_ms = 6000
+residue_ms = 60000
+residue_radius_mm = 5486
+push_permille = 333
+
+[selection player_trap_2]
+visit = trap_2
+source = stillwind
+order = seeded
+seed = 79
+
+[field player_trap_2]
+after_selection = player_trap_2
+place = lock
+radius_mm = 2057
+contact = swept
+arm_ms = 5000
+include_party = true
+consume = group
+freeze_ms = 6000
+residue_ms = 60000
+residue_radius_mm = 5486
+push_permille = 333
+call_grant = volunteer
+
+# West, east and north owl positions are fixed along the cliffs. One marker per actual wind.
+[visit west_first]
+signal_from = stillwind
+signal = brace
+wind_degrees = 270
+speed_mm_per_second = 570
+offset_ms = 57000
+duration_ms = 9000
+
+[visit west_first_gust]
+wind_degrees = 270
+speed_mm_per_second = 51429
+offset_ms = 66000
+duration_ms = 400
+
+[field west_first]
+visit = west_first
+site = owl_one
+warning_ms = 9000
+lifetime_ms = 400
+radius_mm = 900
+marker = bearing
+
+[visit east_first]
+signal_from = stillwind
+signal = brace
+wind_degrees = 90
+speed_mm_per_second = 570
+offset_ms = 86000
+duration_ms = 9000
+
+[visit east_first_gust]
+wind_degrees = 90
+speed_mm_per_second = 51429
+offset_ms = 95000
+duration_ms = 400
+
+[field east_first]
+visit = east_first
+site = owl_two
+warning_ms = 9000
+lifetime_ms = 400
+radius_mm = 900
+marker = bearing
+
+[visit north]
+signal_from = stillwind
+signal = brace
+wind_degrees = 180
+speed_mm_per_second = 570
+offset_ms = 149000
+duration_ms = 9000
+
+[visit north_gust]
+wind_degrees = 180
+speed_mm_per_second = 51429
+offset_ms = 158000
+duration_ms = 400
+
+[field north]
+visit = north
+site = owl_three
+warning_ms = 9000
+lifetime_ms = 400
+radius_mm = 900
+marker = bearing
+
+[visit west_second]
+signal_from = stillwind
+signal = brace
+wind_degrees = 270
+speed_mm_per_second = 570
+offset_ms = 178000
+duration_ms = 9000
+
+[visit west_second_gust]
+wind_degrees = 270
+speed_mm_per_second = 51429
+offset_ms = 187000
+duration_ms = 400
+
+[field west_second]
+visit = west_second
+site = owl_one
+warning_ms = 9000
+lifetime_ms = 400
+radius_mm = 900
+marker = bearing
+
+[visit east_second]
+signal_from = stillwind
+signal = brace
+wind_degrees = 90
+speed_mm_per_second = 570
+offset_ms = 241000
+duration_ms = 9000
+
+[visit east_second_gust]
+wind_degrees = 90
+speed_mm_per_second = 51429
+offset_ms = 250000
+duration_ms = 400
+
+[field east_second]
+visit = east_second
+site = owl_two
+warning_ms = 9000
+lifetime_ms = 400
+radius_mm = 900
+marker = bearing
+
+[grant/interaction volunteer]
+definition = volunteer
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant volunteer]
+site = offer_volunteer
+range_mm = 3500
+grant = volunteer
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

@@ -1,0 +1,45 @@
+behavior umbrinoth
+initial_state = fight
+
+[state fight]
+policies = [doom, chaos, swing, frenzy]
+
+[policy/fixed doom]
+invoke = doom
+clock = combat_start
+first_after_ms = 16000
+repeat_ms = 41000
+
+[invoke doom]
+member = doom
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 60000 }
+
+[policy/fixed chaos]
+invoke = chaos
+clock = combat_start
+first_after_ms = 25000
+repeat_ms = 41000
+
+[invoke chaos]
+member = chaos
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000 }
+
+[policy/fixed swing]
+invoke = swing
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 2000
+
+[invoke swing]
+member = swing
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500, issuer_above_percent = 20 }
+
+[policy/fixed frenzy]
+invoke = frenzy
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 1740
+
+[invoke frenzy]
+member = frenzy
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500, issuer_at_most_percent = 20 }

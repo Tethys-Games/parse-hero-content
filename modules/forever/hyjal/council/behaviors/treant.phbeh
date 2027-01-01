@@ -1,0 +1,19 @@
+behavior treant
+initial_state = fight
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (15771, -2057)
+stop_distance_mm = 150
+
+[state fight]
+policies = [limb]
+
+[policy/fixed limb]
+invoke = limb
+first_after_ms = 1000
+repeat_ms = 2200
+
+[invoke limb]
+member = limb
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }

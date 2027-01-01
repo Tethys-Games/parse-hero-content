@@ -1,0 +1,21 @@
+effect ruination
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 15000
+
+[periodic]
+interval_ms = 3000
+operation = damage
+amount = 90
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = nature

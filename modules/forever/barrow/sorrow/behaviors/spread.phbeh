@@ -1,0 +1,14 @@
+behavior spread
+policies = [pursue]
+observe_arrival = inlet
+
+[navigation/point inlet]
+target_xz_mm = (-17143, 686)
+stop_distance_mm = 150
+
+[policy/ready pursue]
+candidates = [fracture]
+
+[invoke fracture]
+member = fracture
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }

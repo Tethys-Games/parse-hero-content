@@ -1,0 +1,9 @@
+npc prison
+behavior = hold
+radius_mm = 600
+height_mm = 2200
+health = 45
+
+
+[classification]
+actor = [encased]

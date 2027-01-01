@@ -1,0 +1,6 @@
+npc nythus
+behavior = nythus
+radius_mm = 1371
+height_mm = 4000
+health = 3600
+abilities = [breath, claw]

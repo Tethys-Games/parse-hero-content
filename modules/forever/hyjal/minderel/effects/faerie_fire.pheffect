@@ -1,0 +1,19 @@
+effect faerie_fire
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 125%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane
