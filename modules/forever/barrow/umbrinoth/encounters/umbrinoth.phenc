@@ -23,7 +23,14 @@ alliance = party
 required_for_victory = false
 recovery = 99
 station = face
-stations = [{ during = turn, site = brace }, { during = fire, site = fire_pool }, { during = collect, site = west_gate }]
+# Keep the walking approach. A last return to the line wins a tie
+# with the fire route. Both duties still use the actual defender position.
+stations = [
+    { during = turn, site = brace },
+    { during = fire, site = fire_pool },
+    { during = collect, site = west_gate },
+    { during = rejoin, site = brace, rush_ms = 900 },
+]
 gather = [imp, felhunter]
 
 [role near]
@@ -127,6 +134,8 @@ pulse_ms = 500
 include_party = true
 
 [visit fire]
+signal_from = first
+signal = keep_moving
 offset_ms = 17000
 repeat_ms = 41000
 count = 12
@@ -318,6 +327,12 @@ signal_from = umbrinoth
 signal = gather
 offset_ms = 9000
 duration_ms = 3000
+repeat_ms = 21000
+count = 24
+
+[visit rejoin]
+offset_ms = 11000
+duration_ms = 2700
 repeat_ms = 21000
 count = 24
 
