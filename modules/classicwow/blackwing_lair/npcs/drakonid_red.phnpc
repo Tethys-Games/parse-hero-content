@@ -1,0 +1,13 @@
+npc drakonid_red
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 90
+accent = "#ea5433"
+abilities = [
+    { id = armor, definition = ruby_scales },
+    { id = attack, definition = searing_sweep },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]

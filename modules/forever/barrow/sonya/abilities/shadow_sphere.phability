@@ -1,0 +1,36 @@
+ability shadow_sphere
+controllers = [ai]
+
+[activation/cast]
+category = spell
+cast_ms = 1200
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/pegged_delay]
+speed_mm_per_second = 24000
+target_loss = cancel
+
+[payload/damage]
+amount = 60
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = shadow

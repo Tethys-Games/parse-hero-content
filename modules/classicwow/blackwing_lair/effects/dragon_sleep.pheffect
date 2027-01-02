@@ -11,3 +11,4 @@ recipient = susceptible_npc
 persistent = ring
 removal = fade
 tint = cyan
+paint = nature

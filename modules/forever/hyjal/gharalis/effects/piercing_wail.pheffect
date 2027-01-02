@@ -1,0 +1,7 @@
+effect piercing_wail
+
+[area]
+radius_mm = 100000
+lifetime_ms = 33
+damage = 150
+include_party = true

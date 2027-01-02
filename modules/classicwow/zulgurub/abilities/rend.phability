@@ -1,0 +1,32 @@
+ability rend
+controllers = [ai]
+description = "Ohgan strikes the nearest player within 6.5 m. Exposed Armor increases the damage from 34 to 51."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 6500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 34
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical

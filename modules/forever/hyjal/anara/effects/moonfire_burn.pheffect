@@ -1,0 +1,21 @@
+effect moonfire_burn
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 16000
+
+[periodic]
+interval_ms = 4000
+operation = damage
+amount = 130
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = fire

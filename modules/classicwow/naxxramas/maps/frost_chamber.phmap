@@ -1,0 +1,50 @@
+map frost_chamber
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-13000, -13000), (13000, -13000), (13000, 13000), (-13000, 13000)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -12500), half_extents_xz_mm = (13000, 500) },
+    { id = south, position_xz_mm = (0, 12500), half_extents_xz_mm = (13000, 500) },
+    { id = west, position_xz_mm = (-12500, 0), half_extents_xz_mm = (500, 12000) },
+    { id = east, position_xz_mm = (12500, 0), half_extents_xz_mm = (500, 12000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 7200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 7200) },
+    { id = supplies, position_xz_mm = (1200, 7200) },
+    { id = blast, position_xz_mm = (0, 0) },
+    { id = far_bank, position_xz_mm = (-5000, 3500) },
+    { id = lower_west, position_xz_mm = (-10000, 0) },
+    { id = lower_east, position_xz_mm = (10000, 0) },
+    { id = upper_west, position_xz_mm = (-10000, 3500) },
+    { id = upper_east, position_xz_mm = (10000, 3500) },
+    { id = left_south, position_xz_mm = (-2200, 10000) },
+    { id = left_north, position_xz_mm = (-2200, -10000) },
+    { id = right_south, position_xz_mm = (2200, 10000) },
+    { id = right_north, position_xz_mm = (2200, -10000) },
+    { id = flight_west, position_xz_mm = (-10000, 3300) },
+    { id = flight_east, position_xz_mm = (10000, 3300) },
+]
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = ice_ally, position_xyz_mm = (4000, 0, 2000) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-3600, 3600, 5), z_mm = (6600, 7800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (-10800, -4800, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 7200)

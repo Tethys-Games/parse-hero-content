@@ -1,0 +1,12 @@
+npc vek_nilash
+behavior = vek_nilash
+radius_mm = 650
+height_mm = 2200
+health = 1900
+accent = "#ed9e55"
+abilities = [
+    uppercut,
+]
+
+[classification]
+actor = [emperor]

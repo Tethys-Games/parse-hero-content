@@ -1,0 +1,6 @@
+npc watching_eye
+behavior = watching_eye
+radius_mm = 850
+height_mm = 2800
+health = 610
+accent = "#c4495d"

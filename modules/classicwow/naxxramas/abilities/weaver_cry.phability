@@ -1,0 +1,16 @@
+ability weaver_cry
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 5000
+height_mm = 2000
+maximum_targets = 3
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+push_mm = 220

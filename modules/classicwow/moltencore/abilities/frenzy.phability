@@ -18,3 +18,4 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = red
+paint = blood

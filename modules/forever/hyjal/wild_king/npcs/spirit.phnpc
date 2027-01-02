@@ -1,0 +1,9 @@
+npc spirit
+behavior = hold
+radius_mm = 480
+height_mm = 1750
+health = 52
+
+
+[classification]
+actor = [manifestation]

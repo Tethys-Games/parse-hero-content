@@ -1,0 +1,35 @@
+ability disrupt
+controllers = [ai]
+description = "Finish your cast before the warning closes or leave the 2.5 m ring."
+
+[activation/cast]
+category = spell
+cast_ms = 900
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = shadow

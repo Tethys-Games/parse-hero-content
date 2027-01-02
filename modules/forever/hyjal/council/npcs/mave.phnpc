@@ -1,0 +1,6 @@
+npc mave
+behavior = mave
+radius_mm = 640
+height_mm = 2400
+health = 4150
+abilities = [tranquility, rejuvenation, swarm]

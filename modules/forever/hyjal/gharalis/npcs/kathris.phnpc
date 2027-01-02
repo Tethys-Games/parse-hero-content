@@ -1,0 +1,6 @@
+npc kathris
+behavior = kathris
+radius_mm = 640
+height_mm = 2400
+health = 1050
+abilities = [wail]

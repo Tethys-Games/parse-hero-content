@@ -1,0 +1,33 @@
+ability arcane_strike
+controllers = [player]
+description = "Strike one target within 9 m for 33 arcane damage. Only the caster accepts it."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 2200
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 9000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 33
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane

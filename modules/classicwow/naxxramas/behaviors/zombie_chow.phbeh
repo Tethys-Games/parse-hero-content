@@ -1,0 +1,31 @@
+behavior zombie_chow
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = patrol }
+policies = [bite]
+
+[policy/fixed bite]
+invoke = bite
+first_after_ms = 600
+repeat_ms = 1500
+
+# The navigation profile owns movement, including the switch to Gluth.
+[invoke bite]
+member = bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }

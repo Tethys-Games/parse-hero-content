@@ -1,0 +1,71 @@
+encounter thaddius
+map = tesla_hall
+player_health = 1000
+
+[role stalagg]
+npc = stalagg
+site = stalagg
+health = "min(300 * N, 30000)"
+
+[role feugen]
+npc = feugen
+site = feugen
+drain = { ability = static_field, entry = drain }
+health = "min(300 * N, 30000)"
+
+[role thaddius]
+npc = thaddius
+site = thaddius
+party_pulse = { interval_ms = 12000, ability = chain_lightning, entry = hit }
+health = "min(1100 * N, 65000)"
+
+[composition/pull]
+roles = [stalagg, feugen, thaddius]
+entry_sites = human_entries
+deadline_ms = 145000
+attack_requires_sight = true
+
+[objective/defeat_together guards]
+members = [stalagg, feugen]
+window_ms = 4000
+solo_ms = 7500
+on_miss = revive
+
+[phase opening]
+initial = true
+completed_objective = guards
+next = release
+
+[phase release]
+until = encounter_end
+enter = thaddius
+protect_ms = 61000
+
+[schedule crossing]
+participants = nearest_humans
+until = guards
+swap_sites = [left_pad, right_pad]
+starts_ms = [15000, 33000]
+warning_ms = 3000
+
+[selection charge_order]
+cohort = enrolled_humans
+order = balanced
+ties = enrollment
+sample = assignment
+follow = live
+count = all
+
+[mark/groups charges]
+source = thaddius
+selection = charge_order
+sites = [positive, negative, north_lane, south_lane]
+shifts_ms = [6000, 28000, 50000]
+warning_ms = 4000
+opposing = { ability = discharge, entry = contact }
+matching = resonance
+stack_limit = 2
+
+[interaction/pull start]
+site = start
+range_mm = 2500

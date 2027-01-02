@@ -1,0 +1,14 @@
+ability break_fear
+controllers = [player]
+description = "Break the forced flight and recover control."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]

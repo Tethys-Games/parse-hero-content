@@ -1,0 +1,30 @@
+behavior bandalar
+initial_state = fight
+
+[state fight]
+policies = [claw]
+
+[policy/fixed claw]
+member = claw
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 2000
+
+[decision wild_slash]
+timing = { offset_ms = 13000, duration_ms = 1100, repeat_ms = 21000, count = 10 }
+order = focus
+pattern = slash
+
+[decision entangling_roots]
+timing = { offset_ms = 46000, duration_ms = 3100, repeat_ms = 61000, count = 3 }
+order = seeded
+count = 5
+reference_humans = 18
+warning_ms = 3000
+
+[decision heavens_wrath]
+timing = { offset_ms = 52000, duration_ms = 100, repeat_ms = 61000, count = 3 }
+order = seeded
+count = 3
+reference_humans = 18

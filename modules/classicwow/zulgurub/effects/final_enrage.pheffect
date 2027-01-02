@@ -1,0 +1,17 @@
+effect final_enrage
+description = "Rake now deals 42 damage. Calm Frenzy and Purge Magic cannot remove this effect."
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 175%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = fire

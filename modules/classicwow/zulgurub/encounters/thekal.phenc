@@ -1,0 +1,121 @@
+encounter thekal
+map = tiger_temple
+player_health = 1000
+
+[role thekal]
+npc = thekal
+site = thekal
+health = "350 * N"
+anchors = [{ parameter = correction, value = site.east_reference }]
+
+[role healer]
+npc = lor_khan
+site = healer
+health = "300 * N"
+
+[role rogue]
+npc = zath
+site = rogue
+health = "300 * N"
+
+[role tiger_form]
+npc = tiger_form
+site = tiger_form
+health = "min(850 * N, 65000)"
+anchors = [{ parameter = front, value = site.south_reference }]
+conditions = [{ parameter = last_stand, value = tiger_enrage }]
+
+# Each cohort keeps its own lives even if the previous group is still alive.
+[roles opening]
+defaults = { npc = temple_tiger, health = "60 + 20 * N" }
+members = [
+    { id = west, site = west },
+    { id = east, site = east },
+    { id = far_west, site = far_west, minimum_humans = 2 },
+    { id = far_east, site = far_east, minimum_humans = 3 },
+]
+
+[roles steps]
+defaults = { npc = temple_tiger, health = "60 + 20 * N" }
+members = [
+    { id = step_west, site = step_west },
+    { id = step_east, site = step_east },
+    { id = flank_west, site = flank_west, minimum_humans = 2 },
+    { id = flank_east, site = flank_east, minimum_humans = 3 },
+]
+
+[roles rear]
+defaults = { npc = temple_tiger, health = "60 + 20 * N" }
+members = [
+    { id = rear_west, site = rear_west },
+    { id = rear_east, site = rear_east },
+    { id = arch_west, site = arch_west, minimum_humans = 2 },
+    { id = arch_east, site = arch_east, minimum_humans = 3 },
+]
+
+[composition/pull]
+roles = [thekal, healer, rogue, tiger_form, group.opening, group.steps, group.rear]
+entry_sites = human_entries
+deadline_ms = 145000
+attack_requires_sight = true
+choices = { seed = 21841, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 16000 }
+
+[objective/defeat_together council]
+members = [thekal, healer, rogue]
+window_ms = 12000
+solo_ms = 16000
+on_miss = revive
+
+[phase opening]
+initial = true
+completed_objective = council
+next = release
+
+[phase release]
+until = encounter_end
+enter = tiger_form
+protect_ms = 27000
+arrivals = [
+    { role = step_west, after_ms = 4000 },
+    { role = step_east, after_ms = 4000 },
+    { role = flank_west, after_ms = 4000 },
+    { role = flank_east, after_ms = 4000 },
+    { role = rear_west, after_ms = 22000 },
+    { role = rear_east, after_ms = 22000 },
+    { role = arch_west, after_ms = 22000 },
+    { role = arch_east, after_ms = 22000 },
+]
+
+[condition/health_crossed tiger_enrage]
+role = tiger_form
+threshold = 30%
+
+[role_set shielded]
+members = [thekal]
+
+[bind/effect_roles]
+effect = lightning_shield
+parameter = shielded
+value = shielded
+
+[schedule lightning]
+clock = combat_start
+request = { role = healer, member = lightning_shield }
+first_after_ms = 1000
+until_ms = 1800
+repeat_ms = 22000
+count = 6
+retain_result = false
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = interrupt, slot = 1 },
+    { id = purge_magic, slot = 2 },
+    { id = calm_frenzy, slot = 3 },
+]

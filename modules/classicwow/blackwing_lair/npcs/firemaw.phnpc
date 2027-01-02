@@ -1,0 +1,11 @@
+npc firemaw
+radius_mm = 850
+height_mm = 2400
+health = 1800
+class = firemaw
+behavior = firemaw
+accent = "#fd883d"
+visual_scale = 115%
+
+[classification]
+actor = [dragonkin]

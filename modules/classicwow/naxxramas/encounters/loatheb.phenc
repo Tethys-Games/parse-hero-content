@@ -1,0 +1,102 @@
+encounter loatheb
+map = spore_garden
+player_health = 1000
+
+[role keeper]
+npc = loatheb
+site = keeper
+protect_until = harvest
+local_pulse = { ability = toxic_aura, entry = pulse_hit }
+health = "min(1800 * N, 65000)"
+
+[role ally]
+npc = allocation_proxy
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[roles west_spores]
+defaults = { npc = spore, required_for_victory = true }
+members = [
+    { id = west_one, site = west_one },
+    { id = west_two, site = west_two },
+    { id = west_three, site = west_three },
+    { id = west_four, site = west_four },
+    { id = west_five, site = west_five },
+    { id = west_six, site = west_six },
+    { id = west_seven, site = west_seven },
+]
+
+[roles east_spores]
+defaults = { npc = spore, required_for_victory = true }
+members = [
+    { id = east_one, site = east_one },
+    { id = east_two, site = east_two },
+    { id = east_three, site = east_three },
+    { id = east_four, site = east_four },
+    { id = east_five, site = east_five },
+    { id = east_six, site = east_six },
+    { id = east_seven, site = east_seven },
+]
+
+[composition/pull]
+roles = [keeper, ally, group.west_spores, group.east_spores]
+entry_sites = human_entries
+deadline_ms = 118000
+objectives = [harvest]
+attack_requires_sight = true
+
+# Each packet starts at the first inlet. Its roles select the far side.
+[wave_schedule spores]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 14
+required_packets = 2
+require_clear = false
+packets = [
+    { after_ms = 4000, size = "ceil_div(N + 5, 15)", members = [west_one, west_two, west_three, west_four, west_five, west_six, west_seven] },
+    { after_ms = 25000, size = "ceil_div(N, 15)", members = [east_one, east_two, east_three, east_four, east_five, east_six, east_seven] },
+    { after_ms = 46000, size = "ceil_div(1 + remaining(N, 6), 15)", members = [west_one, west_two, west_three, west_four, west_five, west_six, west_seven] },
+]
+
+[schedule doom]
+role = keeper
+clock = combat_start
+after_ms = [26000, 52000, 78000, 96000, 109000]
+warning_ms = 5000
+protect_through = 3
+invoke = { ability = inevitable_doom, entry = hit }
+
+[objective/defeats harvest]
+schedule = spores
+spare = 1
+
+[selection nearest]
+cohort = enrolled_humans
+order = nearest
+ties = enrollment
+sample = defeat
+follow = frozen
+also = ally
+radius_mm = 2600
+height_mm = 4000
+count = "min(5, ceil_div(N, 2))"
+
+[on/defeated spores_fall]
+schedule = spores
+selection = nearest
+effect = generosity
+applies_to = keeper
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = timed_recovery, slot = 1, uses_per_attempt = 2 },
+    { id = doom_protection, slot = 2, uses_per_attempt = 2 },
+]

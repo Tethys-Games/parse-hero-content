@@ -1,0 +1,14 @@
+ability release_curse
+controllers = [player]
+description = "Lift Tortured Minds before it pulses again."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]

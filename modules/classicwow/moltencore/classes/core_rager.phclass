@@ -1,7 +1,7 @@
 class core_rager
 player_selectable = false
 abilities = [
-    { id = mangle, definition = ability.mangle, resource = resource.energy },
+    { definition = mangle, resource = energy },
 ]
 
 [resource/bounded_int energy]

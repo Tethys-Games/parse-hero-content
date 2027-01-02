@@ -1,0 +1,7 @@
+npc kelthuzad
+behavior = lich
+class = lich
+radius_mm = 700
+height_mm = 2200
+health = 1700
+accent = "#6696ea"

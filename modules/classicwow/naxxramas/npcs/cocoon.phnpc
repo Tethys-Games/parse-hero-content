@@ -1,0 +1,8 @@
+npc cocoon
+radius_mm = 450
+height_mm = 1900
+health = 80
+accent = "#ffd574"
+
+[classification]
+actor = [cocoon]

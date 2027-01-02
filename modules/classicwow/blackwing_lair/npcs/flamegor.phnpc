@@ -1,0 +1,11 @@
+npc flamegor
+radius_mm = 850
+height_mm = 2400
+health = 2000
+class = flamegor
+behavior = flamegor
+accent = "#e95942"
+visual_scale = 115%
+
+[classification]
+actor = [dragonkin]

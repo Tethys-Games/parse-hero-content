@@ -1,0 +1,23 @@
+ability personal_recovery
+controllers = [player]
+description = "Restore 350 of your own health. Save a use for each Decimate."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 350
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = holy

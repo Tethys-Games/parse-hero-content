@@ -1,0 +1,9 @@
+effect sickness
+
+[area]
+carry_ms = 18000
+carry_pulse_ms = 2000
+carry_damage = 260
+splash_mm = 5486
+include_party = true
+speed = 70%

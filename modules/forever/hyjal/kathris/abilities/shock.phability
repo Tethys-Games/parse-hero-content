@@ -1,0 +1,30 @@
+ability shock
+controllers = [player]
+description = "Stun one soul within 12 m for four seconds. The short cast allows movement."
+
+[activation/cast]
+category = spell
+cast_ms = 300
+cost = 0
+cooldown_ms = 10000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [reanimated] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = shock
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice

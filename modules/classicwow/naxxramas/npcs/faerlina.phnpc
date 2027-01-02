@@ -1,0 +1,10 @@
+npc faerlina
+behavior = faerlina
+radius_mm = 850
+height_mm = 2100
+health = 1000
+accent = "#b5598f"
+abilities = [
+    poison_bolt_volley,
+    rain_of_fire,
+]

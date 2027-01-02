@@ -1,0 +1,39 @@
+ability rain_of_fire
+controllers = [ai]
+description = "Fire strikes the marked ground three times. Leave the circle or redirect your Worshipper before it ignites."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = rotating_reference_floor
+range_mm = 12000
+nearby_xz_mm = (-3200, -1000)
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = paid_at_lock
+radius_mm = 1800
+height_mm = 3000
+duration_ms = 3000
+pulse_ms = 1200
+warning_ms = 1500
+
+[payload/damage]
+amount = 30
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire

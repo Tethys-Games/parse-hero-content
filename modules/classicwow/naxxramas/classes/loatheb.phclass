@@ -1,0 +1,3 @@
+class loatheb
+player_selectable = false
+abilities = [remove_curse]

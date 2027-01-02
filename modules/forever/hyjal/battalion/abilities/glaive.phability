@@ -1,0 +1,21 @@
+ability glaive
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 60
+
+[pattern]
+action = chain
+entry = hit
+range_mm = 18000
+warning_ms = 1000
+jumps = 3
+jump_radius_mm = 5486
+add_per_jump = 10

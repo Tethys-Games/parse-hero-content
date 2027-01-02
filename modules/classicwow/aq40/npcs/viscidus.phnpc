@@ -1,0 +1,11 @@
+npc viscidus
+behavior = viscidus
+radius_mm = 700
+height_mm = 2300
+health = 600
+accent = "#62ba7e"
+abilities = [
+    venom_volley,
+    toxin_cloud,
+    poison_shock,
+]

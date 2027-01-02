@@ -1,0 +1,17 @@
+ability cave_in
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 100
+
+[pattern]
+action = strike
+warning_ms = 4000
+entry = hit

@@ -1,0 +1,16 @@
+ability blight
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 385
+
+[pattern]
+action = strike
+entry = hit

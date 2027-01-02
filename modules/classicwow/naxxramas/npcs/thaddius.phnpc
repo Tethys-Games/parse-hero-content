@@ -1,0 +1,5 @@
+npc thaddius
+radius_mm = 650
+height_mm = 2500
+health = 1100
+accent = "#987bdb"

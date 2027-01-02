@@ -1,0 +1,25 @@
+ability guide_worshipper
+controllers = [player]
+description = "Send one living Worshipper to Faerlina. Repeat on your Worshipper to switch between following you and approaching Faerlina."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+query = { subject = recipient, all = [worshipper] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/command]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet

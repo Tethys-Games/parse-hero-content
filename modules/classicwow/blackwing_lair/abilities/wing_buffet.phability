@@ -1,0 +1,40 @@
+ability wing_buffet
+controllers = [ai]
+description = "Leave the front to avoid a shove. Watch for a turn as the reference loses attention."
+
+[activation/cast]
+category = melee
+cast_ms = 1200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 5500
+facing_degrees = 105
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = wind

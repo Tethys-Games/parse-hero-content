@@ -1,0 +1,10 @@
+class moam
+player_selectable = false
+abilities = [
+    { definition = trample, resource = energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 0
+primary = false

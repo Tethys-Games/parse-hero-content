@@ -1,0 +1,18 @@
+effect blue_scales
+disposition = beneficial
+description = "Absorbs arcane damage. Choose another school or use Neutral Strike."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.arcane }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

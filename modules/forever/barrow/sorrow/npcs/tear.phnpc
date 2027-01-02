@@ -1,0 +1,6 @@
+npc tear
+behavior = spread
+radius_mm = 490
+height_mm = 1700
+health = 65
+abilities = [fracture]

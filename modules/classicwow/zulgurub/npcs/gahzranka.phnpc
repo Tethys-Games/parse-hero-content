@@ -1,0 +1,7 @@
+npc gahzranka
+behavior = gahzranka
+class = gahzranka
+radius_mm = 800
+height_mm = 2100
+health = 1500
+accent = "#3cb4af"

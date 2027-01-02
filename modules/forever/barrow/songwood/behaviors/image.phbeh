@@ -1,0 +1,16 @@
+behavior image
+initial_state = wait
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (-8914, 0)
+stop_distance_mm = 150
+
+[state wait]
+
+[decision rush]
+order = seeded
+warning_ms = 1000
+travel_ms = 1500
+range_mm = 89000
+rush = true

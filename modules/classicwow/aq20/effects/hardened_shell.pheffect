@@ -1,0 +1,6 @@
+effect hardened_shell
+
+[lifetime]
+until = phase_end
+incoming_damage = 5%
+retaliate_damage = 35

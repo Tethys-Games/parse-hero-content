@@ -1,0 +1,19 @@
+effect maul_bleed
+description = "You lose six health each second for four seconds."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 6
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = blood

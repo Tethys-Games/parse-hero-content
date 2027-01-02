@@ -1,0 +1,12 @@
+effect guard_trap
+
+[area]
+radius_mm = 2057
+contact = swept
+arm_ms = 5000
+include_party = true
+consume = group
+freeze_ms = 6000
+residue_ms = 60000
+residue_radius_mm = 5486
+push = 33.3%

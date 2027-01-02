@@ -1,0 +1,33 @@
+ability terrifying_roar
+controllers = [ai]
+description = "Get behind a pillar or beyond eight metres before the warning ends to avoid fear."
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 8000
+height_band_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+sight = opaque
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = roar_fear
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = wind

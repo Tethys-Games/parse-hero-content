@@ -1,6 +1,6 @@
 behavior ground_watch
-initial_state = state.front
-observe_arrival = navigation.destination
+initial_state = front
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -9,61 +9,61 @@ stop_distance_mm = 100
 [require/anchor face_flame]
 
 [state flame]
-facing = { kind = anchor, anchor = require.face_flame }
-policies = [policy.flame]
+facing = { kind = anchor, anchor = face_flame }
+policies = [flame]
 
 [policy/fixed flame]
-invoke = invoke.flame
+invoke = flame
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke flame]
-member = member.flame_breath
+member = flame_breath
 
 [state front]
-facing = { kind = anchor, anchor = require.face_flame }
-policies = [policy.front]
+facing = { kind = anchor, anchor = face_flame }
+policies = [front]
 
 [policy/fixed front]
-invoke = invoke.front
+invoke = front
 first_after_ms = 6000
 repeat_ms = 6000
 
 [invoke front]
-member = member.cleave
+member = cleave
 
 [state tail]
-facing = { kind = anchor, anchor = require.face_flame }
-policies = [policy.tail]
+facing = { kind = anchor, anchor = face_flame }
+policies = [tail]
 
 [policy/fixed tail]
-invoke = invoke.tail
+invoke = tail
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke tail]
-member = member.tail_sweep
+member = tail_sweep
 
 [state wing]
-facing = { kind = anchor, anchor = require.face_flame }
-policies = [policy.wing]
+facing = { kind = anchor, anchor = face_flame }
+policies = [wing]
 
 [policy/fixed wing]
-invoke = invoke.wing
+invoke = wing
 first_after_ms = 1
 repeat_ms = 600000
 
 [invoke wing]
-member = member.wing_buffet
+member = wing_buffet
 
 [transition/elapsed]
-from = state.flame
-to = state.front
+from = flame
+to = front
 after_ms = 1600
 
 [transition/window]
-from = state.front
-to = state.flame
+from = front
+to = flame
 after_ms = 1
 clock = ground_cycle
 first_after_ms = 12000
@@ -72,8 +72,8 @@ width_ms = 100
 count = 4
 
 [transition/window]
-from = state.front
-to = state.wing
+from = front
+to = wing
 after_ms = 1
 clock = ground_cycle
 first_after_ms = 20000
@@ -82,8 +82,8 @@ width_ms = 100
 count = 2
 
 [transition/window]
-from = state.front
-to = state.tail
+from = front
+to = tail
 after_ms = 1
 clock = ground_cycle
 first_after_ms = 28000
@@ -92,11 +92,11 @@ width_ms = 100
 count = 3
 
 [transition/elapsed]
-from = state.tail
-to = state.front
+from = tail
+to = front
 after_ms = 1600
 
 [transition/elapsed]
-from = state.wing
-to = state.front
+from = wing
+to = front
 after_ms = 1600

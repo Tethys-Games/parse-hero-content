@@ -1,0 +1,24 @@
+ability interrupt_transfer
+controllers = [player]
+description = "Stop the current transfer. The next conduit still activates."
+
+[activation/instant]
+category = utility
+cost = 1
+cooldown_ms = 4000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = mechanical

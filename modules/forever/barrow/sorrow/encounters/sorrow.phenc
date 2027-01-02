@@ -1,0 +1,138 @@
+encounter sorrow
+map = sorrow
+player_health = 1000
+
+# B4U, B4T, B4M. Trade free, faster attacks for increasing splash. Kill Tears where the next reset is actually useful.
+[role sorrow]
+npc = sorrow
+site = front
+station = front
+work_per_human = 1930
+defenders = [first, second]
+contact_threat = 200
+taunt_ms = 3000
+exchange_ms = 64000
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 90
+stations = [
+    { during = meet, site = guard, assigned = true },
+    { during = meet, site = alternate, assigned = false },
+    { during = guide, site = guard, assigned = true },
+    { during = guide, site = west_approach, assigned = false },
+    { during = lead, site = guard, assigned = true },
+    { during = lead, site = bend, assigned = false },
+    { during = finish, site = guard, assigned = true },
+    { during = finish, site = returning, assigned = false }
+]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 90
+stations = [
+    { during = meet, site = guard, assigned = true },
+    { during = meet, site = inlet, assigned = false },
+    { during = guide, site = guard, assigned = true },
+    { during = guide, site = curve, assigned = false },
+    { during = lead, site = guard, assigned = true },
+    { during = lead, site = shore, assigned = false },
+    { during = finish, site = guard, assigned = true },
+    { during = finish, site = rim, assigned = false }
+]
+
+[role tear]
+npc = tear
+site = west
+
+[composition/pull]
+roles = [sorrow, first, second, tear]
+deadline_ms = 300000
+human_recovery = 31
+
+# The 9 yd Well includes its apron. The central 2 m core is the attack surface.
+# Three initial Power recipients include defenders. Rotate to unpowered bodies at each later release.
+[visit surge]
+signal_from = sorrow
+signal = spread
+offset_ms = 11000
+duration_ms = 3000
+repeat_ms = 30000
+count = 10
+
+[link/tempo power_overwhelming]
+trigger = periodic
+stacking = accumulate
+recipients = least_recent
+timing = { offset_ms = 14000, duration_ms = 100, repeat_ms = 30000, count = 10 }
+count = 3
+percent = 3
+limit = 100
+period_ms = 3000
+free = true
+self_damage = 8
+splash_damage = 8
+radius_mm = 5486
+
+# Swell is suppressed only by a real party body in reach. 2.5 m is provisional.
+[field violent_swell]
+timing = { offset_ms = 1000 }
+role = sorrow
+effect = violent_swell
+
+[field merciless_flood]
+timing = { offset_ms = 23000, duration_ms = 2000, repeat_ms = 28000, count = 10 }
+role = sorrow
+effect = merciless_flood
+
+# The relief leads through separated positions. Only a defeated Tear creates a pool.
+[visit meet]
+offset_ms = 33
+duration_ms = 33967
+
+[visit guide]
+offset_ms = 34000
+duration_ms = 5000
+repeat_ms = 40000
+count = 7
+
+[visit lead]
+offset_ms = 39000
+duration_ms = 5000
+repeat_ms = 40000
+count = 7
+
+[visit finish]
+offset_ms = 44000
+duration_ms = 16000
+repeat_ms = 40000
+count = 7
+
+[wave_schedule tears]
+lanes = inlets
+entry_ms = 500
+active_limit = 21
+required_packets = 0
+require_clear = false
+packets = [
+    { after_ms = 30000, repeat_ms = 40000, count = 7, size = 3, members = [tear, tear, tear] },
+]
+
+[field renewal]
+after_defeat = tear
+effect = renewal
+
+[link/seek relief]
+cohort = idle_defenders
+field = renewal
+at_stacks = 18
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

@@ -1,0 +1,5 @@
+behavior healing_ward
+initial_state = waiting
+restore_allies = { ability = ward_mend, entry = pulse, every_ms = 2000 }
+
+[state waiting]

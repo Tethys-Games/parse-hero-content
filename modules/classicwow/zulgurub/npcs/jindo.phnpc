@@ -1,0 +1,7 @@
+npc jindo
+behavior = jindo
+class = jindo
+radius_mm = 650
+height_mm = 2100
+health = 1600
+accent = "#eb915a"

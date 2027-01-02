@@ -18,3 +18,4 @@ filter = { subject = damage_category, all = [{ is_a = magical }] }
 persistent = ring
 removal = fade
 tint = violet
+paint = arcane

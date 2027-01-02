@@ -1,0 +1,3 @@
+module forever_sorrow
+edition = workshop_3
+exports = [encounter.sorrow]

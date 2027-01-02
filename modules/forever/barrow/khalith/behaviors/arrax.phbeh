@@ -1,0 +1,30 @@
+behavior arrax
+initial_state = fight
+
+[state fight]
+policies = [claw, pierce]
+
+[policy/fixed claw]
+member = claw
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 2000
+
+[policy/fixed pierce]
+member = pierce
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 12000 }
+clock = combat_start
+first_after_ms = 11000
+repeat_ms = 15000
+
+[decision ruinous_blight]
+timing = { offset_ms = 20000, duration_ms = 500, repeat_ms = 25000, count = 8 }
+order = nearest
+count = 100
+pattern = blight
+
+[decision fury]
+order = nearest
+count = 1
+pattern = fury

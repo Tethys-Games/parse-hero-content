@@ -1,0 +1,20 @@
+effect chains
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 6000
+
+[require/control_policy controller]
+
+[control/transfer]
+policy = controller
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow

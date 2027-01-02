@@ -1,0 +1,3 @@
+class siege_ally
+player_selectable = false
+abilities = [ally_strike]

@@ -1,0 +1,14 @@
+ability cure
+controllers = [player]
+description = "Clear the poison before the next two-second tick."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]

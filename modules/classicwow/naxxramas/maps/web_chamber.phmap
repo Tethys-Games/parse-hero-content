@@ -1,0 +1,63 @@
+map web_chamber
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7200), (9000, -7200), (9000, 14500), (-9000, 14500)]
+
+# A single low step runs the length of the web wall.
+[ground_region ledge]
+top_height_mm = 80
+points_xz_mm = [(-9000, -7200), (9000, -7200), (9000, -4780), (-9000, -4780)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -6700), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 14000), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 3650), half_extents_xz_mm = (500, 9850) },
+    { id = east, position_xz_mm = (8500, 3650), half_extents_xz_mm = (500, 9850) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = supplies, position_xz_mm = (1000, 2000) },
+    { id = ledge_one, position_xz_mm = (-2700, -5450) },
+    { id = ledge_two, position_xz_mm = (0, -5450) },
+    { id = ledge_three, position_xz_mm = (2700, -5450) },
+]
+
+[sites/point]
+members = [
+    { id = keeper, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-3600, 0, 0) },
+    { id = cocoon_one, position_xyz_mm = (-2700, 0, -4100) },
+    { id = cocoon_two, position_xyz_mm = (0, 0, -4100) },
+    { id = cocoon_three, position_xyz_mm = (2700, 0, -4100) },
+    { id = spider_one, position_xyz_mm = (-4050, 0, -4100) },
+    { id = spider_two, position_xyz_mm = (-1350, 0, -4100) },
+    { id = spider_three, position_xyz_mm = (1350, 0, -4100) },
+    { id = spider_four, position_xyz_mm = (-5600, 0, -4100) },
+    { id = spider_five, position_xyz_mm = (5600, 0, -4100) },
+    { id = spider_six, position_xyz_mm = (-5600, 0, -2100) },
+    { id = spider_seven, position_xyz_mm = (5600, 0, -2100) },
+    { id = spider_eight, position_xyz_mm = (0, 0, -2200) },
+]
+
+[site_set wave_lanes]
+members = [
+    cocoon_one, cocoon_two, cocoon_three, spider_four,
+    spider_five, spider_six, spider_seven, spider_eight,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6600, 6600, 11), z_mm = (1400, 12200, 9), y_mm = 0 },
+    { x_mm = (-600, 600, 1), z_mm = (12200, 13400, 1), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)

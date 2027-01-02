@@ -1,0 +1,55 @@
+map ravus
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-21943, -24686), (21943, -24686), (32914, -13714), (32914, 13714), (21943, 24686), (-21943, 24686), (-32914, 13714), (-32914, -13714)]
+
+[spawns]
+defaults = { yaw_degrees = 90 }
+members = [
+    { id = player_one, position_xyz_mm = (-500, 0, 0) },
+    { id = player_two, position_xyz_mm = (500, 0, 0) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (-17143, 0, 0) },
+    { id = first, position_xyz_mm = (-24686, 0, 0) },
+    { id = second, position_xyz_mm = (24686, 0, 0) },
+    { id = support, position_xyz_mm = (17143, 0, 0) },
+    { id = left, position_xyz_mm = (-19886, 0, 0) },
+    { id = right, position_xyz_mm = (19886, 0, 0) },
+    { id = west, position_xyz_mm = (-26057, 0, 3429) },
+    { id = east, position_xyz_mm = (26057, 0, -3429) },
+    { id = song, position_xyz_mm = (-19886, 0, 5486) },
+    { id = refrain, position_xyz_mm = (19886, 0, -5486) },
+    { id = left_drop_1, position_xyz_mm = (-19886, 0, 11657) },
+    { id = right_drop_1, position_xyz_mm = (19886, 0, -11657) },
+    { id = left_drop_2, position_xyz_mm = (-19886, 0, -11657) },
+    { id = right_drop_2, position_xyz_mm = (19886, 0, 11657) },
+    { id = left_drop_3, position_xyz_mm = (-28114, 0, 8229) },
+    { id = right_drop_3, position_xyz_mm = (28114, 0, -8229) },
+    { id = left_drop_4, position_xyz_mm = (-28114, 0, -8229) },
+    { id = right_drop_4, position_xyz_mm = (28114, 0, 8229) },
+    { id = left_drop_5, position_xyz_mm = (-11657, 0, 8229) },
+    { id = right_drop_5, position_xyz_mm = (11657, 0, -8229) },
+    { id = left_drop_6, position_xyz_mm = (-11657, 0, -8229) },
+    { id = right_drop_6, position_xyz_mm = (11657, 0, 8229) },
+    { id = left_drop_7, position_xyz_mm = (-30857, 0, 0) },
+    { id = right_drop_7, position_xyz_mm = (30857, 0, 0) },
+    { id = left_drop_8, position_xyz_mm = (-8914, 0, 0) },
+    { id = right_drop_8, position_xyz_mm = (8914, 0, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (0, 0) },
+    { id = offer_rescue, position_xz_mm = (0, 0) },
+]
+
+[site_set voices]
+members = [song]
+
+
+[site_set echoes]
+members = [refrain]

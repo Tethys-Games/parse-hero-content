@@ -1,0 +1,17 @@
+ability chilling
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 150
+
+[pattern]
+action = strike
+entry = hit
+exchange_every = 2

@@ -1,0 +1,20 @@
+behavior armored_pursuit
+policies = [armor, attack]
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/fixed armor]
+member = armor
+first_after_ms = 1
+admission_window_ms = 2000
+repeat_ms = 50000
+
+[policy/ready attack]
+candidates = [attack]
+
+[invoke attack]
+member = attack
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

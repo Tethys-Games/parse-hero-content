@@ -1,0 +1,49 @@
+map tangleclaw
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19200, -21943), (19200, -21943), (26743, -14400), (26743, 14400), (19200, 21943), (-19200, 21943), (-26743, 14400), (-26743, -14400)]
+
+[obstacles]
+members = [
+    { id = pier_1, position_xz_mm = (0, -17143), half_extents_xz_mm = (8914, 2400), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (-18514, 0), half_extents_xz_mm = (1714, 3771), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-500, 0, 11657) },
+    { id = player_two, position_xyz_mm = (500, 0, 11657) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 0) },
+    { id = first, position_xyz_mm = (0, 0, -9600) },
+    { id = second, position_xyz_mm = (10286, 0, -2743) },
+    { id = fire, position_xyz_mm = (3881, 0, 3881) },
+    { id = water, position_xyz_mm = (-3881, 0, 3881) },
+    { id = wind, position_xyz_mm = (-3881, 0, -3881) },
+    { id = earth, position_xyz_mm = (3881, 0, -3881) },
+    { id = guard, position_xyz_mm = (0, 0, -2743) },
+    { id = rumble, position_xyz_mm = (6171, 0, -5486) },
+    { id = prison, position_xyz_mm = (0, 0, 8229) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (0, 11657) },
+    { id = offer_shatter, position_xz_mm = (0, 10971) },
+]
+
+[site_set sockets]
+members = [fire, water, wind, earth]
+
+
+[site_set quake]
+members = [rumble]
+
+
+[site_set glass]
+members = [prison]

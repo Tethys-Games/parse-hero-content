@@ -1,0 +1,10 @@
+npc zombie_chow
+behavior = zombie_chow
+radius_mm = 350
+height_mm = 1300
+health = 600
+accent = "#8cc961"
+abilities = [bite]
+
+[classification]
+actor = [zombie_chow]

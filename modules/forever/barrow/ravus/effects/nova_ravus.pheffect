@@ -1,0 +1,7 @@
+effect nova_ravus
+
+[area]
+radius_mm = 20571
+lifetime_ms = 33
+damage = 365
+include_party = true

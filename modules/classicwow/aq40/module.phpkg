@@ -1,0 +1,3 @@
+module classic_aq40
+edition = workshop_3
+exports = [encounter.twin_emperors, encounter.viscidus, encounter.cthun]

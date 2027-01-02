@@ -1,0 +1,26 @@
+behavior ravus
+initial_state = ardor
+
+[require/proximity together]
+
+[state ardor]
+policies = [claw]
+
+[policy/rate claw]
+invoke = claw
+first_after_ms = 1000
+condition = together
+factor = 175%
+repeat_ms = 2000
+
+[invoke claw]
+member = claw
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+
+[decision ravish_ravus]
+order = focus
+pattern = ravish
+
+[decision bomb_ravus]
+order = seeded
+seed = 31

@@ -1,0 +1,18 @@
+ability mournful_blow
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 690
+
+[pattern]
+action = strike
+entry = hit
+throw_mm = 17143
+throw_ms = 700

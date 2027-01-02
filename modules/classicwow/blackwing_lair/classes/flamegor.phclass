@@ -1,0 +1,8 @@
+class flamegor
+player_selectable = false
+abilities = [
+    fire_nova,
+    shadow_flame,
+    wing_buffet,
+    frenzy,
+]

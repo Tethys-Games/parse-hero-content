@@ -1,0 +1,8 @@
+effect rage
+
+[area]
+radius_mm = 8229
+lifetime_ms = 6000
+pulse_ms = 1000
+damage = 410
+include_party = true

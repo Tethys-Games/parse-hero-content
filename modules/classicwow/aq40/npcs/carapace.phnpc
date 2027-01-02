@@ -1,0 +1,5 @@
+npc carapace
+radius_mm = 950
+height_mm = 2800
+health = 330
+accent = "#8f4a96"

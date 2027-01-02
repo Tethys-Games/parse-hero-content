@@ -7,10 +7,11 @@ duration_ms = 8000
 refresh = reject_active
 
 [on/natural_expiry]
-invoke = { ability = ability.living_bomb_expiry, entry = event.settle }
+invoke = { ability = living_bomb_expiry, entry = settle }
 
 [presentation]
 persistent = ring
 pulse = flash
 removal = fade
 tint = red
+paint = fire

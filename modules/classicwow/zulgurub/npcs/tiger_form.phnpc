@@ -1,0 +1,13 @@
+npc tiger_form
+behavior = tiger_form
+radius_mm = 650
+height_mm = 2350
+health = 850
+accent = "#d86824"
+abilities = [
+    force_punch,
+    tiger_frenzy,
+    rake,
+    pounce,
+    final_enrage,
+]

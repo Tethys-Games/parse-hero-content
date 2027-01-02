@@ -1,0 +1,1553 @@
+ability antivenom
+controllers = [player]
+description = "Target yourself or an ally. Leave the cloud first to avoid another dose."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/cleanse]
+maximum_count = 1
+dispel_category = poison
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+ability arcane_burst
+controllers = [ai]
+description = "Arcane Burst punishes standing too close. Clear the three metre circle before the strike lands."
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 64
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = arcane
+ability arcane_strike
+controllers = [player]
+description = "Strike one target within 9 m for 33 arcane damage. Only the caster accepts it."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 2200
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 9000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 33
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane
+ability blizzard
+controllers = [ai]
+description = "Snow covers a crossing. Leave through the clear side before the first pulse."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = rotating_reference_floor
+range_mm = 12000
+nearby_xz_mm = (0, 2300)
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = paid_at_lock
+radius_mm = 2600
+height_mm = 3000
+duration_ms = 6000
+pulse_ms = 1200
+warning_ms = 2000
+
+[payload/damage]
+amount = 26
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability claw
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 45
+ability control_bug
+controllers = [player]
+description = "Slow one scarab to 10% speed for six seconds. Keep moving to avoid its bite. The explosion still goes off."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+query = { subject = recipient, all = [temple_insect] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = control_bug
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability eye_beam
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 38
+ability flay
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 46
+ability frost_pulse
+controllers = [player]
+description = "Land one direct frost hit from up to 12 m every 1.6 seconds. Change attacks when the target freezes."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 1600
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 36
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability giant_beam
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 95
+ability heal_brother
+[entry/event restore]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 55
+ability physical_strike
+controllers = [player]
+description = "Strike one target within 9 m for 44 physical damage. Only the blade accepts it."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 2200
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 9000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability poison_shock
+controllers = [ai]
+description = "Step out beyond three metres before the pulse."
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 55
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = green
+paint = poison
+ability rebind
+controllers = [player]
+description = "After release, target the occupant within 9 m. Stand within 6 m of its dais and more than 3 m from the boss."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+query = { subject = recipient, all = [emperor] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 9000
+
+[delivery/direct]
+
+[payload/rebind]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+ability rupture
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
+ability scarab_bite
+controllers = [ai]
+description = "The scarab bites a nearby player. Move beyond two metres before it lands. A mutant bites twice as hard."
+
+[activation/cast]
+category = melee
+cast_ms = 700
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability scarab_burst
+
+[entry/event arm]
+context = armed_life
+payment = none
+
+[target/captured_radius]
+cohort = frozen_humans
+escape_policy = none
+radius_mm = 6000
+
+[delivery/delayed]
+delay_ms = 3000
+after_defeat = resolve
+on_release = defeat
+
+[payload/damage]
+amount = 220
+ability seal
+controllers = [player]
+description = "Engage a Giant Claw at its present position before it burrows. 12 m."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 4000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/respond]
+action = seal
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral
+ability shadow_bolt
+controllers = [ai]
+description = "The shared ward catches four Shadow Bolts. Later hits deal 38 damage."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 38
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability shatter_strike
+controllers = [player]
+description = "Strike within 3 m every second. A physical melee hit advances shatter during the freeze."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 3000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability stomach_acid
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 25
+ability stop_channel
+controllers = [player]
+description = "Interrupt a small Eye during its active channel. Giant beams resist this. 12 m."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/respond]
+action = interrupt
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral
+ability stun_beam
+controllers = [player]
+description = "Stun a Giant Eye before its protected beam fires. 12 m."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/respond]
+action = stun
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral
+ability toxin_cloud
+controllers = [ai]
+description = "Move away from the marked pool. Poison slows movement by half within the active area."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/ground_sites]
+placement = rotating_reference_floor
+range_mm = 12000
+nearby_xz_mm = (0, 2300)
+escape_policy = required
+
+[delivery/ground_cylinder]
+lifetime = paid_at_lock
+radius_mm = 2600
+height_mm = 3000
+duration_ms = 6000
+pulse_ms = 1200
+speed = 50%
+warning_ms = 2000
+
+[payload/damage]
+amount = 19
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = green
+paint = poison
+ability tremor
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 78
+ability uppercut
+controllers = [ai]
+description = "Uppercut pushes nearby players away. Clear the three metre circle before the strike lands."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 64
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+ability venom_volley
+controllers = [ai]
+description = "Apply a curable poison to up to three people within 12 m."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = caustic_blood
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = green
+behavior eastern_echo
+initial_state = route
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-5400, 1500), (-5950, 2050), (0, 0)]
+terminal = loop
+tether_radius_mm = 9500
+pursuit_radius_mm = 0
+stall_ms = 1000
+speed_mm_per_second = 1410
+stop_distance_mm = 120
+
+[state route]
+navigation = { profile = patrol }
+behavior giant_claw
+initial_state = waiting
+area_attack = {
+    kind = relocate, ability = tremor, entry = pulse,
+    first_after_ms = 3500, every_ms = 8000, warning_ms = 2000, radius_mm = 3800,
+}
+
+[state waiting]
+behavior giant_eye
+initial_state = waiting
+jump_attack = {
+    ability = giant_beam, entry = pulse, radius_mm = 3200, height_mm = 6000, count = 3, per_hop = 95,
+    first_after_ms = 6500, every_ms = 10000, warning_ms = 5000,
+}
+
+[state waiting]
+behavior glob
+initial_state = wait
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 900
+
+[navigation/route attend]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 650
+stop_distance_mm = 900
+
+[state wait]
+navigation = { profile = attend }
+behavior small_claw
+initial_state = waiting
+area_attack = {
+    kind = contact, ability = claw, entry = pulse,
+    first_after_ms = 3000, every_ms = 6400, warning_ms = 2000, radius_mm = 2600,
+}
+
+[state waiting]
+behavior small_eye
+initial_state = waiting
+area_attack = {
+    kind = channel, ability = flay, entry = pulse,
+    first_after_ms = 5700, every_ms = 12800, warning_ms = 4000,
+}
+
+[state waiting]
+behavior temple_scarab
+initial_state = hunt
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+pursuit_gap_mm = 330
+stall_ms = 1000
+speed_mm_per_second = 3600
+stop_distance_mm = 1100
+
+# Clocks keep advancing while asleep. The route and bite become
+# available on positive damage or a transformation.
+[state hunt]
+navigation = { profile = hunt }
+policies = [bite]
+
+[policy/fixed bite]
+invoke = bite
+first_after_ms = 1200
+repeat_ms = 2600
+
+[invoke bite]
+member = bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2000 }
+behavior vek_lor
+initial_state = dais
+
+[state dais]
+policies = [arcane_burst, blizzard, shadow_bolt]
+
+[policy/fixed arcane_burst]
+member = arcane_burst
+clock = combat_start
+first_after_ms = 3400
+repeat_ms = 10000
+
+[policy/fixed blizzard]
+member = blizzard
+clock = combat_start
+first_after_ms = 6800
+repeat_ms = 15000
+
+[policy/fixed shadow_bolt]
+invoke = shadow_bolt
+clock = combat_start
+first_after_ms = 2000
+repeat_ms = 8000
+
+[invoke shadow_bolt]
+member = shadow_bolt
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+behavior vek_nilash
+initial_state = dais
+
+[state dais]
+policies = [uppercut]
+
+[policy/fixed uppercut]
+member = uppercut
+clock = combat_start
+first_after_ms = 5400
+repeat_ms = 10000
+behavior viscidus
+initial_state = active
+
+[state active]
+policies = [toxin, shock]
+
+[policy/fixed toxin]
+invoke = toxin
+clock = combat_start
+first_after_ms = 6000
+repeat_ms = 13000
+
+[invoke toxin]
+member = toxin_cloud
+
+[state volley]
+policies = [venom]
+
+[policy/fixed venom]
+invoke = venom
+first_after_ms = 1
+repeat_ms = 200
+
+[invoke venom]
+member = venom_volley
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[policy/fixed shock]
+invoke = shock
+clock = combat_start
+first_after_ms = 12000
+repeat_ms = 14000
+
+[invoke shock]
+member = poison_shock
+
+[transition/window]
+from = active
+to = volley
+after_ms = 1
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 21000
+width_ms = 700
+count = 7
+
+[transition/elapsed]
+from = volley
+to = active
+after_ms = 700
+behavior watching_eye
+initial_state = waiting
+sweep = { first_after_ms = 10000, duration_ms = 9000, every_ms = 32000, direction = 1, half_width_mm = 550 }
+jump_attack = {
+    ability = eye_beam, entry = pulse, first_after_ms = 5000, warning_ms = 3000,
+    radius_mm = 3200, height_mm = 6000, count = 3, per_hop = 38,
+}
+
+[state waiting]
+behavior western_echo
+initial_state = route
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(5900, 2800), (6450, 3350), (0, 0)]
+terminal = loop
+tether_radius_mm = 9500
+pursuit_radius_mm = 0
+stall_ms = 1000
+speed_mm_per_second = 1620
+stop_distance_mm = 120
+
+[state route]
+navigation = { profile = patrol }
+effect brittle
+description = "Follow up with physical weapon hits before the shell recovers."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 14000
+marker = true
+effect caustic_blood
+description = "Take 29 poison damage every two seconds for three pulses. Antivenom removes one poison from you or an ally."
+disposition = harmful
+dispel_category = poison
+
+[classification]
+effect = [poison]
+
+[lifetime]
+duration_ms = 6500
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 29
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = green
+paint = poison
+effect control_bug
+description = "This scarab moves at 10% speed. It can still bite or explode."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 10%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+encounter cthun
+map = separate_chambers
+player_health = 1600
+
+[role watching_eye]
+npc = watching_eye
+site = body_1
+health = "min(160 + 450 * N, 65000)"
+
+[role carapace]
+npc = carapace
+site = body_2
+health = "min(100 + 230 * N, 65000)"
+
+[role western_echo]
+npc = western_echo
+site = body_3
+alliance = party
+maximum_humans = 2
+required_for_victory = false
+
+[role eastern_echo]
+npc = eastern_echo
+site = body_4
+alliance = party
+maximum_humans = 1
+required_for_victory = false
+
+[role small_eye]
+npc = small_eye
+site = body_5
+required_for_victory = false
+
+[role small_claw]
+npc = small_claw
+site = body_6
+required_for_victory = false
+
+[role giant_eye]
+npc = giant_eye
+site = body_7
+required_for_victory = false
+
+[role giant_claw]
+npc = giant_claw
+site = body_8
+required_for_victory = false
+
+[role flesh]
+npc = flesh
+site = body_9
+required_for_victory = false
+health = "min(30 + 32 * N, 126)"
+
+[composition/pull]
+roles = [watching_eye, carapace, western_echo, eastern_echo, small_eye, small_claw, giant_eye, giant_claw, flesh]
+entry_sites = human_entries
+deadline_ms = 180000
+attack_requires_sight = true
+
+[objective/integrity stability]
+allowance = "min(65 * N, 260)"
+
+[room]
+outer = outer
+inner = inner
+inbound = swallowed
+outbound = returned
+after_defeat = watching_eye
+open_delay_ms = 6000
+loss_ability = stomach_acid
+loss_entry = pulse
+allowance_ms = 10000
+integrity = stability
+
+[wave_schedule defenders]
+roles = [small_eye, small_claw, giant_eye, giant_claw]
+cohort = flesh
+expose = carapace
+substitutes = [western_echo, eastern_echo]
+window_ms = 30000
+protected = 5%
+channel_after_ms = 21000
+contact_after_ms = 27000
+repeat_ms = 10000
+chain_after_unlock_ms = 3000
+relocate_after_unlock_ms = 11000
+repeat_after_unlock_ms = 16000
+channel_sites = [release_1, release_2, release_3, release_4]
+contact_sites = [release_5, release_6, release_7]
+chain_site = release_8
+relocate_site = release_9
+cohort_sites = [release_10, release_11]
+relocation_sites = [burrow_1, burrow_2, burrow_3, burrow_4, burrow_5, burrow_6, burrow_7, burrow_8]
+interrupt = stop_channel
+stun = stun_beam
+seal = seal
+on_spawn_ability = rupture
+on_spawn_entry = pulse
+
+[interaction/pull start]
+site = start
+range_mm = 2600
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 3000
+personal_tools = [
+    { id = stop_channel, slot = 1 },
+    { id = stun_beam, slot = 2 },
+    { id = seal, slot = 3 },
+]
+
+[interaction/entry devour]
+site = devour
+range_mm = 2200
+
+[interaction/exit escape]
+site = escape
+range_mm = 2200
+
+[interaction/hold hold]
+site = hold
+range_mm = 2200
+encounter twin_emperors
+map = twin_hall
+player_health = 1000
+
+[role blade]
+damage_accepts = [physical, holy_only]
+npc = vek_nilash
+site = blade
+health = "min(1900 * N, 64000)"
+
+[role caster]
+damage_accepts = [magic]
+npc = vek_lor
+site = caster
+health = "min(1400 * N, 50000)"
+
+[roles scarabs]
+defaults = { npc = temple_scarab, health = "180 + 14 * N", required_for_victory = false }
+members = [
+    { id = scarab_a, site = scarab_a },
+    { id = scarab_b, site = scarab_b },
+    { id = scarab_c, site = scarab_c },
+    { id = scarab_d, site = scarab_d },
+    { id = scarab_e, site = scarab_e, minimum_humans = 2 },
+    { id = scarab_f, site = scarab_f, minimum_humans = 3 },
+    { id = scarab_g, site = scarab_g, minimum_humans = 4 },
+    { id = scarab_h, site = scarab_h, minimum_humans = 5 },
+]
+
+[composition/pull]
+roles = [blade, caster, group.scarabs]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[link/health vitality]
+members = [blade, caster]
+
+[link/occupancy posts]
+members = [blade, caster]
+sites = [west_pad, east_pad]
+drift_sites = [west_goal, east_goal]
+drift_speed_mm_per_second = 1200
+release_ms = 2000
+grace_ms = 6000
+solo_extra_ms = 6000
+reclaim_ms = 24000
+reclaim = rebind
+site_radius_mm = 6000
+exclude_mm = 3000
+entry_damage = 120
+proximity_mm = 8700
+proximity_interval_ms = 2000
+invoke = { ability = heal_brother, entry = restore }
+
+[schedule change]
+swap_occupants = posts
+starts_ms = [24000, 70000]
+warning_ms = 3500
+required_for_victory = true
+
+[link/ward shelter]
+source = caster
+member = shadow_bolt
+charges = 4
+
+[selection insects]
+members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
+order = nearest_home
+wake_on_damage = true
+
+[schedule mutation]
+select = insects
+clock = combat_start
+first_after_ms = 17000
+redirect = pursuit
+label = "Mutant"
+outgoing = 200%
+incoming = 50%
+required_for_victory = true
+additional_after_ms = 78000
+additional_minimum_humans = 2
+
+[schedule detonation]
+select = insects
+clock = combat_start
+first_after_ms = 47000
+solo_after_defeat = mutation
+label = "Explosion"
+invoke = { ability = scarab_burst, entry = arm }
+required_for_victory = true
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+personal_tools = [
+    { id = physical_strike, slot = 1 },
+    { id = arcane_strike, slot = 2 },
+    { id = rebind, slot = 3 },
+    { id = control_bug, slot = 4 },
+]
+encounter viscidus
+map = slime_hall
+player_health = 1000
+
+[role core]
+npc = viscidus
+site = boss
+protect_until = fracture
+health = "min(400 + 200 * N, 1600)"
+
+[role glob]
+npc = glob
+site = outlet
+health = "120 + 8 * N"
+required_for_victory = false
+
+[composition/pull]
+roles = [core, glob]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[objective/contacts fracture]
+target = core
+count = 8
+category = frost
+effect = brittle
+then_count = 6
+then_category = physical
+then_melee = true
+additional_cap = 2
+
+[wave_schedule fragments]
+roles = [glob]
+lanes = release_points
+entry_ms = 33
+batch_size = "min(8, N + 2)"
+account = core
+return_sites = [center]
+radius_mm = 1200
+on_complete = fracture
+count = 8
+loss_batches = 2
+reform_ms = 19000
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+personal_tools = [
+    { id = frost_pulse, slot = 1 },
+    { id = shatter_strike, slot = 2 },
+    { id = antivenom, slot = 3, uses_per_attempt = 3 },
+]
+map separate_chambers
+
+[ground_region outer]
+top_height_mm = 0
+points_xz_mm = [(-15000, -15000), (15000, -15000), (15000, 15000), (-15000, 15000)]
+
+[ground_region inner]
+top_height_mm = 0
+points_xz_mm = [(152000, -8000), (168000, -8000), (168000, 8000), (152000, 8000)]
+
+[obstacles]
+defaults = { height_mm = 9000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = outer_north, position_xz_mm = (0, -14500), half_extents_xz_mm = (15000, 500) },
+    { id = outer_south, position_xz_mm = (0, 14500), half_extents_xz_mm = (15000, 500) },
+    { id = outer_west, position_xz_mm = (-14500, 0), half_extents_xz_mm = (500, 14000) },
+    { id = outer_east, position_xz_mm = (14500, 0), half_extents_xz_mm = (500, 14000) },
+    { id = inner_north, position_xz_mm = (160000, -7500), half_extents_xz_mm = (8000, 500) },
+    { id = inner_south, position_xz_mm = (160000, 7500), half_extents_xz_mm = (8000, 500) },
+    { id = inner_west, position_xz_mm = (152500, 0), half_extents_xz_mm = (500, 7000) },
+    { id = inner_east, position_xz_mm = (167500, 0), half_extents_xz_mm = (500, 7000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 7200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (-1200, 7200) },
+    { id = supplies, position_xz_mm = (950, 7200) },
+    { id = swallowed, position_xz_mm = (160000, 2400) },
+    { id = returned, position_xz_mm = (0, 9200) },
+    { id = burrow_1, position_xz_mm = (-1800, 7500) },
+    { id = burrow_2, position_xz_mm = (1800, 7300) },
+    { id = burrow_3, position_xz_mm = (-5000, 3700) },
+    { id = burrow_4, position_xz_mm = (5100, 3500) },
+    { id = burrow_5, position_xz_mm = (-4100, -1600) },
+    { id = burrow_6, position_xz_mm = (4600, -2800) },
+    { id = burrow_7, position_xz_mm = (-1300, -7200) },
+    { id = burrow_8, position_xz_mm = (1200, -6900) },
+    { id = devour, position_xz_mm = (0, 7200) },
+    { id = escape, position_xz_mm = (160000, 4600) },
+    { id = hold, position_xz_mm = (160000, -1800) },
+    { id = release_1, position_xz_mm = (-5400, 6600) },
+    { id = release_2, position_xz_mm = (5500, 5300) },
+    { id = release_3, position_xz_mm = (-5400, -5400) },
+    { id = release_4, position_xz_mm = (5200, -5100) },
+    { id = release_5, position_xz_mm = (2300, 6500) },
+    { id = release_6, position_xz_mm = (-2800, 3000) },
+    { id = release_7, position_xz_mm = (3200, -2500) },
+    { id = release_8, position_xz_mm = (-4800, 1500) },
+    { id = release_9, position_xz_mm = (5000, 800) },
+    { id = release_10, position_xz_mm = (157500, 0) },
+    { id = release_11, position_xz_mm = (162500, 0) },
+]
+
+[sites/point]
+members = [
+    { id = body_1, position_xyz_mm = (0, 0, 0) },
+    { id = body_2, position_xyz_mm = (0, 0, -3200) },
+    { id = body_3, position_xyz_mm = (-7200, 0, 4000) },
+    { id = body_4, position_xyz_mm = (7000, 0, 5200) },
+    { id = body_5, position_xyz_mm = (-5400, 0, 6600) },
+    { id = body_6, position_xyz_mm = (2300, 0, 6500) },
+    { id = body_7, position_xyz_mm = (-4800, 0, 1500) },
+    { id = body_8, position_xyz_mm = (5000, 0, 800) },
+    { id = body_9, position_xyz_mm = (157500, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-3600, 3600, 5), z_mm = (6600, 7800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (-12000, -6000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 7200)
+map slime_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -15500), (19000, -15500), (19000, 15500), (-19000, 15500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -15000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 15000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 14500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 14500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 5200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 5200) },
+    { id = supply, position_xz_mm = (1100, 5200) },
+    { id = center, position_xz_mm = (0, 0) },
+]
+
+[sites/point]
+members = [
+    { id = lane_1, position_xyz_mm = (0, 0, 12400) },
+    { id = lane_2, position_xyz_mm = (-10740, 0, 6200) },
+    { id = lane_3, position_xyz_mm = (10740, 0, 6200) },
+    { id = lane_4, position_xyz_mm = (0, 0, -12400) },
+    { id = lane_5, position_xyz_mm = (-10740, 0, -6200) },
+    { id = lane_6, position_xyz_mm = (10740, 0, -6200) },
+    { id = lane_7, position_xyz_mm = (-12400, 0, 0) },
+    { id = lane_8, position_xyz_mm = (12400, 0, 0) },
+    { id = boss, position_xyz_mm = (0, 0, 0) },
+    { id = outlet, position_xyz_mm = (0, 0, 12400) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-10000, 10000, 5), z_mm = (4600, 5800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (6100, 12100, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 5200)
+
+[site_set release_points]
+members = [lane_1, lane_2, lane_3, lane_4, lane_5, lane_6, lane_7, lane_8]
+map twin_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -13500), (19000, -13500), (19000, 13500), (-19000, 13500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -13000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 13000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 12500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 12500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 4200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 4200) },
+    { id = supply, position_xz_mm = (1100, 4200) },
+    { id = west_pad, position_xz_mm = (-8000, 0) },
+    { id = east_pad, position_xz_mm = (8000, 0) },
+    { id = west_goal, position_xz_mm = (-1200, 0) },
+    { id = east_goal, position_xz_mm = (1200, 0) },
+]
+
+[sites/point]
+members = [
+    { id = blade, position_xyz_mm = (-8000, 0, 0) },
+    { id = caster, position_xyz_mm = (8000, 0, 0) },
+    { id = scarab_a, position_xyz_mm = (-4150, 0, 400) },
+    { id = scarab_b, position_xyz_mm = (4150, 0, 400) },
+    { id = scarab_c, position_xyz_mm = (-4800, 0, -5200) },
+    { id = scarab_d, position_xyz_mm = (4800, 0, -5200) },
+    { id = scarab_e, position_xyz_mm = (-11400, 0, -2100) },
+    { id = scarab_f, position_xyz_mm = (11400, 0, -2100) },
+    { id = scarab_g, position_xyz_mm = (-2000, 0, -7500) },
+    { id = scarab_h, position_xyz_mm = (2000, 0, -7500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-10000, 10000, 5), z_mm = (3600, 4800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (5100, 11100, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 4200)
+npc carapace
+radius_mm = 950
+height_mm = 2800
+health = 330
+accent = "#8f4a96"
+npc eastern_echo
+behavior = eastern_echo
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#6cbbbe"
+npc flesh
+radius_mm = 580
+height_mm = 1350
+health = 62
+accent = "#da655a"
+npc giant_claw
+behavior = giant_claw
+radius_mm = 680
+height_mm = 2100
+health = 97
+accent = "#7651b5"
+npc giant_eye
+behavior = giant_eye
+radius_mm = 680
+height_mm = 2100
+health = 97
+accent = "#cb4220"
+npc glob
+behavior = glob
+radius_mm = 300
+height_mm = 1000
+health = 128
+accent = "#b0e479"
+
+[classification]
+actor = [ooze]
+npc small_claw
+behavior = small_claw
+radius_mm = 450
+height_mm = 1350
+health = 34
+accent = "#9d7dbc"
+npc small_eye
+behavior = small_eye
+radius_mm = 450
+height_mm = 1350
+health = 34
+accent = "#fb9d34"
+npc temple_scarab
+behavior = temple_scarab
+radius_mm = 370
+height_mm = 1200
+health = 194
+accent = "#82b456"
+abilities = [{ id = bite, definition = scarab_bite }]
+
+[classification]
+actor = [temple_insect]
+npc vek_lor
+behavior = vek_lor
+radius_mm = 650
+height_mm = 2200
+health = 1400
+accent = "#9a78de"
+abilities = [
+    arcane_burst,
+    blizzard,
+    shadow_bolt,
+]
+
+[classification]
+actor = [emperor]
+npc vek_nilash
+behavior = vek_nilash
+radius_mm = 650
+height_mm = 2200
+health = 1900
+accent = "#ed9e55"
+abilities = [
+    uppercut,
+]
+
+[classification]
+actor = [emperor]
+npc viscidus
+behavior = viscidus
+radius_mm = 700
+height_mm = 2300
+health = 600
+accent = "#62ba7e"
+abilities = [
+    venom_volley,
+    toxin_cloud,
+    poison_shock,
+]
+npc watching_eye
+behavior = watching_eye
+radius_mm = 850
+height_mm = 2800
+health = 610
+accent = "#c4495d"
+npc western_echo
+behavior = western_echo
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#6cbbbe"

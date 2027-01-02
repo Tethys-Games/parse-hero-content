@@ -1,0 +1,10 @@
+npc death_talon_hatcher
+radius_mm = 550
+height_mm = 2000
+health = 160
+behavior = death_talon_hatcher
+accent = "#ff8a37"
+abilities = [growing_flames]
+
+[classification]
+actor = [dragonkin]

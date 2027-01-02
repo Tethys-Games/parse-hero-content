@@ -1,0 +1,7 @@
+effect wail
+
+[area]
+radius_mm = 15771
+damage = 270
+lifetime_ms = 33
+include_party = true

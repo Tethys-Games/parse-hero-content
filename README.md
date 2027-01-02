@@ -5,16 +5,97 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The candidate uses compiler89 and `workshop_3` for all seven definition families.
-The 16 plays in `workspace.json` select a named Encounter and eligible Class roots.
+The local candidate uses compiler126 on the matching application branch and `workshop_3`.
+It includes the previous 40 plays and [22 Forever practices](docs/forever/README.md)
+across Hyjal and Barrow. The guide links each design ID to its editable encounter.
+The published compiler89 validator covers the frozen public content.
+The [release catalog](release-workspace.json) lists the available practices.
+Each play in [the workspace](workspace.json) selects a named Encounter and
+the Class roots offered for practice.
 Each encounter owns its map. Roles, floor geometry and interactions refer to named
 sites on that map. The prepared Session records their exact owners.
 
-The Blackwing Lair and Naxxramas modules contain the halls for the current
-Slice 1 work. Edit the map's `human_entries` set to change the ordered positions
+In `classicwow-aq40-cthun`, stay ahead of the sweeping ray, keep the outside
+defense intact and time the trip to the inner chamber.
+[C’Thun practice guide](docs/cthun.md)
+
+Select `classicwow-naxxramas-maexxna` to practice rescues on the web wall.
+Break the right cocoon, clear the spiders before Web Spray and decide
+when to trigger enrage. [Maexxna practice guide](docs/maexxna.md)
+
+In `classicwow-naxxramas-thaddius`, balance a pair of kills and read each
+charge before changing sides. [Thaddius practice guide](docs/thaddius.md)
+
+In `classicwow-naxxramas-sapphiron`, spread for Icebolt and take shelter
+behind the actual frozen target. [Sapphiron practice guide](docs/sapphiron.md)
+
+In `classicwow-naxxramas-kelthuzad`, guard the center, bind a controlled ally
+and share three Guardian bindings. [Kel’Thuzad practice guide](docs/kelthuzad.md)
+
+In `classicwow-bwl-nefarian`, hold two doors and gather for
+the landing. Three announced calls change how you finish.
+[Nefarian practice guide](docs/nefarian.md)
+
+In `classicwow-aq40-viscidus`, land frost hits, switch to melee to
+shatter the frozen target and finish the returning globs.
+[Viscidus practice guide](docs/viscidus.md)
+
+In `classicwow-aq40-twin-emperors`, compare the damage families,
+recover both positions after a crossing and handle a marked scarab.
+[Twin Emperors practice guide](docs/twin-emperors.md)
+
+In `classicwow-zulgurub-thekal`, prepare the council, down all three
+together and handle the tiger form without leaving any adds alive.
+[Thekal practice guide](docs/thekal.md)
+
+In `classicwow-zulgurub-mandokir`, stop new attacks and movement under
+Gaze, then move clear at release. Decide when to defeat the raptor.
+[Mandokir practice guide](docs/mandokir.md)
+
+In `classicwow-naxxramas-faerlina`, preserve the countermeasures and direct a
+Worshipper while you continue playing. [Faerlina practice guide](docs/faerlina.md)
+
+Select `classicwow-zulgurub-jindo` to practice choosing targets.
+Free a teammate, keep a useful curse long enough to attack shades
+and escape the skeleton pit. [Jin'do practice guide](docs/jindo.md)
+
+Select `classicwow-naxxramas-loatheb` to practice sharing Fungal Bloom.
+Choose who stands near each spore and time your own recovery and
+protection between Dooms. [Loatheb practice guide](docs/loatheb.md)
+
+Select `classicwow-naxxramas-grobbulus` to practice placing poison clouds.
+Carry Mutating Injection clear of the route, dodge Slime Spray and
+return through an open flank. [Grobbulus practice guide](docs/grobbulus.md)
+
+Select `classicwow-zulgurub-gahzranka` to practice choosing a landing.
+Reach the basin before Massive Geyser launches you, then find a safe
+flank for the next Breath. [Gahz'ranka practice guide](docs/gahzranka.md)
+
+Select `classicwow-naxxramas-gluth` to kite Zombie Chow while damaging
+Gluth. When Decimate lands, finish the wounded pack before it feeds him.
+[Gluth practice guide](docs/gluth.md)
+
+Select `classicwow-aq20-buru` to practice kiting a pursuer into a blast.
+Break three eggs close enough to strip the shell, then defeat Buru and
+all the hatchlings. [Buru practice guide](docs/brood-pool.md)
+
+For energy denial, select `classicwow-aq20-moam`. For the short flank and
+handoff drill, select `classicwow-blackwing-lair-ebonroc`. Both offer either
+Basic class and optional tools at the entrance. [Practice notes](docs/energy-and-handoffs.md)
+
+In [Broodlord](modules/classicwow/blackwing_lair/encounters/broodlord.phenc),
+cross the suppression room and earn the checkpoint before fighting the boss.
+In [Chromaggus](modules/classicwow/blackwing_lair/encounters/chromaggus.phenc),
+use cover during breaths and choose the right removal for each affliction.
+In solo play, watch the ally as well as your own effects.
+
+For the original Razorgore and Patchwerk exercises, see
+[Blackwing Lair](modules/classicwow/blackwing_lair) and
+[Naxxramas](modules/classicwow/naxxramas).
+Edit the map's `human_entries` set to change the ordered positions
 bound by a Pull's `entry_sites`. The first Blackwing attack and control definitions
 are private to its module. War Stomp combines 70 damage and one second of Stun
-for each human inside its six-metre tell. The cast takes 1.5 seconds. [Blackwing Lair](modules/classicwow/blackwing_lair) Â· [Naxxramas](modules/classicwow/naxxramas)
+for each human inside its six-metre tell. The cast takes 1.5 seconds.
 
 The workspace play `classicwow-blackwing-lair-razorgore` currently exercises
 four opening spells, the frozen Guardsmen and the protected Razorgore body.
@@ -116,7 +197,7 @@ It validates the complete original candidate inventory without querying a moving
 Safe path moves preserve identity; excessive selected metadata or ancestor depth fails
 with a source diagnostic before public acceptance. Rate-limit availability is separate.
 
-Public distribution uses compiler41. The local Draft catalog also contains the Molten Core and Onyxia practices.
+The compiler41 distribution is historical. The local catalog also contains the Molten Core and Onyxia practices.
 [Play Garr locally](docs/garr.md) or
 [play the Lucifron control candidate](docs/lucifron.md), [play the Magmadar fear/Frenzy candidate](docs/magmadar.md), [play the Gehennas healing/Stun candidate](docs/gehennas.md), [work on Sulfuron's heal coverage](docs/sulfuron.md), [inspect Golemagg](docs/golemagg.md), [work on Shazzrah](docs/shazzrah.md), [inspect Majordomo](docs/majordomo.md), [play Geddon](docs/geddon.md), or [play Ragnaros](docs/ragnaros.md).
 
@@ -135,7 +216,7 @@ through ordinary supplemental bindings. The unrelated `antiphonal-trial` changes
 Each module declares `edition = workshop_3` once. Definitions use a kind and a
 local name, such as `class melee`. A named typed section places the variant
 before the name, as in `[resource/bounded_int energy]`. Callable and passive
-memberships belong in the actorâ€™s `abilities` list. The training module imports
+memberships belong in the actor's `abilities` list. The training module imports
 the Basic Classes Curse as `basics/curse`. Molten Core and Onyxia own
 their encounters, maps and NPC definitions. A label such as `physical` has the same meaning across modules in its damage domain. Each play resolves its own exact dictionary.
 
@@ -154,13 +235,13 @@ application development fixtures, outside this production repository.
 Only locally owned classes and encounters can be exported for the chooser.
 A declared direct dependency alias permits typed references to helpers owned by that exact module. Private helper
 definitions are validated even when the current play leaves them unused.
-The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/authoring/README.md)
+The [application Authoring Manual](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/README.md)
 contains the language reference.
 
 The compiler68 migration compared the previous editable tree `f9f4015b` using
 the frozen application `cc135cac`. Its compiler67 predecessor is preserved at
-application `d8234976` and content `0735d30f`. The Draft uses the local
-compiler89 reader and identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
+application `d8234976` and content `0735d30f`. The public compiler89
+reader uses identity algorithm 4. [Workshop record](https://github.com/Tethys-Games/parse-hero/blob/alpha/a3-a4-authoring-workshop/docs/runbooks/authoring-workshop.md)
 
 Both grant practices start the player and enemy at 1,000 health. Right-click each
 pedestal to learn its utility on keys 5 and 6. Basic offense occupies keys 1 and 2.

@@ -1,0 +1,37 @@
+map drake_roost
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-11000, -11000), (11000, -11000), (11000, 11000), (-11000, 11000)]
+
+# No internal cover. Holders must remove Frenzy to stop additional Novas.
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -10500), half_extents_xz_mm = (11000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (11000, 500) },
+    { id = west, position_xz_mm = (-10500, 0), half_extents_xz_mm = (500, 10000) },
+    { id = east, position_xz_mm = (10500, 0), half_extents_xz_mm = (500, 10000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_degrees = 0
+
+[site/point lair]
+position_xyz_mm = (0, 0, 0)
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = north_reference, position_xz_mm = (0, -8500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (3000, 8000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-8000, -3000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)

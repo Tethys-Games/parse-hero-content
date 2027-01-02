@@ -1,0 +1,7 @@
+effect geode_opening
+
+[area]
+radius_mm = 100000
+lifetime_ms = 30
+damage = 200
+include_party = true

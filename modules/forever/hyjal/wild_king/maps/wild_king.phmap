@@ -1,0 +1,56 @@
+map wild_king
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [
+    (32914, 0), (32283, 6418), (30411, 12597), (27367, 18288), (23273, 23273),
+    (18288, 27367), (12597, 30411), (6418, 32283), (0, 32914), (-6418, 32283),
+    (-12597, 30411), (-18288, 27367), (-23273, 23273), (-27367, 18288), (-30411, 12597),
+    (-32283, 6418), (-32914, 0), (-32283, -6418), (-30411, -12597), (-27367, -18288),
+    (-23273, -23273), (-18288, -27367), (-12597, -30411), (-6418, -32283), (0, -32914),
+    (6418, -32283), (12597, -30411), (18288, -27367), (23273, -23273), (27367, -18288),
+    (30411, -12597), (32283, -6418)
+]
+
+[spawns]
+defaults = { yaw_degrees = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (186, 0, -26057) },
+    { id = player_two, position_xyz_mm = (1186, 0, -26057) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 0) },
+    { id = first, position_xyz_mm = (0, 0, -7543) },
+    { id = second, position_xyz_mm = (8229, 0, 6857) },
+    { id = north, position_xyz_mm = (0, 0, -31543) },
+    { id = east, position_xyz_mm = (31543, 0, 0) },
+    { id = south, position_xyz_mm = (0, 0, 31543) },
+    { id = west, position_xyz_mm = (-31543, 0, 0) },
+    { id = ne, position_xyz_mm = (21943, 0, -21943) },
+    { id = sw, position_xyz_mm = (-21943, 0, 21943) },
+    { id = se, position_xyz_mm = (21943, 0, 21943) },
+    { id = nw, position_xyz_mm = (-21943, 0, -21943) },
+    { id = pool_1, position_xyz_mm = (18521, 0, 8949) },
+    { id = pool_2, position_xyz_mm = (-17013, 0, 11568) },
+    { id = pool_3, position_xyz_mm = (-1515, 0, -20517) },
+    { id = brace, position_xyz_mm = (0, 0, -2743) },
+    { id = guard, position_xyz_mm = (10286, 0, -3429) },
+    { id = aid, position_xyz_mm = (5486, 0, 1371) },
+    { id = silk, position_xyz_mm = (-10286, 0, -3429) },
+    { id = shade, position_xyz_mm = (0, 0, -30857) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (686, -26057) },
+    { id = offer_cure, position_xz_mm = (686, -26057) },
+]
+
+[site_set edges]
+members = [north, east, south, west, ne, sw, se, nw]
+
+
+[site_set silk]
+members = [silk]

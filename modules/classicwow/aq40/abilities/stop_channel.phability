@@ -1,0 +1,30 @@
+ability stop_channel
+controllers = [player]
+description = "Interrupt a small Eye during its active channel. Giant beams resist this. 12 m."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/respond]
+action = interrupt
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral

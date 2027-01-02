@@ -1,0 +1,26 @@
+ability cleanse_curse
+controllers = [player]
+description = "Remove a harmful curse from yourself or an ally. Removing Delusions stops its damage and takes away shade access."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [curse] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet

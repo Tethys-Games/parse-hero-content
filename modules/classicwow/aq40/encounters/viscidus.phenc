@@ -1,0 +1,57 @@
+encounter viscidus
+map = slime_hall
+player_health = 1000
+
+[role core]
+npc = viscidus
+site = boss
+protect_until = fracture
+health = "min(400 + 200 * N, 1600)"
+
+[role glob]
+npc = glob
+site = outlet
+health = "120 + 8 * N"
+required_for_victory = false
+
+[composition/pull]
+roles = [core, glob]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[objective/contacts fracture]
+target = core
+count = 8
+category = frost
+effect = brittle
+then_count = 6
+then_category = physical
+then_melee = true
+additional_cap = 2
+
+[wave_schedule fragments]
+roles = [glob]
+lanes = release_points
+entry_ms = 33
+batch_size = "min(8, N + 2)"
+account = core
+return_sites = [center]
+radius_mm = 1200
+on_complete = fracture
+count = 8
+loss_batches = 2
+reform_ms = 19000
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+personal_tools = [
+    { id = frost_pulse, slot = 1 },
+    { id = shatter_strike, slot = 2 },
+    { id = antivenom, slot = 3, uses_per_attempt = 3 },
+]

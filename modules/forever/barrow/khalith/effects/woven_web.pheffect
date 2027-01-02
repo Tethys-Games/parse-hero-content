@@ -1,0 +1,7 @@
+effect woven_web
+
+[area]
+radius_mm = 32229
+inner_radius_mm = 22629
+lifetime_ms = 215967
+speed = 45%

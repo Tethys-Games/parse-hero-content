@@ -1,0 +1,2499 @@
+ability calm_frenzy
+controllers = [player]
+description = "Calm Tiger Frenzy to prevent the next Rake. Final Enrage cannot be calmed."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [enrage] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability claw
+controllers = [ai]
+description = "Step out of the skeleton's reach before its 16 damage strike."
+
+[activation/cast]
+category = melee
+cast_ms = 400
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability cleanse_curse
+controllers = [player]
+description = "Remove a harmful curse from yourself or an ally. Removing Delusions stops its damage and takes away shade access."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [curse] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+ability cleanse_magic
+controllers = [player]
+description = "Remove harmful Magic from yourself or an ally. Use it on Hex. Destroy the totem to stop Brain Wash."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability council_fury
+controllers = [ai]
+description = "Zath gains Council Fury. Purge the magic or step beyond melee range."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = council_fury
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = blood
+ability council_heal
+controllers = [ai]
+description = "Restore 120 health to the ally with the lowest health fraction, including the caster. Interrupt this cast."
+
+[activation/cast]
+category = spell
+cast_ms = 2500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/heal]
+amount = 120
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = green
+paint = holy
+ability delusions
+controllers = [ai]
+description = "The curse hurts its bearers and lets them attack shades directly for twenty seconds."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = delusions
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability disarm
+controllers = [ai]
+description = "Move out of the three metre ring to keep your weapon attacks at full strength."
+
+[activation/cast]
+category = spell
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = disarm
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+ability disrupt
+controllers = [ai]
+description = "Finish your cast before the warning closes or leave the 2.5 m ring."
+
+[activation/cast]
+category = spell
+cast_ms = 900
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = shadow
+ability final_enrage
+controllers = [ai]
+description = "The tiger enters its final stand. Rake grows stronger and no longer needs Frenzy."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = final_enrage
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire
+ability focused_strike
+controllers = [player]
+description = "Face one enemy within 12 m and deal 40 damage. You need Delusions to hit a shade."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 2000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = arcane
+ability force_punch
+controllers = [ai]
+description = "Move to a flank or leave the 4.2 m cone. A hit pushes you away from the tiger."
+
+[activation/cast]
+category = melee
+cast_ms = 1300
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 4200
+facing_degrees = 105
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[payload/recipient_planar_impulse]
+amount = 280
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = wind
+ability frost_breath
+controllers = [ai]
+description = "Leave the front cone. Watch for a turn toward the east shore after each Geyser."
+
+[activation/cast]
+category = spell
+cast_ms = 2500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 8000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 200
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = cyan
+paint = ice
+ability geyser_expiry
+
+[entry/event settle]
+context = effect_bearer
+payment = originating_application
+
+[target/living_bearer_radius]
+cohort = bearer_only
+radius_mm = 1
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 9900
+landing = {
+    safe_speed_mm_per_s = 3000,
+    mm_per_s_per_health = 10,
+    maximum_damage = 560,
+    x_mm = 0,
+    z_mm = 3000,
+    half_extent_x_mm = 8400,
+    half_extent_z_mm = 4000,
+    support_y_mm = 0
+}
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+ability gouge
+controllers = [ai]
+description = "Leave the 2.8 m ring before the strike or lose one second of movement and actions."
+
+[activation/cast]
+category = melee
+cast_ms = 1200
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 2800
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 16
+
+[payload/apply_effect]
+effect = gouge
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = shadow
+ability hex
+controllers = [ai]
+description = "Hex stops the victim for twelve seconds. An ally can use Cleanse Magic to end it early."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = hex
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = arcane
+ability interrupt
+controllers = [player]
+description = "Stop a hostile cast within 12 m. Save this for the council heal."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability lightning_shield
+controllers = [ai]
+description = "Protect Thekal for five seconds. Watch for the shield before starting a new attack."
+
+[activation/cast]
+category = spell
+cast_ms = 1400
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = lightning_shield
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = lightning
+ability massive_geyser
+controllers = [ai]
+description = "You have four seconds to reach the basin. The launch costs 40 health. A bank landing costs up to 560 more."
+
+[activation/instant]
+category = spell
+cast_ms = 0
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = massive_geyser
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability mortal_cleave
+controllers = [ai]
+description = "Watch the committed facing and step out of the front before the blade lands."
+
+[activation/cast]
+category = melee
+cast_ms = 1400
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3600
+facing_degrees = 95
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 42
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+ability pit_snare
+controllers = [player]
+description = "Slow one skeleton to 35% speed for six seconds. Move clear of its claws."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 10000
+
+[target/actor]
+query = { subject = recipient, all = [skeleton] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = pit_snare
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+ability pit_teleport
+
+[activation/instant]
+cost = 0
+cooldown_ms = 0
+
+[target/frozen_recipient]
+
+[delivery/direct]
+
+[payload/teleport_recipient_anchor]
+placement_height_band_mm = 6000
+ability pounce
+controllers = [ai]
+description = "When the charge stops, leave the tiger's reach before the bite lands or bleed for four seconds."
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2400
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 32
+
+[payload/apply_effect]
+effect = maul_bleed
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = blood
+ability purge_magic
+controllers = [player]
+description = "Strip Council Fury from Zath. Switch away from Lightning Shield while it lasts."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = beneficial
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability pursue
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 28
+ability rake
+controllers = [ai]
+description = "Rake strikes the nearest player within 4.5 m for 24 damage, rising to 42 during Final Enrage."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 4500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 24
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical
+ability rebuke
+
+[entry/event retaliate]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 300
+ability rend
+controllers = [ai]
+description = "Ohgan strikes the nearest player within 6.5 m. Exposed Armor increases the damage from 34 to 51."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 6500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 34
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical
+ability shadow_shock
+controllers = [ai]
+description = "A shade shocks the nearest player or observer within 6 m for 26 damage."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 6000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 26
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability slam
+controllers = [ai]
+description = "Step outside the close ring or leave space behind you for the push."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 80
+
+[payload/recipient_planar_impulse]
+amount = 360
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = earth
+ability sunder
+controllers = [ai]
+description = "Ohgan weakens the nearest player within 6.5 m for four seconds."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 6500
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = exposed_armor
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability tiger_claw
+controllers = [ai]
+description = "A temple tiger closes in. Step beyond two metres or stop it before its next strike."
+
+[activation/cast]
+category = melee
+cast_ms = 400
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 12
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = amber
+paint = physical
+ability tiger_frenzy
+controllers = [ai]
+description = "The tiger can Rake nearby players for five seconds. Calm Frenzy prevents the remaining attacks."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = tiger_frenzy
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+paint = blood
+ability twin_blades
+controllers = [ai]
+description = "The nearest player within 3.5 m takes a double strike. Council Fury strengthens it."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 3500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 24
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical
+ability ward_mend
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 40
+ability whirlwind
+controllers = [ai]
+description = "Move beyond 3.5 m after the gaze lifts. The spin strikes and knocks back anyone left inside."
+
+[activation/cast]
+category = melee
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3500
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 120
+
+[payload/recipient_planar_impulse]
+amount = 360
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+behavior gahzranka
+initial_state = shore
+
+[require/anchor landing_stage]
+[require/anchor east_shore]
+
+[state shore]
+facing = { kind = anchor, anchor = landing_stage }
+policies = [breath, slam]
+
+[policy/fixed breath]
+invoke = breath
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 20000
+
+[invoke breath]
+member = frost_breath
+
+[policy/fixed slam]
+invoke = slam
+clock = combat_start
+first_after_ms = 9000
+repeat_ms = 20000
+
+[invoke slam]
+member = slam
+
+# Each visit offers a short sequence. Only accepted marks occupy a place.
+[state geyser]
+policies = [mark]
+
+[policy/fixed mark]
+invoke = mark
+first_after_ms = 1
+repeat_ms = 100
+
+[invoke mark]
+member = massive_geyser
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 3,
+    group_humans_per_recipient = 1
+}
+
+[state return]
+facing = { kind = anchor, anchor = east_shore }
+policies = [return]
+
+[policy/fixed return]
+invoke = return
+first_after_ms = 100
+
+[invoke return]
+member = frost_breath
+
+[transition/window]
+from = shore
+to = geyser
+after_ms = 1
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 20000
+width_ms = 250
+count = 2
+
+[transition/elapsed]
+from = geyser
+to = shore
+after_ms = 500
+
+[transition/window]
+from = shore
+to = return
+after_ms = 1
+clock = combat_start
+first_after_ms = 19000
+repeat_ms = 20000
+width_ms = 250
+count = 2
+
+[transition/elapsed]
+from = return
+to = shore
+after_ms = 3000
+behavior healing_ward
+initial_state = waiting
+restore_allies = { ability = ward_mend, entry = pulse, every_ms = 2000 }
+
+[state waiting]
+behavior jindo
+initial_state = watch
+
+[state watch]
+
+# The observer exists only on a solo Pull. Both offers use one cooldown.
+[state control]
+policies = [control]
+
+[policy/ready control]
+candidates = [observer, player]
+
+[invoke observer]
+member = hex
+recipient = { cohort = named_role, role = ally, movement = hold, range_mm = 12000 }
+
+[invoke player]
+member = hex
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 12000 }
+
+# A new visit resets the quota. Removing a curse preserves the spent place.
+[state visions]
+policies = [mark]
+
+[policy/fixed mark]
+invoke = mark
+first_after_ms = 1
+repeat_ms = 100
+
+[invoke mark]
+member = delusions
+recipient = {
+    cohort = enrolled_humans,
+    order = cycling,
+    movement = hold,
+    range_mm = 12000,
+    group_maximum = 2,
+    group_humans_per_recipient = 2
+}
+
+[transition/window]
+from = watch
+to = control
+after_ms = 1
+clock = combat_start
+first_after_ms = 14000
+repeat_ms = 130000
+width_ms = 500
+count = 1
+
+[transition/elapsed]
+from = control
+to = watch
+after_ms = 1000
+
+[transition/window]
+from = watch
+to = visions
+after_ms = 1
+clock = combat_start
+first_after_ms = 24000
+repeat_ms = 25000
+width_ms = 250
+count = 5
+
+[transition/elapsed]
+from = visions
+to = watch
+after_ms = 500
+behavior lor_khan
+initial_state = council
+
+# The encounter schedules Lightning Shield on a separately bound cohort.
+[state council]
+policies = [heal, disarm]
+
+[policy/fixed heal]
+invoke = heal
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 22000
+
+[invoke heal]
+member = council_heal
+recipient = { cohort = eligible_actors, order = lowest_health_fraction, movement = hold, range_mm = 12000, exclude_self = false }
+
+[policy/fixed disarm]
+member = disarm
+clock = combat_start
+first_after_ms = 16200
+repeat_ms = 22000
+behavior mandokir
+initial_state = guard
+strike = {
+    ability = pursue, entry = hit, every_ms = 6000,
+    faster_ms = 3000, per_return = 12, focus_violation = true,
+}
+
+[state guard]
+policies = [first, second]
+
+# Give the watched player one second to start moving before each warning.
+[policy/fixed first]
+invoke = spin
+clock = combat_start
+first_after_ms = 30000
+
+[policy/fixed second]
+invoke = spin
+clock = combat_start
+first_after_ms = 64000
+
+[invoke spin]
+member = whirlwind
+behavior observer
+initial_state = walk
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route crossing]
+frame = placement_origin
+offsets_xz_mm = [(0, -1100), (0, 1100)]
+terminal = loop
+tether_radius_mm = 1800
+pursuit_radius_mm = 0
+stall_ms = 1000
+speed_mm_per_second = 600
+stop_distance_mm = 100
+
+[state walk]
+navigation = { profile = crossing }
+behavior ohgan
+initial_state = hunt
+
+[state hunt]
+policies = [sunder, rend]
+
+[policy/fixed sunder]
+invoke = sunder
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 8000
+
+[invoke sunder]
+member = sunder
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6500 }
+
+[policy/fixed rend]
+invoke = rend
+clock = combat_start
+first_after_ms = 5500
+repeat_ms = 8000
+
+[invoke rend]
+member = rend
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6500 }
+behavior shade
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 2400
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = hunt }
+policies = [shock, disrupt]
+
+[policy/fixed shock]
+invoke = shock
+first_after_ms = 1000
+repeat_ms = 3000
+
+[invoke shock]
+member = shadow_shock
+recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6000 }
+
+[policy/fixed disrupt]
+member = disrupt
+first_after_ms = 2000
+repeat_ms = 6000
+behavior skeleton
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = hunt }
+policies = [claw]
+
+[policy/fixed claw]
+invoke = claw
+first_after_ms = 650
+repeat_ms = 2000
+
+[invoke claw]
+member = claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
+behavior temple_tiger
+initial_state = hunt
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 32000
+pursuit_radius_mm = 32000
+pursuit_gap_mm = 300
+stall_ms = 1000
+speed_mm_per_second = 3000
+stop_distance_mm = 1050
+
+[state hunt]
+navigation = { profile = hunt }
+policies = [claw]
+
+[policy/fixed claw]
+invoke = claw
+clock = state_entry
+first_after_ms = 2800
+repeat_ms = 4500
+
+[invoke claw]
+member = tiger_claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
+behavior thekal
+initial_state = front
+
+[require/anchor correction]
+
+[state front]
+facing = { kind = stable, heading_degrees = 180 }
+policies = [cleave, disrupt]
+
+[policy/fixed cleave]
+invoke = cleave
+clock = combat_start
+first_after_ms = 4300
+repeat_ms = 14000
+
+[invoke cleave]
+member = mortal_cleave
+variation = { kind = reference_turn, anchor = correction }
+
+[policy/fixed disrupt]
+member = disrupt
+clock = combat_start
+first_after_ms = 11200
+repeat_ms = 14000
+behavior tiger_form
+initial_state = opening
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route rush]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 32000
+pursuit_radius_mm = 32000
+pursuit_gap_mm = 150
+stall_ms = 1000
+speed_mm_per_second = 4800
+stop_distance_mm = 1200
+
+[require/anchor front]
+
+[require/health_crossed last_stand]
+
+# Always show one pursuit. The first reinforcements arrive five seconds before the rush.
+[state opening]
+facing = { kind = anchor, anchor = front }
+policies = [first_punch, first_frenzy, first_rake]
+
+[policy/fixed first_punch]
+invoke = punch
+clock = state_entry
+first_after_ms = 1500
+
+[policy/fixed first_frenzy]
+invoke = frenzy
+clock = state_entry
+first_after_ms = 3500
+
+[policy/fixed first_rake]
+invoke = rake
+requires_attachment = tiger_frenzy
+clock = state_entry
+first_after_ms = 5000
+repeat_ms = 2500
+
+[state rush]
+navigation = { profile = rush }
+policies = [pounce]
+
+[policy/fixed pounce]
+invoke = pounce
+clock = state_entry
+first_after_ms = 3500
+
+# Stationary recovery lets the party re-enter at a flank before the next front.
+[state guard]
+facing = { kind = anchor, anchor = front }
+policies = [punch, frenzy, rake]
+
+[policy/fixed punch]
+invoke = punch
+clock = state_entry
+first_after_ms = 4500
+
+[policy/fixed frenzy]
+invoke = frenzy
+clock = state_entry
+first_after_ms = 7000
+
+[policy/fixed rake]
+invoke = rake
+requires_attachment = tiger_frenzy
+clock = state_entry
+first_after_ms = 8500
+repeat_ms = 2500
+
+[state burn]
+facing = { kind = anchor, anchor = front }
+policies = [enrage, ferocious, last_punch]
+
+[policy/fixed enrage]
+invoke = enrage
+clock = state_entry
+# The previous guard can still be finishing a 1.3 s Force Punch.
+first_after_ms = 1500
+repeat_ms = 50000
+
+[policy/fixed ferocious]
+invoke = rake
+clock = state_entry
+first_after_ms = 2100
+repeat_ms = 3000
+
+[policy/fixed last_punch]
+invoke = punch
+clock = state_entry
+first_after_ms = 3100
+repeat_ms = 9000
+
+[invoke punch]
+member = force_punch
+
+[invoke frenzy]
+member = tiger_frenzy
+
+[invoke rake]
+member = rake
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 4500 }
+
+[invoke pounce]
+member = pounce
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 2400 }
+
+[invoke enrage]
+member = final_enrage
+
+[transition/elapsed]
+from = opening
+to = rush
+after_ms = 9000
+
+[transition/elapsed]
+from = rush
+to = guard
+after_ms = 5000
+
+[transition/condition]
+from = guard
+to = burn
+after_ms = 1000
+condition = require.last_stand
+
+[transition/elapsed]
+from = guard
+to = rush
+after_ms = 13000
+behavior zath
+initial_state = blades
+
+[state blades]
+policies = [fury, blades, gouge]
+
+[policy/fixed fury]
+invoke = fury
+clock = combat_start
+first_after_ms = 2400
+repeat_ms = 22000
+
+[invoke fury]
+member = council_fury
+
+[policy/fixed blades]
+invoke = blades
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 6000
+
+[invoke blades]
+member = twin_blades
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 3500 }
+
+[policy/fixed gouge]
+member = gouge
+clock = combat_start
+first_after_ms = 13000
+repeat_ms = 22000
+class gahzranka
+player_selectable = false
+abilities = [
+    frost_breath,
+    slam,
+    massive_geyser,
+]
+class jindo
+player_selectable = false
+abilities = [
+    { definition = hex, resource = energy },
+    { definition = delusions, resource = energy },
+    { definition = pit_teleport, resource = energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class shade
+player_selectable = false
+abilities = [
+    shadow_shock,
+    disrupt,
+]
+effect council_fury
+description = "Twin Blades deals 36 damage instead of 24 while this magic lasts."
+disposition = beneficial
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 150%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = blood
+effect delusions
+description = "You take damage while cursed. Select a shade and use a direct attack. Cleanse Curse ends your access."
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 20000
+combat_pulse_ms = 2000
+pulse_damage = 12
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
+effect disarm
+description = "Your weapon attacks deal half damage for four seconds."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+grouping = shared_cohort
+refresh = replace_exact_source_definition
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 50%
+filter = { subject = ability_form, all = [weapon] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = physical
+effect exposed_armor
+description = "Incoming attacks deal 50% extra damage. Move beyond Ohgan's reach or let another player take the next hit."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = physical
+effect final_enrage
+description = "Rake now deals 42 damage. Calm Frenzy and Purge Magic cannot remove this effect."
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 175%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = fire
+effect gouge
+description = "You cannot move or act for one second."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 1000
+
+[constraint/stun]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow
+effect hex
+description = "You cannot move or act. Ask a free ally to use Cleanse Magic. A Brain Wash Totem can still hold you."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 12000
+combat_pulse_ms = 2000
+pulse_damage = 60
+disable_actions_and_movement = true
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane
+effect lightning_shield
+description = "Physical or magical damage to Thekal returns 38 lightning damage to the attacker."
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 5000
+
+[require/role_set shielded]
+
+[shield/positive_damage]
+roles = shielded
+filter = { subject = damage_category, any = [{ is_a = physical }, { is_a = magical }] }
+amount = 38
+
+[return_labels]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = lightning
+paint_aura = guard
+effect massive_geyser
+disposition = harmful
+dispel_category = none
+description = "Move into the basin before launch. Only your first landing counts."
+
+[lifetime]
+duration_ms = 4000
+refresh = reject_active
+
+[on/natural_expiry]
+invoke = { ability = geyser_expiry, entry = settle }
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = cyan
+paint = ice
+effect maul_bleed
+description = "You lose six health each second for four seconds."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 6
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = blood
+effect pit_snare
+description = "This skeleton moves at 35% speed and can still attack."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 35%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+effect tiger_frenzy
+description = "Use Calm Frenzy or stay more than 4.5 m away to avoid Rake."
+disposition = beneficial
+dispel_category = enrage
+
+[classification]
+effect = [enrage]
+
+[lifetime]
+duration_ms = 5000
+
+[modifier/scale]
+quantity = schedule_progress
+factor = 200%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = blood
+encounter gahzranka
+map = river_basin
+player_health = 1000
+
+[role hydra]
+npc = gahzranka
+site = pool_head
+protect_until = first_support
+health = "min(1500 * N, 65000)"
+anchors = [
+    { parameter = landing_stage, value = site.lure },
+    { parameter = east_shore, value = site.east_shore },
+]
+
+[composition/pull]
+roles = [hydra]
+objectives = [first_support]
+entry_sites = human_entries
+deadline_ms = 90000
+
+[objective/landing first_support]
+from = hydra
+effect = massive_geyser
+
+[interaction/pull pull]
+site = lure
+range_mm = 2500
+encounter jindo
+map = shrine
+player_health = 1000
+
+[role keeper]
+npc = jindo
+site = keeper
+protect_until = [escape, defenders]
+health = "min(1600 * N, 65000)"
+
+[role ally]
+npc = observer
+site = ally
+alliance = party
+protect_while_allied = true
+required_for_victory = false
+maximum_humans = 1
+
+[role ward]
+npc = healing_ward
+site = ward
+restore_to = keeper
+
+[role tether]
+npc = brain_wash_totem
+site = tether
+
+[roles shades]
+defaults = {
+    npc = shade,
+    required_for_victory = true,
+    direct_attacks_only = true,
+    attack_requires = { effect = delusions, from = keeper },
+}
+members = [
+    { id = shade_one, site = shade_one },
+    { id = shade_two, site = shade_two },
+    { id = shade_three, site = shade_three },
+    { id = shade_four, site = shade_four },
+]
+
+[roles skeletons]
+defaults = { npc = skeleton, required_for_victory = true }
+members = [
+    { id = skeleton_one, site = skeleton_one },
+    { id = skeleton_two, site = skeleton_two },
+    { id = skeleton_three, site = skeleton_three },
+    { id = skeleton_four, site = skeleton_four },
+    { id = skeleton_five, site = skeleton_five },
+    { id = skeleton_six, site = skeleton_six },
+]
+
+[composition/pull]
+roles = [keeper, ally, ward, tether, group.shades, group.skeletons]
+entry_sites = human_entries
+deadline_ms = 130000
+objectives = [escape, defenders]
+attack_requires_sight = true
+
+# Each packet starts at the west lip. The last ward gets its own life.
+[wave_schedule shrine]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 13
+require_clear = true
+packets = [
+    { after_ms = 2000, size = 2, members = [ward, tether] },
+    {
+        after_ms = 24000,
+        size = "min(4, N + 1)",
+        members = [shade_one, shade_two, shade_three, shade_four],
+    },
+    {
+        after_ms = 57000,
+        size = "min(6, N + 2)",
+        members = [
+            skeleton_one, skeleton_two, skeleton_three,
+            skeleton_four, skeleton_five, skeleton_six,
+        ],
+    },
+    { after_ms = 72000, size = 1, members = [ward] },
+]
+
+[link/capture leash]
+source = keeper
+solo = ally
+holders = [tether]
+while_held = hex
+
+[objective/defeats defenders]
+any = [ward]
+all = [shade_one, shade_two, shade_three, shade_four]
+
+[objective/return escape]
+after = pit
+role = keeper
+radius_mm = 3500
+
+[schedule pit]
+clock = combat_start
+request = { role = keeper, member = pit_teleport }
+first_after_ms = 56000
+until_ms = 57000
+retain_result = true
+
+[bind/class]
+class = jindo
+anchor = site.pit
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = focused_strike, slot = 1 },
+    { id = cleanse_magic, slot = 2 },
+    { id = cleanse_curse, slot = 3 },
+    { id = pit_snare, slot = 4 },
+]
+encounter mandokir
+map = courtyard
+player_health = 1000
+
+[role bloodlord]
+npc = mandokir
+site = bloodlord
+protect_until = vigilance
+after_defeat = raptor
+health = "min(1150 * N, 65000)"
+
+[role raptor]
+npc = ohgan
+site = raptor
+health = "min(240 * N, 18000)"
+
+[composition/pull]
+roles = [bloodlord, raptor]
+objectives = [vigilance]
+entry_sites = human_entries
+deadline_ms = 112000
+attack_requires_sight = true
+
+[objective/restraint vigilance]
+from = bloodlord
+starts_ms = [24000, 58000]
+warning_ms = 3000
+duration_ms = 5000
+recovery_ms = 3000
+invoke = { ability = rebuke, entry = retaliate }
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/pact spirit]
+site = spirit
+return_after_ms = 4000
+range_mm = 2500
+encounter thekal
+map = tiger_temple
+player_health = 1000
+
+[role thekal]
+npc = thekal
+site = thekal
+health = "350 * N"
+anchors = [{ parameter = correction, value = site.east_reference }]
+
+[role healer]
+npc = lor_khan
+site = healer
+health = "300 * N"
+
+[role rogue]
+npc = zath
+site = rogue
+health = "300 * N"
+
+[role tiger_form]
+npc = tiger_form
+site = tiger_form
+health = "min(850 * N, 65000)"
+anchors = [{ parameter = front, value = site.south_reference }]
+conditions = [{ parameter = last_stand, value = tiger_enrage }]
+
+# Each cohort keeps its own lives even if the previous group is still alive.
+[roles opening]
+defaults = { npc = temple_tiger, health = "60 + 20 * N" }
+members = [
+    { id = west, site = west },
+    { id = east, site = east },
+    { id = far_west, site = far_west, minimum_humans = 2 },
+    { id = far_east, site = far_east, minimum_humans = 3 },
+]
+
+[roles steps]
+defaults = { npc = temple_tiger, health = "60 + 20 * N" }
+members = [
+    { id = step_west, site = step_west },
+    { id = step_east, site = step_east },
+    { id = flank_west, site = flank_west, minimum_humans = 2 },
+    { id = flank_east, site = flank_east, minimum_humans = 3 },
+]
+
+[roles rear]
+defaults = { npc = temple_tiger, health = "60 + 20 * N" }
+members = [
+    { id = rear_west, site = rear_west },
+    { id = rear_east, site = rear_east },
+    { id = arch_west, site = arch_west, minimum_humans = 2 },
+    { id = arch_east, site = arch_east, minimum_humans = 3 },
+]
+
+[composition/pull]
+roles = [thekal, healer, rogue, tiger_form, group.opening, group.steps, group.rear]
+entry_sites = human_entries
+deadline_ms = 145000
+attack_requires_sight = true
+choices = { seed = 21841, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 16000 }
+
+[objective/defeat_together council]
+members = [thekal, healer, rogue]
+window_ms = 12000
+solo_ms = 16000
+on_miss = revive
+
+[phase opening]
+initial = true
+completed_objective = council
+next = release
+
+[phase release]
+until = encounter_end
+enter = tiger_form
+protect_ms = 27000
+arrivals = [
+    { role = step_west, after_ms = 4000 },
+    { role = step_east, after_ms = 4000 },
+    { role = flank_west, after_ms = 4000 },
+    { role = flank_east, after_ms = 4000 },
+    { role = rear_west, after_ms = 22000 },
+    { role = rear_east, after_ms = 22000 },
+    { role = arch_west, after_ms = 22000 },
+    { role = arch_east, after_ms = 22000 },
+]
+
+[condition/health_crossed tiger_enrage]
+role = tiger_form
+threshold = 30%
+
+[role_set shielded]
+members = [thekal]
+
+[bind/effect_roles]
+effect = lightning_shield
+parameter = shielded
+value = shielded
+
+[schedule lightning]
+clock = combat_start
+request = { role = healer, member = lightning_shield }
+first_after_ms = 1000
+until_ms = 1800
+repeat_ms = 22000
+count = 6
+retain_result = false
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = interrupt, slot = 1 },
+    { id = purge_magic, slot = 2 },
+    { id = calm_frenzy, slot = 3 },
+]
+map courtyard
+
+[ground_region parade]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7600), (9000, -7600), (9000, 11000), (-9000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 2300, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -7100), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 1700), half_extents_xz_mm = (500, 8300) },
+    { id = east, position_xz_mm = (8500, 1700), half_extents_xz_mm = (500, 8300) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = spirit, position_xz_mm = (1000, 2000) },
+]
+
+[sites/point]
+members = [
+    { id = bloodlord, position_xyz_mm = (0, 0, 0) },
+    { id = raptor, position_xyz_mm = (2400, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1400, 9800, 7), y_mm = 0 },
+    { x_mm = (-1800, 1800, 3), z_mm = (-5400, -1800, 3), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)
+map river_basin
+
+# The basin reaches from the narrow south bank to one metre behind the hydra.
+[ground_region north_bank]
+top_height_mm = 0
+points_xz_mm = [(-9400, -9400), (9400, -9400), (9400, -1000), (-9400, -1000)]
+
+[ground_region basin]
+top_height_mm = 0
+points_xz_mm = [(-9400, -1000), (9400, -1000), (9400, 7000), (-9400, 7000)]
+
+[ground_region south_bank]
+top_height_mm = 0
+points_xz_mm = [(-9400, 7000), (9400, 7000), (9400, 9400), (-9400, 9400)]
+
+[obstacles]
+defaults = { height_mm = 1500, navigation_impact = carve_when_stationary }
+members = [
+    { id = north_rocks, position_xz_mm = (0, -8900), half_extents_xz_mm = (9400, 500) },
+    { id = south_rocks, position_xz_mm = (0, 8900), half_extents_xz_mm = (9400, 500) },
+    { id = west_rocks, position_xz_mm = (-8900, 0), half_extents_xz_mm = (500, 8400) },
+    { id = east_rocks, position_xz_mm = (8900, 0), half_extents_xz_mm = (500, 8400) },
+]
+
+[spawn arrival]
+position_xyz_mm = (600, 0, 7800)
+yaw_degrees = 0
+
+[site/point pool_head]
+position_xyz_mm = (0, 0, 0)
+
+[sites/surface_point]
+members = [
+    { id = lure, position_xz_mm = (0, 7800) },
+    { id = east_shore, position_xz_mm = (7600, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6000, 6000, 10), z_mm = (1200, 8400, 6), y_mm = 0 },
+    { x_mm = (-6000, 6000, 10), z_mm = (-6000, -1200, 4), y_mm = 0 },
+]
+distance_from_xz_mm = (600, 7800)
+map shrine
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-8000, -5500), (8000, -5500), (8000, 10000), (-8000, 10000)]
+
+[ground_region pit]
+top_height_mm = 0
+points_xz_mm = [(-8000, -10600), (8000, -10600), (8000, -5500), (-8000, -5500)]
+
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -10100), half_extents_xz_mm = (8000, 500) },
+    { id = south, position_xz_mm = (0, 9500), half_extents_xz_mm = (8000, 500) },
+    { id = west, position_xz_mm = (-7500, -300), half_extents_xz_mm = (500, 9300) },
+    { id = east, position_xz_mm = (7500, -300), half_extents_xz_mm = (500, 9300) },
+]
+
+# The central four metres are open. Magic can cross both low barriers.
+[obstacles]
+defaults = { height_mm = 1800, navigation_impact = carve_when_stationary, sight = transparent }
+members = [
+    { id = west_lip, position_xz_mm = (-4500, -5500), half_extents_xz_mm = (2500, 400) },
+    { id = east_lip, position_xz_mm = (4500, -5500), half_extents_xz_mm = (2500, 400) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, -2600)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, -2600) },
+    { id = supplies, position_xz_mm = (900, -2600) },
+    { id = pit, position_xz_mm = (0, -8000) },
+]
+
+[sites/point]
+members = [
+    { id = keeper, position_xyz_mm = (0, 0, 0) },
+    { id = ally, position_xyz_mm = (-3100, 0, -1900) },
+    { id = ward, position_xyz_mm = (-1300, 0, -4400) },
+    { id = tether, position_xyz_mm = (1300, 0, -4400) },
+    { id = shade_one, position_xyz_mm = (-1600, 0, -2000) },
+    { id = shade_two, position_xyz_mm = (1600, 0, -2000) },
+    { id = shade_three, position_xyz_mm = (0, 0, -6400) },
+    { id = shade_four, position_xyz_mm = (2500, 0, -6900) },
+    { id = skeleton_one, position_xyz_mm = (-1300, 0, -6400) },
+    { id = skeleton_two, position_xyz_mm = (1300, 0, -6400) },
+    { id = skeleton_three, position_xyz_mm = (0, 0, -7300) },
+    { id = skeleton_four, position_xyz_mm = (2500, 0, -8200) },
+    { id = skeleton_five, position_xyz_mm = (-2500, 0, -6900) },
+    { id = skeleton_six, position_xyz_mm = (0, 0, -9000) },
+]
+
+[site_set wave_lanes]
+members = [
+    ward, tether, shade_three, shade_four,
+    skeleton_five, skeleton_six,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-6600, 6600, 11), z_mm = (-3250, -650, 2), y_mm = 0 },
+    { x_mm = (-6600, 6600, 11), z_mm = (600, 7800, 6), y_mm = 0 },
+    { x_mm = (-6600, 6600, 12), z_mm = (7800, 9000, 1), y_mm = 0 },
+]
+distance_from_xz_mm = (0, -2600)
+map tiger_temple
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-11000, -11000), (11000, -11000), (11000, 11000), (-11000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 3500, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -10500), half_extents_xz_mm = (11000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (11000, 500) },
+    { id = west, position_xz_mm = (-10500, 0), half_extents_xz_mm = (500, 10000) },
+    { id = east, position_xz_mm = (10500, 0), half_extents_xz_mm = (500, 10000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2200) },
+    { id = supplies, position_xz_mm = (1000, 2200) },
+    { id = east_reference, position_xz_mm = (7500, 2200) },
+    { id = south_reference, position_xz_mm = (0, 8500) },
+]
+
+# From the first entry all three council members are in basic melee reach.
+[sites/point]
+members = [
+    { id = thekal, position_xyz_mm = (0, 0, 0) },
+    { id = healer, position_xyz_mm = (-1900, 0, 800) },
+    { id = rogue, position_xyz_mm = (1900, 0, 800) },
+    { id = tiger_form, position_xyz_mm = (0, 0, -3200) },
+    { id = west, position_xyz_mm = (-3500, 0, 0) },
+    { id = east, position_xyz_mm = (3500, 0, 0) },
+    { id = far_west, position_xyz_mm = (-5200, 0, 0) },
+    { id = far_east, position_xyz_mm = (5200, 0, 0) },
+    { id = step_west, position_xyz_mm = (-3500, 0, -4200) },
+    { id = step_east, position_xyz_mm = (3500, 0, -4200) },
+    { id = flank_west, position_xyz_mm = (-6400, 0, -3400) },
+    { id = flank_east, position_xyz_mm = (6400, 0, -3400) },
+    { id = rear_west, position_xyz_mm = (-3300, 0, -6600) },
+    { id = rear_east, position_xyz_mm = (3300, 0, -6600) },
+    { id = arch_west, position_xyz_mm = (-6400, 0, -6700) },
+    { id = arch_east, position_xyz_mm = (6400, 0, -6700) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1600, 10000, 7), y_mm = 0 },
+    { x_mm = (-1800, 1800, 3), z_mm = (-8600, -5000, 3), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2200)
+npc brain_wash_totem
+radius_mm = 425
+height_mm = 1700
+health = 80
+accent = "#ff678b"
+npc gahzranka
+behavior = gahzranka
+class = gahzranka
+radius_mm = 800
+height_mm = 2100
+health = 1500
+accent = "#3cb4af"
+npc healing_ward
+behavior = healing_ward
+radius_mm = 425
+height_mm = 1450
+health = 80
+accent = "#8ada51"
+npc jindo
+behavior = jindo
+class = jindo
+radius_mm = 650
+height_mm = 2100
+health = 1600
+accent = "#eb915a"
+npc lor_khan
+behavior = lor_khan
+radius_mm = 420
+height_mm = 1850
+health = 300
+accent = "#50c298"
+abilities = [
+    council_heal,
+    lightning_shield,
+    disarm,
+]
+npc mandokir
+behavior = mandokir
+radius_mm = 620
+height_mm = 2150
+health = 1150
+accent = "#c84239"
+abilities = [whirlwind]
+npc observer
+behavior = observer
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#66dff6"
+npc ohgan
+behavior = ohgan
+radius_mm = 430
+height_mm = 1500
+health = 240
+accent = "#4fb397"
+abilities = [
+    sunder,
+    rend,
+]
+npc shade
+behavior = shade
+class = shade
+radius_mm = 375
+height_mm = 1750
+health = 80
+accent = "#ae85fb"
+npc skeleton
+behavior = skeleton
+radius_mm = 350
+height_mm = 1450
+health = 80
+accent = "#f7dfae"
+abilities = [claw]
+
+[classification]
+actor = [skeleton]
+npc temple_tiger
+behavior = temple_tiger
+radius_mm = 350
+height_mm = 1250
+health = 80
+accent = "#e8ba72"
+abilities = [tiger_claw]
+npc thekal
+behavior = thekal
+radius_mm = 470
+height_mm = 2050
+health = 350
+accent = "#e78b3e"
+abilities = [
+    mortal_cleave,
+    disrupt,
+]
+npc tiger_form
+behavior = tiger_form
+radius_mm = 650
+height_mm = 2350
+health = 850
+accent = "#d86824"
+abilities = [
+    force_punch,
+    tiger_frenzy,
+    rake,
+    pounce,
+    final_enrage,
+]
+npc zath
+behavior = zath
+radius_mm = 420
+height_mm = 1850
+health = 300
+accent = "#9d78d7"
+abilities = [
+    twin_blades,
+    council_fury,
+    gouge,
+]

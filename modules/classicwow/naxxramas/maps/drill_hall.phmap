@@ -1,0 +1,40 @@
+map drill_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-11500, -11500), (11500, -11500), (11500, 11500), (-11500, 11500)]
+
+# Four outer pillars and two short inner columns let either starter
+# leave the attack line without leaving the station's room.
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -11000), half_extents_xz_mm = (11500, 500) },
+    { id = south, position_xz_mm = (0, 11000), half_extents_xz_mm = (11500, 500) },
+    { id = west, position_xz_mm = (-11000, 0), half_extents_xz_mm = (500, 10500) },
+    { id = east, position_xz_mm = (11000, 0), half_extents_xz_mm = (500, 10500) },
+    { id = near_west, position_xz_mm = (-1400, 0), half_extents_xz_mm = (300, 800) },
+    { id = near_east, position_xz_mm = (1400, 0), half_extents_xz_mm = (300, 800) },
+    { id = north_west, position_xz_mm = (-2600, -3600), half_extents_xz_mm = (1200, 450) },
+    { id = north_east, position_xz_mm = (2600, -3600), half_extents_xz_mm = (1200, 450) },
+    { id = south_west, position_xz_mm = (-2600, 3600), half_extents_xz_mm = (1200, 450) },
+    { id = south_east, position_xz_mm = (2600, 3600), half_extents_xz_mm = (1200, 450) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_degrees = 0
+
+[site/point work_station]
+position_xyz_mm = (0, 0, 0)
+
+[site/surface_point start]
+position_xz_mm = (0, 6500)
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (5000, 10000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-10000, -5000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)

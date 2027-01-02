@@ -1,0 +1,27 @@
+encounter gahzranka
+map = river_basin
+player_health = 1000
+
+[role hydra]
+npc = gahzranka
+site = pool_head
+protect_until = first_support
+health = "min(1500 * N, 65000)"
+anchors = [
+    { parameter = landing_stage, value = site.lure },
+    { parameter = east_shore, value = site.east_shore },
+]
+
+[composition/pull]
+roles = [hydra]
+objectives = [first_support]
+entry_sites = human_entries
+deadline_ms = 90000
+
+[objective/landing first_support]
+from = hydra
+effect = massive_geyser
+
+[interaction/pull pull]
+site = lure
+range_mm = 2500

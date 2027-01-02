@@ -1,0 +1,18 @@
+effect shadow_burn
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 7000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 18
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = violet
+paint = shadow

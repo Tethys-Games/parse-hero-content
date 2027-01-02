@@ -1,0 +1,6 @@
+npc talon
+behavior = talon
+radius_mm = 450
+height_mm = 1700
+health = 25
+abilities = [drain]

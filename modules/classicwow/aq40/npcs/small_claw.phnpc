@@ -1,0 +1,6 @@
+npc small_claw
+behavior = small_claw
+radius_mm = 450
+height_mm = 1350
+health = 34
+accent = "#9d7dbc"

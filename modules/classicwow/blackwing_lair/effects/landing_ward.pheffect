@@ -1,0 +1,16 @@
+effect landing_ward
+disposition = beneficial
+description = "Rally is protected at touchdown. The holder takes 5% less damage for eight seconds."
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 95%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = holy

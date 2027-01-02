@@ -1,0 +1,17 @@
+effect pit_snare
+description = "This skeleton moves at 35% speed and can still attack."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 6000
+
+[movement/scale]
+factor = 35%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

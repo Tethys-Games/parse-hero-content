@@ -1,0 +1,38 @@
+map courtyard
+
+[ground_region parade]
+top_height_mm = 0
+points_xz_mm = [(-9000, -7600), (9000, -7600), (9000, 11000), (-9000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 2300, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -7100), half_extents_xz_mm = (9000, 500) },
+    { id = south, position_xz_mm = (0, 10500), half_extents_xz_mm = (9000, 500) },
+    { id = west, position_xz_mm = (-8500, 1700), half_extents_xz_mm = (500, 8300) },
+    { id = east, position_xz_mm = (8500, 1700), half_extents_xz_mm = (500, 8300) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 2000)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 2000) },
+    { id = spirit, position_xz_mm = (1000, 2000) },
+]
+
+[sites/point]
+members = [
+    { id = bloodlord, position_xyz_mm = (0, 0, 0) },
+    { id = raptor, position_xyz_mm = (2400, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-7800, 7800, 13), z_mm = (1400, 9800, 7), y_mm = 0 },
+    { x_mm = (-1800, 1800, 3), z_mm = (-5400, -1800, 3), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 2000)

@@ -1,0 +1,6 @@
+npc basaltus
+behavior = basaltus
+radius_mm = 640
+height_mm = 2400
+health = 880
+abilities = [cut]

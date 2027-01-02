@@ -1,0 +1,285 @@
+encounter minderel
+map = minderel
+player_health = 1000
+
+# H9U, H9T, H9M. Protect Ala’ro’s actual restoration. Stagger the Huntresses and choose when to let the last heal bring Minderel into the fight.
+# Drain is provisionally 150 per landed cast. A complete miss costs three seconds of restoration.
+# Every 30 s, one Talon alternates between ledges. A second human enables the pair.
+[role sylandris]
+npc = huntress
+site = west
+work_per_human = 720
+guard_windows = [{ during = support_aura, near = sentinel, within_mm = 13714, incoming_percent = 85 }]
+required_for_victory = false
+defenders = [first]
+contact_threat = 200
+taunt_ms = 2000
+station = west
+
+[role aelandra]
+npc = huntress
+site = east
+work_per_human = 720
+guard_windows = [{ during = support_aura, near = sentinel, within_mm = 13714, incoming_percent = 85 }]
+required_for_victory = false
+defenders = [second]
+contact_threat = 200
+taunt_ms = 2000
+station = east
+
+[role alaro]
+npc = alaro
+site = support
+alliance = party
+required_for_victory = false
+protect_while_allied = true
+opening_health = 3000
+restoration_per_second = 50
+pause_restoration = restore
+hold_at = 99%
+
+[role minderel]
+npc = minderel
+site = front
+work_per_human = 1670
+defenders = [first, second]
+contact_threat = 190
+taunt_ms = 2400
+station = front
+stun_during = [ward]
+wake_at = [released]
+guard_windows = [
+    { during = ward, until = released, incoming_percent = 1, reflect_percent = 100, minimum_work = 1 },
+    { during = support_aura, near = sentinel, within_mm = 13714, incoming_percent = 85 },
+    { during = crystallize, incoming_school = fire, incoming_percent = 125 }
+]
+member_windows = [
+    { member = cut, during = [released] },
+    { member = moonfire, during = [moonfire] },
+    { member = bloom, during = [bloom] },
+    { member = wither, during = [wither] },
+    { member = enfeeble, during = [enfeeble] },
+    { member = faerie_fire, during = [trade] }
+]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 80
+station = first
+gather = [sentinel]
+stations = [{ during = rage_1, site = west_safe }, { during = released, site = bear_w }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 80
+station = second
+stations = [{ during = rage_2, site = east_safe }, { during = released, site = bear_e }]
+
+[role sentinel]
+npc = sentinel
+site = left
+work_per_human = 20
+
+[role talon]
+npc = talon
+site = shelf_w
+work_per_human = 25
+
+[role claw]
+npc = claw
+site = den
+work_per_human = 44
+
+[composition/pull]
+roles = [sylandris, aelandra, alaro, minderel, first, second, sentinel, talon, claw]
+deadline_ms = 370000
+human_recovery = 28
+
+[visit ward]
+
+[visit released]
+after_restoration = alaro
+
+[visit rage_1]
+duration_ms = 11000
+signal_from = sylandris
+signal = leave
+at_work = { role = sylandris, remaining = 360 }
+
+[action rage_1]
+source = sylandris
+decision = rage
+visit = rage_1
+allies = [first, second]
+
+[field rage_1]
+after_selection = rage_1
+place = launch
+effect = rage
+
+[action lucent_1]
+source = sylandris
+decision = lucent
+timing = { offset_ms = 7000, duration_ms = 2300, repeat_ms = 17000, count = 22 }
+seed = 111
+
+[field beam_1]
+after_selection = lucent_1
+place = lock
+effect = beam
+
+[action glaive_1]
+source = sylandris
+decision = glaive
+timing = { offset_ms = 12500, duration_ms = 2400, repeat_ms = 21000, count = 18 }
+allies = [first, second]
+
+[visit rage_2]
+duration_ms = 11000
+signal_from = aelandra
+signal = leave
+at_work = { role = aelandra, remaining = 360 }
+
+[action rage_2]
+source = aelandra
+decision = rage
+visit = rage_2
+allies = [first, second]
+
+[field rage_2]
+after_selection = rage_2
+place = launch
+effect = rage
+
+[action lucent_2]
+source = aelandra
+decision = lucent
+timing = { offset_ms = 13000, duration_ms = 2300, repeat_ms = 17000, count = 21 }
+seed = 112
+
+[field beam_2]
+after_selection = lucent_2
+place = lock
+effect = beam
+
+[action glaive_2]
+source = aelandra
+decision = glaive
+timing = { offset_ms = 17500, duration_ms = 2400, repeat_ms = 21000, count = 17 }
+allies = [first, second]
+
+[wave_schedule sentinel_waves]
+lanes = canopy
+entry_ms = 100
+active_limit = 36
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_ms = 24000, repeat_ms = 20000, count = 18, start_lanes = [1, 2],
+      members = [sentinel, sentinel], size = 2 },
+]
+
+[wave_schedule talon_waves]
+lanes = ravine
+entry_ms = 100
+active_limit = 24
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_ms = 36000, repeat_ms = 30000, count = 12, start_lanes = [1, 2],
+      members = [talon, talon], size = "min(N, 2)" },
+]
+
+[wave_schedule claw_waves]
+lanes = lair
+entry_ms = 100
+active_limit = 6
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_ms = 66000, repeat_ms = 60000, count = 6, start_lane = 1, members = [claw], size = 1 },
+]
+
+[visit moonfire]
+after_visit = released
+offset_ms = 7000
+duration_ms = 1200
+repeat_ms = 45000
+count = 5
+
+[visit bloom]
+after_visit = released
+offset_ms = 15000
+duration_ms = 1200
+repeat_ms = 45000
+count = 5
+
+[visit wither]
+after_visit = released
+offset_ms = 23000
+duration_ms = 1200
+repeat_ms = 45000
+count = 5
+
+[visit enfeeble]
+after_visit = released
+offset_ms = 31000
+duration_ms = 1200
+repeat_ms = 45000
+count = 5
+
+[visit support_aura]
+
+[visit crystallize]
+after_visit = released
+offset_ms = 4000
+duration_ms = 10000
+repeat_ms = 45000
+count = 6
+
+[visit cyclone]
+after_visit = released
+offset_ms = 14000
+duration_ms = 7000
+repeat_ms = 43000
+count = 6
+
+[action cyclone]
+source = minderel
+visit = cyclone
+allies = [first, second]
+
+[field suffocation]
+after_selection = cyclone
+place = crossing
+effect = suffocation
+
+[visit trade]
+after_visit = released
+offset_ms = 39000
+duration_ms = 1200
+repeat_ms = 45000
+count = 6
+
+[action trade]
+source = minderel
+visit = trade
+allies = [first, second]
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 3500
+personal_tools = [{ id = restore, slot = 1 }, { id = shock, slot = 2 }, { id = fire_strike, slot = 3 }, { id = cleanse_magic, slot = 4 }, { id = cleanse_curse, slot = 5 }]
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

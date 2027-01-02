@@ -1,0 +1,9 @@
+effect landing
+
+[area]
+placement_limit = 12
+warning_ms = 3000
+lifetime_ms = 30
+radius_mm = 6857
+damage = 180
+include_party = true

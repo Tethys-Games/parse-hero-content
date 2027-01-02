@@ -6,7 +6,7 @@ cost = 0
 cooldown_ms = 12000
 
 [target/actor]
-range_metric = body_midpoint_3d
+range_metric = body_edge_3d
 range_mm = 12000
 
 [delivery/direct]
@@ -20,3 +20,4 @@ source_modifiers = capture_at_commit
 [presentation]
 impact = flash
 tint = violet
+paint = shadow

@@ -1,0 +1,252 @@
+encounter ravus
+map = ravus
+player_health = 1000
+
+# B7U, B7T, B7M. Maintain separation while freeing two approaching teammates. Keep bomb pools away from the rescue lane.
+# The visible hearts carry the temporary break work. The selected life keeps actual damage and never revives.
+# Farthest eligible human first. Reserve a responder. Use living distant allies when needed.
+# Both defenders separate for each bomb and return after the drop. Claw pays 20 to fit the actual 13 s Ravish and 20 s Nova clocks.
+[role ravus]
+npc = ravus
+site = front
+work_per_human = 2150
+defenders = [first]
+contact_threat = 160
+taunt_ms = 2000
+conditions = [{ parameter = together, value = close_ravus }]
+stations = [{ during = bang, site = front }]
+
+[role darlissa]
+npc = darlissa
+site = support
+share_work_with = ravus
+defenders = [second]
+contact_threat = 160
+taunt_ms = 2000
+conditions = [{ parameter = together, value = close_darlissa }]
+stations = [{ during = bang, site = support }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 87
+station = left
+stations = [
+    { during = separate_1, site = left_drop_1 },
+    { during = separate_2, site = left_drop_2 },
+    { during = separate_3, site = left_drop_3 },
+    { during = separate_4, site = left_drop_4 },
+    { during = separate_5, site = left_drop_5 },
+    { during = separate_6, site = left_drop_6 },
+    { during = separate_7, site = left_drop_7 },
+    { during = separate_8, site = left_drop_8 }
+]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 87
+station = right
+stations = [
+    { during = separate_1, site = right_drop_1 },
+    { during = separate_2, site = right_drop_2 },
+    { during = separate_3, site = right_drop_3 },
+    { during = separate_4, site = right_drop_4 },
+    { during = separate_5, site = right_drop_5 },
+    { during = separate_6, site = right_drop_6 },
+    { during = separate_7, site = right_drop_7 },
+    { during = separate_8, site = right_drop_8 }
+]
+
+[role west]
+npc = defender
+site = west
+required_for_victory = false
+alliance = party
+recovery = 30
+maximum_humans = 1
+station = west
+
+[role east]
+npc = defender
+site = east
+required_for_victory = false
+alliance = party
+recovery = 30
+maximum_humans = 2
+station = east
+
+[role song]
+npc = heart
+site = song
+
+[role refrain]
+npc = heart
+site = refrain
+
+[condition/proximity close_ravus]
+subject = self
+reference = darlissa
+radius_mm = 10286
+boundary = within
+reference_life = living
+
+[condition/proximity close_darlissa]
+subject = self
+reference = ravus
+radius_mm = 10286
+boundary = within
+reference_life = living
+
+[composition/pull]
+roles = [ravus, darlissa, first, second, west, east, song, refrain]
+deadline_ms = 242000
+human_recovery = 30
+
+[visit lash]
+offset_ms = 12000
+duration_ms = 100
+repeat_ms = 13000
+count = 18
+
+[visit passion]
+offset_ms = 20000
+duration_ms = 100
+repeat_ms = 20000
+count = 12
+
+[visit bang]
+offset_ms = 16000
+duration_ms = 6100
+repeat_ms = 30000
+count = 8
+
+[visit duet]
+offset_ms = 25000
+duration_ms = 33000
+repeat_ms = 40000
+count = 6
+
+[visit separate_1]
+offset_ms = 16000
+duration_ms = 6000
+
+[visit separate_2]
+offset_ms = 46000
+duration_ms = 6000
+
+[visit separate_3]
+offset_ms = 76000
+duration_ms = 6000
+
+[visit separate_4]
+offset_ms = 106000
+duration_ms = 6000
+
+[visit separate_5]
+offset_ms = 136000
+duration_ms = 6000
+
+[visit separate_6]
+offset_ms = 166000
+duration_ms = 6000
+
+[visit separate_7]
+offset_ms = 196000
+duration_ms = 6000
+
+[visit separate_8]
+offset_ms = 226000
+duration_ms = 6000
+
+[action ravish_ravus]
+source = ravus
+visit = lash
+allies = [first, second]
+
+[field nova_ravus]
+visit = passion
+role = ravus
+effect = nova_ravus
+
+[action bomb_ravus]
+source = ravus
+visit = bang
+allies = [first, second]
+
+[field blast_ravus]
+after_selection = bomb_ravus
+place = carrier
+effect = blast_ravus
+
+[field discharge_ravus]
+after_selection = bomb_ravus
+place = carrier
+effect = discharge_ravus
+
+[link/restraint charm_ravus]
+visit = duet
+source = ravus
+order = farthest
+release = song
+external_only = true
+include_party = true
+effect = siren_song
+
+[wave_schedule song]
+lanes = voices
+entry_ms = 100
+release = song
+
+[action ravish_darlissa]
+source = darlissa
+visit = lash
+allies = [first, second]
+
+[field nova_darlissa]
+visit = passion
+role = darlissa
+effect = nova_ravus
+
+[action bomb_darlissa]
+source = darlissa
+visit = bang
+allies = [first, second]
+exclude_selection = bomb_ravus
+
+[field blast_darlissa]
+after_selection = bomb_darlissa
+place = carrier
+effect = blast_ravus
+
+[field discharge_darlissa]
+after_selection = bomb_darlissa
+place = carrier
+effect = discharge_ravus
+
+[link/restraint charm_darlissa]
+visit = duet
+source = darlissa
+order = farthest
+release = refrain
+external_only = true
+include_party = true
+effect = siren_song
+
+[wave_schedule refrain]
+lanes = echoes
+entry_ms = 100
+release = refrain
+
+[interaction/grant_choices supplies]
+site = offer_rescue
+range_mm = 3500
+personal_tools = [{ id = rescue, slot = 1 }, { id = root, slot = 2 }, { id = slow, slot = 3 }]
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

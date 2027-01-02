@@ -1,0 +1,16 @@
+effect control_field
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 5000
+
+[movement/scale]
+factor = 10%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = ice

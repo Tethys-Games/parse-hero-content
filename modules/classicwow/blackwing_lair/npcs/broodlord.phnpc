@@ -1,0 +1,11 @@
+npc broodlord
+radius_mm = 850
+height_mm = 2600
+health = 1750
+class = lashlayer
+behavior = broodlord
+accent = "#e6a449"
+visual_scale = 120%
+
+[classification]
+actor = [dragonkin]

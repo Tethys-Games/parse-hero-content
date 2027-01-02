@@ -1,0 +1,8 @@
+behavior small_claw
+initial_state = waiting
+area_attack = {
+    kind = contact, ability = claw, entry = pulse,
+    first_after_ms = 3000, every_ms = 6400, warning_ms = 2000, radius_mm = 2600,
+}
+
+[state waiting]

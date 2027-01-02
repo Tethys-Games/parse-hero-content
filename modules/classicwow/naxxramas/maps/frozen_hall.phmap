@@ -1,0 +1,55 @@
+map frozen_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-17000, -17000), (17000, -17000), (17000, 17000), (-17000, 17000)]
+
+[obstacles]
+defaults = { height_mm = 9000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -16500), half_extents_xz_mm = (17000, 500) },
+    { id = south, position_xz_mm = (0, 16500), half_extents_xz_mm = (17000, 500) },
+    { id = west, position_xz_mm = (-16500, 0), half_extents_xz_mm = (500, 16000) },
+    { id = east, position_xz_mm = (16500, 0), half_extents_xz_mm = (500, 16000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = center, position_xz_mm = (0, 0) },
+    { id = chain_goal, position_xz_mm = (0, 3200) },
+    { id = start, position_xz_mm = (-1100, 6500) },
+    { id = supplies, position_xz_mm = (1100, 6500) },
+]
+
+[sites/point]
+members = [
+    { id = kelthuzad, position_xyz_mm = (0, 0, -2400) },
+    { id = siege_ally, position_xyz_mm = (4200, 0, 2400) },
+    { id = soldier_west, position_xyz_mm = (-9000, 0, 6500) },
+    { id = soldier_east, position_xyz_mm = (9000, 0, 6500) },
+    { id = weaver_west, position_xyz_mm = (-10000, 0, 1200) },
+    { id = weaver_east, position_xyz_mm = (10000, 0, 1200) },
+    { id = brute_west, position_xyz_mm = (-8200, 0, -5100) },
+    { id = brute_east, position_xyz_mm = (8200, 0, -5100) },
+    { id = guard_one, position_xyz_mm = (-9400, 0, 5600) },
+    { id = guard_two, position_xyz_mm = (9400, 0, 5600) },
+    { id = guard_three, position_xyz_mm = (-9400, 0, -6800) },
+    { id = guard_four, position_xyz_mm = (9400, 0, -6800) },
+    { id = guard_five, position_xyz_mm = (0, 0, -12800) },
+    { id = guard_six, position_xyz_mm = (0, 0, 12800) },
+    { id = guard_seven, position_xyz_mm = (-12800, 0, 0) },
+    { id = guard_eight, position_xyz_mm = (12800, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-3600, 3600, 5), z_mm = (6000, 7000, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (-11600, -8000, 3), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (8100, 11100, 2), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)

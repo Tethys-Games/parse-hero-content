@@ -1,0 +1,7 @@
+effect kindling
+
+[area]
+carry_ms = 9000
+carry_pulse_ms = 1500
+carry_damage = 132
+splash_mm = 3429

@@ -1,0 +1,16 @@
+class chromatic_dragon
+player_selectable = false
+abilities = [
+    incinerate,
+    frost_burn,
+    corrosive_acid,
+    ignite_flesh,
+    time_lapse,
+    affliction_black,
+    affliction_blue,
+    affliction_green,
+    affliction_red,
+    affliction_bronze,
+    frenzy,
+    chromatic_claw,
+]

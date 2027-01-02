@@ -1,0 +1,6 @@
+npc baelin
+behavior = baelin
+radius_mm = 640
+height_mm = 2400
+health = 4150
+abilities = [roar, roar_two, roar_three, rake, maul, cut]

@@ -1,0 +1,30 @@
+ability delusions
+controllers = [ai]
+description = "The curse hurts its bearers and lets them attack shades directly for twenty seconds."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = delusions
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow

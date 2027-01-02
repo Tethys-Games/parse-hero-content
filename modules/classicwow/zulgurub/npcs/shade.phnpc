@@ -1,0 +1,7 @@
+npc shade
+behavior = shade
+class = shade
+radius_mm = 375
+height_mm = 1750
+health = 80
+accent = "#ae85fb"

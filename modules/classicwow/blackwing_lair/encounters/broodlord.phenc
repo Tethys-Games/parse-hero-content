@@ -1,0 +1,94 @@
+encounter broodlord
+map = suppression_room
+player_health = 900
+
+[role broodlord]
+contributors_during = lashlayer
+npc = broodlord
+site = broodlord
+health = "min(1750 * N, 65000)"
+anchors = [{ parameter = correction, value = site.north_reference }]
+
+[roles hatchers]
+defaults = {
+    npc = death_talon_hatcher,
+    required_for_victory = false,
+    health = "160 * ceil_div(N, 2)",
+}
+members = [
+    { id = hatcher_front, site = hatcher_front },
+    { id = hatcher_rear, site = hatcher_rear, minimum_humans = 3 },
+]
+
+[roles whelps]
+defaults = { required_for_victory = false, health = "40 * ceil_div(N, 8)" }
+members = [
+    { id = whelp_red, npc = whelp_red, site = clutch_west },
+    { id = whelp_blue, npc = whelp_blue, site = clutch_east },
+]
+
+[composition/pull]
+roles = [broodlord, group.hatchers, group.whelps]
+entry_sites = human_entries
+deadline_ms = 90000
+choices = { seed = 37217, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[phase approach]
+initial = true
+arrive_at = threshold
+arrival_range_mm = 5000
+deadline_ms = 45000
+retry_entry_sites = room_entries
+next = lashlayer
+
+[phase lashlayer]
+until = encounter_end
+
+[wave_schedule respawns]
+phase = approach
+roles = [whelp_red, whelp_blue]
+lanes = clutches
+first_after_ms = 1
+repeat_ms = 6000
+count = 8
+batch_size = "min(4, N + 1)"
+active_limit = "min(8, N + 1)"
+entry_ms = 500
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[grant/interaction disarm_trap]
+on_commit = { disable = suppression_traps, range_mm = 8000, duration_ms = 10000 }
+definition = disarm_trap
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+site = disarm_rack
+range_mm = 2500
+
+[grant/interaction neutral_strike]
+definition = neutral_strike
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+site = strike_rack
+range_mm = 2500
+
+[grant/interaction threat_release]
+on_commit = release_attention
+definition = threat_release
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement
+site = release_rack
+range_mm = 2500
+
+[floor/presence]
+phase = approach
+sites = suppression_traps
+radius_mm = 6100
+speed = 17.5%
+cast = 200%
+melee_recovery = 200%

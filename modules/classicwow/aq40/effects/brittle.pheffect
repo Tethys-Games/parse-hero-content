@@ -1,0 +1,8 @@
+effect brittle
+description = "Follow up with physical weapon hits before the shell recovers."
+disposition = harmful
+dispel_category = magic
+
+[lifetime]
+duration_ms = 14000
+marker = true

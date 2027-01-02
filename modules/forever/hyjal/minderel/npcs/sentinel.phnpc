@@ -1,0 +1,6 @@
+npc sentinel
+behavior = sentinel
+radius_mm = 450
+height_mm = 1700
+health = 20
+abilities = [saber]

@@ -1,0 +1,16 @@
+effect root
+disposition = harmful
+dispel_category = root
+
+[lifetime]
+duration_ms = 5000
+
+[movement/scale]
+factor = 0%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

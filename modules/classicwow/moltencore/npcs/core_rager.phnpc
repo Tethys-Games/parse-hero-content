@@ -4,4 +4,4 @@ radius_mm = 400
 height_mm = 1800
 health = 300
 class = core_rager
-abilities = [{ id = core_rager_trust_scale, definition = ability.core_rager_trust_scale, install = passive }]
+abilities = [{ definition = core_rager_trust_scale, install = passive }]

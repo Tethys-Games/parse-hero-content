@@ -1,0 +1,46 @@
+behavior flamegor
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
+initial_state = watch
+
+[require/anchor correction]
+
+[state watch]
+facing = { kind = captured }
+policies = [frenzy, nova, wing, shadow]
+
+[policy/fixed frenzy]
+member = frenzy
+first_after_ms = 15000
+repeat_ms = 30000
+admission_window_ms = 1800
+
+[policy/fixed nova]
+invoke = nova
+requires_attachment = frenzy
+first_after_ms = 18000
+repeat_ms = 3000
+
+[invoke nova]
+member = fire_nova
+
+[policy/fixed wing]
+invoke = wing
+first_after_ms = 16000
+repeat_ms = 30000
+
+[invoke wing]
+member = wing_buffet
+commit_loss = 110
+
+[policy/rate shadow]
+invoke = shadow
+attachment = frenzy
+first_after_ms = 7000
+repeat_ms = 12000
+
+[invoke shadow]
+member = shadow_flame
+variation = { kind = reference_turn, anchor = correction }

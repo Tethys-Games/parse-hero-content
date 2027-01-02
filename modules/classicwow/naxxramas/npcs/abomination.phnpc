@@ -1,0 +1,5 @@
+npc abomination
+radius_mm = 550
+height_mm = 2000
+health = 100
+accent = "#adb454"

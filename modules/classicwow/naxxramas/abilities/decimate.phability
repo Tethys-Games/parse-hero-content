@@ -1,0 +1,13 @@
+ability decimate
+
+[entry/event reduce]
+context = contact
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/health_limit]
+humans = 25%
+entrants = 5%

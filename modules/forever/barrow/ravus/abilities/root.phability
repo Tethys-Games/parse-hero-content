@@ -1,0 +1,27 @@
+ability root
+controllers = [player]
+description = "Root the charm on one marked ally for 5 s."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 5000
+
+[target/actor]
+relation = hostile
+query = { subject = recipient, all = [enchanted] }
+range_metric = body_edge_3d
+range_mm = 24000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = root
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice

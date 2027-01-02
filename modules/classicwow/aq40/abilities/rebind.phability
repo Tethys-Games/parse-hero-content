@@ -1,0 +1,25 @@
+ability rebind
+controllers = [player]
+description = "After release, target the occupant within 9 m. Stand within 6 m of its dais and more than 3 m from the boss."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+query = { subject = recipient, all = [emperor] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 9000
+
+[delivery/direct]
+
+[payload/rebind]
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet

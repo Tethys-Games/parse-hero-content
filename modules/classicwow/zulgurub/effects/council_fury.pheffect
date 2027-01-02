@@ -1,0 +1,20 @@
+effect council_fury
+description = "Twin Blades deals 36 damage instead of 24 while this magic lasts."
+disposition = beneficial
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 150%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = blood

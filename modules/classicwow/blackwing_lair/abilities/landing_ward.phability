@@ -1,0 +1,28 @@
+ability landing_ward
+controllers = [player]
+description = "After quota, cast once inside Rally. Everyone inside at landing avoids the burn."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 25000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = landing_ward
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = holy

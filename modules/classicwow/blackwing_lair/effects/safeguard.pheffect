@@ -1,0 +1,17 @@
+effect safeguard
+disposition = beneficial
+description = "Ranged weapons remain usable through Hunter. Magic attacks that capture bonuses gain 5% power."
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 105%
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = arcane

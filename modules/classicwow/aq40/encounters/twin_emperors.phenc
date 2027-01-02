@@ -1,0 +1,105 @@
+encounter twin_emperors
+map = twin_hall
+player_health = 1000
+
+[role blade]
+damage_accepts = [physical, holy_only]
+npc = vek_nilash
+site = blade
+health = "min(1900 * N, 64000)"
+
+[role caster]
+damage_accepts = [magic]
+npc = vek_lor
+site = caster
+health = "min(1400 * N, 50000)"
+
+[roles scarabs]
+defaults = { npc = temple_scarab, health = "180 + 14 * N", required_for_victory = false }
+members = [
+    { id = scarab_a, site = scarab_a },
+    { id = scarab_b, site = scarab_b },
+    { id = scarab_c, site = scarab_c },
+    { id = scarab_d, site = scarab_d },
+    { id = scarab_e, site = scarab_e, minimum_humans = 2 },
+    { id = scarab_f, site = scarab_f, minimum_humans = 3 },
+    { id = scarab_g, site = scarab_g, minimum_humans = 4 },
+    { id = scarab_h, site = scarab_h, minimum_humans = 5 },
+]
+
+[composition/pull]
+roles = [blade, caster, group.scarabs]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[link/health vitality]
+members = [blade, caster]
+
+[link/occupancy posts]
+members = [blade, caster]
+sites = [west_pad, east_pad]
+drift_sites = [west_goal, east_goal]
+drift_speed_mm_per_second = 1200
+release_ms = 2000
+grace_ms = 6000
+solo_extra_ms = 6000
+reclaim_ms = 24000
+reclaim = rebind
+site_radius_mm = 6000
+exclude_mm = 3000
+entry_damage = 120
+proximity_mm = 8700
+proximity_interval_ms = 2000
+invoke = { ability = heal_brother, entry = restore }
+
+[schedule change]
+swap_occupants = posts
+starts_ms = [24000, 70000]
+warning_ms = 3500
+required_for_victory = true
+
+[link/ward shelter]
+source = caster
+member = shadow_bolt
+charges = 4
+
+[selection insects]
+members = [scarab_a, scarab_b, scarab_c, scarab_d, scarab_e, scarab_f, scarab_g, scarab_h]
+order = nearest_home
+wake_on_damage = true
+
+[schedule mutation]
+select = insects
+clock = combat_start
+first_after_ms = 17000
+redirect = pursuit
+label = "Mutant"
+outgoing = 200%
+incoming = 50%
+required_for_victory = true
+additional_after_ms = 78000
+additional_minimum_humans = 2
+
+[schedule detonation]
+select = insects
+clock = combat_start
+first_after_ms = 47000
+solo_after_defeat = mutation
+label = "Explosion"
+invoke = { ability = scarab_burst, entry = arm }
+required_for_victory = true
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supply
+range_mm = 2500
+personal_tools = [
+    { id = physical_strike, slot = 1 },
+    { id = arcane_strike, slot = 2 },
+    { id = rebind, slot = 3 },
+    { id = control_bug, slot = 4 },
+]

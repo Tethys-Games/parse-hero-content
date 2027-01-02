@@ -1,0 +1,26 @@
+ability magic_cleanse
+controllers = [player]
+description = "Cleanse a marked ally or yourself within 30 yd. Move away before removing Fire."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = base_friendly_or_self
+range_metric = body_edge_3d
+range_mm = 20571
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan

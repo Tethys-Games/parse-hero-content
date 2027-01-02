@@ -1,0 +1,5 @@
+npc khalith
+behavior = khalith
+radius_mm = 830
+height_mm = 2200
+health = 860

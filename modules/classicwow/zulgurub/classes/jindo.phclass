@@ -1,0 +1,12 @@
+class jindo
+player_selectable = false
+abilities = [
+    { definition = hex, resource = energy },
+    { definition = delusions, resource = energy },
+    { definition = pit_teleport, resource = energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true

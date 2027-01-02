@@ -1,0 +1,41 @@
+ability blast_wave
+controllers = [ai]
+description = "Fire throws nearby players away from Broodlord. Step outside the ring or brace against the east wall."
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6000
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/damage]
+amount = 95
+
+[payload/recipient_planar_impulse]
+amount = 360
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = fire
+paint_contact = burst

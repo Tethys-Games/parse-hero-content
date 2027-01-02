@@ -1,0 +1,70 @@
+map umbrinoth
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-22971, -34971), (22971, -34971), (39429, -18514), (39429, 18514), (22971, 34971), (-22971, 34971), (-39429, 18514), (-39429, -18514)]
+
+[spawns]
+defaults = { yaw_degrees = 29 }
+members = [
+    { id = player_one, position_xyz_mm = (7043, 0, 13714) },
+    { id = player_two, position_xyz_mm = (8043, 0, 13714) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 0) },
+    { id = first, position_xyz_mm = (0, 0, 7543) },
+    { id = stage_3, position_xyz_mm = (4114, 0, 15771) },
+    { id = soak_3, position_xyz_mm = (4114, 0, 8229) },
+    { id = stage_2, position_xyz_mm = (1371, 0, 15771) },
+    { id = soak_2, position_xyz_mm = (1371, 0, 6171) },
+    { id = stage_1, position_xyz_mm = (-2743, 0, 15771) },
+    { id = soak_1, position_xyz_mm = (-2743, 0, 6857) },
+    { id = outer_8, position_xyz_mm = (9600, 0, 28800) },
+    { id = outer_7, position_xyz_mm = (6857, 0, 28800) },
+    { id = outer_6, position_xyz_mm = (4114, 0, 28800) },
+    { id = outer_5, position_xyz_mm = (1371, 0, 28800) },
+    { id = outer_4, position_xyz_mm = (-1371, 0, 28800) },
+    { id = outer_3, position_xyz_mm = (-4114, 0, 28800) },
+    { id = outer_2, position_xyz_mm = (-6857, 0, 28800) },
+    { id = outer_1, position_xyz_mm = (-9600, 0, 28800) },
+    { id = west_8, position_xyz_mm = (-33600, 0, 3086) },
+    { id = west_7, position_xyz_mm = (-33600, 0, 1029) },
+    { id = west_6, position_xyz_mm = (-33600, 0, -1029) },
+    { id = west_5, position_xyz_mm = (-33600, 0, -3086) },
+    { id = west_4, position_xyz_mm = (-35657, 0, 3086) },
+    { id = west_3, position_xyz_mm = (-35657, 0, 1029) },
+    { id = west_2, position_xyz_mm = (-35657, 0, -1029) },
+    { id = west_1, position_xyz_mm = (-35657, 0, -3086) },
+    { id = east_2, position_xyz_mm = (34286, 0, 2057) },
+    { id = east_1, position_xyz_mm = (34286, 0, -2057) },
+    { id = north_6, position_xyz_mm = (5143, 0, -31543) },
+    { id = north_5, position_xyz_mm = (3086, 0, -31543) },
+    { id = north_4, position_xyz_mm = (1029, 0, -31543) },
+    { id = north_3, position_xyz_mm = (-1029, 0, -31543) },
+    { id = north_2, position_xyz_mm = (-3086, 0, -31543) },
+    { id = north_1, position_xyz_mm = (-5143, 0, -31543) },
+    { id = west_gate, position_xyz_mm = (-29486, 0, 0) },
+    { id = fire_pool, position_xyz_mm = (3429, 0, -8229) },
+    { id = brace, position_xyz_mm = (0, 0, 2743) },
+    { id = face, position_xyz_mm = (0, 0, -2743) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (7543, 13714) },
+    { id = supplies, position_xz_mm = (8229, 13714) },
+]
+
+[site_set north]
+members = [north_1, north_2, north_3, north_4, north_5, north_6]
+
+[site_set east]
+members = [east_1, east_2]
+
+[site_set west]
+members = [west_1, west_2, west_3, west_4, west_5, west_6, west_7, west_8]
+
+[site_set outer]
+members = [outer_1, outer_2, outer_3, outer_4, outer_5, outer_6, outer_7, outer_8]

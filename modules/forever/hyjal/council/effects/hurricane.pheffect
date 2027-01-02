@@ -1,0 +1,9 @@
+effect hurricane
+
+[area]
+radius_mm = 6857
+warning_ms = 2350
+lifetime_ms = 10500
+pulse_ms = 3000
+damage = 200
+include_party = true

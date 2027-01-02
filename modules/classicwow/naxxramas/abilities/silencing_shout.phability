@@ -1,0 +1,29 @@
+ability silencing_shout
+controllers = [ai]
+description = "Silence the nearest player within 2.2 m for two seconds."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2200
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = silencing_shout
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+
+[presentation]
+impact = flash
+tint = cyan

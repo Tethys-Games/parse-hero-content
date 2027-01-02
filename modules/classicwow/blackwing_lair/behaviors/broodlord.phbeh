@@ -1,0 +1,35 @@
+behavior broodlord
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
+initial_state = hold
+
+[require/anchor correction]
+
+[state hold]
+facing = { kind = captured }
+policies = [cleave, blast_wave, knock_away]
+
+[policy/fixed cleave]
+invoke = cleave
+first_after_ms = 5000
+repeat_ms = 10000
+
+[invoke cleave]
+member = cleave
+variation = { kind = reference_turn, anchor = correction }
+
+[policy/fixed blast_wave]
+member = blast_wave
+first_after_ms = 9000
+repeat_ms = 20000
+
+[policy/fixed knock_away]
+invoke = knock_away
+first_after_ms = 12000
+repeat_ms = 20000
+
+[invoke knock_away]
+member = knock_away
+commit_loss = 110

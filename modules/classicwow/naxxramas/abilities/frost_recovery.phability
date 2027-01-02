@@ -1,0 +1,23 @@
+ability frost_recovery
+controllers = [player]
+description = "Restore 300 of your own health. Two uses per attempt. This cannot protect you from Breath."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 30000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 300
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = green
+paint = holy

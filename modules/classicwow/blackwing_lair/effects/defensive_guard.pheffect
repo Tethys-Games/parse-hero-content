@@ -1,0 +1,16 @@
+effect defensive_guard
+description = "Incoming damage is halved. This counters the Warrior call while active."
+disposition = beneficial
+
+[lifetime]
+duration_ms = 10000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = holy

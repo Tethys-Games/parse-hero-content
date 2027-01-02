@@ -1,0 +1,122 @@
+encounter maexxna
+map = web_chamber
+player_health = 1000
+
+[role keeper]
+npc = maexxna
+site = keeper
+protect_until = rescue
+count_on_lock = [
+    spider_one, spider_two, spider_three, spider_four,
+    spider_five, spider_six, spider_seven, spider_eight,
+]
+health = "min(1200 * N, 65000)"
+
+[role ally]
+npc = rescue_proxy
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[roles cocoons]
+defaults = { npc = cocoon, required_for_victory = true }
+members = [
+    { id = cocoon_one, site = cocoon_one },
+    { id = cocoon_two, site = cocoon_two },
+    { id = cocoon_three, site = cocoon_three },
+]
+
+[roles spiders]
+defaults = { npc = spider, required_for_victory = true }
+members = [
+    { id = spider_one, site = spider_one },
+    { id = spider_two, site = spider_two },
+    { id = spider_three, site = spider_three },
+    { id = spider_four, site = spider_four },
+    { id = spider_five, site = spider_five },
+    { id = spider_six, site = spider_six },
+    { id = spider_seven, site = spider_seven },
+    { id = spider_eight, site = spider_eight },
+]
+
+[composition/pull]
+roles = [keeper, ally, group.cocoons, group.spiders]
+entry_sites = human_entries
+deadline_ms = 118000
+objectives = [rescue]
+attack_requires_sight = true
+
+# Every packet begins at the west cocoon. Later cycles reuse sites and roles.
+[value/count wraps]
+expression = "min(3, 1 + remaining(N, 2))"
+
+[value/count brood]
+expression = "min(8, N + 2)"
+
+[wave_schedule webs]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 14
+required_packets = 2
+require_clear = false
+packets = [
+    {
+        after_ms = 6000,
+        size = "value.wraps",
+        members = [cocoon_one, cocoon_two, cocoon_three],
+    },
+    {
+        after_ms = 21000,
+        size = "value.brood",
+        members = [
+            spider_one, spider_two, spider_three, spider_four,
+            spider_five, spider_six, spider_seven, spider_eight,
+        ],
+    },
+    {
+        after_ms = 38000,
+        size = "value.wraps",
+        members = [cocoon_one, cocoon_two, cocoon_three],
+    },
+    {
+        after_ms = 53000,
+        size = "value.brood",
+        members = [
+            spider_one, spider_two, spider_three, spider_four,
+            spider_five, spider_six, spider_seven, spider_eight,
+        ],
+    },
+]
+
+[condition/health_crossed enraged]
+role = keeper
+threshold = 30%
+
+[link/capture webs]
+source = keeper
+solo = ally
+holders = [cocoon_one, cocoon_two, cocoon_three]
+sites = [ledge_one, ledge_two, ledge_three]
+deadline_ms = 9000
+per_additional_ms = 1500
+
+[objective/save rescue]
+capture = webs
+count = 1
+after_lock = true
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant supplies]
+site = supplies
+range_mm = 2500
+grant = web_cutter
+
+[grant/interaction web_cutter]
+definition = web_cutter
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement

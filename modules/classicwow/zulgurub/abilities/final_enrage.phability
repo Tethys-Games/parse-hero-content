@@ -1,0 +1,23 @@
+ability final_enrage
+controllers = [ai]
+description = "The tiger enters its final stand. Rake grows stronger and no longer needs Frenzy."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = final_enrage
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire

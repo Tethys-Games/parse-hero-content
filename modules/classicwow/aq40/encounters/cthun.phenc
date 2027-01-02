@@ -1,0 +1,124 @@
+encounter cthun
+map = separate_chambers
+player_health = 1600
+
+[role watching_eye]
+npc = watching_eye
+site = body_1
+health = "min(160 + 450 * N, 65000)"
+
+[role carapace]
+npc = carapace
+site = body_2
+health = "min(100 + 230 * N, 65000)"
+
+[role western_echo]
+npc = western_echo
+site = body_3
+alliance = party
+maximum_humans = 2
+required_for_victory = false
+
+[role eastern_echo]
+npc = eastern_echo
+site = body_4
+alliance = party
+maximum_humans = 1
+required_for_victory = false
+
+[role small_eye]
+npc = small_eye
+site = body_5
+required_for_victory = false
+
+[role small_claw]
+npc = small_claw
+site = body_6
+required_for_victory = false
+
+[role giant_eye]
+npc = giant_eye
+site = body_7
+required_for_victory = false
+
+[role giant_claw]
+npc = giant_claw
+site = body_8
+required_for_victory = false
+
+[role flesh]
+npc = flesh
+site = body_9
+required_for_victory = false
+health = "min(30 + 32 * N, 126)"
+
+[composition/pull]
+roles = [watching_eye, carapace, western_echo, eastern_echo, small_eye, small_claw, giant_eye, giant_claw, flesh]
+entry_sites = human_entries
+deadline_ms = 180000
+attack_requires_sight = true
+
+[objective/integrity stability]
+allowance = "min(65 * N, 260)"
+
+[room]
+outer = outer
+inner = inner
+inbound = swallowed
+outbound = returned
+after_defeat = watching_eye
+open_delay_ms = 6000
+loss_ability = stomach_acid
+loss_entry = pulse
+allowance_ms = 10000
+integrity = stability
+
+[wave_schedule defenders]
+roles = [small_eye, small_claw, giant_eye, giant_claw]
+cohort = flesh
+expose = carapace
+substitutes = [western_echo, eastern_echo]
+window_ms = 30000
+protected = 5%
+channel_after_ms = 21000
+contact_after_ms = 27000
+repeat_ms = 10000
+chain_after_unlock_ms = 3000
+relocate_after_unlock_ms = 11000
+repeat_after_unlock_ms = 16000
+channel_sites = [release_1, release_2, release_3, release_4]
+contact_sites = [release_5, release_6, release_7]
+chain_site = release_8
+relocate_site = release_9
+cohort_sites = [release_10, release_11]
+relocation_sites = [burrow_1, burrow_2, burrow_3, burrow_4, burrow_5, burrow_6, burrow_7, burrow_8]
+interrupt = stop_channel
+stun = stun_beam
+seal = seal
+on_spawn_ability = rupture
+on_spawn_entry = pulse
+
+[interaction/pull start]
+site = start
+range_mm = 2600
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 3000
+personal_tools = [
+    { id = stop_channel, slot = 1 },
+    { id = stun_beam, slot = 2 },
+    { id = seal, slot = 3 },
+]
+
+[interaction/entry devour]
+site = devour
+range_mm = 2200
+
+[interaction/exit escape]
+site = escape
+range_mm = 2200
+
+[interaction/hold hold]
+site = hold
+range_mm = 2200

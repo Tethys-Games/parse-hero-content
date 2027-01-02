@@ -1,0 +1,5 @@
+class grobbulus
+player_selectable = false
+abilities = [
+    mutating_injection,
+]

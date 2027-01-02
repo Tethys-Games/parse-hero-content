@@ -1,0 +1,38 @@
+behavior firemaw
+contributors = {
+    heading_degrees = 180, margin = 160,
+    recovery_per_second = 8, decay_per_second = 20
+}
+initial_state = watch
+
+[require/anchor correction]
+
+[state watch]
+facing = { kind = captured }
+policies = [buffet, wing, shadow]
+
+[policy/fixed buffet]
+invoke = buffet
+first_after_ms = 4000
+repeat_ms = 7000
+
+[invoke buffet]
+member = flame_buffet
+
+[policy/fixed wing]
+invoke = wing
+first_after_ms = 16000
+repeat_ms = 21000
+
+[invoke wing]
+member = wing_buffet
+commit_loss = 110
+
+[policy/fixed shadow]
+invoke = shadow
+first_after_ms = 7000
+repeat_ms = 14000
+
+[invoke shadow]
+member = shadow_flame
+variation = { kind = reference_turn, anchor = correction }

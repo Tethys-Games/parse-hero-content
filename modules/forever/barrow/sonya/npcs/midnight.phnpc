@@ -1,0 +1,6 @@
+npc midnight
+behavior = midnight
+radius_mm = 640
+height_mm = 2400
+health = 900
+abilities = [shadow_sphere]

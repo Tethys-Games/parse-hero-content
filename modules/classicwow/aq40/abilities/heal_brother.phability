@@ -1,0 +1,11 @@
+ability heal_brother
+[entry/event restore]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 55

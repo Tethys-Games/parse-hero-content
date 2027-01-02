@@ -1,0 +1,30 @@
+ability hex
+controllers = [ai]
+description = "Hex stops the victim for twelve seconds. An ally can use Cleanse Magic to end it early."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = hex
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = arcane

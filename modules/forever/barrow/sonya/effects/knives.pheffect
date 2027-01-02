@@ -1,0 +1,6 @@
+effect knives
+
+[area]
+carry_ms = 15000
+carry_pulse_ms = 2000
+carry_damage = 85

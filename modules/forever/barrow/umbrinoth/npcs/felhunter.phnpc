@@ -1,0 +1,6 @@
+npc felhunter
+behavior = felhunter
+radius_mm = 350
+height_mm = 1450
+health = 100
+abilities = [transfer, claw]

@@ -1,0 +1,7 @@
+class gluth
+player_selectable = false
+abilities = [
+    frenzy,
+    furious_stomp,
+    terrifying_roar,
+]

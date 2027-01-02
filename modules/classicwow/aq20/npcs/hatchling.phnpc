@@ -1,0 +1,13 @@
+npc hatchling
+behavior = hatchling
+radius_mm = 350
+height_mm = 1000
+health = 80
+accent = "#72bc88"
+abilities = [{ id = bite, definition = hatchling_bite }]
+
+[classification]
+actor = [hatchling]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [sleep] }

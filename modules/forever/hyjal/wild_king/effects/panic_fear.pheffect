@@ -1,0 +1,5 @@
+effect panic_fear
+
+[area]
+carry_ms = 3000
+flee_mm_per_tick = 110

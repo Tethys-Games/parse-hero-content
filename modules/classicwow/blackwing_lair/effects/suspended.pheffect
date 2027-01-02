@@ -1,0 +1,14 @@
+effect suspended
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 3000
+stun = true
+health_cap = 50%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane

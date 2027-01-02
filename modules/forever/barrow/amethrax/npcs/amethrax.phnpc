@@ -1,0 +1,6 @@
+npc amethrax
+behavior = amethrax
+radius_mm = 550
+height_mm = 2200
+health = 2070
+abilities = [swing]

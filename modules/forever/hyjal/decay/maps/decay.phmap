@@ -1,0 +1,56 @@
+map decay
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [
+    (32914, 0), (32283, 6418), (30411, 12597), (27367, 18288), (23273, 23273),
+    (18288, 27367), (12597, 30411), (6418, 32283), (0, 32914), (-6418, 32283),
+    (-12597, 30411), (-18288, 27367), (-23273, 23273), (-27367, 18288), (-30411, 12597),
+    (-32283, 6418), (-32914, 0), (-32283, -6418), (-30411, -12597), (-27367, -18288),
+    (-23273, -23273), (-18288, -27367), (-12597, -30411), (-6418, -32283), (0, -32914),
+    (6418, -32283), (12597, -30411), (18288, -27367), (23273, -23273), (27367, -18288),
+    (30411, -12597), (32283, -6418)
+]
+
+[obstacles]
+members = [
+    { id = pier_1, position_xz_mm = (26743, -7543), half_extents_xz_mm = (1371, 3771), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_2, position_xz_mm = (-19200, -18514), half_extents_xz_mm = (2743, 2400), height_mm = 3600, navigation_impact = carve_when_stationary },
+    { id = pier_3, position_xz_mm = (-12343, 26743), half_extents_xz_mm = (3086, 1371), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 270 }
+members = [
+    { id = player_one, position_xyz_mm = (5671, 0, 0) },
+    { id = player_two, position_xyz_mm = (6671, 0, 0) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (18514, 0, 0) },
+    { id = first, position_xyz_mm = (25371, 0, 0) },
+    { id = second, position_xyz_mm = (17829, 0, 8914) },
+    { id = outside, position_xyz_mm = (21257, 0, 0) },
+    { id = bench, position_xyz_mm = (18514, 0, 6171) },
+    { id = side, position_xyz_mm = (18514, 0, -5486) },
+    { id = south, position_xyz_mm = (10971, 0, 17829) },
+    { id = outside_south, position_xyz_mm = (12343, 0, 20571) },
+    { id = bench_south, position_xyz_mm = (5486, 0, 17829) },
+    { id = side_south, position_xyz_mm = (16457, 0, 13714) },
+    { id = southwest, position_xyz_mm = (-12343, 0, 14400) },
+    { id = outside_southwest, position_xyz_mm = (-14400, 0, 16457) },
+    { id = bench_southwest, position_xyz_mm = (-15771, 0, 10286) },
+    { id = side_southwest, position_xyz_mm = (-8229, 0, 17829) },
+    { id = west, position_xyz_mm = (-19200, 0, 2743) },
+    { id = outside_west, position_xyz_mm = (-21943, 0, 3429) },
+    { id = bench_west, position_xyz_mm = (-19200, 0, -2743) },
+    { id = side_west, position_xyz_mm = (-19200, 0, 8914) },
+    { id = rim, position_xyz_mm = (0, -5000, 0) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (6171, 0) },
+    { id = offer_disease_cure, position_xz_mm = (6171, -2057) },
+]

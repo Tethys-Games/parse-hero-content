@@ -1,0 +1,16 @@
+npc infernal
+behavior = armored_pursuit
+radius_mm = 450
+height_mm = 2000
+health = 120
+accent = "#d5793f"
+abilities = [
+    { id = armor, definition = infernal_hide },
+    { id = attack, definition = cinder_bolt },
+]
+
+[classification]
+actor = [reanimated]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }

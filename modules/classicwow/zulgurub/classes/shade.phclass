@@ -1,0 +1,6 @@
+class shade
+player_selectable = false
+abilities = [
+    shadow_shock,
+    disrupt,
+]

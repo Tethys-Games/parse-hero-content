@@ -18,3 +18,4 @@ factor = 150%
 persistent = ring
 removal = fade
 tint = cyan
+paint = arcane

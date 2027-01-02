@@ -35,11 +35,11 @@ deadline_ms = 150000
 members = [group.son_of_flame]
 
 [aura/following]
-sources = role_set.aura_sources
+sources = aura_sources
 radius_mm = 3000
 height_mm = 4000
 interval_ms = 1000
-drain = { target = recipient, resource = resource.primary, amount = 5, no_resource = skip }
+drain = { target = recipient, resource = primary, amount = 5, no_resource = skip }
 
 [floor/encounter_active]
 center = floor_center
@@ -58,21 +58,18 @@ late = [group.son_of_flame]
 [grant/interaction bind]
 definition = bind
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction release_bind]
 definition = release_bind
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tempering_chill]
 definition = tempering_chill
 slot = 3
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -83,14 +80,14 @@ range_mm = 2500
 [interaction/grant bind]
 site = object_bind
 range_mm = 2500
-grant = grant.bind
+grant = bind
 
 [interaction/grant release_bind]
 site = object_release_bind
 range_mm = 2500
-grant = grant.release_bind
+grant = release_bind
 
 [interaction/grant tempering_chill]
 site = object_tempering_chill
 range_mm = 2500
-grant = grant.tempering_chill
+grant = tempering_chill

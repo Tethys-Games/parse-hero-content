@@ -1,0 +1,13 @@
+npc drakonid_black
+behavior = armored_pursuit
+radius_mm = 400
+height_mm = 1800
+health = 90
+accent = "#865c9c"
+abilities = [
+    { id = armor, definition = obsidian_scales },
+    { id = attack, definition = cinder_bolt },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker]

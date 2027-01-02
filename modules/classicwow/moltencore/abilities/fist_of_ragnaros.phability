@@ -26,3 +26,4 @@ source_modifiers = definition_only
 windup = cone_sector
 impact = flash
 tint = amber
+paint = wind

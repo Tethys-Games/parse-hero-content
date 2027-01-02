@@ -1,0 +1,53 @@
+map kathris
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [
+    (39086, 0), (38331, 7625), (36110, 14955), (32496, 21717), (27641, 27641),
+    (21717, 32496), (14955, 36110), (7625, 38331), (0, 39086), (-7625, 38331),
+    (-14955, 36110), (-21717, 32496), (-27641, 27641), (-32496, 21717), (-36110, 14955),
+    (-38331, 7625), (-39086, 0), (-38331, -7625), (-36110, -14955), (-32496, -21717),
+    (-27641, -27641), (-21717, -32496), (-14955, -36110), (-7625, -38331), (0, -39086),
+    (7625, -38331), (14955, -36110), (21717, -32496), (27641, -27641), (32496, -21717),
+    (36110, -14955), (38331, -7625)
+]
+
+[spawns]
+defaults = { yaw_degrees = 330 }
+members = [
+    { id = player_one, position_xyz_mm = (-10786, 0, 17829) },
+    { id = player_two, position_xyz_mm = (-9786, 0, 17829) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (0, 0, 0) },
+    { id = first, position_xyz_mm = (0, 0, 19886) },
+    { id = east, position_xyz_mm = (16457, 0, 10971) },
+    { id = west, position_xyz_mm = (-16457, 0, 10971) },
+    { id = north, position_xyz_mm = (0, 0, -19886) },
+    { id = channel, position_xyz_mm = (0, 0, 0) },
+    { id = west_home, position_xyz_mm = (-30171, 0, 12343) },
+    { id = high_home, position_xyz_mm = (-18514, 0, 27429) },
+    { id = east_home, position_xyz_mm = (24000, 0, 21943) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (-10286, 17829) },
+    { id = offer_interrupt, position_xz_mm = (-11657, 17829) },
+    { id = offer_release_curse, position_xz_mm = (-10971, 17829) },
+    { id = offer_shock, position_xz_mm = (-10286, 17829) },
+    { id = offer_sweep, position_xz_mm = (-9600, 17829) },
+]
+
+[site_set west_lane]
+members = [west_home]
+
+
+[site_set high_lane]
+members = [high_home]
+
+
+[site_set east_lane]
+members = [east_home]

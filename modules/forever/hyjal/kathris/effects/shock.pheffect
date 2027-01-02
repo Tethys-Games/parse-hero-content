@@ -1,0 +1,15 @@
+effect shock
+disposition = harmful
+dispel_category = none
+description = "This soul cannot move or attack while bound."
+
+[lifetime]
+duration_ms = 4000
+
+[constraint/bind]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

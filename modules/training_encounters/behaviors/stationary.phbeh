@@ -1,8 +1,8 @@
 behavior stationary
-initial_state = state.moving
+initial_state = moving
 
 [state moving]
-navigation = { profile = navigation.destination }
+navigation = { profile = destination }
 
 [navigation/point destination]
 target_xz_mm = (0, 0)

@@ -1,0 +1,5 @@
+class instructor
+player_selectable = false
+abilities = [
+    disrupting_shout,
+]

@@ -1,0 +1,26 @@
+ability moonfire
+controllers = [ai]
+
+[activation/cast]
+category = spell
+cast_ms = 500
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = moonfire
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

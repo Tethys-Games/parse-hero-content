@@ -1,0 +1,18 @@
+ability scarab_burst
+
+[entry/event arm]
+context = armed_life
+payment = none
+
+[target/captured_radius]
+cohort = frozen_humans
+escape_policy = none
+radius_mm = 6000
+
+[delivery/delayed]
+delay_ms = 3000
+after_defeat = resolve
+on_release = defeat
+
+[payload/damage]
+amount = 220

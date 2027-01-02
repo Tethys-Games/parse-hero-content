@@ -1,0 +1,867 @@
+ability arcane_eruption
+
+[entry/event erupt]
+context = frozen_humans
+payment = full_balance
+
+[target/bound_cohort]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 640
+
+[payload/recipient_vertical_impulse]
+speed_mm_per_s = 8400
+
+[classification]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+ability bind_fiend
+controllers = [player]
+description = "Stop one fiend for 12 seconds. It is immune to damage until the hold expires or you release it."
+
+[activation/cast]
+category = spell
+cast_ms = 600
+cost = 0
+cooldown_ms = 6000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [elemental] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = bind_fiend
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice
+ability counterspell
+controllers = [ai]
+description = "Finish casting before the cone closes, wait for it to pass or step to the side."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 12000
+facing_degrees = 90
+maximum_targets = 512
+escape_policy = required
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = cyan
+paint = arcane
+ability crushing_bite
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 1800
+height_mm = 1800
+
+[delivery/direct]
+interval_ms = 2000
+
+[payload/damage]
+amount = 135
+ability egg_fragments
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2700
+height_mm = 2700
+
+[delivery/direct]
+
+[payload/damage]
+amount = 115
+ability egg_rupture
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 3600
+height_mm = 3600
+
+[delivery/direct]
+lock_ms = 3000
+
+[payload/damage]
+amount = 150
+ability fiend_explosion
+controllers = [ai]
+description = "Interrupt this fiend or get outside the ring before it bursts."
+
+[activation/cast]
+category = spell
+cast_ms = 1800
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 6600
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 115
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = violet
+paint = arcane
+ability hatchling_bite
+
+[activation/cast]
+category = melee
+cast_ms = 600
+cost = 0
+cooldown_ms = 900
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2000
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 20
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = red
+paint = physical
+ability hatchling_snare
+controllers = [player]
+description = "Put one hatchling to sleep for three seconds. Damage wakes it."
+
+[activation/cast]
+category = spell
+cast_ms = 600
+cost = 0
+cooldown_ms = 8000
+locomotion = unrestricted
+
+[target/actor]
+query = { subject = recipient, all = [hatchling] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = hatchling_snare
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = nature
+ability interrupt
+controllers = [player]
+description = "Stop a selected enemy's current cast. Save this for a fiend explosion you cannot dodge."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability interrupt_transfer
+controllers = [player]
+description = "Stop the current transfer. The next conduit still activates."
+
+[activation/instant]
+category = utility
+cost = 1
+cooldown_ms = 4000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = mechanical
+ability release_bind
+controllers = [player]
+description = "Free your selected fiend immediately. It can take damage and cast again."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 0
+locomotion = unrestricted
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+effect = bind_fiend
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+ability remote_egg_trigger
+controllers = [player]
+description = "Finish a primed egg within 12 metres. Wait for Buru to enter the outer ring and step clear of the inner ring."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 4000
+
+[target/actor]
+query = { subject = recipient, all = [buru_egg] }
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+health_at_most = 35%
+
+[delivery/direct]
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.fire]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = fire
+ability siphon
+controllers = [player]
+description = "Deny the enemy a full bar, even during stone."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 1
+cooldown_ms = 9000
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = arcane
+ability trample
+controllers = [ai]
+description = "Step beyond the ring before Trample lands, then close the gap again."
+
+[activation/cast]
+category = melee
+cast_ms = 1500
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/captured_cone]
+relation = hostile
+range_mm = 3400
+facing_degrees = 360
+maximum_targets = 512
+escape_policy = none
+
+[delivery/direct]
+
+[payload/damage]
+amount = 95
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+behavior buru
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 1300
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+pursuit_gap_mm = 100
+stall_ms = 1000
+speed_mm_per_second = 3200
+start_speed = 15%
+peak_speed = 120%
+ramp_ms = 85000
+final_degrees = 180
+stop_distance_mm = 1300
+
+[state pursue]
+navigation = { profile = patrol }
+behavior hatchling
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = patrol }
+policies = [bite]
+
+[policy/fixed bite]
+invoke = bite
+first_after_ms = 600
+repeat_ms = 1500
+
+[invoke bite]
+member = bite
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }
+behavior mana_fiend
+initial_state = channel
+
+[require/anchor aisle]
+[require/cast_pool explosions]
+[require/cast_pool counters]
+
+[state channel]
+facing = { kind = anchor, anchor = aisle }
+policies = [explosion, counterspell]
+
+[policy/fixed explosion]
+member = explosion
+cast_pool = explosions
+first_after_ms = 1200
+repeat_ms = 12000
+admission_window_ms = 7000
+
+[policy/fixed counterspell]
+member = counterspell
+cast_pool = counters
+first_after_ms = 7200
+repeat_ms = 12000
+admission_window_ms = 11000
+behavior moam
+initial_state = active
+resource_drain = { every_ms = 5000, amount = 10, split_at = 4 }
+
+[state active]
+policies = [trample]
+
+[policy/fixed trample]
+member = trample
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 10000
+class moam
+player_selectable = false
+abilities = [
+    { definition = trample, resource = energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 0
+primary = false
+effect bind_fiend
+disposition = harmful
+dispel_category = none
+description = "Immune to damage. Only the caster can release this fiend before expiry."
+
+[lifetime]
+duration_ms = 12000
+
+[constraint/banish]
+owned_release = true
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+paint_aura = guard
+effect creeping_plague
+
+[lifetime]
+until = phase_end
+combat_pulse_ms = 5000
+pulse_damage = 20
+pulse_damage_step = 12
+effect hardened_shell
+
+[lifetime]
+until = phase_end
+incoming_damage = 5%
+retaliate_damage = 35
+effect hatchling_snare
+disposition = harmful
+
+[lifetime]
+duration_ms = 3000
+
+[constraint/polymorph]
+recipient = susceptible_npc
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = nature
+encounter buru
+map = brood_pool
+player_health = 1000
+
+[role pursuer]
+npc = buru
+site = deep_end
+health = "min(450 + 850 * N, 65000)"
+protect_until = cracks
+pursuit_contact = { ability = crushing_bite, entry = hit }
+
+# Keep this order in the Pull, impact and defeat schedule. A smaller party
+# gets a prefix of the same ring, with one spare egg even when alone.
+[roles eggs]
+defaults = { npc = buru_egg, required_for_victory = false }
+members = [
+    { id = egg_one, site = south },
+    { id = egg_two, site = east },
+    { id = egg_three, site = north },
+    { id = egg_four, site = west },
+    { id = egg_five, site = north_west, minimum_humans = 2 },
+    { id = egg_six, site = south_east, minimum_humans = 3 },
+]
+
+[role hatchling]
+npc = hatchling
+site = nest
+required_for_victory = false
+health = "80 * ceil_div(N, 3)"
+
+[composition/pull]
+roles = [pursuer, group.eggs, hatchling]
+entry_sites = human_entries
+deadline_ms = 130000
+
+[wave_schedule hatchlings]
+roles = [hatchling]
+on_defeat = [group.eggs]
+batch_size = "min(3, ceil_div(N, 2))"
+active_limit = 8
+entry_ms = 500
+
+[on/defeated rupture]
+roles = [group.eggs]
+target = pursuer
+invoke = { ability = egg_rupture, entry = hit }
+danger = { ability = egg_fragments, entry = hit }
+
+[objective/impacts cracks]
+from = rupture
+count = 3
+
+[phase armored]
+initial = true
+completed_objective = cracks
+next = exposed
+affected_role = pursuer
+apply = hardened_shell
+
+[phase exposed]
+until = encounter_end
+affected_role = pursuer
+apply = creeping_plague
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices tools]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = remote_trigger, slot = 1, definition = remote_egg_trigger },
+    { id = hatchling_snare, slot = 2 },
+]
+encounter moam
+map = conduit_court
+player_health = 1000
+
+[role moam]
+site = center
+npc = moam
+health = "min(1500 * N, 65000)"
+
+[roles fiends]
+defaults = {
+    npc = mana_fiend,
+    health = "130 + 60 * N",
+    anchors = [{ parameter = aisle, value = site.start }],
+    cast_pools = [
+        { parameter = explosions, value = explosions },
+        { parameter = counters, value = counters },
+    ],
+}
+members = [
+    { id = fiend_west, site = fiend_west },
+    { id = fiend_east, site = fiend_east },
+    { id = fiend_north, site = fiend_north, minimum_humans = 2 },
+    { id = fiend_nw, site = fiend_nw, minimum_humans = 3 },
+    { id = fiend_ne, site = fiend_ne, minimum_humans = 4 },
+]
+
+[composition/pull]
+roles = [moam, group.fiends]
+entry_sites = human_entries
+deadline_ms = 120000
+
+# Every selected fiend remains required, even after the timed return.
+[intermission]
+clock = combat_start
+after_ms = 42000
+duration_ms = 30000
+guarded = [moam]
+late = [group.fiends]
+return_on_clear = true
+
+# A solo player gets distinct explosion windows. Counterspell has its own clock.
+[cast_pool explosions]
+maximum_slots = 2
+reuse_interval_ms = 3000
+
+[cast_pool counters]
+maximum_slots = 1
+reuse_interval_ms = 2400
+
+[schedule/supply wells]
+supply = {
+    role = moam,
+    resource = energy,
+    amount = 23,
+    sites = [
+        { site = east, after_ms = 7000 },
+        { site = west, after_ms = 9000 },
+        { site = north, after_ms = 8000 },
+    ],
+}
+warning_ms = 2000
+invoke = { ability = arcane_eruption, entry = erupt }
+
+# Only the two paid tools draw from this attempt's supply.
+[resource/bounded_int charges]
+maximum = 100
+initial = 100
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = siphon, slot = 1, resource = encounter/resource.charges,
+      on_commit = { drain = wells, amount = 35 } },
+    { id = interrupt_transfer, slot = 2, resource = encounter/resource.charges,
+      on_commit = { interrupt = wells, range_mm = 2500 } },
+    { id = bind_fiend, slot = 3 },
+    { id = release_bind, slot = 4 },
+    { id = interrupt, slot = 5 },
+]
+map brood_pool
+
+[ground_region shallows]
+top_height_mm = 0
+points_xz_mm = [(-19000, -19000), (19000, -19000), (19000, 19000), (-19000, 19000)]
+
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = bank_n, position_xz_mm = (0, -18500), half_extents_xz_mm = (19000, 500) },
+    { id = bank_s, position_xz_mm = (0, 18500), half_extents_xz_mm = (19000, 500) },
+    { id = bank_w, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 18000) },
+    { id = bank_e, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 18000) },
+]
+
+# Shorter crossing through the silt, faster footing on the perimeter.
+[movement_zone silt]
+shape = circle
+position_xz_mm = (0, 0)
+radius_mm = 4000
+height_mm = 2000
+durability = invulnerable
+
+[movement_zone_effect]
+zone = silt
+order = 0
+kind = speed
+multiplier = 55%
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 13000)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 13000) },
+    { id = supplies, position_xz_mm = (-1500, 13000) },
+]
+
+[sites/point]
+members = [
+    { id = deep_end, position_xyz_mm = (0, 0, -5000) },
+    { id = south, position_xyz_mm = (0, 0, 11000) },
+    { id = east, position_xyz_mm = (11000, 0, 0) },
+    { id = north, position_xyz_mm = (0, 0, -11000) },
+    { id = west, position_xyz_mm = (-11000, 0, 0) },
+    { id = north_west, position_xyz_mm = (-7800, 0, -7800) },
+    { id = south_east, position_xyz_mm = (7800, 0, 7800) },
+    { id = nest, position_xyz_mm = (0, 0, 0) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (12500, 17500, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-17500, -12500, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 13000)
+map conduit_court
+
+[ground_region court]
+top_height_mm = 0
+points_xz_mm = [(-11000, -11000), (11000, -11000), (11000, 11000), (-11000, 11000)]
+
+[obstacles]
+defaults = { height_mm = 4000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = rim_n, position_xz_mm = (0, -10500), half_extents_xz_mm = (11000, 500) },
+    { id = rim_s, position_xz_mm = (0, 10500), half_extents_xz_mm = (11000, 500) },
+    { id = rim_w, position_xz_mm = (-10500, 0), half_extents_xz_mm = (500, 10000) },
+    { id = rim_e, position_xz_mm = (10500, 0), half_extents_xz_mm = (500, 10000) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 6500)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 6500) },
+    { id = supplies, position_xz_mm = (-1400, 6500) },
+    { id = east, position_xz_mm = (5500, 2000) },
+    { id = west, position_xz_mm = (-5500, 2000) },
+    { id = north, position_xz_mm = (0, -5500) },
+]
+
+[sites/point]
+members = [
+    { id = center, position_xyz_mm = (0, 0, 0) },
+    { id = fiend_west, position_xyz_mm = (-3200, 0, 700) },
+    { id = fiend_east, position_xyz_mm = (3200, 0, 700) },
+    { id = fiend_north, position_xyz_mm = (0, 0, -2500) },
+    { id = fiend_nw, position_xyz_mm = (-4800, 0, -1800) },
+    { id = fiend_ne, position_xyz_mm = (4800, 0, -1800) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-5500, 4500, 10), z_mm = (3000, 8000, 5), y_mm = 0 },
+    { x_mm = (-5500, 4500, 10), z_mm = (-8500, -3500, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 6500)
+npc buru
+behavior = buru
+radius_mm = 800
+height_mm = 2400
+health = 1300
+accent = "#a65534"
+visual_scale = 140%
+npc buru_egg
+radius_mm = 450
+height_mm = 1000
+health = 110
+accent = "#ebcf88"
+
+[classification]
+actor = [buru_egg]
+npc hatchling
+behavior = hatchling
+radius_mm = 350
+height_mm = 1000
+health = 80
+accent = "#72bc88"
+abilities = [{ id = bite, definition = hatchling_bite }]
+
+[classification]
+actor = [hatchling]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [sleep] }
+npc mana_fiend
+behavior = mana_fiend
+radius_mm = 350
+height_mm = 1600
+health = 190
+accent = "#9a72ea"
+abilities = [
+    { id = explosion, definition = fiend_explosion },
+    counterspell,
+]
+
+[classification]
+actor = [elemental]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [banish] }
+npc moam
+class = moam
+behavior = moam
+radius_mm = 800
+height_mm = 2400
+health = 1500
+accent = "#d3a44c"
+visual_scale = 125%

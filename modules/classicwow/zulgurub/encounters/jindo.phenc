@@ -1,0 +1,122 @@
+encounter jindo
+map = shrine
+player_health = 1000
+
+[role keeper]
+npc = jindo
+site = keeper
+protect_until = [escape, defenders]
+health = "min(1600 * N, 65000)"
+
+[role ally]
+npc = observer
+site = ally
+alliance = party
+protect_while_allied = true
+required_for_victory = false
+maximum_humans = 1
+
+[role ward]
+npc = healing_ward
+site = ward
+restore_to = keeper
+
+[role tether]
+npc = brain_wash_totem
+site = tether
+
+[roles shades]
+defaults = {
+    npc = shade,
+    required_for_victory = true,
+    direct_attacks_only = true,
+    attack_requires = { effect = delusions, from = keeper },
+}
+members = [
+    { id = shade_one, site = shade_one },
+    { id = shade_two, site = shade_two },
+    { id = shade_three, site = shade_three },
+    { id = shade_four, site = shade_four },
+]
+
+[roles skeletons]
+defaults = { npc = skeleton, required_for_victory = true }
+members = [
+    { id = skeleton_one, site = skeleton_one },
+    { id = skeleton_two, site = skeleton_two },
+    { id = skeleton_three, site = skeleton_three },
+    { id = skeleton_four, site = skeleton_four },
+    { id = skeleton_five, site = skeleton_five },
+    { id = skeleton_six, site = skeleton_six },
+]
+
+[composition/pull]
+roles = [keeper, ally, ward, tether, group.shades, group.skeletons]
+entry_sites = human_entries
+deadline_ms = 130000
+objectives = [escape, defenders]
+attack_requires_sight = true
+
+# Each packet starts at the west lip. The last ward gets its own life.
+[wave_schedule shrine]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 13
+require_clear = true
+packets = [
+    { after_ms = 2000, size = 2, members = [ward, tether] },
+    {
+        after_ms = 24000,
+        size = "min(4, N + 1)",
+        members = [shade_one, shade_two, shade_three, shade_four],
+    },
+    {
+        after_ms = 57000,
+        size = "min(6, N + 2)",
+        members = [
+            skeleton_one, skeleton_two, skeleton_three,
+            skeleton_four, skeleton_five, skeleton_six,
+        ],
+    },
+    { after_ms = 72000, size = 1, members = [ward] },
+]
+
+[link/capture leash]
+source = keeper
+solo = ally
+holders = [tether]
+while_held = hex
+
+[objective/defeats defenders]
+any = [ward]
+all = [shade_one, shade_two, shade_three, shade_four]
+
+[objective/return escape]
+after = pit
+role = keeper
+radius_mm = 3500
+
+[schedule pit]
+clock = combat_start
+request = { role = keeper, member = pit_teleport }
+first_after_ms = 56000
+until_ms = 57000
+retain_result = true
+
+[bind/class]
+class = jindo
+anchor = site.pit
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = focused_strike, slot = 1 },
+    { id = cleanse_magic, slot = 2 },
+    { id = cleanse_curse, slot = 3 },
+    { id = pit_snare, slot = 4 },
+]

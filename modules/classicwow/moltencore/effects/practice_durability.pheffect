@@ -12,3 +12,4 @@ factor = 40%
 persistent = ring
 removal = fade
 tint = cyan
+paint = earth

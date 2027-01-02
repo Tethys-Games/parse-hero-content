@@ -1,0 +1,484 @@
+encounter songwood
+map = songwood
+player_health = 1000
+
+# B6U, B6T, B6M. Take three distinct Orb contacts before the locked tank, alternate lanes and recognize which wall is about to advance.
+# Lock once, exchange on release. The +50% exposure excludes this Orb's endpoint burst. One Tempest pulse.
+
+[role songwood]
+npc = songwood
+site = front
+work_per_human = 2940
+exit_work = 294
+station = front
+defenders = [first, second]
+contact_threat = 500
+taunt_ms = 8500
+stations = [
+    { during = west_1, site = west_1_songwood, rush_ms = 1800 },
+    { during = west_2, site = west_2_songwood, rush_ms = 700 },
+    { during = west_3, site = west_3_songwood, rush_ms = 700 },
+    { during = west_4, site = west_4_songwood, rush_ms = 700 },
+    { during = north_1, site = north_1_songwood, rush_ms = 1800 },
+    { during = north_2, site = north_2_songwood, rush_ms = 700 },
+    { during = north_3, site = north_3_songwood, rush_ms = 700 },
+    { during = north_4, site = north_4_songwood, rush_ms = 700 },
+    { during = east_1, site = east_1_songwood, rush_ms = 1800 },
+    { during = east_2, site = east_2_songwood, rush_ms = 700 },
+    { during = east_3, site = east_3_songwood, rush_ms = 700 },
+    { during = east_4, site = east_4_songwood, rush_ms = 700 },
+    { during = south_1, site = south_1_songwood, rush_ms = 1800 },
+    { during = south_2, site = south_2_songwood, rush_ms = 700 },
+    { during = south_3, site = south_3_songwood, rush_ms = 700 },
+    { during = south_4, site = south_4_songwood, rush_ms = 700 },
+    { during = escape, site = portal }
+]
+
+[role first]
+npc = defender
+site = first
+station = left
+stations = [{ during = walk_a, site = first, assigned = true }]
+required_for_victory = false
+alliance = party
+recovery = 89
+
+[role second]
+npc = defender
+site = second
+station = right
+stations = [{ during = walk_b, site = second, assigned = true }]
+required_for_victory = false
+alliance = party
+recovery = 89
+
+[role ember]
+npc = image
+site = ember
+work_per_human = 1200
+required_for_victory = false
+stations = [
+    { during = west_1, site = west_1_ember, rush_ms = 1800 },
+    { during = west_2, site = west_2_ember, rush_ms = 700 },
+    { during = west_3, site = west_3_ember, rush_ms = 700 },
+    { during = west_4, site = west_4_ember, rush_ms = 700 },
+    { during = north_1, site = north_1_ember, rush_ms = 1800 },
+    { during = north_2, site = north_2_ember, rush_ms = 700 },
+    { during = north_3, site = north_3_ember, rush_ms = 700 },
+    { during = north_4, site = north_4_ember, rush_ms = 700 },
+    { during = east_1, site = east_1_ember, rush_ms = 1800 },
+    { during = east_2, site = east_2_ember, rush_ms = 700 },
+    { during = east_3, site = east_3_ember, rush_ms = 700 },
+    { during = east_4, site = east_4_ember, rush_ms = 700 },
+    { during = south_1, site = south_1_ember, rush_ms = 1800 },
+    { during = south_2, site = south_2_ember, rush_ms = 700 },
+    { during = south_3, site = south_3_ember, rush_ms = 700 },
+    { during = south_4, site = south_4_ember, rush_ms = 700 }
+]
+guard_windows = [{ during = illusion, incoming_percent = 0 }]
+
+[role echo]
+npc = image
+site = echo
+work_per_human = 1200
+required_for_victory = false
+stations = [
+    { during = west_1, site = west_1_echo, rush_ms = 1800 },
+    { during = west_2, site = west_2_echo, rush_ms = 700 },
+    { during = west_3, site = west_3_echo, rush_ms = 700 },
+    { during = west_4, site = west_4_echo, rush_ms = 700 },
+    { during = north_1, site = north_1_echo, rush_ms = 1800 },
+    { during = north_2, site = north_2_echo, rush_ms = 700 },
+    { during = north_3, site = north_3_echo, rush_ms = 700 },
+    { during = north_4, site = north_4_echo, rush_ms = 700 },
+    { during = east_1, site = east_1_echo, rush_ms = 1800 },
+    { during = east_2, site = east_2_echo, rush_ms = 700 },
+    { during = east_3, site = east_3_echo, rush_ms = 700 },
+    { during = east_4, site = east_4_echo, rush_ms = 700 },
+    { during = south_1, site = south_1_echo, rush_ms = 1800 },
+    { during = south_2, site = south_2_echo, rush_ms = 700 },
+    { during = south_3, site = south_3_echo, rush_ms = 700 },
+    { during = south_4, site = south_4_echo, rush_ms = 700 }
+]
+guard_windows = [{ during = illusion, incoming_percent = 0 }]
+
+[role mirror]
+npc = image
+site = mirror
+work_per_human = 1200
+required_for_victory = false
+stations = [
+    { during = west_1, site = west_1_mirror, rush_ms = 1800 },
+    { during = west_2, site = west_2_mirror, rush_ms = 700 },
+    { during = west_3, site = west_3_mirror, rush_ms = 700 },
+    { during = west_4, site = west_4_mirror, rush_ms = 700 },
+    { during = north_1, site = north_1_mirror, rush_ms = 1800 },
+    { during = north_2, site = north_2_mirror, rush_ms = 700 },
+    { during = north_3, site = north_3_mirror, rush_ms = 700 },
+    { during = north_4, site = north_4_mirror, rush_ms = 700 },
+    { during = east_1, site = east_1_mirror, rush_ms = 1800 },
+    { during = east_2, site = east_2_mirror, rush_ms = 700 },
+    { during = east_3, site = east_3_mirror, rush_ms = 700 },
+    { during = east_4, site = east_4_mirror, rush_ms = 700 },
+    { during = south_1, site = south_1_mirror, rush_ms = 1800 },
+    { during = south_2, site = south_2_mirror, rush_ms = 700 },
+    { during = south_3, site = south_3_mirror, rush_ms = 700 },
+    { during = south_4, site = south_4_mirror, rush_ms = 700 }
+]
+guard_windows = [{ during = illusion, incoming_percent = 0 }]
+
+[role specter]
+npc = image
+site = specter
+work_per_human = 1200
+required_for_victory = false
+stations = [
+    { during = west_1, site = west_1_specter, rush_ms = 1800 },
+    { during = west_2, site = west_2_specter, rush_ms = 700 },
+    { during = west_3, site = west_3_specter, rush_ms = 700 },
+    { during = west_4, site = west_4_specter, rush_ms = 700 },
+    { during = north_1, site = north_1_specter, rush_ms = 1800 },
+    { during = north_2, site = north_2_specter, rush_ms = 700 },
+    { during = north_3, site = north_3_specter, rush_ms = 700 },
+    { during = north_4, site = north_4_specter, rush_ms = 700 },
+    { during = east_1, site = east_1_specter, rush_ms = 1800 },
+    { during = east_2, site = east_2_specter, rush_ms = 700 },
+    { during = east_3, site = east_3_specter, rush_ms = 700 },
+    { during = east_4, site = east_4_specter, rush_ms = 700 },
+    { during = south_1, site = south_1_specter, rush_ms = 1800 },
+    { during = south_2, site = south_2_specter, rush_ms = 700 },
+    { during = south_3, site = south_3_specter, rush_ms = 700 },
+    { during = south_4, site = south_4_specter, rush_ms = 700 }
+]
+guard_windows = [{ during = illusion, incoming_percent = 0 }]
+
+[role a_two]
+npc = defender
+site = a_two_door
+station = a_two
+maximum_humans = 2
+required_for_victory = false
+alliance = party
+recovery = 37
+
+[role a_three]
+npc = defender
+site = a_three_door
+station = a_three
+maximum_humans = 4
+required_for_victory = false
+alliance = party
+recovery = 37
+
+[role b_one]
+npc = defender
+site = b_one_door
+station = b_one
+maximum_humans = 1
+required_for_victory = false
+alliance = party
+recovery = 37
+
+[role b_two]
+npc = defender
+site = b_two_door
+station = b_two
+maximum_humans = 3
+required_for_victory = false
+alliance = party
+recovery = 37
+
+[role b_three]
+npc = defender
+site = b_three_door
+station = b_three
+maximum_humans = 5
+required_for_victory = false
+alliance = party
+recovery = 37
+
+[composition/pull]
+roles = [songwood, first, second, ember, echo, mirror, specter, a_two, a_three, b_one, b_two, b_three]
+deadline_ms = 244000
+human_recovery = 37
+success_after_ms = 12000
+protect_after_credit = true
+
+[visit illusion]
+
+[action ember]
+source = ember
+decision = rush
+timing = { offset_ms = 4000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+seed = 67
+
+[field ember]
+after_selection = ember
+place = impact
+effect = ember
+
+[action echo]
+source = echo
+decision = rush
+timing = { offset_ms = 7000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+seed = 68
+
+[field echo]
+after_selection = echo
+place = impact
+effect = ember
+
+[action mirror]
+source = mirror
+decision = rush
+timing = { offset_ms = 10000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+seed = 69
+
+[field mirror]
+after_selection = mirror
+place = impact
+effect = ember
+
+[action specter]
+source = specter
+decision = rush
+timing = { offset_ms = 13000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+seed = 70
+
+[field specter]
+after_selection = specter
+place = impact
+effect = ember
+
+[visit walk_a]
+offset_ms = 13000
+repeat_ms = 61000
+count = 4
+duration_ms = 12000
+
+[action orb_a]
+source = songwood
+decision = orb
+timing = { offset_ms = 19000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+allies = [first, second, a_two, a_three, b_one, b_two, b_three]
+
+[action impact_a]
+source = songwood
+decision = impact
+timing = { offset_ms = 24300, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+repeat_aim = orb_a
+allies = [first, second]
+
+[action tempest_a]
+source = songwood
+decision = tempest
+timing = { offset_ms = 27000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+
+[field tempest_a]
+after_selection = tempest_a
+place = impact
+effect = tempest_a
+
+[visit walk_b]
+offset_ms = 35000
+repeat_ms = 61000
+count = 4
+duration_ms = 12000
+
+[action orb_b]
+source = songwood
+decision = orb
+timing = { offset_ms = 41000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+allies = [first, second, a_two, a_three, b_one, b_two, b_three]
+
+[action impact_b]
+source = songwood
+decision = impact
+timing = { offset_ms = 46300, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+repeat_aim = orb_b
+allies = [first, second]
+
+[action tempest_b]
+source = songwood
+decision = tempest
+timing = { offset_ms = 47000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
+
+[field tempest_b]
+after_selection = tempest_b
+place = impact
+effect = tempest_a
+
+[link/tempo exposed]
+trigger = contact
+stacking = refresh
+selections = [orb_a, orb_b]
+percent = 50
+duration_ms = 30000
+
+[visit west_1]
+offset_ms = 47000
+duration_ms = 5000
+
+[field west_1]
+visit = west_1
+site = west_1_ember
+heading_degrees = 180
+effect = west
+
+[visit west_2]
+offset_ms = 52000
+duration_ms = 2500
+
+[field west_2]
+visit = west_2
+site = west_2_ember
+heading_degrees = 180
+effect = west_2
+
+[visit west_3]
+offset_ms = 54500
+duration_ms = 2500
+
+[field west_3]
+visit = west_3
+site = west_3_ember
+heading_degrees = 180
+effect = west_2
+
+[visit west_4]
+offset_ms = 57000
+duration_ms = 4000
+
+[field west_4]
+visit = west_4
+site = west_4_ember
+heading_degrees = 180
+effect = west_2
+
+[visit north_1]
+offset_ms = 108000
+duration_ms = 5000
+
+[field north_1]
+visit = north_1
+site = north_1_ember
+heading_degrees = 90
+effect = west
+
+[visit north_2]
+offset_ms = 113000
+duration_ms = 2500
+
+[field north_2]
+visit = north_2
+site = north_2_ember
+heading_degrees = 90
+effect = west_2
+
+[visit north_3]
+offset_ms = 115500
+duration_ms = 2500
+
+[field north_3]
+visit = north_3
+site = north_3_ember
+heading_degrees = 90
+effect = west_2
+
+[visit north_4]
+offset_ms = 118000
+duration_ms = 4000
+
+[field north_4]
+visit = north_4
+site = north_4_ember
+heading_degrees = 90
+effect = west_2
+
+[visit east_1]
+offset_ms = 169000
+duration_ms = 5000
+
+[field east_1]
+visit = east_1
+site = east_1_ember
+heading_degrees = 0
+effect = west
+
+[visit east_2]
+offset_ms = 174000
+duration_ms = 2500
+
+[field east_2]
+visit = east_2
+site = east_2_ember
+heading_degrees = 0
+effect = west_2
+
+[visit east_3]
+offset_ms = 176500
+duration_ms = 2500
+
+[field east_3]
+visit = east_3
+site = east_3_ember
+heading_degrees = 0
+effect = west_2
+
+[visit east_4]
+offset_ms = 179000
+duration_ms = 4000
+
+[field east_4]
+visit = east_4
+site = east_4_ember
+heading_degrees = 0
+effect = west_2
+
+[visit south_1]
+offset_ms = 230000
+duration_ms = 5000
+
+[field south_1]
+visit = south_1
+site = south_1_ember
+heading_degrees = 270
+effect = west
+
+[visit south_2]
+offset_ms = 235000
+duration_ms = 2500
+
+[field south_2]
+visit = south_2
+site = south_2_ember
+heading_degrees = 270
+effect = west_2
+
+[visit south_3]
+offset_ms = 237500
+duration_ms = 2500
+
+[field south_3]
+visit = south_3
+site = south_3_ember
+heading_degrees = 270
+effect = west_2
+
+[visit south_4]
+offset_ms = 240000
+duration_ms = 4000
+
+[field south_4]
+visit = south_4
+site = south_4_ember
+heading_degrees = 270
+effect = west_2
+
+[visit escape]
+at_work = { role = songwood, remaining = 294 }
+duration_ms = 12000
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

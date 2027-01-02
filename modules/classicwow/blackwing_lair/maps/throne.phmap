@@ -1,0 +1,61 @@
+map throne
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -15500), (19000, -15500), (19000, 15500), (-19000, 15500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -15000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 15000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 14500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 14500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 7200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 7200) },
+    { id = supply, position_xz_mm = (1100, 7200) },
+    { id = aid, position_xz_mm = (0, 8700) },
+    { id = reserve, position_xz_mm = (-1100, 7200) },
+    { id = west, position_xz_mm = (-6000, 6200) },
+    { id = east, position_xz_mm = (6000, 6200) },
+    { id = tempest, position_xz_mm = (-4100, -2800) },
+    { id = nova, position_xz_mm = (4100, -2800) },
+    { id = meteor, position_xz_mm = (0, 6600) },
+    { id = flank_1, position_xz_mm = (-1400, 3300) },
+    { id = flank_2, position_xz_mm = (1400, 3300) },
+    { id = flank_3, position_xz_mm = (-800, 2200) },
+    { id = flank_4, position_xz_mm = (800, 2200) },
+    { id = flank_5, position_xz_mm = (-500, 3600) },
+    { id = flank_6, position_xz_mm = (500, 3600) },
+    { id = flank_7, position_xz_mm = (-1700, 4600) },
+    { id = flank_8, position_xz_mm = (1700, 4600) },
+    { id = rally, position_xz_mm = (0, 7200) },
+]
+
+[sites/point]
+members = [
+    { id = body_1, position_xyz_mm = (0, 0, 0) },
+    { id = body_2, position_xyz_mm = (2400, 0, 3800) },
+    { id = body_3, position_xyz_mm = (-6000, 0, 6200) },
+    { id = body_4, position_xyz_mm = (6000, 0, 6200) },
+    { id = body_5, position_xyz_mm = (-10500, 0, 0) },
+    { id = body_6, position_xyz_mm = (11200, 0, 4000) },
+    { id = body_7, position_xyz_mm = (-4100, 0, -2800) },
+    { id = body_8, position_xyz_mm = (4100, 0, -2800) },
+    { id = body_9, position_xyz_mm = (0, 0, -9500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-3600, 3600, 5), z_mm = (6600, 7800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (8000, 14000, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 7200)

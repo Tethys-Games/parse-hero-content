@@ -1,0 +1,7 @@
+npc buru
+behavior = buru
+radius_mm = 800
+height_mm = 2400
+health = 1300
+accent = "#a65534"
+visual_scale = 140%

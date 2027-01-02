@@ -1,0 +1,17 @@
+effect bind_fiend
+disposition = harmful
+dispel_category = none
+description = "Immune to damage. Only the caster can release this fiend before expiry."
+
+[lifetime]
+duration_ms = 12000
+
+[constraint/banish]
+owned_release = true
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+paint_aura = guard

@@ -1,0 +1,6 @@
+npc bear
+behavior = bear
+radius_mm = 450
+height_mm = 1700
+health = 18
+abilities = [bear_hit]

@@ -1,0 +1,23 @@
+ability frenzy
+controllers = [ai]
+description = "Gluth can use Furious Stomp for twelve seconds. Tranquilize stops new Stomps."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = frenzy
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = red
+paint = blood

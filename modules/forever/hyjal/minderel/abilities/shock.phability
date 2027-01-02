@@ -1,0 +1,27 @@
+ability shock
+controllers = [player]
+description = "Stun the selected enemy for 3 s."
+
+[activation/cast]
+cast_ms = 300
+locomotion = unrestricted
+category = spell
+cost = 0
+cooldown_ms = 7000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = shock
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

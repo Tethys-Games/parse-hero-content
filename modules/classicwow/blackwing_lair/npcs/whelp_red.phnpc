@@ -1,0 +1,13 @@
+npc whelp_red
+radius_mm = 300
+height_mm = 1000
+health = 40
+behavior = corrupted_whelp
+accent = "#ff6340"
+abilities = [
+    { id = scales, definition = red_scales },
+    { id = bite, definition = corrupted_bite },
+]
+
+[classification]
+actor = [dragonkin, wave_attacker, corrupted_whelp]

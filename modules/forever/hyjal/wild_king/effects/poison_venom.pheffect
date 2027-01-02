@@ -1,0 +1,6 @@
+effect poison_venom
+
+[area]
+carry_ms = 8000
+carry_damage = 110
+carry_pulse_ms = 2000

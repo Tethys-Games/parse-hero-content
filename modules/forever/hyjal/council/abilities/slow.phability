@@ -1,0 +1,25 @@
+ability slow
+controllers = [player]
+description = "Slow a Treant to 35% for 6 seconds."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 3000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = slow
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan

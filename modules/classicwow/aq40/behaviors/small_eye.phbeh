@@ -1,0 +1,8 @@
+behavior small_eye
+initial_state = waiting
+area_attack = {
+    kind = channel, ability = flay, entry = pulse,
+    first_after_ms = 5700, every_ms = 12800, warning_ms = 4000,
+}
+
+[state waiting]

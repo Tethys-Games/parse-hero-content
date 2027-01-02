@@ -1,0 +1,28 @@
+ability council_fury
+controllers = [ai]
+description = "Zath gains Council Fury. Purge the magic or step beyond melee range."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 0
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = council_fury
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = blood

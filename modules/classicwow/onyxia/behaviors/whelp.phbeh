@@ -1,6 +1,6 @@
 behavior whelp
-initial_state = state.pursue
-observe_arrival = navigation.destination
+initial_state = pursue
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,14 +17,14 @@ speed_mm_per_second = 1200
 stop_distance_mm = 150
 
 [state pursue]
-navigation = { profile = navigation.patrol }
-policies = [policy.pursue]
+navigation = { profile = patrol }
+policies = [pursue]
 
 [policy/fixed pursue]
-invoke = invoke.pursue
+invoke = pursue
 first_after_ms = 600
 repeat_ms = 1500
 
 [invoke pursue]
-member = member.whelp_bite
+member = whelp_bite
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }

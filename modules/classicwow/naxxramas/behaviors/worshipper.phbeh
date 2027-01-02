@@ -1,0 +1,21 @@
+behavior worshipper
+initial_state = wait
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 1700
+
+[navigation/route attend]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+pursuit_gap_mm = 950
+stall_ms = 1000
+speed_mm_per_second = 1100
+stop_distance_mm = 1700
+
+[state wait]
+navigation = { profile = attend }

@@ -1,0 +1,28 @@
+ability threat_release
+controllers = [player]
+description = "Drop your own attention before the next frontal attack. A warning already aimed stays fixed."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 18000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = threat_release
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow

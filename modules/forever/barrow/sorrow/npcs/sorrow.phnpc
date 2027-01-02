@@ -1,0 +1,6 @@
+npc sorrow
+behavior = sorrow
+radius_mm = 2000
+height_mm = 3200
+health = 1930
+abilities = [strike, hydraulic_press]

@@ -1,0 +1,9 @@
+effect void
+
+[area]
+placement_limit = 6
+radius_mm = 6857
+lifetime_ms = 60000
+pull_start_mm_per_tick = 70
+pull_end_mm_per_tick = 70
+include_party = true

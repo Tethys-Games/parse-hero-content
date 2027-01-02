@@ -1,0 +1,17 @@
+effect exposed_armor
+description = "Incoming attacks deal 50% extra damage. Move beyond Ohgan's reach or let another player take the next hit."
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 4000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = amber
+paint = physical

@@ -1,0 +1,26 @@
+effect flesh_burn
+disposition = harmful
+dispel_category = none
+
+[lifetime]
+duration_ms = 12000
+stack_window_ms = 70000
+stack_limit = 127
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 125%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 15
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = fire

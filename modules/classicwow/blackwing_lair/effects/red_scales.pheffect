@@ -1,0 +1,18 @@
+effect red_scales
+disposition = beneficial
+description = "Absorbs physical damage. Choose another school or use Neutral Strike."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 0%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = physical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = red
+paint = fire

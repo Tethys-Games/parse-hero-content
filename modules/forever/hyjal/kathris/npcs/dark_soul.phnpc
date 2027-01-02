@@ -1,0 +1,12 @@
+npc dark_soul
+behavior = soul
+radius_mm = 320
+height_mm = 1600
+health = 260
+abilities = [malady]
+
+[classification]
+actor = [reanimated]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }

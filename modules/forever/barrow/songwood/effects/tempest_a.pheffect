@@ -1,0 +1,7 @@
+effect tempest_a
+
+[area]
+radius_mm = 3429
+lifetime_ms = 30
+damage = 210
+include_party = true

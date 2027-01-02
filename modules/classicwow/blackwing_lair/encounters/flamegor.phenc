@@ -1,0 +1,33 @@
+encounter flamegor
+map = drake_roost
+player_health = 1100
+
+[role flamegor]
+contributors_during = assault
+npc = flamegor
+site = lair
+health = "min(2000 * N, 65000)"
+anchors = [{ parameter = correction, value = site.north_reference }]
+
+[composition/pull]
+roles = [flamegor]
+entry_sites = human_entries
+deadline_ms = 90000
+choices = { seed = 47537, chance = 25%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
+
+[phase assault]
+initial = true
+until = encounter_end
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = tranquilize, slot = 1 },
+    { id = threat_release, slot = 2, on_commit = release_attention },
+    { id = field_recovery, slot = 3, uses_per_attempt = 3 },
+]

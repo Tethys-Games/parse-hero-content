@@ -1,0 +1,9 @@
+effect rend
+
+[area]
+carry_ms = 10000
+reentry_ms = 1000
+radius_mm = 4800
+lifetime_ms = 33
+damage = 485
+include_party = true

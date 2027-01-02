@@ -23,3 +23,4 @@ damage_contact = [non_contact]
 [presentation]
 impact = flash
 tint = cyan
+paint = neutral

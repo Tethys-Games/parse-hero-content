@@ -1,0 +1,14 @@
+behavior razuvious
+initial_state = instruct
+
+[state instruct]
+policies = [shout]
+
+[policy/fixed shout]
+invoke = shout
+clock = combat_start
+first_after_ms = 10000
+repeat_ms = 20000
+
+[invoke shout]
+member = disrupting_shout

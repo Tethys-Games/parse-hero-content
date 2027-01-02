@@ -1,0 +1,10 @@
+npc thekal
+behavior = thekal
+radius_mm = 470
+height_mm = 2050
+health = 350
+accent = "#e78b3e"
+abilities = [
+    mortal_cleave,
+    disrupt,
+]

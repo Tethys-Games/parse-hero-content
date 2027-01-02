@@ -1,0 +1,28 @@
+behavior rumbler
+initial_state = fight
+
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (0, 11657)
+stop_distance_mm = 150
+
+[navigation/route seek]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state fight]
+navigation = { profile = seek }
+policies = [pebble]
+
+[policy/fixed pebble]
+member = pebble
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 2000 }
+first_after_ms = 600
+repeat_ms = 2000

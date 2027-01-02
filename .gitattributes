@@ -7,4 +7,6 @@
 *.phbeh -text -ident !eol !filter !working-tree-encoding
 *.phenc -text -ident !eol !filter !working-tree-encoding
 *.phmap -text -ident !eol !filter !working-tree-encoding
+**/media/*.png -text -ident !eol !filter !working-tree-encoding -diff
+module.pack -text -ident !eol !filter !working-tree-encoding -diff
 *.json -text -ident !eol !filter !working-tree-encoding

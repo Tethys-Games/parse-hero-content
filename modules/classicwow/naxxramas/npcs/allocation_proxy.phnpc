@@ -1,0 +1,6 @@
+npc allocation_proxy
+behavior = allocation_proxy
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#67c5df"

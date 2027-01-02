@@ -1,0 +1,22 @@
+effect time_rend
+description = "Casts and melee recovery take 50% longer. Takes 6 arcane damage each second."
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 3000
+
+[periodic]
+interval_ms = 1000
+operation = damage
+amount = 6
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = amber
+paint = arcane

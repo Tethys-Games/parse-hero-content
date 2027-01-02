@@ -1,0 +1,228 @@
+encounter anara
+map = anara
+player_health = 1000
+
+# H8U, H8T, H8M. Move marked players outward and a burning tank inward. Every removal changes where the next push can safely end.
+[role anara]
+npc = anara
+site = front
+work_per_human = 1880
+defenders = [first, second]
+contact_threat = 200
+taunt_ms = 3000
+member_windows = [{ member = lunar_mark, during = [lunar_one, lunar_two, lunar_three] }, { member = umbral_mark, during = [umbral_one, umbral_two] }]
+stations = [{ during = lunar, site = front }, { during = bulwark, site = center, rush_ms = 700 }, { during = umbral, site = south }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 82
+stations = [
+    { during = lunar, site = north_hold, assigned = true },
+    { during = lunar, site = in_west, assigned = false },
+    { during = bulwark, site = one_hold, assigned = true },
+    { during = bulwark, site = center_west, assigned = false },
+    { during = umbral, site = south_hold, assigned = true },
+    { during = umbral, site = out_west, assigned = false }
+]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 82
+stations = [
+    { during = lunar, site = north_hold, assigned = true },
+    { during = lunar, site = in_east, assigned = false },
+    { during = bulwark, site = one_hold, assigned = true },
+    { during = bulwark, site = center_east, assigned = false },
+    { during = umbral, site = south_hold, assigned = true },
+    { during = umbral, site = out_east, assigned = false }
+]
+
+[composition/pull]
+roles = [anara, first, second]
+deadline_ms = 205000
+human_recovery = 37
+
+# The center remains damageable. Return to the lunar side as Singularity ends.
+[visit lunar]
+offset_ms = 33
+duration_ms = 64967
+repeat_ms = 155000
+count = 2
+
+[visit bulwark]
+signal_from = anara
+signal = gather
+offset_ms = 65000
+duration_ms = 10100
+
+[visit umbral]
+offset_ms = 75100
+duration_ms = 79900
+
+[visit lunar_one]
+offset_ms = 12000
+duration_ms = 500
+repeat_ms = 155000
+count = 2
+
+[visit lunar_two]
+offset_ms = 34000
+duration_ms = 500
+repeat_ms = 155000
+count = 2
+
+[visit lunar_three]
+offset_ms = 56000
+duration_ms = 500
+
+[visit umbral_one]
+offset_ms = 81000
+duration_ms = 500
+
+[visit umbral_two]
+offset_ms = 113000
+duration_ms = 500
+
+# The direct hit exchanges the hold. The periodic Fire vents at Anara, but the final splash follows the former tank.
+[action fire_1]
+source = anara
+decision = fire
+timing = { offset_ms = 8000, duration_ms = 100, repeat_ms = 155000, count = 2 }
+allies = [first, second]
+
+[action fire_2]
+source = anara
+decision = fire
+timing = { offset_ms = 32000, duration_ms = 100, repeat_ms = 155000, count = 2 }
+allies = [first, second]
+
+[action fire_3]
+source = anara
+decision = fire
+timing = { offset_ms = 91000 }
+allies = [first, second]
+
+[action fire_4]
+source = anara
+decision = fire
+timing = { offset_ms = 123000 }
+allies = [first, second]
+
+[field vent]
+after_pulse = moonfire_burn
+role = anara
+effect = vent
+
+[field release]
+after_removal = moonfire_burn
+role = anara
+effect = release
+
+[field star]
+after_removal = lunar_mark_burn
+role = anara
+effect = star
+
+[field void]
+after_removal = umbral_mark_burn
+role = anara
+effect = void
+
+# Lock at the end of the 2.5 s cast. Sample up to three player footprints independently of the Mark.
+[visit cast_fall_1]
+signal_from = anara
+signal = spread
+offset_ms = 18000
+duration_ms = 2500
+repeat_ms = 155000
+count = 2
+
+[action fall_1]
+source = anara
+decision = fall
+timing = { offset_ms = 20500, duration_ms = 100, repeat_ms = 155000, count = 2 }
+seed = 181
+
+[field fall_1]
+after_selection = fall_1
+place = lock
+effect = fall
+
+[visit cast_fall_2]
+signal_from = anara
+signal = spread
+offset_ms = 38000
+duration_ms = 2500
+repeat_ms = 155000
+count = 2
+
+[action fall_2]
+source = anara
+decision = fall
+timing = { offset_ms = 40500, duration_ms = 100, repeat_ms = 155000, count = 2 }
+seed = 182
+
+[field fall_2]
+after_selection = fall_2
+place = lock
+effect = fall
+
+[visit cast_fall_3]
+signal_from = anara
+signal = spread
+offset_ms = 56000
+duration_ms = 2500
+
+[action fall_3]
+source = anara
+decision = fall
+timing = { offset_ms = 58500 }
+seed = 183
+
+[field fall_3]
+after_selection = fall_3
+place = lock
+effect = fall
+
+[field cascade]
+timing = { offset_ms = 69000, duration_ms = 100, repeat_ms = 3000, count = 3 }
+role = anara
+effect = cascade
+
+[visit singularity]
+offset_ms = 140000
+duration_ms = 15000
+pull_toward = anara
+speed_mm_per_second = 2700
+force_radius_mm = 100000
+
+[field singularity]
+visit = singularity
+role = anara
+effect = singularity
+
+[field outside]
+timing = { offset_ms = 33 }
+site = rim
+effect = outside
+
+[grant/interaction magic_cleanse]
+definition = magic_cleanse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant magic_cleanse]
+site = offer_magic_cleanse
+range_mm = 3500
+grant = magic_cleanse
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

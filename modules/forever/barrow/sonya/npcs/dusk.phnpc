@@ -1,0 +1,6 @@
+npc dusk
+behavior = dusk
+radius_mm = 640
+height_mm = 2400
+health = 900
+abilities = [shadow_sphere]

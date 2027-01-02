@@ -1,0 +1,18 @@
+ability ricochet
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 350
+
+[pattern]
+action = chain
+entry = hit
+jumps = 20
+jump_radius_mm = 6857

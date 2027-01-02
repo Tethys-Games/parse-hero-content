@@ -1,0 +1,8 @@
+effect water
+
+[area]
+radius_mm = 50000
+inner_radius_mm = 21943
+damage = 160
+pulse_ms = 500
+include_party = true

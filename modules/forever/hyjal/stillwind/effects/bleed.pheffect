@@ -1,0 +1,6 @@
+effect bleed
+
+[area]
+carry_damage = 132
+carry_ms = 15000
+carry_pulse_ms = 3000

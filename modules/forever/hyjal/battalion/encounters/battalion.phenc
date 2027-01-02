@@ -1,0 +1,404 @@
+encounter battalion
+map = battalion
+player_health = 1000
+
+# H3U, H3T, H3M. Manage overlapping handoffs. Damage carried into the return round can prevent an entire commander ability.
+# One life per commander. The first overlap lasts seven seconds after the reinforcement.
+# A real defeat also retires a commander. Troops continue to act between returns.
+[role vaelorian]
+npc = vaelorian
+site = front
+work_per_human = 810
+defenders = [first, third]
+contact_threat = 210
+taunt_ms = 2200
+available_during = [vaelorian, vaelorian_returns]
+withdraw_at = [vaelorian_leaves]
+member_windows = [{ member = cut, unless_during = [demon, second_demon] }, { member = fel_cut, during = [demon, second_demon] }]
+stations = [{ during = vaelorian_returns, site = backline }]
+
+[role basaltus]
+npc = basaltus
+site = basaltus
+work_per_human = 880
+defenders = [second, third]
+contact_threat = 210
+taunt_ms = 2200
+available_during = [basaltus, basaltus_returns]
+withdraw_at = [basaltus_leaves]
+member_windows = [{ member = cut, during = [basaltus, basaltus_returns] }]
+
+[role astraea]
+npc = astraea
+site = astraea
+work_per_human = 715
+defenders = [first, third]
+contact_threat = 210
+taunt_ms = 2200
+available_during = [astraea, astraea_returns]
+withdraw_at = [astraea_leaves]
+member_windows = [{ member = cut, during = [astraea, astraea_returns] }, { member = bolt, during = [aegis, second_aegis] }]
+guard_windows = [{ during = aegis, absorb_per_human = 100, overflow = pass }, { during = second_aegis, absorb_per_human = 100, overflow = pass }]
+
+[role first]
+npc = defender
+site = first
+stations = [
+    { during = vaelorian, site = first, assigned = false },
+    { during = brand, site = fire_exit, assigned = false },
+    { during = second_brand, site = fire_exit, assigned = false }
+]
+required_for_victory = false
+alliance = party
+recovery = 76
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 76
+
+[role third]
+npc = defender
+site = third
+required_for_victory = false
+alliance = party
+recovery = 76
+station = guard
+stations = [{ during = brand, site = far_exit, assigned = false }, { during = second_brand, site = far_exit, assigned = false }]
+gather = [archer, huntress, bear, dryad, sapling]
+
+[role archer]
+npc = archer
+site = march_1
+work_per_human = 18
+
+[role huntress]
+npc = huntress
+site = march_1
+work_per_human = 18
+
+[role bear]
+npc = bear
+site = march_1
+work_per_human = 18
+
+[role dryad]
+npc = dryad
+site = march_1
+work_per_human = 18
+
+[role sapling]
+npc = sapling
+site = march_1
+work_per_human = 18
+
+[composition/pull]
+roles = [vaelorian, basaltus, astraea, first, second, third, archer, huntress, bear, dryad, sapling]
+deadline_ms = 300000
+human_recovery = 26
+
+[visit vaelorian]
+
+[visit basaltus]
+offset_ms = 3000
+at_work = { role = vaelorian, remaining = 405 }
+
+[visit vaelorian_leaves]
+after_visit = basaltus
+offset_ms = 7000
+
+[visit astraea]
+offset_ms = 3000
+at_work = { role = basaltus, remaining = 440 }
+
+[visit basaltus_leaves]
+after_visit = astraea
+offset_ms = 7000
+
+[visit vaelorian_returns]
+offset_ms = 3000
+at_work = { role = astraea, remaining = 357 }
+
+[visit astraea_leaves]
+after_visit = vaelorian_returns
+offset_ms = 7000
+
+[visit basaltus_returns]
+offset_ms = 4000
+after_defeat = vaelorian
+queue_after = vaelorian_returns
+minimum_spacing_ms = 4000
+
+[visit astraea_returns]
+offset_ms = 4000
+after_defeat = basaltus
+queue_after = basaltus_returns
+minimum_spacing_ms = 4000
+
+[visit kindling]
+after_visit = vaelorian
+offset_ms = 14000
+duration_ms = 2200
+
+[action kindling]
+source = vaelorian
+visit = kindling
+
+[field kindling]
+after_selection = kindling
+place = carrier
+cure_grant = cleanse_magic
+cure_priority = 4
+effect = kindling
+
+[visit brand]
+after_visit = vaelorian
+offset_ms = 21000
+duration_ms = 6800
+
+[action brand]
+source = vaelorian
+visit = brand
+allies = [first, second, third]
+
+[field brand]
+after_selection = brand
+place = carrier
+effect = brand
+
+[visit demon]
+after_visit = vaelorian
+offset_ms = 32000
+duration_ms = 12000
+signal_from = vaelorian
+signal = spread
+
+[action demon]
+source = vaelorian
+visit = demon
+allies = [first, second, third]
+
+[visit chaos]
+after_visit = vaelorian
+offset_ms = 36000
+duration_ms = 2200
+
+[action chaos]
+source = vaelorian
+visit = chaos
+
+[field chaos]
+after_selection = chaos
+place = lock
+effect = chaos
+
+[visit boulder]
+after_visit = basaltus
+offset_ms = 15000
+duration_ms = 4600
+repeat_ms = 21000
+count = 2
+
+[action boulder]
+source = basaltus
+visit = boulder
+
+[visit avalanche]
+after_visit = basaltus
+offset_ms = 27000
+duration_ms = 1100
+
+[action avalanche]
+source = basaltus
+visit = avalanche
+allies = [first, second, third]
+
+[visit bloom]
+after_visit = astraea
+offset_ms = 10000
+duration_ms = 2200
+
+[action bloom]
+source = astraea
+visit = bloom
+
+[field bloom]
+after_selection = bloom
+place = carrier
+cure_grant = cleanse_magic
+cure_priority = 3
+effect = bloom
+
+[visit rend]
+after_visit = astraea
+offset_ms = 14000
+duration_ms = 500
+repeat_ms = 13000
+count = 4
+
+[action rend]
+source = astraea
+visit = rend
+allies = [first, second, third]
+
+[field rend]
+after_selection = rend
+place = carrier
+effect = rend
+
+[visit aegis]
+after_visit = astraea
+offset_ms = 28000
+duration_ms = 18500
+
+[visit second_kindling]
+after_visit = vaelorian_returns
+offset_ms = 14000
+duration_ms = 2200
+
+[action second_kindling]
+source = vaelorian
+decision = kindling
+visit = second_kindling
+
+[field second_kindling]
+after_selection = second_kindling
+place = carrier
+cure_grant = cleanse_magic
+cure_priority = 2
+effect = kindling
+
+[visit second_brand]
+after_visit = vaelorian_returns
+offset_ms = 21000
+duration_ms = 6800
+
+[action second_brand]
+source = vaelorian
+decision = brand
+visit = second_brand
+allies = [first, second, third]
+
+[field second_brand]
+after_selection = second_brand
+place = carrier
+effect = brand
+
+[visit second_demon]
+after_visit = vaelorian_returns
+offset_ms = 32000
+duration_ms = 12000
+signal_from = vaelorian
+signal = spread
+
+[action second_demon]
+source = vaelorian
+decision = demon
+visit = second_demon
+allies = [first, second, third]
+
+[visit second_chaos]
+after_visit = vaelorian_returns
+offset_ms = 36000
+duration_ms = 2200
+
+[action second_chaos]
+source = vaelorian
+decision = chaos
+visit = second_chaos
+
+[field second_chaos]
+after_selection = second_chaos
+place = lock
+effect = chaos
+
+[visit second_boulder]
+after_visit = basaltus_returns
+offset_ms = 15000
+duration_ms = 4600
+repeat_ms = 21000
+count = 2
+
+[action second_boulder]
+source = basaltus
+decision = boulder
+visit = second_boulder
+
+[visit second_avalanche]
+after_visit = basaltus_returns
+offset_ms = 27000
+duration_ms = 1100
+
+[action second_avalanche]
+source = basaltus
+decision = avalanche
+visit = second_avalanche
+allies = [first, second, third]
+
+[visit second_bloom]
+after_visit = astraea_returns
+offset_ms = 10000
+duration_ms = 2200
+
+[action second_bloom]
+source = astraea
+decision = bloom
+visit = second_bloom
+
+[field second_bloom]
+after_selection = second_bloom
+place = carrier
+cure_grant = cleanse_magic
+cure_priority = 1
+effect = bloom
+
+[visit second_rend]
+after_visit = astraea_returns
+offset_ms = 14000
+duration_ms = 500
+repeat_ms = 13000
+count = 4
+
+[action second_rend]
+source = astraea
+decision = rend
+visit = second_rend
+allies = [first, second, third]
+
+[field second_rend]
+after_selection = second_rend
+place = carrier
+effect = rend
+
+[visit second_aegis]
+after_visit = astraea_returns
+offset_ms = 28000
+duration_ms = 18500
+
+# One chain leader at a time. No eligible Huntress means a skipped attack.
+[action glaive]
+source = huntress
+allies = [first, second, third]
+
+[wave_schedule troops]
+lanes = gap
+entry_ms = 100
+active_limit = 30
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_ms = 21000, repeat_ms = 60000, count = 5, start_lane = 1,
+      members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
+]
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 3500
+personal_tools = [{ id = cleanse_magic, slot = 1 }, { id = cleanse_poison, slot = 2 }, { id = sweep, slot = 3 }]
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

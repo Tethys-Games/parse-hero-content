@@ -1,0 +1,10 @@
+npc ohgan
+behavior = ohgan
+radius_mm = 430
+height_mm = 1500
+health = 240
+accent = "#4fb397"
+abilities = [
+    sunder,
+    rend,
+]

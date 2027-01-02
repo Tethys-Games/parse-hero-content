@@ -1,0 +1,16 @@
+behavior sentinel
+initial_state = fight
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (0, -15086)
+stop_distance_mm = 150
+
+[state fight]
+policies = [saber]
+
+[policy/fixed saber]
+member = saber
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
+first_after_ms = 1000
+repeat_ms = 2500

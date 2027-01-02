@@ -1,0 +1,28 @@
+ability affliction_black
+controllers = [ai]
+description = "Fire hits harder. Remove Curse protects the affected ally, even behind cover."
+
+[activation/cast]
+category = spell
+cast_ms = 1000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = affliction_black
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow

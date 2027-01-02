@@ -1,0 +1,6 @@
+npc umbrinoth
+behavior = umbrinoth
+radius_mm = 640
+height_mm = 2400
+health = 6300
+abilities = [doom, chaos, swing, frenzy]

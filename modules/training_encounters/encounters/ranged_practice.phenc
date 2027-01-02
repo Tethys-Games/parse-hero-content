@@ -10,23 +10,21 @@ stable_actor_key = actor.practice_opponent
 [grant/interaction interrupt]
 definition = interrupt
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction dispel]
 definition = dispel
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [interaction/grant interrupt]
 site = object_interrupt
 range_mm = 2500
-grant = grant.interrupt
+grant = interrupt
 
 [interaction/grant dispel]
 site = object_dispel
 range_mm = 2500
-grant = grant.dispel
+grant = dispel

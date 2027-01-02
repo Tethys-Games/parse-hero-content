@@ -1,0 +1,36 @@
+ability time_lapse
+controllers = [ai]
+description = "Stay in sight for the brief stun and reduced maximum health. Hiding leaves you exposed to a surge."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 35
+on_exposed = suspended
+on_sheltered = temporal_surge
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = arcane

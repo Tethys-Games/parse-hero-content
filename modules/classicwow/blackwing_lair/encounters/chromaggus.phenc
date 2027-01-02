@@ -1,0 +1,42 @@
+encounter chromaggus
+map = chromatic_sanctum
+player_health = 1200
+
+[role chromaggus]
+npc = chromaggus
+site = lair
+turn_bearer = {
+    when_all = [affliction_black, affliction_blue, affliction_green, affliction_red, affliction_bronze],
+    also = chromatic_ally, strike_every_ms = 2000, damage = 55,
+}
+health = "min(3000 * N, 65000)"
+
+[role chromatic_ally]
+npc = chromatic_ally
+site = ally
+alliance = party
+required_for_victory = false
+maximum_humans = 1
+
+[composition/pull]
+roles = [chromaggus, chromatic_ally]
+entry_sites = human_entries
+deadline_ms = 150000
+attack_requires_sight = true
+
+[interaction/pull pull]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = remove_curse, slot = 1 },
+    { id = cleanse_magic, slot = 2 },
+    { id = cure_poison, slot = 3 },
+    { id = cure_disease, slot = 4 },
+    { id = hourglass_sand, slot = 5, uses_per_attempt = 7 },
+    { id = tranquilize, slot = 6 },
+    { id = attunement, slot = 7 },
+]

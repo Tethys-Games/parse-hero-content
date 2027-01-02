@@ -1,0 +1,6 @@
+npc eastern_echo
+behavior = eastern_echo
+radius_mm = 350
+height_mm = 1800
+health = 1000
+accent = "#6cbbbe"

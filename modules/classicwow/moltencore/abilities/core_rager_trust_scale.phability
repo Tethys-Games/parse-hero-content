@@ -5,6 +5,6 @@ quantity = outgoing_magnitude
 factor = 150%
 priority = 2
 filter = { subject = damage_category, all = [{ is_a = physical }] }
-state = state.mangle
-policy = policy.mangle
-condition = require.trust
+state = mangle
+policy = mangle
+condition = trust

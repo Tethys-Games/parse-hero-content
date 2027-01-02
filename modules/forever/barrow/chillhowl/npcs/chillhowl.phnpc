@@ -1,0 +1,6 @@
+npc chillhowl
+behavior = chillhowl
+radius_mm = 950
+height_mm = 3300
+health = 1600
+abilities = [claw, rime_slam]

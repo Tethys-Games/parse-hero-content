@@ -1,9 +1,9 @@
 class ragnaros
 player_selectable = false
 abilities = [
-    { id = elemental_fire, definition = ability.elemental_fire, resource = resource.energy },
-    { id = wrath, definition = ability.wrath, resource = resource.energy },
-    { id = erupting_flame, definition = ability.erupting_flame, resource = resource.energy },
+    { definition = elemental_fire, resource = energy },
+    { definition = wrath, resource = energy },
+    { definition = erupting_flame, resource = energy },
 ]
 
 [resource/bounded_int energy]

@@ -1,0 +1,35 @@
+ability disrupting_shout
+controllers = [ai]
+description = "Take full cover behind a pillar before release to avoid damage, resource loss and a short stun."
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 0
+locomotion = root_translation
+
+[target/volley_radius]
+relation = hostile_humans
+range_mm = 25000
+maximum_targets = 512
+
+[delivery/direct]
+
+[payload/damage]
+amount = 170
+on_exposed = disrupted
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = wind

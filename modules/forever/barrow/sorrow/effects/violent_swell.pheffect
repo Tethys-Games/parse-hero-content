@@ -1,0 +1,8 @@
+effect violent_swell
+
+[area]
+radius_mm = 100000
+pulse_ms = 2000
+damage = 225
+include_party = true
+unless_party_near_mm = 2500

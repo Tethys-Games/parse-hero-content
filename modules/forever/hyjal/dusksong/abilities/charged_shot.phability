@@ -1,0 +1,21 @@
+ability charged_shot
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 690
+
+[pattern]
+action = strike
+entry = hit
+warning_ms = 4000
+throw_mm = 6857
+throw_ms = 600
+clear_threat = true
+exchange = true

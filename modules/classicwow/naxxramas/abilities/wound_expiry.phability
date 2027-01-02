@@ -1,0 +1,17 @@
+ability wound_expiry
+
+[entry/event burst]
+context = effect_bearer
+payment = originating_application
+
+[classification]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [non_contact]
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 24

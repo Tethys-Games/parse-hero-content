@@ -1,0 +1,11 @@
+effect drop_rip_five
+
+[area]
+carry_ms = 5000
+lifetime_ms = 33
+radius_mm = 3429
+damage = 300
+freeze_ms = 1000
+residue_ms = 230000
+reentry_ms = 1000
+include_party = true

@@ -1,0 +1,36 @@
+map nythus
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-9600, -24000), (39086, -24000), (44571, -15771), (44571, 15771), (36343, 24686), (-21943, 24686), (-21943, 7543), (-12343, 5486), (-8229, 0), (-10971, -10286)]
+
+[spawns]
+defaults = { yaw_degrees = 90 }
+members = [
+    { id = player_one, position_xyz_mm = (-500, 0, -4114) },
+    { id = player_two, position_xyz_mm = (500, 0, -4114) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (-3429, 0, -4114) },
+    { id = first, position_xyz_mm = (-14400, 0, 9600) },
+    { id = second, position_xyz_mm = (686, 0, 4800) },
+    { id = support, position_xyz_mm = (14400, 0, -4114) },
+    { id = contain, position_xyz_mm = (-3429, 0, -1371) },
+    { id = guard, position_xyz_mm = (-2057, 0, 1371) },
+    { id = plant_0, position_xyz_mm = (2743, 0, 686) },
+    { id = plant_1, position_xyz_mm = (4114, 0, 686) },
+    { id = plant_2, position_xyz_mm = (5486, 0, 686) },
+    { id = plant_3, position_xyz_mm = (6857, 0, 686) },
+    { id = plant_4, position_xyz_mm = (8229, 0, 686) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (0, -4114) },
+    { id = offer_briar_cut, position_xz_mm = (-1371, -4114) },
+]
+
+[site_set bindings]
+members = [plant_0, plant_1, plant_2, plant_3, plant_4]

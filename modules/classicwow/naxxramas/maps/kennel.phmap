@@ -1,0 +1,51 @@
+map kennel
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+# The pillars screen the edges of the short crossing. Leave the outer circuit open.
+[obstacles]
+defaults = { height_mm = 4200, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -17500), half_extents_xz_mm = (18000, 500) },
+    { id = south, position_xz_mm = (0, 17500), half_extents_xz_mm = (18000, 500) },
+    { id = west, position_xz_mm = (-17500, 0), half_extents_xz_mm = (500, 17000) },
+    { id = east, position_xz_mm = (17500, 0), half_extents_xz_mm = (500, 17000) },
+    { id = west_pillar, position_xz_mm = (-4300, 0), half_extents_xz_mm = (650, 1200) },
+    { id = east_pillar, position_xz_mm = (4300, 0), half_extents_xz_mm = (650, 1200) },
+]
+
+[spawn arrival]
+position_xyz_mm = (600, 0, 2300)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (600, 2300) },
+    { id = supplies, position_xz_mm = (-900, 2300) },
+]
+
+[sites/point]
+members = [
+    { id = station, position_xyz_mm = (0, 0, 0) },
+    { id = grate_one, position_xyz_mm = (-13000, 0, 3000) },
+    { id = grate_two, position_xyz_mm = (-13000, 0, 4500) },
+    { id = grate_three, position_xyz_mm = (-13000, 0, 6000) },
+    { id = grate_four, position_xyz_mm = (-13000, 0, 7500) },
+    { id = grate_five, position_xyz_mm = (-13000, 0, 9000) },
+    { id = grate_six, position_xyz_mm = (-13000, 0, 10500) },
+    { id = grate_seven, position_xyz_mm = (-13000, 0, 12000) },
+    { id = grate_eight, position_xyz_mm = (-13000, 0, 13500) },
+]
+
+[site_set wave_lanes]
+members = [
+    grate_one, grate_two, grate_three, grate_four,
+    grate_five, grate_six, grate_seven, grate_eight,
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [{ x_mm = (-5400, 5400, 10), z_mm = (2300, 13100, 10), y_mm = 0 }]
+distance_from_xz_mm = (600, 2300)

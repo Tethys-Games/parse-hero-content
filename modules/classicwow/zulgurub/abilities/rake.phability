@@ -1,0 +1,32 @@
+ability rake
+controllers = [ai]
+description = "Rake strikes the nearest player within 4.5 m for 24 damage, rising to 42 during Final Enrage."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 0
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 4500
+
+[delivery/direct]
+
+[payload/damage]
+amount = 24
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = red
+paint = physical

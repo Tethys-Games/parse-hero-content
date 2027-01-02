@@ -1,0 +1,25 @@
+ability crystal_breaker
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 720
+
+[pattern]
+action = frontal
+range_mm = 8229
+angle_degrees = 85
+requires_sight = true
+warning_ms = 1000
+entry = hit
+share = false
+throw_mm = 20571
+throw_ms = 1000
+clear_threat = true
+exchange = true

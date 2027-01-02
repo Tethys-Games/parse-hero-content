@@ -1,0 +1,33 @@
+ability feral_technique
+controllers = [player]
+description = "During the Druid call, face an enemy within 2.8 m to deal 44 physical damage once a second."
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 1000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2800
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 44
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical

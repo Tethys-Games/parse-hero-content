@@ -1,0 +1,12 @@
+ability ward_mend
+
+[entry/event pulse]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/heal]
+amount = 40

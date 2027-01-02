@@ -1,0 +1,9 @@
+npc tomb
+behavior = hold
+radius_mm = 480
+height_mm = 1750
+health = 80
+
+
+[classification]
+actor = [manifestation]

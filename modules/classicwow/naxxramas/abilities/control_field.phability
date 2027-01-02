@@ -1,0 +1,28 @@
+ability control_field
+controllers = [player]
+description = "Catch Zombie Chow within six metres now. They move at 10% speed for five seconds."
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 15000
+
+[target/facing_cone]
+query = { subject = recipient, all = [zombie_chow] }
+relation = hostile
+range_mm = 6000
+facing_degrees = 360
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = control_field
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = violet
+paint = ice

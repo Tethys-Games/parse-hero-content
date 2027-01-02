@@ -1,0 +1,19 @@
+effect wither
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 12000
+
+[modifier/scale]
+quantity = incoming_healing
+factor = 65%
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane

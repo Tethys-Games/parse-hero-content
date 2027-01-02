@@ -29,6 +29,106 @@
     {
       "name": "classic_naxxramas",
       "path": "modules/classicwow/naxxramas/module.phpkg"
+    },
+    {
+      "name": "classic_aq20",
+      "path": "modules/classicwow/aq20/module.phpkg"
+    },
+    {
+      "name": "classic_zulgurub",
+      "path": "modules/classicwow/zulgurub/module.phpkg"
+    },
+    {
+      "name": "classic_aq40",
+      "path": "modules/classicwow/aq40/module.phpkg"
+    },
+    {
+      "name": "forever_bandalar",
+      "path": "modules/forever/hyjal/bandalar/module.phpkg"
+    },
+    {
+      "name": "forever_decay",
+      "path": "modules/forever/hyjal/decay/module.phpkg"
+    },
+    {
+      "name": "forever_battalion",
+      "path": "modules/forever/hyjal/battalion/module.phpkg"
+    },
+    {
+      "name": "forever_dusksong",
+      "path": "modules/forever/hyjal/dusksong/module.phpkg"
+    },
+    {
+      "name": "forever_gloomlurker",
+      "path": "modules/forever/hyjal/gloomlurker/module.phpkg"
+    },
+    {
+      "name": "forever_gharalis",
+      "path": "modules/forever/hyjal/gharalis/module.phpkg"
+    },
+    {
+      "name": "forever_kathris",
+      "path": "modules/forever/hyjal/kathris/module.phpkg"
+    },
+    {
+      "name": "forever_anara",
+      "path": "modules/forever/hyjal/anara/module.phpkg"
+    },
+    {
+      "name": "forever_minderel",
+      "path": "modules/forever/hyjal/minderel/module.phpkg"
+    },
+    {
+      "name": "forever_stillwind",
+      "path": "modules/forever/hyjal/stillwind/module.phpkg"
+    },
+    {
+      "name": "forever_council",
+      "path": "modules/forever/hyjal/council/module.phpkg"
+    },
+    {
+      "name": "forever_nythus",
+      "path": "modules/forever/hyjal/nythus/module.phpkg"
+    },
+    {
+      "name": "forever_wild_king",
+      "path": "modules/forever/hyjal/wild_king/module.phpkg"
+    },
+    {
+      "name": "forever_chillhowl",
+      "path": "modules/forever/barrow/chillhowl/module.phpkg"
+    },
+    {
+      "name": "forever_tangleclaw",
+      "path": "modules/forever/barrow/tangleclaw/module.phpkg"
+    },
+    {
+      "name": "forever_khalith",
+      "path": "modules/forever/barrow/khalith/module.phpkg"
+    },
+    {
+      "name": "forever_sorrow",
+      "path": "modules/forever/barrow/sorrow/module.phpkg"
+    },
+    {
+      "name": "forever_amethrax",
+      "path": "modules/forever/barrow/amethrax/module.phpkg"
+    },
+    {
+      "name": "forever_songwood",
+      "path": "modules/forever/barrow/songwood/module.phpkg"
+    },
+    {
+      "name": "forever_ravus",
+      "path": "modules/forever/barrow/ravus/module.phpkg"
+    },
+    {
+      "name": "forever_sonya",
+      "path": "modules/forever/barrow/sonya/module.phpkg"
+    },
+    {
+      "name": "forever_umbrinoth",
+      "path": "modules/forever/barrow/umbrinoth/module.phpkg"
     }
   ],
   "plays": [
@@ -156,6 +256,374 @@
       "name": "classicwow-blackwing-lair-razorgore",
       "player": "basic_classes/class.melee",
       "encounter": "classic_blackwing_lair/encounter.razorgore",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-broodlord",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.broodlord",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-firemaw",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.firemaw",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-flamegor",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.flamegor",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-razuvious",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.razuvious",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-chromaggus",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.chromaggus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq20-moam",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq20/encounter.moam",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-blackwing-lair-ebonroc",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.ebonroc",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq20-buru",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq20/encounter.buru",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-gluth",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.gluth",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-zulgurub-gahzranka",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_zulgurub/encounter.gahzranka",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-grobbulus",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.grobbulus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-loatheb",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.loatheb",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-zulgurub-jindo",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_zulgurub/encounter.jindo",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-maexxna",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.maexxna",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-faerlina",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.faerlina",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-thaddius",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.thaddius",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-zulgurub-mandokir",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_zulgurub/encounter.mandokir",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-zulgurub-thekal",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_zulgurub/encounter.thekal",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq40-twin-emperors",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq40/encounter.twin_emperors",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq40-viscidus",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq40/encounter.viscidus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-bwl-nefarian",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_blackwing_lair/encounter.nefarian",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-sapphiron",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.sapphiron",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-aq40-cthun",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_aq40/encounter.cthun",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "classicwow-naxxramas-kelthuzad",
+      "player": "basic_classes/class.melee",
+      "encounter": "classic_naxxramas/encounter.kelthuzad",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-bandalar",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_bandalar/encounter.bandalar",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-decay",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_decay/encounter.decay",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-battalion",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_battalion/encounter.battalion",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-dusksong",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_dusksong/encounter.dusksong",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-gloomlurker",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_gloomlurker/encounter.gloomlurker",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-gharalis",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_gharalis/encounter.gharalis",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-kathris",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_kathris/encounter.kathris",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-anara",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_anara/encounter.anara",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-minderel",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_minderel/encounter.minderel",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-stillwind",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_stillwind/encounter.stillwind",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-council",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_council/encounter.council",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-nythus",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_nythus/encounter.nythus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-hyjal-wild-king",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_wild_king/encounter.wild_king",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-chillhowl",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_chillhowl/encounter.chillhowl",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-tangleclaw",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_tangleclaw/encounter.tangleclaw",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-khalith",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_khalith/encounter.khalith",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-sorrow",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_sorrow/encounter.sorrow",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-amethrax",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_amethrax/encounter.amethrax",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-songwood",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_songwood/encounter.songwood",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-ravus",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_ravus/encounter.ravus",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-sonya",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_sonya/encounter.sonya",
+      "additional_classes": [
+        "basic_classes/class.ranged"
+      ]
+    },
+    {
+      "name": "forever-barrow-umbrinoth",
+      "player": "basic_classes/class.melee",
+      "encounter": "forever_umbrinoth/encounter.umbrinoth",
       "additional_classes": [
         "basic_classes/class.ranged"
       ]

@@ -1,0 +1,26 @@
+effect lightning_shield
+description = "Physical or magical damage to Thekal returns 38 lightning damage to the attacker."
+disposition = beneficial
+dispel_category = none
+
+[lifetime]
+duration_ms = 5000
+
+[require/role_set shielded]
+
+[shield/positive_damage]
+roles = shielded
+filter = { subject = damage_category, any = [{ is_a = physical }, { is_a = magical }] }
+amount = 38
+
+[return_labels]
+ability_form = [spell]
+damage_category = [magical.nature]
+damage_contact = [non_contact]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = lightning
+paint_aura = guard

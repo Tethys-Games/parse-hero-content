@@ -1,0 +1,27 @@
+ability siphon
+controllers = [player]
+description = "Deny the enemy a full bar, even during stone."
+
+[activation/cast]
+category = spell
+cast_ms = 1500
+cost = 1
+cooldown_ms = 9000
+locomotion = unrestricted
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = arcane

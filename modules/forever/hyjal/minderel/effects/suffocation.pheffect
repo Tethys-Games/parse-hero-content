@@ -1,0 +1,6 @@
+effect suffocation
+
+[area]
+carry_ms = 6000
+healing_loss_percent = 75
+freeze_ms = 6000

@@ -1,0 +1,10 @@
+effect west
+
+[area]
+radius_mm = 4800
+beam_length_mm = 45257
+warning_ms = 1800
+lifetime_ms = 6000
+pulse_ms = 1000
+damage = 220
+include_party = true

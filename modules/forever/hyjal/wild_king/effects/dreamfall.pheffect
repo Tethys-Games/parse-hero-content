@@ -1,0 +1,7 @@
+effect dreamfall
+
+[area]
+lifetime_ms = 300000
+radius_mm = 33600
+damage = 54
+pulse_ms = 2000

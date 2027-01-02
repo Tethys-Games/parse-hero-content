@@ -1,0 +1,5 @@
+effect unhealed
+
+[area]
+carry_ms = 30000
+healing_loss_percent = 25

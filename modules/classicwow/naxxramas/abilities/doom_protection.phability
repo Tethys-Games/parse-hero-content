@@ -1,0 +1,23 @@
+ability doom_protection
+controllers = [player]
+description = "Reduce incoming damage by 80% for four seconds. Activate before Doom hits."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 10000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = doom_protection
+
+[calculation]
+source_modifiers = definition_only
+
+[presentation]
+impact = flash
+tint = cyan
+paint = holy

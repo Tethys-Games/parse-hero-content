@@ -1,0 +1,15 @@
+effect add_bind
+disposition = harmful
+dispel_category = none
+description = "This reanimated enemy cannot move or attack while bound."
+
+[lifetime]
+duration_ms = 8000
+
+[constraint/bind]
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice

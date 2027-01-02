@@ -1,6 +1,6 @@
 behavior son_of_flame
-initial_state = state.follow
-observe_arrival = navigation.destination
+initial_state = follow
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -17,4 +17,4 @@ speed_mm_per_second = 1200
 stop_distance_mm = 150
 
 [state follow]
-navigation = { profile = navigation.patrol }
+navigation = { profile = patrol }

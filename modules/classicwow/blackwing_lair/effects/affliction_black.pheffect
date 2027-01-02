@@ -1,0 +1,22 @@
+effect affliction_black
+description = "Fire hits harder. Remove Curse protects the affected ally, even behind cover."
+disposition = harmful
+dispel_category = curse
+
+[classification]
+effect = [curse]
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 150%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.fire }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = shadow

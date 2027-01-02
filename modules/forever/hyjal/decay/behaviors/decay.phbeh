@@ -1,0 +1,35 @@
+behavior decay
+initial_state = fight
+
+[state fight]
+policies = [putrid_strike, strike]
+
+[policy/fixed putrid_strike]
+member = putrid_strike
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 13000
+
+[policy/fixed strike]
+member = strike
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 1000
+repeat_ms = 2000
+
+[decision rot]
+timing = { offset_ms = 16000, duration_ms = 100, repeat_ms = 18000, count = 9 }
+order = focus
+pattern = rotting_breath
+
+[decision infection]
+timing = { offset_ms = 11000, duration_ms = 100, repeat_ms = 13000, count = 12 }
+order = seeded
+count = 3
+seed = 2704
+reference_humans = 18
+
+[decision mushrooms]
+order = seeded
+count = 3

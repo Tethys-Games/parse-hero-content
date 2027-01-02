@@ -1,0 +1,13 @@
+ability shadow_fissure
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2200
+
+[delivery/direct]
+
+[payload/damage]
+amount = 65535

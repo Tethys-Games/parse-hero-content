@@ -1,0 +1,201 @@
+ability cleave
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 16
+cooldown_ms = 8500
+locomotion = root_translation
+
+[target/facing_cone]
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 75
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+ability curse
+
+[activation/instant]
+category = spell
+cost = 12
+cooldown_ms = 1000
+
+[target/actor]
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = curse
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.shadow]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability melee_attack
+
+[activation/instant]
+category = melee
+cost = 8
+cooldown_ms = 2000
+
+[target/actor]
+range_metric = body_edge_3d
+range_mm = 2500
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability ranged_attack
+
+[activation/cast]
+category = spell
+cast_ms = 2000
+cost = 12
+cooldown_ms = 0
+locomotion = interrupt_voluntary
+
+[target/actor]
+range_metric = body_edge_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/pegged_delay]
+speed_mm_per_second = 3000
+target_loss = cancel
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.arcane]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+flight = orb
+impact = flash
+tint = cyan
+paint = arcane
+ability recover
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/recover_resource]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [utility]
+ability_form = [utility]
+damage_contact = [non_contact]
+
+[presentation]
+impact = flash
+tint = cyan
+paint = neutral
+class melee
+player_selectable = true
+abilities = [
+    { definition = melee_attack, resource = energy },
+    { definition = cleave, resource = energy },
+    { definition = recover, resource = energy },
+]
+bar = [melee_attack, cleave, recover]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class ranged
+player_selectable = true
+abilities = [
+    { definition = ranged_attack, resource = energy },
+    { definition = curse, resource = energy },
+    { definition = recover, resource = energy },
+]
+bar = [ranged_attack, curse, recover]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+effect curse
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 8000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 10
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = violet
+paint = shadow

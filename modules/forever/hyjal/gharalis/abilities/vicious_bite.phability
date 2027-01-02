@@ -1,0 +1,18 @@
+ability vicious_bite
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 620
+
+[pattern]
+action = strike
+exchange = true
+range_mm = 5000
+entry = hit

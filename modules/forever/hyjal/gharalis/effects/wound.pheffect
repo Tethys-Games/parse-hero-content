@@ -1,0 +1,7 @@
+effect wound
+
+[area]
+include_party = true
+carry_ms = 10100
+carry_damage = 30
+carry_pulse_ms = 2000

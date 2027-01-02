@@ -1,0 +1,35 @@
+ability volley
+controllers = [player]
+description = "Strike nearby enemies in front of you for 55."
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 5000
+locomotion = root_translation
+
+[target/facing_cone]
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 55
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[classification]
+activation = [melee]
+ability_form = [weapon]
+damage_category = [physical]
+damage_contact = [weapon_contact]
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical

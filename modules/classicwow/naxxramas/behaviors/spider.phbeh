@@ -1,0 +1,30 @@
+behavior spider
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[navigation/route hunt]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 30000
+pursuit_radius_mm = 30000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state pursue]
+navigation = { profile = hunt }
+policies = [claw]
+
+[policy/fixed claw]
+invoke = claw
+first_after_ms = 650
+repeat_ms = 2000
+
+[invoke claw]
+member = claw
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 2000 }

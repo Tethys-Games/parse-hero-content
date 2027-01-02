@@ -1,0 +1,271 @@
+encounter umbrinoth
+map = umbrinoth
+player_health = 1000
+
+# B9U, B9T, B9M. Share each Slash, separate two removal types and race all three portals. Survive the corpse explosion after winning.
+# Divide the 50% vulnerability across the actual recipients. Infernals persist until killed or reset.
+
+# First portal diversions per human total 12 x 40 + 170 + 4 x 100 = 1050.
+# Surviving portal actors keep their own lives and no portal is a kill prerequisite.
+[role umbrinoth]
+npc = umbrinoth
+site = front
+station = front
+work_per_human = 6300
+defenders = [first]
+contact_threat = 500
+taunt_ms = 6500
+
+[role first]
+npc = defender
+site = first
+alliance = party
+required_for_victory = false
+recovery = 99
+station = face
+# Keep the walking approach. A last return to the line wins a tie
+# with the fire route. Both duties still use the actual defender position.
+stations = [
+    { during = turn, site = brace },
+    { during = fire, site = fire_pool },
+    { during = collect, site = west_gate },
+    { during = rejoin, site = brace, rush_ms = 900 },
+]
+gather = [imp, felhunter]
+
+[role near]
+npc = defender
+site = stage_1
+alliance = party
+required_for_victory = false
+recovery = 46
+station = soak_1
+maximum_humans = 1
+
+[role center]
+npc = defender
+site = stage_2
+alliance = party
+required_for_victory = false
+recovery = 46
+station = soak_2
+maximum_humans = 2
+
+[role far]
+npc = defender
+site = stage_3
+alliance = party
+required_for_victory = false
+recovery = 46
+station = soak_3
+maximum_humans = 3
+
+[role imp]
+npc = imp
+site = north_1
+work_per_human = 40
+
+[role felguard]
+npc = felguard
+site = east_1
+work_per_human = 170
+
+[role felhunter]
+npc = felhunter
+site = west_1
+work_per_human = 100
+
+[role infernal]
+npc = infernal
+site = outer_1
+work_per_human = 80
+
+[composition/pull]
+roles = [umbrinoth, first, near, center, far, imp, felguard, felhunter, infernal]
+deadline_ms = 514000
+human_recovery = 46
+success_after_ms = 4000
+protect_after_credit = false
+
+[visit turn]
+offset_ms = 9000
+repeat_ms = 21000
+count = 24
+duration_ms = 6000
+
+[action infernal_slash]
+source = umbrinoth
+allies = [first, near, center, far]
+
+[link/tempo exposure]
+trigger = contact
+stacking = refresh
+selections = [infernal_slash]
+share_percent = true
+duration_ms = 20000
+percent = 50
+
+[field rain]
+timing = { offset_ms = 31000, repeat_ms = 32000, count = 15, duration_ms = 1000 }
+role = umbrinoth
+effect = rain
+
+[visit fire]
+signal_from = first
+signal = keep_moving
+offset_ms = 17000
+repeat_ms = 41000
+count = 12
+duration_ms = 6000
+
+[action trail_1]
+source = umbrinoth
+decision = trail
+timing = { offset_ms = 17500, repeat_ms = 41000, count = 12, duration_ms = 1000 }
+allies = [first]
+
+[field trail_1]
+after_selection = trail_1
+place = impact
+effect = trail
+
+[action trail_2]
+source = umbrinoth
+decision = trail
+timing = { offset_ms = 19000, repeat_ms = 41000, count = 12, duration_ms = 1000 }
+allies = [first]
+
+[field trail_2]
+after_selection = trail_2
+place = impact
+effect = trail
+
+[action trail_3]
+source = umbrinoth
+decision = trail
+timing = { offset_ms = 20500, repeat_ms = 41000, count = 12, duration_ms = 1000 }
+allies = [first]
+
+[field trail_3]
+after_selection = trail_3
+place = impact
+effect = trail
+
+[field separate]
+role = umbrinoth
+after_removal = doom
+effect = separate
+
+[field landing]
+role = umbrinoth
+after_removal = chaos
+effect = landing
+
+[visit north]
+at_work = { role = umbrinoth, remaining = 5040 }
+
+[visit east]
+at_work = { role = umbrinoth, remaining = 3780 }
+
+[visit west]
+at_work = { role = umbrinoth, remaining = 2520 }
+
+[visit all_gates]
+at_work = { role = umbrinoth, remaining = 1260 }
+
+[visit cave]
+at_work = { role = umbrinoth, remaining = 945 }
+
+[visit collect]
+offset_ms = 1000
+after_visit = west
+duration_ms = 12000
+
+[action cave_in]
+source = umbrinoth
+visit = cave
+
+[field cave_in]
+after_selection = cave_in
+place = contact
+effect = cave_in
+
+[field remains]
+after_defeat = umbrinoth
+effect = remains
+
+[wave_schedule north_gate]
+lanes = north
+entry_ms = 100
+active_limit = 24
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_visit = north, after_ms = 10000, repeat_ms = 5000, count = 2,
+      start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
+    { after_visit = all_gates, after_ms = 10000, repeat_ms = 5000, count = 2,
+      start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
+]
+
+[wave_schedule east_gate]
+lanes = east
+entry_ms = 100
+active_limit = 2
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_visit = east, after_ms = 8000, start_lane = 1, members = [felguard], size = 1 },
+    { after_visit = all_gates, after_ms = 8000, start_lane = 2, members = [felguard], size = 1 },
+]
+
+[wave_schedule west_gate]
+lanes = west
+entry_ms = 100
+active_limit = 8
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_visit = west, after_ms = 3000, start_lane = 1, members = [felhunter, felhunter, felhunter, felhunter], size = 4 },
+    { after_visit = all_gates, after_ms = 3000, start_lane = 5, members = [felhunter, felhunter, felhunter, felhunter], size = 4 },
+]
+
+[wave_schedule chaos]
+at_field = landing
+roles = [infernal]
+count = 12
+lanes = outer
+entry_ms = 100
+
+[role_set fiends]
+members = [imp, felguard, felhunter, infernal]
+
+[bind/effect_roles]
+effect = pack_stun
+parameter = affected_roles
+value = fiends
+
+[visit form_line]
+signal_from = umbrinoth
+signal = gather
+offset_ms = 9000
+duration_ms = 3000
+repeat_ms = 21000
+count = 24
+
+[visit rejoin]
+offset_ms = 11000
+duration_ms = 2700
+repeat_ms = 21000
+count = 24
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 3000
+personal_tools = [{ id = remove_curse, slot = 1 }, { id = dispel_magic, slot = 2 }, { id = pack_stun, slot = 3 }, { id = interrupt, slot = 4 }, { id = sweep, slot = 5 }]

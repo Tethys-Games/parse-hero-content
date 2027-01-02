@@ -30,3 +30,5 @@ source_modifiers = definition_only
 [presentation]
 impact = flash
 tint = amber
+paint = fire
+paint_area = rain

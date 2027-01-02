@@ -1,0 +1,11 @@
+effect exit
+
+[area]
+contact = swept
+beam_length_mm = 13714
+lifetime_ms = 270000
+radius_mm = 360
+height_mm = 100000
+pulse_ms = 33
+damage = 65535
+include_party = true

@@ -1,0 +1,34 @@
+map dusksong
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-18514, -27429), (18514, -27429), (30857, -15086), (30857, 15086), (18514, 27429), (-18514, 27429), (-30857, 15086), (-30857, -15086)]
+
+[obstacles]
+defaults = { sight = opaque }
+members = [
+    { id = pier_1, position_xz_mm = (0, -21943), half_extents_xz_mm = (4114, 1371), height_mm = 3600, navigation_impact = carve_when_stationary },
+]
+
+[spawns]
+defaults = { yaw_degrees = 53 }
+members = [
+    { id = player_one, position_xyz_mm = (186, 0, 8229) },
+    { id = player_two, position_xyz_mm = (1186, 0, 8229) },
+]
+
+[sites/point]
+members = [
+    { id = front, position_xyz_mm = (-7543, 0, 2057) },
+    { id = first, position_xyz_mm = (-14400, 0, 2057) },
+    { id = second, position_xyz_mm = (12343, 0, -6857) },
+    { id = support, position_xyz_mm = (6171, 0, -6857) },
+    { id = mounted_wing, position_xyz_mm = (6857, 0, -6857) },
+    { id = mounted_archer, position_xyz_mm = (5486, 0, -6857) },
+]
+
+[sites/surface_point]
+members = [
+    { id = ready, position_xz_mm = (686, 8229) },
+    { id = cleanse, position_xz_mm = (10, 8229) },
+]

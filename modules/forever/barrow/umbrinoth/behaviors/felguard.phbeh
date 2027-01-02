@@ -1,0 +1,34 @@
+behavior felguard
+initial_state = fight
+
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (4800, 0)
+stop_distance_mm = 150
+
+[navigation/route seek]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+stall_ms = 1000
+speed_mm_per_second = 3200
+stop_distance_mm = 150
+
+[state fight]
+navigation = { profile = seek }
+policies = [mending, claw]
+
+[policy/fixed mending]
+member = mending
+recipient = { cohort = self, order = nearest, movement = hold, range_mm = 12000, exclude_self = false }
+first_after_ms = 4000
+repeat_ms = 9000
+
+[policy/fixed claw]
+member = claw
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 2000 }
+first_after_ms = 900
+repeat_ms = 2200

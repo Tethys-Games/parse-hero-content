@@ -1,0 +1,63 @@
+encounter faerlina
+map = venom_hall
+player_health = 1000
+
+[role widow]
+npc = faerlina
+site = widow
+health = "min(1000 * N, 65000)"
+
+[roles worshippers]
+defaults = { npc = worshipper, health = "min(100 + 20 * N, 300)", required_for_victory = false }
+members = [
+    { id = worshipper_one, site = worshipper_one },
+    { id = worshipper_two, site = worshipper_two },
+    { id = worshipper_three, site = worshipper_three },
+    { id = worshipper_four, site = worshipper_four, minimum_humans = 2 },
+]
+
+[roles followers]
+defaults = { npc = follower, health = "min(60 + 20 * N, 400)", required_for_victory = false }
+members = [
+    { id = follower_one, site = follower_one },
+    { id = follower_two, site = follower_two, minimum_humans = 2 },
+]
+
+[composition/pull]
+roles = [widow, group.worshippers, group.followers]
+entry_sites = human_entries
+deadline_ms = 110000
+attack_requires_sight = true
+
+[link/command intervention]
+goal = widow
+subjects = [worshipper_one, worshipper_two, worshipper_three, worshipper_four]
+claim = command
+action = embrace
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+grants = [command, antidote]
+
+[grant/interaction command]
+definition = guide_worshipper
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction embrace]
+definition = widows_embrace
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction antidote]
+definition = antidote
+slot = 3
+placement = supplemental
+cooldown_owner = entitlement

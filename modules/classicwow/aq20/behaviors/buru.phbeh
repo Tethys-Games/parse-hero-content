@@ -1,0 +1,25 @@
+behavior buru
+initial_state = pursue
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 1300
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(0, 0)]
+terminal = hold
+tether_radius_mm = 60000
+pursuit_radius_mm = 60000
+pursuit_gap_mm = 100
+stall_ms = 1000
+speed_mm_per_second = 3200
+start_speed = 15%
+peak_speed = 120%
+ramp_ms = 85000
+final_degrees = 180
+stop_distance_mm = 1300
+
+[state pursue]
+navigation = { profile = patrol }

@@ -1,0 +1,7 @@
+class gahzranka
+player_selectable = false
+abilities = [
+    frost_breath,
+    slam,
+    massive_geyser,
+]

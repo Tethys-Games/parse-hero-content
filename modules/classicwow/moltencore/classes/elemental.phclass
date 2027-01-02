@@ -1,7 +1,7 @@
 class elemental
 player_selectable = false
 abilities = [
-    { id = strike, definition = ability.elemental_strike, resource = resource.energy },
+    { id = strike, definition = elemental_strike, resource = energy },
 ]
 
 [resource/bounded_int energy]

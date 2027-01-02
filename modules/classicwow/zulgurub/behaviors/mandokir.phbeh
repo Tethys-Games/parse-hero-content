@@ -1,0 +1,23 @@
+behavior mandokir
+initial_state = guard
+strike = {
+    ability = pursue, entry = hit, every_ms = 6000,
+    faster_ms = 3000, per_return = 12, focus_violation = true,
+}
+
+[state guard]
+policies = [first, second]
+
+# Give the watched player one second to start moving before each warning.
+[policy/fixed first]
+invoke = spin
+clock = combat_start
+first_after_ms = 30000
+
+[policy/fixed second]
+invoke = spin
+clock = combat_start
+first_after_ms = 64000
+
+[invoke spin]
+member = whirlwind

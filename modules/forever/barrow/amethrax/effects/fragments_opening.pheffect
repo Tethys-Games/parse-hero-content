@@ -1,0 +1,10 @@
+effect fragments_opening
+
+[area]
+marker = scatter
+radius_mm = 100000
+lifetime_ms = 5000
+arm_ms = 1000
+pulse_ms = 1000
+damage = 56
+include_party = true

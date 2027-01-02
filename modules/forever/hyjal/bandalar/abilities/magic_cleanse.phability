@@ -1,0 +1,14 @@
+ability magic_cleanse
+controllers = [player]
+description = "Free yourself from Entangling Roots."
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 1000
+
+[target/self]
+
+[delivery/direct]
+
+[payload/encounter]

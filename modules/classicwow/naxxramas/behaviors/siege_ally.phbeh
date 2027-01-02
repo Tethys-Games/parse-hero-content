@@ -1,0 +1,20 @@
+behavior siege_ally
+initial_state = route
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 100
+
+[navigation/route patrol]
+frame = placement_origin
+offsets_xz_mm = [(-3000, -3600), (600, -2400), (0, 0)]
+terminal = loop
+tether_radius_mm = 7500
+pursuit_radius_mm = 0
+stall_ms = 1000
+speed_mm_per_second = 720
+stop_distance_mm = 120
+
+[state route]
+navigation = { profile = patrol }

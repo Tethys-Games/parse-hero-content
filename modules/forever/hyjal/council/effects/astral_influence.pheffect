@@ -1,0 +1,7 @@
+effect astral_influence
+
+[area]
+radius_mm = 13714
+damage = 90
+lifetime_ms = 33
+include_party = true

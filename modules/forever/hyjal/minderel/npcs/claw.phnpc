@@ -1,0 +1,9 @@
+npc claw
+behavior = claw
+radius_mm = 450
+height_mm = 1700
+health = 44
+abilities = [maul]
+
+[response/control]
+allow = { subject = incoming_control, facts_all = [bind] }

@@ -1,0 +1,10 @@
+effect bleed
+
+[area]
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 41
+arm_ms = 2000
+lifetime_ms = 30000
+pulse_ms = 2000

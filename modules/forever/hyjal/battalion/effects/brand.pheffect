@@ -1,0 +1,10 @@
+effect brand
+
+[area]
+carry_ms = 5000
+reentry_ms = 2000
+lifetime_ms = 30000
+radius_mm = 3429
+pulse_ms = 1000
+damage = 165
+include_party = true

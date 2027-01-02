@@ -1,0 +1,50 @@
+map twin_hall
+
+[ground_region floor]
+top_height_mm = 0
+points_xz_mm = [(-19000, -13500), (19000, -13500), (19000, 13500), (-19000, 13500)]
+
+[obstacles]
+defaults = { height_mm = 3000, navigation_impact = carve_when_stationary, sight = opaque }
+members = [
+    { id = north, position_xz_mm = (0, -13000), half_extents_xz_mm = (19000, 500) },
+    { id = south, position_xz_mm = (0, 13000), half_extents_xz_mm = (19000, 500) },
+    { id = west, position_xz_mm = (-18500, 0), half_extents_xz_mm = (500, 12500) },
+    { id = east, position_xz_mm = (18500, 0), half_extents_xz_mm = (500, 12500) },
+]
+
+[spawn arrival]
+position_xyz_mm = (0, 0, 4200)
+yaw_degrees = 0
+
+[sites/surface_point]
+members = [
+    { id = start, position_xz_mm = (0, 4200) },
+    { id = supply, position_xz_mm = (1100, 4200) },
+    { id = west_pad, position_xz_mm = (-8000, 0) },
+    { id = east_pad, position_xz_mm = (8000, 0) },
+    { id = west_goal, position_xz_mm = (-1200, 0) },
+    { id = east_goal, position_xz_mm = (1200, 0) },
+]
+
+[sites/point]
+members = [
+    { id = blade, position_xyz_mm = (-8000, 0, 0) },
+    { id = caster, position_xyz_mm = (8000, 0, 0) },
+    { id = scarab_a, position_xyz_mm = (-4150, 0, 400) },
+    { id = scarab_b, position_xyz_mm = (4150, 0, 400) },
+    { id = scarab_c, position_xyz_mm = (-4800, 0, -5200) },
+    { id = scarab_d, position_xyz_mm = (4800, 0, -5200) },
+    { id = scarab_e, position_xyz_mm = (-11400, 0, -2100) },
+    { id = scarab_f, position_xyz_mm = (11400, 0, -2100) },
+    { id = scarab_g, position_xyz_mm = (-2000, 0, -7500) },
+    { id = scarab_h, position_xyz_mm = (2000, 0, -7500) },
+]
+
+[site_set human_entries]
+member_prefix = entry
+rectangles = [
+    { x_mm = (-10000, 10000, 5), z_mm = (3600, 4800, 1), y_mm = 0 },
+    { x_mm = (-11400, 11400, 19), z_mm = (5100, 11100, 5), y_mm = 0 },
+]
+distance_from_xz_mm = (0, 4200)

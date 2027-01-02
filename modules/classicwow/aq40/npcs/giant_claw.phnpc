@@ -1,0 +1,6 @@
+npc giant_claw
+behavior = giant_claw
+radius_mm = 680
+height_mm = 2100
+health = 97
+accent = "#7651b5"

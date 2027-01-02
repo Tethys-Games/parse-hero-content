@@ -1,0 +1,14 @@
+ability injection_blast
+
+[entry/event hit]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 2500
+height_mm = 4000
+
+[delivery/direct]
+
+[payload/damage]
+amount = 70

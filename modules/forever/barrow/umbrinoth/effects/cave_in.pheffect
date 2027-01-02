@@ -1,0 +1,5 @@
+effect cave_in
+
+[area]
+carry_ms = 2000
+freeze_ms = 2000

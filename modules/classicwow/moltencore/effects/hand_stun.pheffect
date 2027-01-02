@@ -11,3 +11,4 @@ duration_ms = 1500
 persistent = ring
 removal = fade
 tint = amber
+paint = fire

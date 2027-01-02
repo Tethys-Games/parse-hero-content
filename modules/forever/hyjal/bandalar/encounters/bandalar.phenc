@@ -1,0 +1,118 @@
+encounter bandalar
+map = bandalar
+player_health = 1000
+
+# H1U, H1T, H1M. Break roots before Wrath. Turn seven approaching Treants into a cleave opportunity without pointing Slash at the group.
+# Wrath selects human homes. Defenders can be struck by a nearby blast.
+[role bandalar]
+npc = bandalar
+site = front
+work_per_human = 1840
+defenders = [first, second]
+contact_threat = 160
+taunt_ms = 2200
+station = front
+guard_windows = [{ during = thorns, incoming_percent = 100, return_damage = 17, return_on = melee, return_school = nature }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 75
+station = guard
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 75
+station = pack
+gather = [treant]
+
+[role nearby]
+npc = defender
+site = nearby
+required_for_victory = false
+alliance = party
+recovery = 23
+maximum_humans = 1
+station = nearby
+
+[role treant]
+npc = treant
+site = bark_1
+work_per_human = 30
+
+[composition/pull]
+roles = [bandalar, first, second, nearby, treant]
+deadline_ms = 213000
+human_recovery = 23
+
+[visit thorns]
+
+[action wild_slash]
+source = bandalar
+allies = [first, second, nearby]
+
+[visit wake]
+offset_ms = 20000
+duration_ms = 7000
+repeat_ms = 61000
+count = 4
+
+[wave_schedule force_of_nature]
+lanes = grove
+entry_ms = 100
+active_limit = 28
+required_packets = 0
+require_clear = false
+
+packets = [
+    { after_visit = wake, occurrences = 4, after_ms = 0, repeat_ms = 1000, count = 7,
+      start_lanes = [1, 2, 3, 4, 5, 6, 7], members = [treant], size = 1 },
+]
+
+[action entangling_roots]
+source = bandalar
+
+[field roots]
+after_selection = entangling_roots
+place = carrier
+cure_grant = magic_cleanse
+effect = roots
+
+[action heavens_wrath]
+source = bandalar
+
+[field blast]
+after_selection = heavens_wrath
+place = carrier
+effect = blast
+
+[grant/interaction magic_cleanse]
+definition = magic_cleanse
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant magic_cleanse]
+site = offer_magic_cleanse
+range_mm = 3500
+grant = magic_cleanse
+
+[grant/interaction sweep]
+definition = sweep
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant sweep]
+site = offer_sweep
+range_mm = 3500
+grant = sweep
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

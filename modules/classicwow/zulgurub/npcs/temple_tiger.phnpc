@@ -1,0 +1,7 @@
+npc temple_tiger
+behavior = temple_tiger
+radius_mm = 350
+height_mm = 1250
+health = 80
+accent = "#e8ba72"
+abilities = [tiger_claw]

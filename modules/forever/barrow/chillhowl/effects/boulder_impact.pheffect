@@ -1,0 +1,11 @@
+effect boulder_impact
+
+[area]
+radius_mm = 3429
+warning_ms = 1500
+lifetime_ms = 33
+damage = 350
+damage_category = [magical.frost]
+include_party = true
+pull_start_mm_per_tick = -3429
+pull_end_mm_per_tick = -3429

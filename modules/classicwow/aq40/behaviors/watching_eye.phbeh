@@ -1,0 +1,9 @@
+behavior watching_eye
+initial_state = waiting
+sweep = { first_after_ms = 10000, duration_ms = 9000, every_ms = 32000, direction = 1, half_width_mm = 550 }
+jump_attack = {
+    ability = eye_beam, entry = pulse, first_after_ms = 5000, warning_ms = 3000,
+    radius_mm = 3200, height_mm = 6000, count = 3, per_hop = 38,
+}
+
+[state waiting]

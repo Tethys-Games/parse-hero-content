@@ -1,0 +1,10 @@
+effect cascade
+
+[area]
+radius_mm = 100000
+lifetime_ms = 66
+pulse_ms = 1000
+pull_start_mm_per_tick = -4200
+pull_end_mm_per_tick = -4200
+damage = 60
+include_party = true

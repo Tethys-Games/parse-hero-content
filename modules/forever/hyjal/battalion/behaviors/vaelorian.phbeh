@@ -1,0 +1,39 @@
+behavior vaelorian
+initial_state = fight
+
+[state fight]
+policies = [cut, fel_cut]
+
+[policy/fixed cut]
+member = cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 650
+repeat_ms = 1800
+
+[policy/fixed fel_cut]
+member = fel_cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 650
+repeat_ms = 1800
+
+[decision kindling]
+order = seeded
+seed = 8735
+count = 5
+reference_humans = 17
+
+[decision brand]
+order = focus
+pattern = brand
+
+[decision demon]
+order = focus
+pattern = demon
+
+[decision chaos]
+order = seeded
+seed = 883
+count = 3
+reference_humans = 17

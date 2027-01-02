@@ -1,0 +1,18 @@
+effect attunement
+disposition = beneficial
+description = "Attuned to Shimmer for a brief offensive window."
+
+[lifetime]
+attunement = follow
+duration_ms = 8000
+
+[modifier/scale]
+quantity = outgoing_magnitude
+factor = 105%
+filter = { subject = damage_category, all = [{ is_a = magical }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = violet
+paint = arcane

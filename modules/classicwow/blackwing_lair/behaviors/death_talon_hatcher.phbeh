@@ -1,0 +1,14 @@
+behavior death_talon_hatcher
+policies = [flames]
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready flames]
+candidates = [flames]
+
+[invoke flames]
+member = growing_flames
+recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 60000 }

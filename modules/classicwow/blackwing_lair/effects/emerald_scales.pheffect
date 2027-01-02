@@ -1,0 +1,18 @@
+effect emerald_scales
+disposition = beneficial
+description = "Takes half damage from nature attacks."
+
+[lifetime]
+duration_ms = 60000
+
+[modifier/scale]
+quantity = incoming_damage
+factor = 50%
+priority = 2
+filter = { subject = damage_category, all = [{ is_a = magical.nature }] }
+
+[presentation]
+persistent = ring
+removal = fade
+tint = green
+paint = nature

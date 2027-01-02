@@ -17,21 +17,19 @@ required_for_victory = false
 alliance = party
 
 [composition/pull]
-roles = [role.magmadar, role.magmadar_proxy]
+roles = [magmadar, magmadar_proxy]
 deadline_ms = 150000
 choices = { seed = 74327, chance = 16%, maximum_deviations = 2, minimum_spacing_ms = 20000 }
 
 [grant/interaction fear_break]
 definition = fear_break
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction tranquilize]
 definition = tranquilize
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
@@ -42,9 +40,9 @@ range_mm = 2500
 [interaction/grant fear_break]
 site = object_fear_break
 range_mm = 2500
-grant = grant.fear_break
+grant = fear_break
 
 [interaction/grant tranquilize]
 site = object_tranquilize
 range_mm = 2500
-grant = grant.tranquilize
+grant = tranquilize

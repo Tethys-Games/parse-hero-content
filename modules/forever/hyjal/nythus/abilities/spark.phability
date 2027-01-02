@@ -1,0 +1,23 @@
+ability spark
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 235
+
+[pattern]
+action = chain
+warning_ms = 2000
+entry = hit
+jumps = 20
+jump_radius_mm = 8229
+numerator = 6
+denominator = 5
+rounding = nearest
+damage_cap = 4000

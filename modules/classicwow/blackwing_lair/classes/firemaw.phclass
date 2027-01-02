@@ -1,0 +1,7 @@
+class firemaw
+player_selectable = false
+abilities = [
+    flame_buffet,
+    shadow_flame,
+    wing_buffet,
+]

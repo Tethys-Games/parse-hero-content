@@ -1,0 +1,6 @@
+npc giant_eye
+behavior = giant_eye
+radius_mm = 680
+height_mm = 2100
+health = 97
+accent = "#cb4220"

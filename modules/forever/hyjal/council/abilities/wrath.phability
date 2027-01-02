@@ -1,0 +1,17 @@
+ability wrath
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 205
+
+[pattern]
+warning_ms = 1850
+action = strike
+entry = hit

@@ -1,0 +1,14 @@
+ability discharge
+[entry/event contact]
+context = contact
+payment = none
+
+[target/bound_actor]
+radius_mm = 1750
+
+[delivery/direct]
+interval_ms = 2000
+pulses = 4
+
+[payload/damage]
+amount = 85

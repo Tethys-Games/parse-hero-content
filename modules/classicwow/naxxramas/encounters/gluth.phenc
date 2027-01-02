@@ -1,0 +1,60 @@
+encounter gluth
+map = kennel
+player_health = 1000
+
+[role station]
+npc = gluth
+site = station
+health = "min(1800 * N, 65000)"
+protect_until = first_packet
+
+[role chow]
+npc = zombie_chow
+site = grate_one
+health = "600 * ceil_div(N, 4)"
+
+[composition/pull]
+roles = [station, chow]
+entry_sites = human_entries
+deadline_ms = 120000
+attack_requires_sight = true
+
+[wave_schedule reinforcements]
+lanes = wave_lanes
+entry_ms = 500
+active_limit = 15
+required_packets = 1
+packets = [
+    { after_ms = 3000, size = "min(N + 2, 8)", members = [chow, chow, chow, chow, chow, chow, chow, chow] },
+    { after_ms = 53000, size = "min(N + 2, 8)", members = [chow, chow, chow, chow, chow, chow, chow, chow] },
+]
+
+[schedule reduce]
+schedule = reinforcements
+clock = packet
+after_ms = 35000
+invoke = { ability = decimate, entry = reduce }
+
+[on/arrival consume]
+schedule = reinforcements
+role = station
+pursue_after_ms = 35000
+invoke = { ability = consume_chow, entry = restore }
+
+[objective/packet_clear first_packet]
+schedule = reinforcements
+through = reduce
+
+[interaction/pull start]
+site = start
+range_mm = 2500
+
+[interaction/grant_choices supplies]
+site = supplies
+range_mm = 2500
+personal_tools = [
+    { id = chow_slow, slot = 1 },
+    { id = control_field, slot = 2 },
+    { id = tranquilize, slot = 3 },
+    { id = personal_recovery, slot = 4, uses_per_attempt = 2 },
+]

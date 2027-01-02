@@ -1,0 +1,11 @@
+behavior shock_guard
+initial_state = guard
+
+[state guard]
+policies = [stomp]
+
+[policy/fixed stomp]
+member = stomp
+clock = combat_start
+first_after_ms = 7000
+repeat_ms = 10000

@@ -1,0 +1,27 @@
+effect infected_wound
+description = "Further bites from this Chow refresh the wound. Three stacks cause extra damage when it expires."
+disposition = harmful
+
+[lifetime]
+duration_ms = 6000
+refresh = add_stack_keep_clock
+group = 1
+maximum_stacks = 3
+counter_maximum = 64
+work_budget = 96
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 3
+
+[on/natural_expiry]
+invoke = { ability = wound_expiry, entry = burst }
+when = [stacks, 3, ge]
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = red
+paint = blood

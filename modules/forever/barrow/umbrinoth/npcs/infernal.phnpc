@@ -1,0 +1,6 @@
+npc infernal
+behavior = infernal
+radius_mm = 640
+height_mm = 2400
+health = 80
+abilities = [inferno]

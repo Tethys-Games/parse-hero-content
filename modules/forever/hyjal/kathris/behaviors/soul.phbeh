@@ -1,0 +1,36 @@
+behavior soul
+initial_state = rise
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 550
+
+[state rise]
+
+[transition/elapsed]
+from = rise
+to = seek
+after_ms = 5000
+
+[state seek]
+navigation = { profile = destination }
+
+[transition/condition]
+from = seek
+to = arrived
+after_ms = 1
+condition = navigation.arrived
+
+[transition/elapsed]
+from = seek
+to = arrived
+after_ms = 19967
+
+[state arrived]
+policies = [malady]
+
+[policy/fixed malady]
+member = malady
+first_after_ms = 1
+repeat_ms = 300000

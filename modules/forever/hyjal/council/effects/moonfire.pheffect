@@ -1,0 +1,21 @@
+effect moonfire
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 11000
+
+[periodic]
+interval_ms = 2000
+operation = damage
+amount = 70
+
+[presentation]
+persistent = ring
+pulse = flash
+removal = fade
+tint = green
+paint = arcane

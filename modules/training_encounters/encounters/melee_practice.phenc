@@ -10,23 +10,21 @@ stable_actor_key = actor.practice_opponent
 [grant/interaction slow]
 definition = slow
 slot = 1
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [grant/interaction defend]
 definition = defend
 slot = 2
-retirement = cancel_now
 placement = supplemental
 cooldown_owner = entitlement
 
 [interaction/grant slow]
 site = object_slow
 range_mm = 2500
-grant = grant.slow
+grant = slow
 
 [interaction/grant defend]
 site = object_defend
 range_mm = 2500
-grant = grant.defend
+grant = defend

@@ -1,0 +1,25 @@
+behavior ohgan
+initial_state = hunt
+
+[state hunt]
+policies = [sunder, rend]
+
+[policy/fixed sunder]
+invoke = sunder
+clock = combat_start
+first_after_ms = 4000
+repeat_ms = 8000
+
+[invoke sunder]
+member = sunder
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6500 }
+
+[policy/fixed rend]
+invoke = rend
+clock = combat_start
+first_after_ms = 5500
+repeat_ms = 8000
+
+[invoke rend]
+member = rend
+recipient = { cohort = enrolled_humans, order = nearest, movement = hold, range_mm = 6500 }

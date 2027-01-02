@@ -1,0 +1,11 @@
+behavior vek_nilash
+initial_state = dais
+
+[state dais]
+policies = [uppercut]
+
+[policy/fixed uppercut]
+member = uppercut
+clock = combat_start
+first_after_ms = 5400
+repeat_ms = 10000

@@ -8,11 +8,11 @@ site = work_station
 required_for_victory = false
 
 [composition/pull]
-roles = [role.station]
+roles = [station]
 entry_sites = human_entries
 deadline_ms = 75000
 completion = work_window
-work_target = role.station
+work_target = station
 work_per_human = 1200
 
 [interaction/pull start]
@@ -22,8 +22,8 @@ range_mm = 2500
 [phase work]
 initial = true
 duration_ms = 60000
-next = phase.final_segment
+next = final_segment
 
 [phase final_segment]
 duration_ms = 15000
-next = phase.final_segment
+next = final_segment

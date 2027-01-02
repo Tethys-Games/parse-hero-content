@@ -1,0 +1,7 @@
+npc fallout_slime
+behavior = fallout_slime
+radius_mm = 350
+height_mm = 1300
+health = 80
+accent = "#beeb42"
+abilities = [corrosive_touch]

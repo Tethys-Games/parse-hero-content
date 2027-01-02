@@ -1,0 +1,8 @@
+effect merciless_flood
+
+[area]
+radius_mm = 100000
+warning_ms = 2000
+lifetime_ms = 33
+damage = 440
+include_party = true

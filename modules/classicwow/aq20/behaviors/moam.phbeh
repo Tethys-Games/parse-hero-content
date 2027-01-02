@@ -1,0 +1,12 @@
+behavior moam
+initial_state = active
+resource_drain = { every_ms = 5000, amount = 10, split_at = 4 }
+
+[state active]
+policies = [trample]
+
+[policy/fixed trample]
+member = trample
+clock = combat_start
+first_after_ms = 8000
+repeat_ms = 10000

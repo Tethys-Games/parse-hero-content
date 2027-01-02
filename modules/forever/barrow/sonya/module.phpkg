@@ -1,0 +1,3 @@
+module forever_sonya
+edition = workshop_3
+exports = [encounter.sonya]

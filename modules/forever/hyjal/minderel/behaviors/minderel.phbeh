@@ -1,0 +1,43 @@
+behavior minderel
+initial_state = fight
+
+[state fight]
+policies = [cut, affliction]
+
+[policy/fixed cut]
+member = cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+clock = combat_start
+first_after_ms = 400
+repeat_ms = 1800
+
+[invoke moonfire]
+member = moonfire
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000 }
+
+[invoke bloom]
+member = bloom
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000 }
+
+[invoke wither]
+member = wither
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000 }
+
+[invoke enfeeble]
+member = enfeeble
+recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000 }
+
+[invoke faerie_fire]
+member = faerie_fire
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 60000 }
+
+[policy/ready affliction]
+candidates = [moonfire, bloom, wither, enfeeble, faerie_fire]
+
+[decision cyclone]
+order = farthest
+pattern = cyclone
+
+[decision trade]
+order = focus
+pattern = faerie_cut

@@ -1,0 +1,9 @@
+npc glob
+behavior = glob
+radius_mm = 300
+height_mm = 1000
+health = 128
+accent = "#b0e479"
+
+[classification]
+actor = [ooze]

@@ -1,0 +1,6 @@
+npc gharalis
+behavior = gharalis
+radius_mm = 1050
+height_mm = 3200
+health = 950
+abilities = [claw]

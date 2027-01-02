@@ -1,6 +1,6 @@
 behavior core_rager
-initial_state = state.mangle
-observe_arrival = navigation.destination
+initial_state = mangle
+observe_arrival = destination
 
 [navigation/point destination]
 target_xz_mm = (0, 0)
@@ -18,16 +18,16 @@ stop_distance_mm = 150
 [require/proximity trust]
 
 [state mangle]
-navigation = { profile = navigation.patrol }
-policies = [policy.mangle]
+navigation = { profile = patrol }
+policies = [mangle]
 
 [policy/rate mangle]
-invoke = invoke.mangle
+invoke = mangle
 first_after_ms = 6000
-condition = require.trust
+condition = trust
 factor = 150%
 repeat_ms = 10000
 
 [invoke mangle]
-member = member.mangle
+member = mangle
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 3500 }

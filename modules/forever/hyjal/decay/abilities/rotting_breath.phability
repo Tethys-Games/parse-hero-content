@@ -1,0 +1,20 @@
+ability rotting_breath
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 460
+
+[pattern]
+action = frontal
+angle_degrees = 60
+range_mm = 10286
+share = false
+exchange = true
+entry = hit

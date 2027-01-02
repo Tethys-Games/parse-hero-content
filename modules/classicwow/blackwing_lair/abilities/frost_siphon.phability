@@ -1,0 +1,35 @@
+ability frost_siphon
+controllers = [ai]
+description = "Drain 6 health and up to 6 primary resource every second for 2 seconds."
+
+[activation/cast]
+category = spell
+cast_ms = 900
+cost = 0
+cooldown_ms = 3300
+locomotion = root_translation
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 3000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = frost_siphon
+
+[calculation]
+source_modifiers = definition_only
+
+[classification]
+activation = [spell]
+ability_form = [spell]
+damage_category = [magical.frost]
+damage_contact = [non_contact]
+
+[presentation]
+windup = beam
+impact = flash
+tint = cyan
+paint = ice

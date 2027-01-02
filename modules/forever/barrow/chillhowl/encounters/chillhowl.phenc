@@ -1,0 +1,120 @@
+encounter chillhowl
+map = chillhowl
+player_health = 1000
+
+# B1U, B1T, B1M. The two percent per landed swing persists on the struck life through exchanges.
+[role chillhowl]
+npc = chillhowl
+site = front
+work_per_human = 1600
+defenders = [first, second]
+contact_threat = 200
+taunt_ms = 3000
+exchange_ms = 51000
+stations = [{ during = brace_one, site = front }, { during = brace_two, site = row_one }, { during = brace_three, site = row_two }, { during = rest, site = row_three }]
+
+[role first]
+npc = defender
+site = first
+required_for_victory = false
+alliance = party
+recovery = 78
+stations = [{ during = run_one, site = guard_one }, { during = run_two, site = guard_two }, { during = run_three, site = guard_three }]
+
+[role second]
+npc = defender
+site = second
+required_for_victory = false
+alliance = party
+recovery = 78
+stations = [{ during = run_one, site = row_one }, { during = run_two, site = row_two }, { during = run_three, site = row_three }]
+
+[composition/pull]
+roles = [chillhowl, first, second]
+deadline_ms = 180000
+human_recovery = 29
+
+[link/tempo bitter_cold]
+trigger = vulnerability
+stacking = accumulate
+source = chillhowl
+school = frost
+percent = 2
+limit = 90
+
+# Both defenders begin walking two seconds before Squall. A late Rime cast can then lose its target.
+[visit brace_one]
+offset_ms = 33
+duration_ms = 49067
+
+[visit run_one]
+offset_ms = 37000
+duration_ms = 51000
+
+[visit brace_two]
+offset_ms = 49100
+duration_ms = 51000
+
+[visit run_two]
+offset_ms = 88000
+duration_ms = 51000
+
+[visit brace_three]
+offset_ms = 100100
+duration_ms = 51000
+
+[visit run_three]
+offset_ms = 139000
+duration_ms = 51000
+
+[visit rest]
+offset_ms = 151100
+
+# A lone player still gets a second body to space against. Separate selected footprints can overlap.
+[action pair]
+source = chillhowl
+allies = [first]
+
+[field ice_spikes]
+after_selection = pair
+place = impact
+effect = ice_spikes
+
+[action snow_boulder]
+source = chillhowl
+
+[field boulder_impact]
+after_selection = snow_boulder
+place = lock
+effect = boulder_impact
+
+# Five unavoidable Blizzard payments. The squall is tuned for movement at 4.8 m/s.
+[visit frigid_squall]
+signal_from = chillhowl
+signal = leave
+offset_ms = 39000
+duration_ms = 10000
+repeat_ms = 51000
+count = 3
+pull_toward = chillhowl
+speed_mm_per_second = 3400
+force_radius_mm = 100000
+
+[field blizzard]
+visit = frigid_squall
+role = chillhowl
+effect = blizzard
+
+[field furious_smash]
+visit = frigid_squall
+role = chillhowl
+effect = furious_smash
+
+[field packed_ice]
+visit = frigid_squall
+role = chillhowl
+effect = packed_ice
+
+[interaction/pull ready]
+site = ready
+range_mm = 2500

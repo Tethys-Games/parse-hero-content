@@ -1,0 +1,435 @@
+ability defend
+controllers = [player]
+
+[activation/held_channel]
+category = utility
+cost = 0
+cooldown_ms = 30000
+duration_ms = 1000
+locomotion = root_translation
+
+[target/self]
+
+[delivery/direct]
+
+[payload/damage_immunity]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+tint = cyan
+paint = neutral
+ability dispel
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 8000
+
+[target/actor]
+relation = friendly_or_self
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/remove_effect]
+disposition = harmful
+query = { subject = attached_effect, all = [magic] }
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability interrupt
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 6000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 2500
+
+[delivery/direct]
+
+[payload/interrupt]
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+ability npc_cleave
+
+[activation/cast]
+category = melee
+cast_ms = 1000
+cost = 0
+cooldown_ms = 8500
+locomotion = root_translation
+
+[target/facing_cone]
+range_mm = 4000
+facing_degrees = 90
+maximum_targets = 16
+
+[delivery/direct]
+
+[payload/damage]
+amount = 75
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = cone_sector
+impact = flash
+tint = amber
+paint = physical
+ability npc_curse
+
+[activation/instant]
+category = spell
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = basics/curse
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = violet
+paint = shadow
+ability npc_melee_attack
+
+[activation/instant]
+category = melee
+cost = 0
+cooldown_ms = 2000
+
+[target/actor]
+range_metric = body_edge_3d
+range_mm = 2500
+facing_degrees = 90
+
+[delivery/direct]
+
+[payload/damage]
+amount = 50
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = amber
+paint = physical
+ability npc_ranged_attack
+
+[activation/cast]
+category = spell
+cast_ms = 3000
+cost = 0
+cooldown_ms = 4000
+locomotion = interrupt_voluntary
+
+[target/actor]
+range_metric = body_edge_3d
+range_mm = 12000
+facing_degrees = 90
+
+[delivery/seeking]
+speed_mm_per_second = 3000
+radius_mm = 100
+lifetime_ms = 10000
+
+[payload/damage]
+amount = 40
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+windup = beam
+flight = orb
+impact = flash
+tint = cyan
+paint = arcane
+ability slow
+controllers = [player]
+
+[activation/instant]
+category = utility
+cost = 0
+cooldown_ms = 12000
+
+[target/actor]
+relation = hostile
+range_metric = body_edge_3d
+range_mm = 12000
+
+[delivery/direct]
+
+[payload/apply_effect]
+effect = slow
+
+[calculation]
+source_modifiers = capture_at_commit
+
+[presentation]
+impact = flash
+tint = cyan
+paint = ice
+behavior melee_opponent
+policies = [readiness]
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [cleave, melee_attack]
+
+[invoke cleave]
+member = cleave
+recipient = { cohort = eligible_actors }
+
+[invoke melee_attack]
+member = melee_attack
+recipient = { cohort = eligible_actors }
+behavior ranged_opponent
+policies = [readiness]
+observe_arrival = destination
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 150
+
+[policy/ready readiness]
+candidates = [curse, ranged_attack]
+retreat = { distance_mm = 3000, region_radius_mm = 14000, stall_ms = 1000, stop_distance_mm = 150 }
+
+[invoke curse]
+member = curse
+recipient = { cohort = eligible_actors }
+
+[invoke ranged_attack]
+member = ranged_attack
+recipient = { cohort = eligible_actors }
+behavior stationary
+initial_state = moving
+
+[state moving]
+navigation = { profile = destination }
+
+[navigation/point destination]
+target_xz_mm = (0, 0)
+stop_distance_mm = 0
+class melee_opponent
+player_selectable = false
+abilities = [
+    { id = cleave, definition = npc_cleave, resource = energy },
+    { id = melee_attack, definition = npc_melee_attack, resource = energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+class ranged_opponent
+player_selectable = false
+abilities = [
+    { id = curse, definition = npc_curse, resource = energy },
+    { id = ranged_attack, definition = npc_ranged_attack, resource = energy },
+]
+
+[resource/bounded_int energy]
+maximum = 100
+initial = 100
+primary = true
+effect slow
+disposition = harmful
+dispel_category = magic
+
+[classification]
+effect = [magic]
+
+[lifetime]
+duration_ms = 5000
+
+[movement/scale]
+factor = 50%
+group = 1
+
+[presentation]
+persistent = ring
+removal = fade
+tint = cyan
+paint = ice
+encounter melee_practice
+map = melee_practice
+player_health = 1000
+
+[role opponent]
+site = opponent
+npc = melee_opponent
+stable_actor_key = actor.practice_opponent
+
+[grant/interaction slow]
+definition = slow
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction defend]
+definition = defend
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant slow]
+site = object_slow
+range_mm = 2500
+grant = slow
+
+[interaction/grant defend]
+site = object_defend
+range_mm = 2500
+grant = defend
+encounter ranged_practice
+map = ranged_practice
+player_health = 1000
+
+[role opponent]
+site = opponent
+npc = ranged_opponent
+stable_actor_key = actor.practice_opponent
+
+[grant/interaction interrupt]
+definition = interrupt
+slot = 1
+placement = supplemental
+cooldown_owner = entitlement
+
+[grant/interaction dispel]
+definition = dispel
+slot = 2
+placement = supplemental
+cooldown_owner = entitlement
+
+[interaction/grant interrupt]
+site = object_interrupt
+range_mm = 2500
+grant = interrupt
+
+[interaction/grant dispel]
+site = object_dispel
+range_mm = 2500
+grant = dispel
+encounter training_dummy
+map = training_dummy
+
+[role dummy]
+site = dummy
+npc = dummy
+stable_actor_key = actor.training_dummy
+respawn = on_death
+respawn_delay_ms = 3000
+map melee_practice
+
+[ground_region practice]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_degrees = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
+
+[site/point opponent]
+position_xyz_mm = (0, 0, -7000)
+
+[sites/surface_point]
+members = [
+    { id = object_defend, position_xz_mm = (1500, 8500) },
+    { id = object_slow, position_xz_mm = (-1500, 8500) },
+]
+map ranged_practice
+
+[ground_region practice]
+top_height_mm = 0
+points_xz_mm = [(-18000, -18000), (18000, -18000), (18000, 18000), (-18000, 18000)]
+
+[spawns]
+defaults = { yaw_degrees = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 8000) },
+    { id = player_two, position_xyz_mm = (600, 0, 8000) },
+]
+
+[site/point opponent]
+position_xyz_mm = (0, 0, -7000)
+
+[sites/surface_point]
+members = [
+    { id = object_dispel, position_xz_mm = (1500, 8500) },
+    { id = object_interrupt, position_xz_mm = (-1500, 8500) },
+]
+map training_dummy
+
+[ground_region training_room]
+top_height_mm = 0
+points_xz_mm = [
+    (-16000, -16000),
+    (16000, -16000),
+    (16000, 16000),
+    (-16000, 16000),
+]
+
+[spawns]
+defaults = { yaw_degrees = 0 }
+members = [
+    { id = player_one, position_xyz_mm = (-600, 0, 10000) },
+    { id = player_two, position_xyz_mm = (600, 0, 10000) },
+]
+
+[site/point dummy]
+position_xyz_mm = (0, 0, 0)
+npc dummy
+behavior = stationary
+radius_mm = 500
+height_mm = 1800
+health = 60000
+npc melee_opponent
+behavior = melee_opponent
+radius_mm = 400
+height_mm = 1800
+health = 1000
+class = melee_opponent
+npc ranged_opponent
+behavior = ranged_opponent
+radius_mm = 400
+height_mm = 1800
+health = 1000
+class = ranged_opponent

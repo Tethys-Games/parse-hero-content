@@ -1,0 +1,22 @@
+ability avalanche
+
+[entry/event hit]
+context = selected_life
+payment = none
+
+[target/bound_actor]
+
+[delivery/direct]
+
+[payload/damage]
+amount = 190
+
+[pattern]
+action = frontal
+range_mm = 80000
+angle_degrees = 360
+share = false
+warning_ms = 1000
+throw_mm = 6171
+throw_ms = 500
+entry = hit

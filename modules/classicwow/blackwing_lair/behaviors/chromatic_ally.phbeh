@@ -1,0 +1,9 @@
+behavior chromatic_ally
+initial_state = watch
+
+[state watch]
+navigation = { profile = station }
+
+[navigation/point station]
+target_xz_mm = (-1800, 1300)
+stop_distance_mm = 0

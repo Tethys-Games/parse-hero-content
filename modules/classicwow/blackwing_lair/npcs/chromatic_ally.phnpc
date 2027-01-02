@@ -1,0 +1,6 @@
+npc chromatic_ally
+radius_mm = 350
+height_mm = 1800
+health = 550
+behavior = chromatic_ally
+accent = "#5bcba3"

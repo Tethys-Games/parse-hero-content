@@ -1,0 +1,8 @@
+behavior giant_claw
+initial_state = waiting
+area_attack = {
+    kind = relocate, ability = tremor, entry = pulse,
+    first_after_ms = 3500, every_ms = 8000, warning_ms = 2000, radius_mm = 3800,
+}
+
+[state waiting]
