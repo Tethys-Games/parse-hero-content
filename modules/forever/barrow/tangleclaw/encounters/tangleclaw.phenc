@@ -119,6 +119,7 @@ count = 58
 
 [link/tempo gale]
 trigger = melee
+stacking = accumulate
 source = tangleclaw
 while_alive = wind
 percent = 10
@@ -133,12 +134,11 @@ count = 16
 [link/restraint bubble]
 visit = trap
 source = water
-control = stun
 release = prison
-duration_ms = 12000
 external_only = true
 alternate = first
 from_birth = true
+effect = bubble
 
 [wave_schedule glass]
 lanes = glass

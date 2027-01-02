@@ -36,6 +36,7 @@ human_recovery = 29
 
 [link/tempo bitter_cold]
 trigger = vulnerability
+stacking = accumulate
 source = chillhowl
 school = frost
 percent = 2

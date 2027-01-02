@@ -1,6 +1,6 @@
 ability restore
 controllers = [player]
-description = "Pause or resume the last point of restoration before the Elder awakens."
+description = "Hold healing at 99% or resume it to let the Elder awaken."
 
 [activation/instant]
 category = utility

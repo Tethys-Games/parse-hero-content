@@ -217,10 +217,9 @@ carry_damage = 92
 
 [link/tempo exposed]
 trigger = contact
-selection = first_strike
-second_selection = later_strike
+stacking = refresh
+selections = [first_strike, later_strike]
 percent = 95
-limit = 1
 duration_ms = 14000
 
 [visit blink]

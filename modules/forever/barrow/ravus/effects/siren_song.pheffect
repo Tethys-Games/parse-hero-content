@@ -1,0 +1,7 @@
+effect siren_song
+
+[restraint]
+control = charm
+duration_ms = 33000
+arrival_mm = 6857
+walk_permille = 500

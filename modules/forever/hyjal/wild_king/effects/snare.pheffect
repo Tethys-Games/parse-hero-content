@@ -1,0 +1,5 @@
+effect snare
+
+[restraint]
+control = stun
+duration_ms = 14000

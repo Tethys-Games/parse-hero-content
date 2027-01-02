@@ -193,14 +193,11 @@ include_party = true
 [link/restraint charm_ravus]
 visit = duet
 source = ravus
-control = charm
 order = farthest
 release = song
-duration_ms = 33000
 external_only = true
 include_party = true
-arrival_mm = 6857
-walk_permille = 500
+effect = siren_song
 
 [wave_schedule song]
 lanes = voices
@@ -256,14 +253,11 @@ include_party = true
 [link/restraint charm_darlissa]
 visit = duet
 source = darlissa
-control = charm
 order = farthest
 release = refrain
-duration_ms = 33000
 external_only = true
 include_party = true
-arrival_mm = 6857
-walk_permille = 500
+effect = siren_song
 
 [wave_schedule refrain]
 lanes = echoes

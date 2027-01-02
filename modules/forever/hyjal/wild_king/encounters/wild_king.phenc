@@ -266,6 +266,7 @@ cure_grant = cure
 carry_ms = 8000
 carry_damage = 110
 carry_pulse_ms = 2000
+cure_priority = 2
 
 [selection overlap]
 visit = tempest
@@ -282,6 +283,7 @@ cure_grant = cure
 carry_ms = 8000
 carry_damage = 110
 carry_pulse_ms = 2000
+cure_priority = 1
 
 [selection panic_fear]
 visit = fear
@@ -297,6 +299,7 @@ place = carrier
 cure_grant = break_fear
 carry_ms = 3000
 flee_mm_per_tick = 110
+cure_priority = 2
 
 [field panic_tempest]
 after_selection = overlap
@@ -304,6 +307,7 @@ place = carrier
 cure_grant = break_fear
 carry_ms = 3000
 flee_mm_per_tick = 110
+cure_priority = 1
 
 [selection leap]
 visit = charge
@@ -326,13 +330,12 @@ marker = scatter
 [link/restraint snare]
 visit = webs
 source = valdrus
-control = stun
 release = tomb
 count = 5
 reference_humans = 18
-duration_ms = 14000
 external_only = true
 alternate = helper
+effect = snare
 
 [wave_schedule cocoons]
 lanes = silk

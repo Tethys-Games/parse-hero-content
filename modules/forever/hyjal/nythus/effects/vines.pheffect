@@ -1,0 +1,8 @@
+effect vines
+
+[restraint]
+control = root
+stun_ms = 3000
+duration_ms = 25000
+pulse_ms = 1500
+pulse_damage = 114

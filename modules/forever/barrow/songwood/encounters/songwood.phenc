@@ -306,10 +306,9 @@ effect = tempest_a
 
 [link/tempo exposed]
 trigger = contact
-selection = orb_a
-second_selection = orb_b
+stacking = refresh
+selections = [orb_a, orb_b]
 percent = 50
-limit = 1
 duration_ms = 30000
 
 [visit west_1]

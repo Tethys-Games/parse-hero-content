@@ -1,0 +1,8 @@
+effect web_lift
+
+[restraint]
+control = stun
+duration_ms = 20000
+rise_after_ms = 4000
+rise_mm_per_tick = 50
+rise_mm = 7000

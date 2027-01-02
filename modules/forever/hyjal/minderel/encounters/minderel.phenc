@@ -36,6 +36,7 @@ protect_while_allied = true
 opening_health = 3000
 restoration_per_second = 50
 pause_restoration = restore
+hold_at = 99%
 
 [role minderel]
 npc = minderel

@@ -56,6 +56,8 @@ count = 10
 
 [link/tempo power_overwhelming]
 trigger = periodic
+stacking = accumulate
+recipients = least_recent
 visit = power
 count = 3
 percent = 3
@@ -132,7 +134,11 @@ contact = swept
 consume = first
 reset_meter = true
 include_party = true
-seek_at_stacks = 18
+
+[link/seek relief]
+cohort = idle_defenders
+field = renewal
+at_stacks = 18
 
 [interaction/pull ready]
 site = ready

@@ -219,12 +219,10 @@ exchange = true
 
 [link/tempo jagged_wounds]
 trigger = contact
-selection = breaker_one
-second_selection = breaker_two
-third_selection = breaker_three
+stacking = refresh
+selections = [breaker_one, breaker_two, breaker_three]
 duration_ms = 15000
 percent = 33
-limit = 1
 
 [visit first_geode_tell]
 signal_from = amethrax

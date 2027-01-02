@@ -112,11 +112,11 @@ hit = { ability = infernal_slash, entry = hit }
 
 [link/tempo exposure]
 trigger = contact
-selection = infernal_slash
+stacking = refresh
+selections = [infernal_slash]
 share_percent = true
 duration_ms = 20000
 percent = 50
-limit = 1
 
 [visit rain]
 offset_ms = 31000

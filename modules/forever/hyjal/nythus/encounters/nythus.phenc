@@ -110,16 +110,12 @@ count = 6
 [link/restraint vines]
 visit = embrace
 source = nythus
-control = root
 release = bramble
 count = 5
-stun_ms = 3000
-duration_ms = 25000
 fatal = true
-pulse_ms = 1500
-pulse_damage = 114
 include_party = true
 reference_humans = 18
+effect = vines
 
 [wave_schedule bindings]
 lanes = bindings

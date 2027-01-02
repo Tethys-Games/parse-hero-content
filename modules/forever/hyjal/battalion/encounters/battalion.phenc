@@ -154,6 +154,7 @@ carry_pulse_ms = 1500
 carry_damage = 132
 splash_mm = 3429
 cure_grant = cleanse_magic
+cure_priority = 4
 
 [visit brand]
 after_visit = vaelorian
@@ -283,6 +284,7 @@ radius_mm = 6857
 pulse_ms = 1000
 damage = 200
 include_party = true
+cure_priority = 3
 
 [visit rend]
 after_visit = astraea
@@ -336,6 +338,7 @@ carry_pulse_ms = 1500
 carry_damage = 132
 splash_mm = 3429
 cure_grant = cleanse_magic
+cure_priority = 2
 
 [visit second_brand]
 after_visit = vaelorian_returns
@@ -465,6 +468,7 @@ radius_mm = 6857
 pulse_ms = 1000
 damage = 200
 include_party = true
+cure_priority = 1
 
 [visit second_rend]
 after_visit = astraea_returns

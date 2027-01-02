@@ -50,17 +50,11 @@ allies = [first]
 [link/restraint wrap]
 visit = run
 source = khalith
-control = stun
 release = cocoon
-duration_ms = 20000
 pursue = chase
-kite_mm = 16457
 include_party = true
-catch_mm = 5486
-rise_after_ms = 4000
-rise_mm_per_tick = 50
-rise_mm = 7000
 fatal = true
+effect = web_lift
 
 [wave_schedule silk]
 lanes = silk

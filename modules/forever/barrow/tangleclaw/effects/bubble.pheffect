@@ -1,0 +1,5 @@
+effect bubble
+
+[restraint]
+control = stun
+duration_ms = 12000
