@@ -11,11 +11,7 @@ cooldown_ms = 1000
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = cleanse_magic
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]
 
 [presentation]
 impact = flash

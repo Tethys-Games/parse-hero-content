@@ -45,24 +45,13 @@ at_work = { role = stillwind, remaining = 378 }
 [field fall]
 visit = center
 site = abyss
-radius_mm = 100000
-height_mm = 4000
-pulse_ms = 33
-damage = 65535
-include_party = true
+effect = fall
 
 [field exit]
 visit = center
 site = threshold
-contact = swept
-beam_length_mm = 13714
-lifetime_ms = 270000
 heading_degrees = 270
-radius_mm = 360
-height_mm = 100000
-pulse_ms = 33
-damage = 65535
-include_party = true
+effect = exit
 
 # Pierce and the second Chilling Blade order a relief. Close contact still gates the actual takeover.
 [visit piercing]
@@ -76,9 +65,7 @@ visit = piercing
 source = stillwind
 order = focus
 allies = [first, second]
-action = strike
-hit = { ability = piercing, entry = hit }
-exchange = true
+pattern = piercing
 
 [visit frost]
 offset_ms = 46000
@@ -97,10 +84,8 @@ visit = chilling
 source = stillwind
 order = focus
 allies = [first, second]
-action = strike
-hit = { ability = chilling, entry = hit }
 gate = frost
-exchange_every = 2
+pattern = chilling
 
 [visit burning_1]
 offset_ms = 8000
@@ -117,11 +102,7 @@ allies = [first, second]
 [field burning_1]
 after_selection = burning_1
 place = lock
-radius_mm = 3429
-lifetime_ms = 33
-damage = 450
-include_party = true
-damage_category = [magical.fire]
+effect = burning
 
 [visit burning_2]
 offset_ms = 26000
@@ -138,11 +119,7 @@ allies = [first, second]
 [field burning_2]
 after_selection = burning_2
 place = lock
-radius_mm = 3429
-lifetime_ms = 33
-damage = 450
-include_party = true
-damage_category = [magical.fire]
+effect = burning
 
 [visit volley_1]
 offset_ms = 11000
@@ -160,13 +137,8 @@ seed = 311
 after_selection = volley_1
 place = lock
 sweep_site = front
-angle_cdeg = 1450
 heading_degrees = 340
-turn_degrees = 40
-radius_mm = 25000
-lifetime_ms = 4000
-damage = 410
-lockout_ms = 4000
+effect = volley
 
 [visit volley_2]
 offset_ms = 32000
@@ -184,13 +156,8 @@ seed = 312
 after_selection = volley_2
 place = lock
 sweep_site = front
-angle_cdeg = 1450
 heading_degrees = 340
-turn_degrees = 40
-radius_mm = 25000
-lifetime_ms = 4000
-damage = 410
-lockout_ms = 4000
+effect = volley
 
 [visit barb]
 offset_ms = 16000
@@ -205,15 +172,12 @@ order = seeded
 count = 5
 reference_humans = 18
 seed = 211
-action = strike
-hit = { ability = piercing_barb, entry = hit }
+pattern = piercing_barb
 
 [field bleed]
 after_selection = barb
 place = contact
-carry_damage = 132
-carry_ms = 15000
-carry_pulse_ms = 3000
+effect = bleed
 
 # Two arrows even solo. The call directs the relieved defender to a player trap. Anyone can get there first.
 [visit trap_1]
@@ -237,15 +201,7 @@ allies = [first, second]
 [field guard_trap_1]
 after_selection = guard_trap_1
 place = lock
-radius_mm = 2057
-contact = swept
-arm_ms = 5000
-include_party = true
-consume = group
-freeze_ms = 6000
-residue_ms = 60000
-residue_radius_mm = 5486
-push_permille = 333
+effect = guard_trap
 
 [selection player_trap_1]
 visit = trap_1
@@ -256,16 +212,8 @@ seed = 78
 [field player_trap_1]
 after_selection = player_trap_1
 place = lock
-radius_mm = 2057
-contact = swept
-arm_ms = 5000
-include_party = true
-consume = group
-freeze_ms = 6000
-residue_ms = 60000
-residue_radius_mm = 5486
-push_permille = 333
 call_grant = volunteer
+effect = guard_trap
 
 [visit trap_2]
 offset_ms = 91000
@@ -288,15 +236,7 @@ allies = [first, second]
 [field guard_trap_2]
 after_selection = guard_trap_2
 place = lock
-radius_mm = 2057
-contact = swept
-arm_ms = 5000
-include_party = true
-consume = group
-freeze_ms = 6000
-residue_ms = 60000
-residue_radius_mm = 5486
-push_permille = 333
+effect = guard_trap
 
 [selection player_trap_2]
 visit = trap_2
@@ -307,16 +247,8 @@ seed = 79
 [field player_trap_2]
 after_selection = player_trap_2
 place = lock
-radius_mm = 2057
-contact = swept
-arm_ms = 5000
-include_party = true
-consume = group
-freeze_ms = 6000
-residue_ms = 60000
-residue_radius_mm = 5486
-push_permille = 333
 call_grant = volunteer
+effect = guard_trap
 
 # West, east and north owl positions are fixed along the cliffs. One marker per actual wind.
 [visit west_first]
@@ -336,10 +268,7 @@ duration_ms = 400
 [field west_first]
 visit = west_first
 site = owl_one
-warning_ms = 9000
-lifetime_ms = 400
-radius_mm = 900
-marker = bearing
+effect = west_first
 
 [visit east_first]
 signal_from = stillwind
@@ -358,10 +287,7 @@ duration_ms = 400
 [field east_first]
 visit = east_first
 site = owl_two
-warning_ms = 9000
-lifetime_ms = 400
-radius_mm = 900
-marker = bearing
+effect = west_first
 
 [visit north]
 signal_from = stillwind
@@ -380,10 +306,7 @@ duration_ms = 400
 [field north]
 visit = north
 site = owl_three
-warning_ms = 9000
-lifetime_ms = 400
-radius_mm = 900
-marker = bearing
+effect = west_first
 
 [visit west_second]
 signal_from = stillwind
@@ -402,10 +325,7 @@ duration_ms = 400
 [field west_second]
 visit = west_second
 site = owl_one
-warning_ms = 9000
-lifetime_ms = 400
-radius_mm = 900
-marker = bearing
+effect = west_first
 
 [visit east_second]
 signal_from = stillwind
@@ -424,10 +344,7 @@ duration_ms = 400
 [field east_second]
 visit = east_second
 site = owl_two
-warning_ms = 9000
-lifetime_ms = 400
-radius_mm = 900
-marker = bearing
+effect = west_first
 
 [grant/interaction volunteer]
 definition = volunteer

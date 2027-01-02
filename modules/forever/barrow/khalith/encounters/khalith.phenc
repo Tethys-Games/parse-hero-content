@@ -70,10 +70,7 @@ release = cocoon
 [field woven_web]
 timing = { offset_ms = 33, duration_ms = 215967 }
 site = front
-radius_mm = 32229
-inner_radius_mm = 22629
-lifetime_ms = 215967
-speed_permille = 450
+effect = woven_web
 
 [action ruinous_blight]
 source = arrax
@@ -81,10 +78,8 @@ source = arrax
 [field venom]
 after_selection = ruinous_blight
 place = carrier
-carry_ms = 15000
-carry_damage = 130
-carry_pulse_ms = 3000
 cure_grant = cure
+effect = venom
 
 [visit enrage]
 offset_ms = 10000

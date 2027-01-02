@@ -139,11 +139,7 @@ rush = true
 [field ember]
 after_selection = ember
 place = impact
-radius_mm = 5486
-lifetime_ms = 22000
-pulse_ms = 2000
-damage = 140
-include_party = true
+effect = ember
 
 [visit echo]
 offset_ms = 7000
@@ -164,11 +160,7 @@ rush = true
 [field echo]
 after_selection = echo
 place = impact
-radius_mm = 5486
-lifetime_ms = 22000
-pulse_ms = 2000
-damage = 140
-include_party = true
+effect = ember
 
 [visit mirror]
 offset_ms = 10000
@@ -189,11 +181,7 @@ rush = true
 [field mirror]
 after_selection = mirror
 place = impact
-radius_mm = 5486
-lifetime_ms = 22000
-pulse_ms = 2000
-damage = 140
-include_party = true
+effect = ember
 
 [visit specter]
 offset_ms = 13000
@@ -214,11 +202,7 @@ rush = true
 [field specter]
 after_selection = specter
 place = impact
-radius_mm = 5486
-lifetime_ms = 22000
-pulse_ms = 2000
-damage = 140
-include_party = true
+effect = ember
 
 [visit walk_a]
 offset_ms = 13000
@@ -235,20 +219,9 @@ duration_ms = 1000
 [selection orb_a]
 visit = orb_a
 source = songwood
-action = path
 order = focus
 allies = [first, second, a_two, a_three, b_one, b_two, b_three]
-hit = { ability = intercept, entry = hit }
-burst = { ability = wave, entry = hit }
-radius_mm = 320
-height_mm = 2400
-charges = 4
-minimum_charges = 1
-exclude_target = true
-exchange = true
-contact_limit = 8
-warning_ms = 3500
-travel_ms = 1800
+pattern = intercept
 
 [visit impact_a]
 offset_ms = 24300
@@ -259,10 +232,9 @@ duration_ms = 1000
 [selection impact_a]
 visit = impact_a
 source = songwood
-action = strike
 repeat_aim = orb_a
 allies = [first, second]
-hit = { ability = impact, entry = hit }
+pattern = impact
 
 [visit tempest_a]
 offset_ms = 27000
@@ -280,10 +252,7 @@ warning_ms = 800
 [field tempest_a]
 after_selection = tempest_a
 place = impact
-radius_mm = 3429
-lifetime_ms = 30
-damage = 210
-include_party = true
+effect = tempest_a
 
 [visit walk_b]
 offset_ms = 35000
@@ -300,20 +269,9 @@ duration_ms = 1000
 [selection orb_b]
 visit = orb_b
 source = songwood
-action = path
 order = focus
 allies = [first, second, a_two, a_three, b_one, b_two, b_three]
-hit = { ability = intercept, entry = hit }
-burst = { ability = wave, entry = hit }
-radius_mm = 320
-height_mm = 2400
-charges = 4
-minimum_charges = 1
-exclude_target = true
-exchange = true
-contact_limit = 8
-warning_ms = 3500
-travel_ms = 1800
+pattern = intercept
 
 [visit impact_b]
 offset_ms = 46300
@@ -324,10 +282,9 @@ duration_ms = 1000
 [selection impact_b]
 visit = impact_b
 source = songwood
-action = strike
 repeat_aim = orb_b
 allies = [first, second]
-hit = { ability = impact, entry = hit }
+pattern = impact
 
 [visit tempest_b]
 offset_ms = 47000
@@ -345,10 +302,7 @@ warning_ms = 800
 [field tempest_b]
 after_selection = tempest_b
 place = impact
-radius_mm = 3429
-lifetime_ms = 30
-damage = 210
-include_party = true
+effect = tempest_a
 
 [link/tempo exposed]
 trigger = contact
@@ -365,14 +319,8 @@ duration_ms = 5000
 [field west_1]
 visit = west_1
 site = west_1_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 180
-warning_ms = 1800
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west
 
 [visit west_2]
 offset_ms = 52000
@@ -381,14 +329,8 @@ duration_ms = 2500
 [field west_2]
 visit = west_2
 site = west_2_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 180
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit west_3]
 offset_ms = 54500
@@ -397,14 +339,8 @@ duration_ms = 2500
 [field west_3]
 visit = west_3
 site = west_3_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 180
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit west_4]
 offset_ms = 57000
@@ -413,14 +349,8 @@ duration_ms = 4000
 [field west_4]
 visit = west_4
 site = west_4_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 180
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit north_1]
 offset_ms = 108000
@@ -429,14 +359,8 @@ duration_ms = 5000
 [field north_1]
 visit = north_1
 site = north_1_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 90
-warning_ms = 1800
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west
 
 [visit north_2]
 offset_ms = 113000
@@ -445,14 +369,8 @@ duration_ms = 2500
 [field north_2]
 visit = north_2
 site = north_2_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 90
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit north_3]
 offset_ms = 115500
@@ -461,14 +379,8 @@ duration_ms = 2500
 [field north_3]
 visit = north_3
 site = north_3_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 90
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit north_4]
 offset_ms = 118000
@@ -477,14 +389,8 @@ duration_ms = 4000
 [field north_4]
 visit = north_4
 site = north_4_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 90
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit east_1]
 offset_ms = 169000
@@ -493,14 +399,8 @@ duration_ms = 5000
 [field east_1]
 visit = east_1
 site = east_1_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 0
-warning_ms = 1800
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west
 
 [visit east_2]
 offset_ms = 174000
@@ -509,14 +409,8 @@ duration_ms = 2500
 [field east_2]
 visit = east_2
 site = east_2_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 0
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit east_3]
 offset_ms = 176500
@@ -525,14 +419,8 @@ duration_ms = 2500
 [field east_3]
 visit = east_3
 site = east_3_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 0
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit east_4]
 offset_ms = 179000
@@ -541,14 +429,8 @@ duration_ms = 4000
 [field east_4]
 visit = east_4
 site = east_4_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 0
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit south_1]
 offset_ms = 230000
@@ -557,14 +439,8 @@ duration_ms = 5000
 [field south_1]
 visit = south_1
 site = south_1_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 270
-warning_ms = 1800
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west
 
 [visit south_2]
 offset_ms = 235000
@@ -573,14 +449,8 @@ duration_ms = 2500
 [field south_2]
 visit = south_2
 site = south_2_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 270
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit south_3]
 offset_ms = 237500
@@ -589,14 +459,8 @@ duration_ms = 2500
 [field south_3]
 visit = south_3
 site = south_3_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 270
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit south_4]
 offset_ms = 240000
@@ -605,14 +469,8 @@ duration_ms = 4000
 [field south_4]
 visit = south_4
 site = south_4_ember
-radius_mm = 4800
-beam_length_mm = 45257
 heading_degrees = 270
-warning_ms = 700
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 220
-include_party = true
+effect = west_2
 
 [visit escape]
 at_work = { role = songwood, remaining = 294 }

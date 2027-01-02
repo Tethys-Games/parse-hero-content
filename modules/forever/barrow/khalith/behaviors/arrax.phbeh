@@ -28,11 +28,9 @@ recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 12
 timing = { offset_ms = 20000, duration_ms = 500, repeat_ms = 25000, count = 8 }
 order = nearest
 count = 100
-action = strike
-hit = { ability = blight, entry = hit }
+pattern = blight
 
 [decision fury]
 order = nearest
 count = 1
-action = strike
-hit = { ability = fury, entry = hit }
+pattern = fury

@@ -1,0 +1,7 @@
+effect agony
+
+[area]
+radius_mm = 100000
+damage = 40
+pulse_ms = 2000
+include_party = true

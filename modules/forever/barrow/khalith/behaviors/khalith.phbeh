@@ -18,5 +18,4 @@ warning_ms = 1000
 [decision fury]
 order = nearest
 count = 1
-action = strike
-hit = { ability = fury, entry = hit }
+pattern = fury

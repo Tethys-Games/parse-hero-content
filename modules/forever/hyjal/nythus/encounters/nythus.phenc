@@ -99,10 +99,7 @@ allies = [first, second, bait]
 [field agony]
 timing = { offset_ms = 2000 }
 role = nythus
-radius_mm = 100000
-damage = 40
-pulse_ms = 2000
-include_party = true
+effect = agony
 
 [visit embrace]
 offset_ms = 30000

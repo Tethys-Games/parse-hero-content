@@ -1,0 +1,6 @@
+effect venom
+
+[area]
+carry_ms = 15000
+carry_damage = 130
+carry_pulse_ms = 3000

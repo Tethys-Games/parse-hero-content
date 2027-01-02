@@ -11,8 +11,4 @@ cooldown_ms = 1000
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = release
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]

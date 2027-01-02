@@ -1,0 +1,9 @@
+effect volley
+
+[area]
+angle_cdeg = 1450
+turn_degrees = 40
+radius_mm = 25000
+lifetime_ms = 4000
+damage = 410
+lockout_ms = 4000

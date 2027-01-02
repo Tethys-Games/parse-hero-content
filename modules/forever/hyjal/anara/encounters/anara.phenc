@@ -87,9 +87,7 @@ visit = ignition_1
 source = anara
 order = focus
 allies = [first, second]
-action = strike
-hit = { ability = ignition, entry = hit }
-exchange = true
+pattern = ignition
 
 [visit ignition_2]
 offset_ms = 32000
@@ -102,9 +100,7 @@ visit = ignition_2
 source = anara
 order = focus
 allies = [first, second]
-action = strike
-hit = { ability = ignition, entry = hit }
-exchange = true
+pattern = ignition
 
 [visit ignition_3]
 offset_ms = 91000
@@ -114,9 +110,7 @@ visit = ignition_3
 source = anara
 order = focus
 allies = [first, second]
-action = strike
-hit = { ability = ignition, entry = hit }
-exchange = true
+pattern = ignition
 
 [visit ignition_4]
 offset_ms = 123000
@@ -126,50 +120,27 @@ visit = ignition_4
 source = anara
 order = focus
 allies = [first, second]
-action = strike
-hit = { ability = ignition, entry = hit }
-exchange = true
+pattern = ignition
 
 [field vent]
 after_pulse = moonfire_burn
 role = anara
-placement_limit = 24
-lifetime_ms = 33
-radius_mm = 6857
-damage = 145
-include_party = true
-damage_category = [magical.fire]
+effect = vent
 
 [field release]
 after_removal = moonfire_burn
 role = anara
-placement_limit = 6
-lifetime_ms = 33
-radius_mm = 6857
-damage = 270
-include_party = true
-damage_category = [magical.fire]
+effect = release
 
 [field star]
 after_removal = lunar_mark_burn
 role = anara
-placement_limit = 18
-radius_mm = 3429
-speed_permille = 600
-pulse_ms = 1000
-damage = 180
-include_party = true
-damage_category = [magical.frost]
+effect = star
 
 [field void]
 after_removal = umbral_mark_burn
 role = anara
-placement_limit = 6
-radius_mm = 6857
-lifetime_ms = 60000
-pull_start_mm_per_tick = 70
-pull_end_mm_per_tick = 70
-include_party = true
+effect = void
 
 # Lock at the end of the 2.5 s cast. Sample up to three player footprints independently of the Mark.
 [visit cast_fall_1]
@@ -196,11 +167,7 @@ seed = 181
 [field fall_1]
 after_selection = fall_1
 place = lock
-radius_mm = 2057
-warning_ms = 3000
-lifetime_ms = 33
-damage = 390
-damage_category = [magical.frost]
+effect = fall
 
 [visit cast_fall_2]
 signal_from = anara
@@ -226,11 +193,7 @@ seed = 182
 [field fall_2]
 after_selection = fall_2
 place = lock
-radius_mm = 2057
-warning_ms = 3000
-lifetime_ms = 33
-damage = 390
-damage_category = [magical.frost]
+effect = fall
 
 [visit cast_fall_3]
 signal_from = anara
@@ -251,11 +214,7 @@ seed = 183
 [field fall_3]
 after_selection = fall_3
 place = lock
-radius_mm = 2057
-warning_ms = 3000
-lifetime_ms = 33
-damage = 390
-damage_category = [magical.frost]
+effect = fall
 
 [visit cascade]
 offset_ms = 69000
@@ -266,13 +225,7 @@ count = 3
 [field cascade]
 visit = cascade
 role = anara
-radius_mm = 100000
-lifetime_ms = 66
-pulse_ms = 1000
-pull_start_mm_per_tick = -4200
-pull_end_mm_per_tick = -4200
-damage = 60
-include_party = true
+effect = cascade
 
 [visit singularity]
 offset_ms = 140000
@@ -284,11 +237,7 @@ force_radius_mm = 100000
 [field singularity]
 visit = singularity
 role = anara
-radius_mm = 100000
-lifetime_ms = 15000
-pulse_ms = 1000
-damage = 65
-include_party = true
+effect = singularity
 
 [visit edge]
 offset_ms = 33
@@ -296,11 +245,7 @@ offset_ms = 33
 [field outside]
 visit = edge
 site = rim
-radius_mm = 100000
-height_mm = 4000
-pulse_ms = 33
-damage = 65535
-include_party = true
+effect = outside
 
 [grant/interaction magic_cleanse]
 definition = magic_cleanse

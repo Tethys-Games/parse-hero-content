@@ -1,0 +1,9 @@
+effect release
+
+[area]
+placement_limit = 6
+lifetime_ms = 33
+radius_mm = 6857
+damage = 270
+include_party = true
+damage_category = [magical.fire]

@@ -10,3 +10,17 @@ payment = none
 
 [payload/damage]
 amount = 175
+
+[pattern]
+action = path
+entry = hit
+burst = { ability = wave, entry = hit }
+radius_mm = 320
+height_mm = 2400
+charges = 4
+minimum_charges = 1
+exclude_target = true
+exchange = true
+contact_limit = 8
+warning_ms = 3500
+travel_ms = 1800

@@ -1,0 +1,7 @@
+effect west_first
+
+[area]
+warning_ms = 9000
+lifetime_ms = 400
+radius_mm = 900
+marker = bearing

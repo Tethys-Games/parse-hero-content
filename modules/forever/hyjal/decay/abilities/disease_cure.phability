@@ -11,8 +11,4 @@ cooldown_ms = 0
 
 [delivery/direct]
 
-[payload/apply_effect]
-effect = disease_cure_grace
-
-[calculation]
-source_modifiers = definition_only
+[payload/encounter]
