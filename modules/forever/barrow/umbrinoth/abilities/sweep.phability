@@ -1,6 +1,6 @@
 ability sweep
 controllers = [player]
-description = "Strike nearby enemies in front of you for 30."
+description = "Aim before casting. After 1 s, strike all enemies in the marked 4 m cone for 30."
 
 [activation/cast]
 category = melee
@@ -9,10 +9,12 @@ cost = 0
 cooldown_ms = 5000
 locomotion = root_translation
 
-[target/facing_cone]
+[target/captured_cone]
+relation = hostile
 range_mm = 4000
 facing_degrees = 90
-maximum_targets = 16
+maximum_targets = 512
+escape_policy = required
 
 [delivery/direct]
 
