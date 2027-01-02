@@ -84,53 +84,20 @@ duration_ms = 10000
 [visit resume]
 offset_ms = 96000
 
-[visit lightning]
-offset_ms = 12000
-duration_ms = 2100
-repeat_ms = 16500
-count = 3
-
-[visit reawakened]
-offset_ms = 108000
-duration_ms = 2100
-repeat_ms = 16500
-count = 14
-
-[selection arc_lightning]
-visit = lightning
+[action arc_lightning]
 source = nythus
-order = farthest
+decision = lightning
+timing = { offset_ms = 12000, duration_ms = 2100, repeat_ms = 16500, count = 3 }
 allies = [first, second, bait]
-action = chain
-warning_ms = 2000
-hit = { ability = spark, entry = hit }
-jumps = 20
-jump_radius_mm = 8229
-numerator = 6
-denominator = 5
-rounding = nearest
-damage_cap = 4000
 
-[selection arc_reawakened]
-visit = reawakened
+[action arc_reawakened]
 source = nythus
-order = farthest
+decision = lightning
+timing = { offset_ms = 108000, duration_ms = 2100, repeat_ms = 16500, count = 14 }
 allies = [first, second, bait]
-action = chain
-warning_ms = 2000
-hit = { ability = spark, entry = hit }
-jumps = 20
-jump_radius_mm = 8229
-numerator = 6
-denominator = 5
-rounding = nearest
-damage_cap = 4000
-
-[visit agony]
-offset_ms = 2000
 
 [field agony]
-visit = agony
+timing = { offset_ms = 2000 }
 role = nythus
 radius_mm = 100000
 damage = 40

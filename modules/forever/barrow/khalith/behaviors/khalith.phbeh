@@ -1,0 +1,22 @@
+behavior khalith
+initial_state = wait
+observe_arrival = post
+
+[navigation/point post]
+target_xz_mm = (-8914, 10286)
+stop_distance_mm = 150
+
+[state wait]
+
+[decision chase]
+order = nearest
+count = 1
+exclude_recent_ms = 22000
+fallback = nearest
+warning_ms = 1000
+
+[decision fury]
+order = nearest
+count = 1
+action = strike
+hit = { ability = fury, entry = hit }

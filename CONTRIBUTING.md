@@ -6,14 +6,18 @@ have one physical owner. Keep local symbols and meaningful ordering. Paths, comm
 and whitespace do not change a revision; gameplay and exact dependency changes do.
 Do not enter generated IDs, module hashes or a revision argument, or commit `release.json`.
 
-Use the compiler125 application candidate on `codex/classic-v02-capability` for these
+Use the compiler126 application candidate on `codex/classic-v02-capability` for these
 files. The [source guide](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.md)
 and its [JSON view](https://github.com/Tethys-Games/parse-hero/blob/codex/classic-v02-capability/docs/authoring/generated-source.json)
 show the editable fields and a checked example of each kind. The published
 compiler89 kit and its trusted workflow stay on their existing pins.
 The [Forever index](docs/forever/README.md) links every practice to its own module.
-Keep defender assignments, clocks and fields on the encounter. Use the role's NPC and
-behavior for casts. Try both starter kits without adding a class binding. Keep named
+Keep shared milestones, party duties, grants and victory on the encounter. Follow the
+role to its NPC and behavior for requests and independent decisions. Use an action to
+bind a decision to a role and a shared opening or private clock. An ordinary request
+uses the member's cast rules. A scheduled warning can overlap it. See
+[Nythus](modules/forever/hyjal/nythus/behaviors/nythus.phbeh) and
+[the two openings](modules/forever/hyjal/nythus/encounters/nythus.phenc). Try both starter kits without adding a class binding. Keep named
 world actions on encounter tools. Test the intended response, a miss and a new attempt.
 
 Edit the individual source files here. If the module has a `module.pack`,

@@ -5,7 +5,7 @@ descriptive paths, local definition names, explicit exports and exact dependency
 The application derives immutable revisions and canonical artifacts; generated
 manifests and release indexes are not contributor files.
 
-The local candidate uses compiler125 on the matching application branch and `workshop_3`.
+The local candidate uses compiler126 on the matching application branch and `workshop_3`.
 It includes the previous 40 plays and [22 Forever practices](docs/forever/README.md)
 across Hyjal and Barrow. The guide links each design ID to its editable encounter.
 The published compiler89 validator covers the frozen public content.

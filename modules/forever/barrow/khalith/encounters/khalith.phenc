@@ -42,15 +42,10 @@ duration_ms = 21000
 repeat_ms = 21000
 count = 11
 
-[selection chase]
-visit = run
+[action chase]
 source = khalith
-order = nearest
+visit = run
 allies = [first]
-count = 1
-exclude_recent_ms = 22000
-fallback = nearest
-warning_ms = 1000
 
 [link/restraint wrap]
 visit = run
@@ -72,31 +67,16 @@ lanes = silk
 entry_ms = 100
 release = cocoon
 
-[visit skirts]
-offset_ms = 33
-duration_ms = 215967
-
 [field woven_web]
-visit = skirts
+timing = { offset_ms = 33, duration_ms = 215967 }
 site = front
 radius_mm = 32229
 inner_radius_mm = 22629
 lifetime_ms = 215967
 speed_permille = 450
 
-[visit plague]
-offset_ms = 20000
-duration_ms = 500
-repeat_ms = 25000
-count = 8
-
-[selection ruinous_blight]
-visit = plague
+[action ruinous_blight]
 source = arrax
-order = nearest
-count = 100
-action = strike
-hit = { ability = blight, entry = hit }
 
 [field venom]
 after_selection = ruinous_blight
@@ -113,21 +93,15 @@ repeat_ms = 3000
 count = 69
 first_defeat = [arrax, khalith]
 
-[selection arrax_fury]
-visit = enrage
+[action arrax_fury]
 source = arrax
-order = nearest
-count = 1
-action = strike
-hit = { ability = fury, entry = hit }
-
-[selection khalith_fury]
+decision = fury
 visit = enrage
+
+[action khalith_fury]
 source = khalith
-order = nearest
-count = 1
-action = strike
-hit = { ability = fury, entry = hit }
+decision = fury
+visit = enrage
 
 [interaction/grant_choices supplies]
 site = offer_slow
