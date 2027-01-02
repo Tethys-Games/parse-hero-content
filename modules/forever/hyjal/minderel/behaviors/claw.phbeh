@@ -21,10 +21,7 @@ navigation = { profile = seek }
 policies = [maul]
 
 [policy/fixed maul]
-invoke = maul
-first_after_ms = 500
-repeat_ms = 1800
-
-[invoke maul]
 member = maul
 recipient = { cohort = enrolled_humans, order = nearest, movement = approach, range_mm = 1800 }
+first_after_ms = 500
+repeat_ms = 1800

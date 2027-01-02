@@ -1,0 +1,8 @@
+effect remains
+
+[area]
+warning_ms = 4000
+lifetime_ms = 30
+radius_mm = 10286
+damage = 1000
+include_party = true

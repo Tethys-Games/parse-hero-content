@@ -10,3 +10,8 @@ payment = none
 
 [payload/damage]
 amount = 205
+
+[pattern]
+warning_ms = 1850
+action = strike
+entry = hit

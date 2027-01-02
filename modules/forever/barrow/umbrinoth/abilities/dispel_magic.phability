@@ -1,5 +1,6 @@
 ability dispel_magic
 controllers = [player]
+description = "Remove one harmful magic effect from yourself or a friendly target."
 
 [activation/instant]
 category = utility

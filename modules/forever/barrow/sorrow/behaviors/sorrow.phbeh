@@ -5,21 +5,15 @@ initial_state = fight
 policies = [hydraulic_press, strike]
 
 [policy/fixed hydraulic_press]
-invoke = hydraulic_press
+member = hydraulic_press
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 18000
 repeat_ms = 18000
 
-[invoke hydraulic_press]
-member = hydraulic_press
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
-
 [policy/fixed strike]
-invoke = strike
+member = strike
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 1000
 repeat_ms = 2000
-
-[invoke strike]
-member = strike
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }

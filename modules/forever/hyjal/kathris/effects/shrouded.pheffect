@@ -1,0 +1,5 @@
+effect shrouded
+
+[area]
+carry_ms = 15000
+healing_loss_percent = 10

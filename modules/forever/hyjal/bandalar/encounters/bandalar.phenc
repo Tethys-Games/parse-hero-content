@@ -52,23 +52,9 @@ human_recovery = 23
 
 [visit thorns]
 
-[visit slash]
-offset_ms = 13000
-duration_ms = 1100
-repeat_ms = 21000
-count = 10
-
-[selection wild_slash]
-visit = slash
+[action wild_slash]
 source = bandalar
-action = frontal
-order = focus
 allies = [first, second, nearby]
-warning_ms = 1000
-range_mm = 10286
-angle_cdeg = 9000
-share = false
-hit = { ability = slash, entry = hit }
 
 [visit wake]
 offset_ms = 20000
@@ -84,79 +70,26 @@ required_packets = 0
 require_clear = false
 
 packets = [
-    { after_visit = wake, occurrence = 1, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 1, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 1, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 1, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 1, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 1, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 1, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 2, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 3, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 0, start_lane = 1, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 1000, start_lane = 2, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 2000, start_lane = 3, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 3000, start_lane = 4, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 4000, start_lane = 5, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 5000, start_lane = 6, members = [treant], size = 1 },
-    { after_visit = wake, occurrence = 4, after_ms = 6000, start_lane = 7, members = [treant], size = 1 },
+    { after_visit = wake, occurrences = 4, after_ms = 0, repeat_ms = 1000, count = 7,
+      start_lanes = [1, 2, 3, 4, 5, 6, 7], members = [treant], size = 1 },
 ]
 
-[visit vines]
-offset_ms = 46000
-duration_ms = 3100
-repeat_ms = 61000
-count = 3
-
-[selection entangling_roots]
-visit = vines
+[action entangling_roots]
 source = bandalar
-order = seeded
-count = 5
-reference_humans = 18
-warning_ms = 3000
 
 [field roots]
 after_selection = entangling_roots
 place = carrier
-carry_ms = 9000
-speed_permille = 0
 cure_grant = magic_cleanse
+effect = roots
 
-[visit mark]
-offset_ms = 52000
-duration_ms = 100
-repeat_ms = 61000
-count = 3
-
-[selection heavens_wrath]
-visit = mark
+[action heavens_wrath]
 source = bandalar
-order = seeded
-count = 3
-reference_humans = 18
 
 [field blast]
 after_selection = heavens_wrath
 place = carrier
-carry_ms = 6000
-lifetime_ms = 33
-radius_mm = 6857
-damage = 480
-reentry_ms = 1000
-include_party = true
+effect = blast
 
 [grant/interaction magic_cleanse]
 definition = magic_cleanse

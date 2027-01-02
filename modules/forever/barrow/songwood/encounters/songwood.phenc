@@ -14,7 +14,25 @@ station = front
 defenders = [first, second]
 contact_threat = 500
 taunt_ms = 8500
-stations = [{ during = west_1, site = west_1_songwood, rush_ms = 1800 }, { during = west_2, site = west_2_songwood, rush_ms = 700 }, { during = west_3, site = west_3_songwood, rush_ms = 700 }, { during = west_4, site = west_4_songwood, rush_ms = 700 }, { during = north_1, site = north_1_songwood, rush_ms = 1800 }, { during = north_2, site = north_2_songwood, rush_ms = 700 }, { during = north_3, site = north_3_songwood, rush_ms = 700 }, { during = north_4, site = north_4_songwood, rush_ms = 700 }, { during = east_1, site = east_1_songwood, rush_ms = 1800 }, { during = east_2, site = east_2_songwood, rush_ms = 700 }, { during = east_3, site = east_3_songwood, rush_ms = 700 }, { during = east_4, site = east_4_songwood, rush_ms = 700 }, { during = south_1, site = south_1_songwood, rush_ms = 1800 }, { during = south_2, site = south_2_songwood, rush_ms = 700 }, { during = south_3, site = south_3_songwood, rush_ms = 700 }, { during = south_4, site = south_4_songwood, rush_ms = 700 }, { during = escape, site = portal }]
+stations = [
+    { during = west_1, site = west_1_songwood, rush_ms = 1800 },
+    { during = west_2, site = west_2_songwood, rush_ms = 700 },
+    { during = west_3, site = west_3_songwood, rush_ms = 700 },
+    { during = west_4, site = west_4_songwood, rush_ms = 700 },
+    { during = north_1, site = north_1_songwood, rush_ms = 1800 },
+    { during = north_2, site = north_2_songwood, rush_ms = 700 },
+    { during = north_3, site = north_3_songwood, rush_ms = 700 },
+    { during = north_4, site = north_4_songwood, rush_ms = 700 },
+    { during = east_1, site = east_1_songwood, rush_ms = 1800 },
+    { during = east_2, site = east_2_songwood, rush_ms = 700 },
+    { during = east_3, site = east_3_songwood, rush_ms = 700 },
+    { during = east_4, site = east_4_songwood, rush_ms = 700 },
+    { during = south_1, site = south_1_songwood, rush_ms = 1800 },
+    { during = south_2, site = south_2_songwood, rush_ms = 700 },
+    { during = south_3, site = south_3_songwood, rush_ms = 700 },
+    { during = south_4, site = south_4_songwood, rush_ms = 700 },
+    { during = escape, site = portal }
+]
 
 [role first]
 npc = defender
@@ -39,7 +57,24 @@ npc = image
 site = ember
 work_per_human = 1200
 required_for_victory = false
-stations = [{ during = west_1, site = west_1_ember, rush_ms = 1800 }, { during = west_2, site = west_2_ember, rush_ms = 700 }, { during = west_3, site = west_3_ember, rush_ms = 700 }, { during = west_4, site = west_4_ember, rush_ms = 700 }, { during = north_1, site = north_1_ember, rush_ms = 1800 }, { during = north_2, site = north_2_ember, rush_ms = 700 }, { during = north_3, site = north_3_ember, rush_ms = 700 }, { during = north_4, site = north_4_ember, rush_ms = 700 }, { during = east_1, site = east_1_ember, rush_ms = 1800 }, { during = east_2, site = east_2_ember, rush_ms = 700 }, { during = east_3, site = east_3_ember, rush_ms = 700 }, { during = east_4, site = east_4_ember, rush_ms = 700 }, { during = south_1, site = south_1_ember, rush_ms = 1800 }, { during = south_2, site = south_2_ember, rush_ms = 700 }, { during = south_3, site = south_3_ember, rush_ms = 700 }, { during = south_4, site = south_4_ember, rush_ms = 700 }]
+stations = [
+    { during = west_1, site = west_1_ember, rush_ms = 1800 },
+    { during = west_2, site = west_2_ember, rush_ms = 700 },
+    { during = west_3, site = west_3_ember, rush_ms = 700 },
+    { during = west_4, site = west_4_ember, rush_ms = 700 },
+    { during = north_1, site = north_1_ember, rush_ms = 1800 },
+    { during = north_2, site = north_2_ember, rush_ms = 700 },
+    { during = north_3, site = north_3_ember, rush_ms = 700 },
+    { during = north_4, site = north_4_ember, rush_ms = 700 },
+    { during = east_1, site = east_1_ember, rush_ms = 1800 },
+    { during = east_2, site = east_2_ember, rush_ms = 700 },
+    { during = east_3, site = east_3_ember, rush_ms = 700 },
+    { during = east_4, site = east_4_ember, rush_ms = 700 },
+    { during = south_1, site = south_1_ember, rush_ms = 1800 },
+    { during = south_2, site = south_2_ember, rush_ms = 700 },
+    { during = south_3, site = south_3_ember, rush_ms = 700 },
+    { during = south_4, site = south_4_ember, rush_ms = 700 }
+]
 guard_windows = [{ during = illusion, incoming_percent = 0 }]
 
 [role echo]
@@ -47,7 +82,24 @@ npc = image
 site = echo
 work_per_human = 1200
 required_for_victory = false
-stations = [{ during = west_1, site = west_1_echo, rush_ms = 1800 }, { during = west_2, site = west_2_echo, rush_ms = 700 }, { during = west_3, site = west_3_echo, rush_ms = 700 }, { during = west_4, site = west_4_echo, rush_ms = 700 }, { during = north_1, site = north_1_echo, rush_ms = 1800 }, { during = north_2, site = north_2_echo, rush_ms = 700 }, { during = north_3, site = north_3_echo, rush_ms = 700 }, { during = north_4, site = north_4_echo, rush_ms = 700 }, { during = east_1, site = east_1_echo, rush_ms = 1800 }, { during = east_2, site = east_2_echo, rush_ms = 700 }, { during = east_3, site = east_3_echo, rush_ms = 700 }, { during = east_4, site = east_4_echo, rush_ms = 700 }, { during = south_1, site = south_1_echo, rush_ms = 1800 }, { during = south_2, site = south_2_echo, rush_ms = 700 }, { during = south_3, site = south_3_echo, rush_ms = 700 }, { during = south_4, site = south_4_echo, rush_ms = 700 }]
+stations = [
+    { during = west_1, site = west_1_echo, rush_ms = 1800 },
+    { during = west_2, site = west_2_echo, rush_ms = 700 },
+    { during = west_3, site = west_3_echo, rush_ms = 700 },
+    { during = west_4, site = west_4_echo, rush_ms = 700 },
+    { during = north_1, site = north_1_echo, rush_ms = 1800 },
+    { during = north_2, site = north_2_echo, rush_ms = 700 },
+    { during = north_3, site = north_3_echo, rush_ms = 700 },
+    { during = north_4, site = north_4_echo, rush_ms = 700 },
+    { during = east_1, site = east_1_echo, rush_ms = 1800 },
+    { during = east_2, site = east_2_echo, rush_ms = 700 },
+    { during = east_3, site = east_3_echo, rush_ms = 700 },
+    { during = east_4, site = east_4_echo, rush_ms = 700 },
+    { during = south_1, site = south_1_echo, rush_ms = 1800 },
+    { during = south_2, site = south_2_echo, rush_ms = 700 },
+    { during = south_3, site = south_3_echo, rush_ms = 700 },
+    { during = south_4, site = south_4_echo, rush_ms = 700 }
+]
 guard_windows = [{ during = illusion, incoming_percent = 0 }]
 
 [role mirror]
@@ -55,7 +107,24 @@ npc = image
 site = mirror
 work_per_human = 1200
 required_for_victory = false
-stations = [{ during = west_1, site = west_1_mirror, rush_ms = 1800 }, { during = west_2, site = west_2_mirror, rush_ms = 700 }, { during = west_3, site = west_3_mirror, rush_ms = 700 }, { during = west_4, site = west_4_mirror, rush_ms = 700 }, { during = north_1, site = north_1_mirror, rush_ms = 1800 }, { during = north_2, site = north_2_mirror, rush_ms = 700 }, { during = north_3, site = north_3_mirror, rush_ms = 700 }, { during = north_4, site = north_4_mirror, rush_ms = 700 }, { during = east_1, site = east_1_mirror, rush_ms = 1800 }, { during = east_2, site = east_2_mirror, rush_ms = 700 }, { during = east_3, site = east_3_mirror, rush_ms = 700 }, { during = east_4, site = east_4_mirror, rush_ms = 700 }, { during = south_1, site = south_1_mirror, rush_ms = 1800 }, { during = south_2, site = south_2_mirror, rush_ms = 700 }, { during = south_3, site = south_3_mirror, rush_ms = 700 }, { during = south_4, site = south_4_mirror, rush_ms = 700 }]
+stations = [
+    { during = west_1, site = west_1_mirror, rush_ms = 1800 },
+    { during = west_2, site = west_2_mirror, rush_ms = 700 },
+    { during = west_3, site = west_3_mirror, rush_ms = 700 },
+    { during = west_4, site = west_4_mirror, rush_ms = 700 },
+    { during = north_1, site = north_1_mirror, rush_ms = 1800 },
+    { during = north_2, site = north_2_mirror, rush_ms = 700 },
+    { during = north_3, site = north_3_mirror, rush_ms = 700 },
+    { during = north_4, site = north_4_mirror, rush_ms = 700 },
+    { during = east_1, site = east_1_mirror, rush_ms = 1800 },
+    { during = east_2, site = east_2_mirror, rush_ms = 700 },
+    { during = east_3, site = east_3_mirror, rush_ms = 700 },
+    { during = east_4, site = east_4_mirror, rush_ms = 700 },
+    { during = south_1, site = south_1_mirror, rush_ms = 1800 },
+    { during = south_2, site = south_2_mirror, rush_ms = 700 },
+    { during = south_3, site = south_3_mirror, rush_ms = 700 },
+    { during = south_4, site = south_4_mirror, rush_ms = 700 }
+]
 guard_windows = [{ during = illusion, incoming_percent = 0 }]
 
 [role specter]
@@ -63,7 +132,24 @@ npc = image
 site = specter
 work_per_human = 1200
 required_for_victory = false
-stations = [{ during = west_1, site = west_1_specter, rush_ms = 1800 }, { during = west_2, site = west_2_specter, rush_ms = 700 }, { during = west_3, site = west_3_specter, rush_ms = 700 }, { during = west_4, site = west_4_specter, rush_ms = 700 }, { during = north_1, site = north_1_specter, rush_ms = 1800 }, { during = north_2, site = north_2_specter, rush_ms = 700 }, { during = north_3, site = north_3_specter, rush_ms = 700 }, { during = north_4, site = north_4_specter, rush_ms = 700 }, { during = east_1, site = east_1_specter, rush_ms = 1800 }, { during = east_2, site = east_2_specter, rush_ms = 700 }, { during = east_3, site = east_3_specter, rush_ms = 700 }, { during = east_4, site = east_4_specter, rush_ms = 700 }, { during = south_1, site = south_1_specter, rush_ms = 1800 }, { during = south_2, site = south_2_specter, rush_ms = 700 }, { during = south_3, site = south_3_specter, rush_ms = 700 }, { during = south_4, site = south_4_specter, rush_ms = 700 }]
+stations = [
+    { during = west_1, site = west_1_specter, rush_ms = 1800 },
+    { during = west_2, site = west_2_specter, rush_ms = 700 },
+    { during = west_3, site = west_3_specter, rush_ms = 700 },
+    { during = west_4, site = west_4_specter, rush_ms = 700 },
+    { during = north_1, site = north_1_specter, rush_ms = 1800 },
+    { during = north_2, site = north_2_specter, rush_ms = 700 },
+    { during = north_3, site = north_3_specter, rush_ms = 700 },
+    { during = north_4, site = north_4_specter, rush_ms = 700 },
+    { during = east_1, site = east_1_specter, rush_ms = 1800 },
+    { during = east_2, site = east_2_specter, rush_ms = 700 },
+    { during = east_3, site = east_3_specter, rush_ms = 700 },
+    { during = east_4, site = east_4_specter, rush_ms = 700 },
+    { during = south_1, site = south_1_specter, rush_ms = 1800 },
+    { during = south_2, site = south_2_specter, rush_ms = 700 },
+    { during = south_3, site = south_3_specter, rush_ms = 700 },
+    { during = south_4, site = south_4_specter, rush_ms = 700 }
+]
 guard_windows = [{ during = illusion, incoming_percent = 0 }]
 
 [role a_two]
@@ -120,84 +206,44 @@ protect_after_credit = true
 
 [visit illusion]
 
-[visit ember]
-offset_ms = 4000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection ember]
-visit = ember
+[action ember]
 source = ember
-order = seeded
+decision = rush
+timing = { offset_ms = 4000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 seed = 67
-warning_ms = 1000
-travel_ms = 1500
-range_mm = 89000
-rush = true
 
 [field ember]
 after_selection = ember
 place = impact
 effect = ember
 
-[visit echo]
-offset_ms = 7000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection echo]
-visit = echo
+[action echo]
 source = echo
-order = seeded
+decision = rush
+timing = { offset_ms = 7000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 seed = 68
-warning_ms = 1000
-travel_ms = 1500
-range_mm = 89000
-rush = true
 
 [field echo]
 after_selection = echo
 place = impact
 effect = ember
 
-[visit mirror]
-offset_ms = 10000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection mirror]
-visit = mirror
+[action mirror]
 source = mirror
-order = seeded
+decision = rush
+timing = { offset_ms = 10000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 seed = 69
-warning_ms = 1000
-travel_ms = 1500
-range_mm = 89000
-rush = true
 
 [field mirror]
 after_selection = mirror
 place = impact
 effect = ember
 
-[visit specter]
-offset_ms = 13000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection specter]
-visit = specter
+[action specter]
 source = specter
-order = seeded
+decision = rush
+timing = { offset_ms = 13000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 seed = 70
-warning_ms = 1000
-travel_ms = 1500
-range_mm = 89000
-rush = true
 
 [field specter]
 after_selection = specter
@@ -210,44 +256,23 @@ repeat_ms = 61000
 count = 4
 duration_ms = 12000
 
-[visit orb_a]
-offset_ms = 19000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection orb_a]
-visit = orb_a
+[action orb_a]
 source = songwood
-order = focus
+decision = orb
+timing = { offset_ms = 19000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 allies = [first, second, a_two, a_three, b_one, b_two, b_three]
-pattern = intercept
 
-[visit impact_a]
-offset_ms = 24300
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection impact_a]
-visit = impact_a
+[action impact_a]
 source = songwood
+decision = impact
+timing = { offset_ms = 24300, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 repeat_aim = orb_a
 allies = [first, second]
-pattern = impact
 
-[visit tempest_a]
-offset_ms = 27000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection tempest_a]
-visit = tempest_a
+[action tempest_a]
 source = songwood
-order = seeded
-count = 8
-warning_ms = 800
+decision = tempest
+timing = { offset_ms = 27000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 
 [field tempest_a]
 after_selection = tempest_a
@@ -260,44 +285,23 @@ repeat_ms = 61000
 count = 4
 duration_ms = 12000
 
-[visit orb_b]
-offset_ms = 41000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection orb_b]
-visit = orb_b
+[action orb_b]
 source = songwood
-order = focus
+decision = orb
+timing = { offset_ms = 41000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 allies = [first, second, a_two, a_three, b_one, b_two, b_three]
-pattern = intercept
 
-[visit impact_b]
-offset_ms = 46300
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection impact_b]
-visit = impact_b
+[action impact_b]
 source = songwood
+decision = impact
+timing = { offset_ms = 46300, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 repeat_aim = orb_b
 allies = [first, second]
-pattern = impact
 
-[visit tempest_b]
-offset_ms = 47000
-repeat_ms = 61000
-count = 4
-duration_ms = 1000
-
-[selection tempest_b]
-visit = tempest_b
+[action tempest_b]
 source = songwood
-order = seeded
-count = 8
-warning_ms = 800
+decision = tempest
+timing = { offset_ms = 47000, repeat_ms = 61000, count = 4, duration_ms = 1000 }
 
 [field tempest_b]
 after_selection = tempest_b

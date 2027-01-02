@@ -1,5 +1,6 @@
 ability remove_curse
 controllers = [player]
+description = "Remove one curse from yourself or a friendly target."
 
 [activation/instant]
 category = utility

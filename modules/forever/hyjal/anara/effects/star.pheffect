@@ -3,7 +3,7 @@ effect star
 [area]
 placement_limit = 18
 radius_mm = 3429
-speed_permille = 600
+speed = 60%
 pulse_ms = 1000
 damage = 180
 include_party = true

@@ -1,0 +1,9 @@
+effect blast_ravus
+
+[area]
+carry_ms = 6000
+lifetime_ms = 33
+radius_mm = 6857
+damage = 195
+reentry_ms = 1000
+include_party = true

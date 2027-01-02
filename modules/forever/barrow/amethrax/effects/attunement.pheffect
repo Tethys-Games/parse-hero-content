@@ -1,0 +1,10 @@
+effect attunement
+
+[area]
+marker = gather
+radius_mm = 17143
+warning_ms = 3000
+arm_ms = 1000
+pulse_ms = 1000
+damage = 220
+include_party = true

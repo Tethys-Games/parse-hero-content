@@ -5,11 +5,8 @@ initial_state = fight
 policies = [shadow_sphere]
 
 [policy/fixed shadow_sphere]
-invoke = shadow_sphere
+member = shadow_sphere
+recipient = { cohort = enrolled_humans, order = cycling, movement = approach, range_mm = 12000 }
 clock = combat_start
 first_after_ms = 1800
 repeat_ms = 8000
-
-[invoke shadow_sphere]
-member = shadow_sphere
-recipient = { cohort = enrolled_humans, order = cycling, movement = approach, range_mm = 12000 }

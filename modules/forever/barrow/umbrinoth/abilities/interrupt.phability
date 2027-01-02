@@ -1,5 +1,6 @@
 ability interrupt
 controllers = [player]
+description = "Interrupt an enemy cast within 12 m."
 
 [activation/instant]
 category = utility

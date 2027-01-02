@@ -5,11 +5,13 @@ initial_state = fight
 policies = [cut]
 
 [policy/fixed cut]
-invoke = cut
+member = cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 450
 repeat_ms = 1800
 
-[invoke cut]
-member = cut
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+[decision hurricane]
+timing = { offset_ms = 33000, duration_ms = 13000, repeat_ms = 49000, count = 7 }
+order = seeded
+seed = 544

@@ -1,0 +1,15 @@
+effect bloom
+
+[area]
+carry_ms = 5000
+pass_after_ms = 2000
+maximum_passes = 4
+motion_ms = 100
+pull_start_mm_per_tick = -2286
+pull_end_mm_per_tick = -2286
+reentry_ms = 2000
+lifetime_ms = 60000
+radius_mm = 6857
+pulse_ms = 1000
+damage = 200
+include_party = true

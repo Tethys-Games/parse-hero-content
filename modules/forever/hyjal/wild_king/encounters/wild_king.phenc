@@ -176,10 +176,7 @@ count = 28
 [field dreamfall]
 visit = dream
 site = front
-lifetime_ms = 300000
-radius_mm = 33600
-damage = 54
-pulse_ms = 2000
+effect = dreamfall
 
 [visit scatter_cost]
 after_visit = spider
@@ -192,140 +189,86 @@ each_visit = true
 [field spider_bite]
 visit = scatter_cost
 role = valdrus
-radius_mm = 33600
-inner_radius_mm = 6857
-damage = 195
-lifetime_ms = 33
+effect = spider_bite
 
-[selection rend_rake]
-visit = rake
-action = strike
-hit = { ability = dire_laceration, entry = hit }
-cohort = roles
-exchange = true
-order = focus
-allies = [first, second]
+[action rend_rake]
 source = valdrus
+visit = rake
+allies = [first, second]
 
 [field cut_rake]
 after_selection = rend_rake
 place = contact
-carry_ms = 6000
-carry_damage = 40
-carry_pulse_ms = 2000
+effect = cut_rake
 
-[selection rend_wound]
-visit = wound
-action = strike
-hit = { ability = dire_laceration, entry = hit }
-cohort = roles
-exchange = true
-order = focus
-allies = [first, second]
+[action rend_wound]
 source = valdrus
+visit = wound
+allies = [first, second]
 
 [field cut_wound]
 after_selection = rend_wound
 place = contact
-carry_ms = 6000
-carry_damage = 40
-carry_pulse_ms = 2000
+effect = cut_rake
 
-[selection spark_arc]
+[action spark_arc]
+source = valdrus
 visit = arc
-action = chain
-hit = { ability = lightning, entry = hit }
-jumps = 5
-jump_radius_mm = 6857
-order = focus
 allies = [first, second]
-source = valdrus
 
-[selection spark_storm]
+[action spark_storm]
+source = valdrus
 visit = storm
-action = chain
-hit = { ability = lightning, entry = hit }
-jumps = 5
-jump_radius_mm = 6857
-order = focus
 allies = [first, second]
-source = valdrus
 
-[selection poison_venom]
-visit = venom
-order = seeded
-seed = 712
-reference_humans = 18
-count = 5
+[action poison_venom]
 source = valdrus
+visit = venom
 
 [field poison_venom]
 after_selection = poison_venom
 place = carrier
 cure_grant = cure
-carry_ms = 8000
-carry_damage = 110
-carry_pulse_ms = 2000
 cure_priority = 2
+effect = poison_venom
 
-[selection overlap]
-visit = tempest
-order = seeded
-seed = 712
-reference_humans = 18
-count = 5
+[action overlap]
 source = valdrus
+visit = tempest
 
 [field poison_tempest]
 after_selection = overlap
 place = carrier
 cure_grant = cure
-carry_ms = 8000
-carry_damage = 110
-carry_pulse_ms = 2000
 cure_priority = 1
+effect = poison_venom
 
-[selection panic_fear]
-visit = fear
-order = seeded
-seed = 917
-reference_humans = 18
-count = 5
+[action panic_fear]
 source = valdrus
+visit = fear
 
 [field panic_fear]
 after_selection = panic_fear
 place = carrier
 cure_grant = break_fear
-carry_ms = 3000
-flee_mm_per_tick = 110
 cure_priority = 2
+effect = panic_fear
 
 [field panic_tempest]
 after_selection = overlap
 place = carrier
 cure_grant = break_fear
-carry_ms = 3000
-flee_mm_per_tick = 110
 cure_priority = 1
+effect = panic_fear
 
-[selection leap]
-visit = charge
-order = farthest
-range_mm = 85000
-travel_ms = 1500
-rush = true
+[action leap]
 source = valdrus
+visit = charge
 
 [field slam]
 after_selection = leap
 place = impact
-warning_ms = 3000
-lifetime_ms = 33
-radius_mm = 10286
-damage = 610
-include_party = true
-marker = scatter
+effect = slam
 
 [link/restraint snare]
 visit = webs
@@ -361,34 +304,22 @@ contact_damage = 490
 [field drain_pool_1]
 visit = wells
 site = pool_1
-radius_mm = 4114
-lifetime_ms = 20000
-damage = 235
-pulse_ms = 1000
-lockout_ms = 1000
 heal_role = valdrus
+effect = drain_pool
 
 [field drain_pool_2]
 visit = wells
 site = pool_2
-radius_mm = 4114
-lifetime_ms = 20000
-damage = 235
-pulse_ms = 1000
-lockout_ms = 1000
 lockout_with = drain_pool_1
 heal_role = valdrus
+effect = drain_pool
 
 [field drain_pool_3]
 visit = wells
 site = pool_3
-radius_mm = 4114
-lifetime_ms = 20000
-damage = 235
-pulse_ms = 1000
-lockout_ms = 1000
 lockout_with = drain_pool_1
 heal_role = valdrus
+effect = drain_pool
 
 [interaction/grant_choices supplies]
 site = offer_cure

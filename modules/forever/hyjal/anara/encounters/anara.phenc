@@ -19,7 +19,14 @@ site = first
 required_for_victory = false
 alliance = party
 recovery = 82
-stations = [{ during = lunar, site = north_hold, assigned = true }, { during = lunar, site = in_west, assigned = false }, { during = bulwark, site = one_hold, assigned = true }, { during = bulwark, site = center_west, assigned = false }, { during = umbral, site = south_hold, assigned = true }, { during = umbral, site = out_west, assigned = false }]
+stations = [
+    { during = lunar, site = north_hold, assigned = true },
+    { during = lunar, site = in_west, assigned = false },
+    { during = bulwark, site = one_hold, assigned = true },
+    { during = bulwark, site = center_west, assigned = false },
+    { during = umbral, site = south_hold, assigned = true },
+    { during = umbral, site = out_west, assigned = false }
+]
 
 [role second]
 npc = defender
@@ -27,7 +34,14 @@ site = second
 required_for_victory = false
 alliance = party
 recovery = 82
-stations = [{ during = lunar, site = north_hold, assigned = true }, { during = lunar, site = in_east, assigned = false }, { during = bulwark, site = one_hold, assigned = true }, { during = bulwark, site = center_east, assigned = false }, { during = umbral, site = south_hold, assigned = true }, { during = umbral, site = out_east, assigned = false }]
+stations = [
+    { during = lunar, site = north_hold, assigned = true },
+    { during = lunar, site = in_east, assigned = false },
+    { during = bulwark, site = one_hold, assigned = true },
+    { during = bulwark, site = center_east, assigned = false },
+    { during = umbral, site = south_hold, assigned = true },
+    { during = umbral, site = out_east, assigned = false }
+]
 
 [composition/pull]
 roles = [anara, first, second]
@@ -76,51 +90,29 @@ offset_ms = 113000
 duration_ms = 500
 
 # The direct hit exchanges the hold. The periodic Fire vents at Anara, but the final splash follows the former tank.
-[visit ignition_1]
-offset_ms = 8000
-duration_ms = 100
-repeat_ms = 155000
-count = 2
-
-[selection fire_1]
-visit = ignition_1
+[action fire_1]
 source = anara
-order = focus
+decision = fire
+timing = { offset_ms = 8000, duration_ms = 100, repeat_ms = 155000, count = 2 }
 allies = [first, second]
-pattern = ignition
 
-[visit ignition_2]
-offset_ms = 32000
-duration_ms = 100
-repeat_ms = 155000
-count = 2
-
-[selection fire_2]
-visit = ignition_2
+[action fire_2]
 source = anara
-order = focus
+decision = fire
+timing = { offset_ms = 32000, duration_ms = 100, repeat_ms = 155000, count = 2 }
 allies = [first, second]
-pattern = ignition
 
-[visit ignition_3]
-offset_ms = 91000
-
-[selection fire_3]
-visit = ignition_3
+[action fire_3]
 source = anara
-order = focus
+decision = fire
+timing = { offset_ms = 91000 }
 allies = [first, second]
-pattern = ignition
 
-[visit ignition_4]
-offset_ms = 123000
-
-[selection fire_4]
-visit = ignition_4
+[action fire_4]
 source = anara
-order = focus
+decision = fire
+timing = { offset_ms = 123000 }
 allies = [first, second]
-pattern = ignition
 
 [field vent]
 after_pulse = moonfire_burn
@@ -151,17 +143,10 @@ duration_ms = 2500
 repeat_ms = 155000
 count = 2
 
-[visit fall_1]
-offset_ms = 20500
-duration_ms = 100
-repeat_ms = 155000
-count = 2
-
-[selection fall_1]
-visit = fall_1
+[action fall_1]
 source = anara
-order = seeded
-count = 3
+decision = fall
+timing = { offset_ms = 20500, duration_ms = 100, repeat_ms = 155000, count = 2 }
 seed = 181
 
 [field fall_1]
@@ -177,17 +162,10 @@ duration_ms = 2500
 repeat_ms = 155000
 count = 2
 
-[visit fall_2]
-offset_ms = 40500
-duration_ms = 100
-repeat_ms = 155000
-count = 2
-
-[selection fall_2]
-visit = fall_2
+[action fall_2]
 source = anara
-order = seeded
-count = 3
+decision = fall
+timing = { offset_ms = 40500, duration_ms = 100, repeat_ms = 155000, count = 2 }
 seed = 182
 
 [field fall_2]
@@ -201,14 +179,10 @@ signal = spread
 offset_ms = 56000
 duration_ms = 2500
 
-[visit fall_3]
-offset_ms = 58500
-
-[selection fall_3]
-visit = fall_3
+[action fall_3]
 source = anara
-order = seeded
-count = 3
+decision = fall
+timing = { offset_ms = 58500 }
 seed = 183
 
 [field fall_3]
@@ -216,14 +190,8 @@ after_selection = fall_3
 place = lock
 effect = fall
 
-[visit cascade]
-offset_ms = 69000
-duration_ms = 100
-repeat_ms = 3000
-count = 3
-
 [field cascade]
-visit = cascade
+timing = { offset_ms = 69000, duration_ms = 100, repeat_ms = 3000, count = 3 }
 role = anara
 effect = cascade
 
@@ -239,11 +207,8 @@ visit = singularity
 role = anara
 effect = singularity
 
-[visit edge]
-offset_ms = 33
-
 [field outside]
-visit = edge
+timing = { offset_ms = 33 }
 site = rim
 effect = outside
 

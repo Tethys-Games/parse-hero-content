@@ -10,10 +10,7 @@ stop_distance_mm = 150
 policies = [sapling_hit]
 
 [policy/fixed sapling_hit]
-invoke = sapling_hit
-first_after_ms = 1500
-repeat_ms = 2600
-
-[invoke sapling_hit]
 member = sapling_hit
 recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
+first_after_ms = 1500
+repeat_ms = 2600

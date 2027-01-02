@@ -13,8 +13,16 @@ opening_work = 1800
 defenders = [first]
 contact_threat = 200
 taunt_ms = 2200
-stations = [{ during = first_tether, site = channel, rush_ms = 1100 }, { during = second_tether, site = channel, rush_ms = 1100 }, { during = last_tether, site = channel, rush_ms = 1100 }]
-member_windows = [{ member = terror, during = [first_tether, second_tether, last_tether] }, { member = claw, unless_during = [first_tether, second_tether, last_tether] }, { member = shriek, unless_during = [first_tether, second_tether, last_tether] }]
+stations = [
+    { during = first_tether, site = channel, rush_ms = 1100 },
+    { during = second_tether, site = channel, rush_ms = 1100 },
+    { during = last_tether, site = channel, rush_ms = 1100 }
+]
+member_windows = [
+    { member = terror, during = [first_tether, second_tether, last_tether] },
+    { member = claw, unless_during = [first_tether, second_tether, last_tether] },
+    { member = shriek, unless_during = [first_tether, second_tether, last_tether] }
+]
 
 [role first]
 npc = defender
@@ -48,91 +56,47 @@ roles = [kathris, first, faint_soul, lost_soul, dark_soul]
 deadline_ms = 235000
 human_recovery = 25
 
-[visit bolt]
-offset_ms = 5000
-duration_ms = 100
-repeat_ms = 51000
-count = 5
-
-[selection shrouding_bolt]
-visit = bolt
+[action shrouding_bolt]
 source = kathris
-order = focus
 allies = [first]
-action = strike
-hit = { ability = shroud, entry = hit }
 unless_during = [first_tether, second_tether, last_tether]
 
 [field shrouded]
 after_selection = shrouding_bolt
 place = contact
-carry_ms = 15000
-healing_loss_percent = 10
+effect = shrouded
 
-[visit curse]
-offset_ms = 16000
-duration_ms = 100
-repeat_ms = 51000
-count = 5
-
-[selection minds]
-visit = curse
+[action minds]
 source = kathris
-order = seeded
-count = 5
-reference_humans = 19
 unless_during = [first_tether, second_tether, last_tether]
 
 [field tortured_minds]
 after_selection = minds
 place = carrier
-carry_ms = 10000
-carry_damage = 40
-carry_pulse_ms = 2000
 cure_grant = release_curse
+effect = tortured_minds
 
-[visit haunt]
-offset_ms = 21000
-duration_ms = 100
-repeat_ms = 51000
-count = 5
-
-[selection haunted]
-visit = haunt
+[action haunted]
 source = kathris
-order = seeded
-count = 100
 unless_during = [first_tether, second_tether, last_tether]
 
 [field haunt]
 after_selection = haunted
 place = carrier
-carry_ms = 5000
-carry_pulse_ms = 1000
-carry_damage = 106
+effect = haunt
 
 [visit first_tether]
 duration_ms = 30000
 at_work = { role = kathris, remaining = 1350 }
 
-[selection rip_five]
-visit = first_tether
+[action rip_five]
 source = kathris
-order = seeded
-count = 5
-reference_humans = 19
+visit = first_tether
 
 [field drop_rip_five]
 after_selection = rip_five
 place = carrier
-carry_ms = 5000
-lifetime_ms = 33
-radius_mm = 3429
-damage = 300
-freeze_ms = 1000
-residue_ms = 230000
-reentry_ms = 1000
-include_party = true
+effect = drop_rip_five
 
 [wave_schedule faint_soul]
 at_field = drop_rip_five
@@ -147,24 +111,14 @@ at_work = { role = kathris, remaining = 900 }
 queue_after = first_tether
 minimum_spacing_ms = 36000
 
-[selection rip_eight]
-visit = second_tether
+[action rip_eight]
 source = kathris
-order = seeded
-count = 8
-reference_humans = 19
+visit = second_tether
 
 [field drop_rip_eight]
 after_selection = rip_eight
 place = carrier
-carry_ms = 5000
-lifetime_ms = 33
-radius_mm = 3429
-damage = 300
-freeze_ms = 1000
-residue_ms = 230000
-reentry_ms = 1000
-include_party = true
+effect = drop_rip_five
 
 [wave_schedule lost_soul]
 at_field = drop_rip_eight
@@ -179,24 +133,14 @@ at_work = { role = kathris, remaining = 450 }
 queue_after = second_tether
 minimum_spacing_ms = 36000
 
-[selection rip_ten]
-visit = last_tether
+[action rip_ten]
 source = kathris
-order = seeded
-count = 10
-reference_humans = 19
+visit = last_tether
 
 [field drop_rip_ten]
 after_selection = rip_ten
 place = carrier
-carry_ms = 5000
-lifetime_ms = 33
-radius_mm = 3429
-damage = 300
-freeze_ms = 1000
-residue_ms = 230000
-reentry_ms = 1000
-include_party = true
+effect = drop_rip_five
 
 [wave_schedule dark_soul]
 at_field = drop_rip_ten

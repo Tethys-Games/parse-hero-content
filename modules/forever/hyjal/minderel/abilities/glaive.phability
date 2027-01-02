@@ -10,3 +10,14 @@ payment = none
 
 [payload/damage]
 amount = 136
+
+[pattern]
+action = chain
+entry = hit
+jumps = 3
+jump_radius_mm = 6171
+numerator = 6
+denominator = 5
+rounding = nearest
+damage_cap = 240
+warning_ms = 1200

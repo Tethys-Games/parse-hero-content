@@ -1,0 +1,6 @@
+effect cut_rake
+
+[area]
+carry_ms = 6000
+carry_damage = 40
+carry_pulse_ms = 2000

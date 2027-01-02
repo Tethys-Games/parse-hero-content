@@ -8,6 +8,23 @@ humans in addition to those defenders. It describes the design room. Fewer human
 change work and, where declared, the number of assignments. A larger group still
 needs to fit the admission limits for its selected encounter.
 
+## Following a mechanic
+
+- For one decision with two independent clocks, look at the Lightning actions in
+  [Nythus](../../modules/forever/hyjal/nythus/encounters/nythus.phenc).
+  Both use the same [decision](../../modules/forever/hyjal/nythus/behaviors/nythus.phbeh).
+  Change jump range, damage growth or warning time in [Spark](../../modules/forever/hyjal/nythus/abilities/spark.phability).
+- For separate target draws, follow the Mushroom actions in
+  [Decay](../../modules/forever/hyjal/decay/encounters/decay.phenc) to
+  [their decision](../../modules/forever/hyjal/decay/behaviors/decay.phbeh).
+  The room sets each draw's seed. The [burst](../../modules/forever/hyjal/decay/effects/burst.pheffect)
+  owns the area that follows the lock.
+- For repeated arrivals, [Bandalar](../../modules/forever/hyjal/bandalar/encounters/bandalar.phenc)
+  opens seven lanes in sequence each time the trees wake. Four openings produce
+  28 distinct treants. Each opening starts from the first lane again.
+
+## The practices
+
 | ID | Encounter source | Reference humans | Defenders | Practice decision | Guide |
 | --- | --- | ---: | ---: | --- | --- |
 | HS01 | [Bandalar](../../modules/forever/hyjal/bandalar/encounters/bandalar.phenc) | 18 | 2 | Break roots before Wrath. Turn seven approaching Treants into a cleave opportunity without pointing Slash at the group. | [Control](control.md) |

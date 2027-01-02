@@ -9,4 +9,4 @@ consume = group
 freeze_ms = 6000
 residue_ms = 60000
 residue_radius_mm = 5486
-push_permille = 333
+push = 33.3%

@@ -67,11 +67,16 @@ member = umbral_mark
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000, group_maximum = 3, reference_humans = 18 }
 
 [policy/fixed strike]
-invoke = strike
+member = strike
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 1000
 repeat_ms = 2000
 
-[invoke strike]
-member = strike
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+[decision fire]
+order = focus
+pattern = ignition
+
+[decision fall]
+order = seeded
+count = 3

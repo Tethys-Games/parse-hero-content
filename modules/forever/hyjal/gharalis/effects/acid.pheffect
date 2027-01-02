@@ -1,0 +1,9 @@
+effect acid
+
+[area]
+warning_ms = 2700
+lifetime_ms = 40000
+pulse_ms = 1000
+damage = 150
+radius_mm = 4800
+include_party = true

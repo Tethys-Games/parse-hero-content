@@ -4,4 +4,4 @@ effect siren_song
 control = charm
 duration_ms = 33000
 arrival_mm = 6857
-walk_permille = 500
+walk = 50%

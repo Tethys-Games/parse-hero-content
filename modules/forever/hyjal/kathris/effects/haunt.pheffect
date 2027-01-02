@@ -1,0 +1,6 @@
+effect haunt
+
+[area]
+carry_ms = 5000
+carry_pulse_ms = 1000
+carry_damage = 106

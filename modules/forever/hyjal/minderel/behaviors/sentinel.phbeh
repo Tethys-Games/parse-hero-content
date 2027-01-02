@@ -10,10 +10,7 @@ stop_distance_mm = 150
 policies = [saber]
 
 [policy/fixed saber]
-invoke = saber
-first_after_ms = 1000
-repeat_ms = 2500
-
-[invoke saber]
 member = saber
 recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
+first_after_ms = 1000
+repeat_ms = 2500

@@ -20,6 +20,16 @@ uses the member's cast rules. A scheduled warning can overlap it. See
 [the two openings](modules/forever/hyjal/nythus/encounters/nythus.phenc). Try both starter kits without adding a class binding. Keep named
 world actions on encounter tools. Test the intended response, a miss and a new attempt.
 
+Use the shortest form that preserves identity and intent. A single fixed request
+can name its `member` and `recipient` together. Keep a named invocation for a
+choice, rotation, shared request or a distinct name. Put a recurring independent
+attack on a behavior as a decision, its hit and pattern in an ability and its
+lasting area or restraint in an effect. Keep timing on the decision when it always
+travels with the actor. Use shared visits for coordinated or conditional openings.
+For identical wave packets, check the expanded offsets, members and starting lanes.
+An NPC with only free local actions can list its abilities directly. Preserve a
+real pool or shared class when those are part of the kit.
+
 Edit the individual source files here. If the module has a `module.pack`,
 [refresh the derived copy](#keeping-a-packed-module-current) after the edit.
 

@@ -20,7 +20,14 @@ site = first
 required_for_victory = false
 alliance = party
 recovery = 86
-stations = [{ during = center, site = tank, assigned = true }, { during = center, site = west, assigned = false }, { during = dodge_one, site = near, assigned = true }, { during = dodge_one, site = west, assigned = false }, { during = dodge_two, site = near, assigned = true }, { during = dodge_two, site = west, assigned = false }]
+stations = [
+    { during = center, site = tank, assigned = true },
+    { during = center, site = west, assigned = false },
+    { during = dodge_one, site = near, assigned = true },
+    { during = dodge_one, site = west, assigned = false },
+    { during = dodge_two, site = near, assigned = true },
+    { during = dodge_two, site = west, assigned = false }
+]
 
 [role second]
 npc = defender
@@ -28,7 +35,14 @@ site = second
 required_for_victory = false
 alliance = party
 recovery = 86
-stations = [{ during = center, site = tank, assigned = true }, { during = center, site = east, assigned = false }, { during = dodge_one, site = away, assigned = true }, { during = dodge_one, site = east, assigned = false }, { during = dodge_two, site = away, assigned = true }, { during = dodge_two, site = east, assigned = false }]
+stations = [
+    { during = center, site = tank, assigned = true },
+    { during = center, site = east, assigned = false },
+    { during = dodge_one, site = away, assigned = true },
+    { during = dodge_one, site = east, assigned = false },
+    { during = dodge_two, site = away, assigned = true },
+    { during = dodge_two, site = east, assigned = false }
+]
 
 [composition/pull]
 roles = [stillwind, first, second]
@@ -54,18 +68,9 @@ heading_degrees = 270
 effect = exit
 
 # Pierce and the second Chilling Blade order a relief. Close contact still gates the actual takeover.
-[visit piercing]
-offset_ms = 19000
-duration_ms = 100
-repeat_ms = 92000
-count = 3
-
-[selection pierce]
-visit = piercing
+[action pierce]
 source = stillwind
-order = focus
 allies = [first, second]
-pattern = piercing
 
 [visit frost]
 offset_ms = 46000
@@ -73,30 +78,15 @@ duration_ms = 46000
 repeat_ms = 92000
 count = 3
 
-[visit chilling]
-offset_ms = 48000
-duration_ms = 100
-repeat_ms = 23000
-count = 10
-
-[selection chilling]
-visit = chilling
+[action chilling]
 source = stillwind
-order = focus
 allies = [first, second]
 gate = frost
-pattern = chilling
 
-[visit burning_1]
-offset_ms = 8000
-duration_ms = 100
-repeat_ms = 92000
-count = 3
-
-[selection burning_1]
-visit = burning_1
+[action burning_1]
 source = stillwind
-order = focus
+decision = burning
+timing = { offset_ms = 8000, duration_ms = 100, repeat_ms = 92000, count = 3 }
 allies = [first, second]
 
 [field burning_1]
@@ -104,16 +94,10 @@ after_selection = burning_1
 place = lock
 effect = burning
 
-[visit burning_2]
-offset_ms = 26000
-duration_ms = 100
-repeat_ms = 92000
-count = 3
-
-[selection burning_2]
-visit = burning_2
+[action burning_2]
 source = stillwind
-order = focus
+decision = burning
+timing = { offset_ms = 26000, duration_ms = 100, repeat_ms = 92000, count = 3 }
 allies = [first, second]
 
 [field burning_2]
@@ -121,16 +105,10 @@ after_selection = burning_2
 place = lock
 effect = burning
 
-[visit volley_1]
-offset_ms = 11000
-duration_ms = 4000
-repeat_ms = 92000
-count = 3
-
-[selection volley_1]
-visit = volley_1
+[action volley_1]
 source = stillwind
-order = seeded
+decision = volley
+timing = { offset_ms = 11000, duration_ms = 4000, repeat_ms = 92000, count = 3 }
 seed = 311
 
 [field volley_1]
@@ -140,16 +118,10 @@ sweep_site = front
 heading_degrees = 340
 effect = volley
 
-[visit volley_2]
-offset_ms = 32000
-duration_ms = 4000
-repeat_ms = 92000
-count = 3
-
-[selection volley_2]
-visit = volley_2
+[action volley_2]
 source = stillwind
-order = seeded
+decision = volley
+timing = { offset_ms = 32000, duration_ms = 4000, repeat_ms = 92000, count = 3 }
 seed = 312
 
 [field volley_2]
@@ -159,20 +131,8 @@ sweep_site = front
 heading_degrees = 340
 effect = volley
 
-[visit barb]
-offset_ms = 16000
-duration_ms = 100
-repeat_ms = 92000
-count = 3
-
-[selection barb]
-visit = barb
+[action barb]
 source = stillwind
-order = seeded
-count = 5
-reference_humans = 18
-seed = 211
-pattern = piercing_barb
 
 [field bleed]
 after_selection = barb
@@ -192,10 +152,10 @@ duration_ms = 7200
 repeat_ms = 92000
 count = 3
 
-[selection guard_trap_1]
-visit = trap_1
+[action guard_trap_1]
 source = stillwind
-order = focus
+decision = guard_trap
+visit = trap_1
 allies = [first, second]
 
 [field guard_trap_1]
@@ -203,10 +163,10 @@ after_selection = guard_trap_1
 place = lock
 effect = guard_trap
 
-[selection player_trap_1]
-visit = trap_1
+[action player_trap_1]
 source = stillwind
-order = seeded
+decision = player_trap
+visit = trap_1
 seed = 78
 
 [field player_trap_1]
@@ -227,10 +187,10 @@ duration_ms = 7200
 repeat_ms = 92000
 count = 2
 
-[selection guard_trap_2]
-visit = trap_2
+[action guard_trap_2]
 source = stillwind
-order = focus
+decision = guard_trap
+visit = trap_2
 allies = [first, second]
 
 [field guard_trap_2]
@@ -238,10 +198,10 @@ after_selection = guard_trap_2
 place = lock
 effect = guard_trap
 
-[selection player_trap_2]
-visit = trap_2
+[action player_trap_2]
 source = stillwind
-order = seeded
+decision = player_trap
+visit = trap_2
 seed = 79
 
 [field player_trap_2]

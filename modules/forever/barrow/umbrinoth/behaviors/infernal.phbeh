@@ -5,11 +5,8 @@ initial_state = fight
 policies = [inferno]
 
 [policy/fixed inferno]
-invoke = inferno
+member = inferno
+recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6857 }
 clock = combat_start
 first_after_ms = 1000
 repeat_ms = 2000
-
-[invoke inferno]
-member = inferno
-recipient = { cohort = base_party, order = nearest, movement = hold, range_mm = 6857 }

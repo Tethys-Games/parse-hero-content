@@ -22,19 +22,13 @@ navigation = { profile = seek }
 policies = [mending, claw]
 
 [policy/fixed mending]
-invoke = mending
+member = mending
+recipient = { cohort = self, order = nearest, movement = hold, range_mm = 12000, exclude_self = false }
 first_after_ms = 4000
 repeat_ms = 9000
 
-[invoke mending]
-member = mending
-recipient = { cohort = self, order = nearest, movement = hold, range_mm = 12000, exclude_self = false }
-
 [policy/fixed claw]
-invoke = claw
-first_after_ms = 900
-repeat_ms = 2200
-
-[invoke claw]
 member = claw
 recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 2000 }
+first_after_ms = 900
+repeat_ms = 2200

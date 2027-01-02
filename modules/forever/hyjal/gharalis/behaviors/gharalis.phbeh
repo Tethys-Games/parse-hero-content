@@ -5,11 +5,22 @@ initial_state = fight
 policies = [claw]
 
 [policy/fixed claw]
-invoke = claw
+member = claw
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 1000
 repeat_ms = 2000
 
-[invoke claw]
-member = claw
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+[decision taint]
+order = seeded
+count = 3
+reference_humans = 18
+
+[decision spit]
+order = farthest
+count = 3
+
+[decision bite]
+order = focus
+fallback = nearest
+pattern = vicious_bite

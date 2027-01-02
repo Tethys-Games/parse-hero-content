@@ -1,8 +1,0 @@
-class songwood
-player_selectable = false
-abilities = [{ definition = swing, resource = energy }]
-
-[resource/bounded_int energy]
-maximum = 100
-initial = 100
-primary = true

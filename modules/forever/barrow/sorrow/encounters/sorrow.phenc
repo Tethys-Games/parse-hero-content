@@ -19,7 +19,16 @@ site = first
 required_for_victory = false
 alliance = party
 recovery = 90
-stations = [{ during = meet, site = guard, assigned = true }, { during = meet, site = alternate, assigned = false }, { during = guide, site = guard, assigned = true }, { during = guide, site = west_approach, assigned = false }, { during = lead, site = guard, assigned = true }, { during = lead, site = bend, assigned = false }, { during = finish, site = guard, assigned = true }, { during = finish, site = returning, assigned = false }]
+stations = [
+    { during = meet, site = guard, assigned = true },
+    { during = meet, site = alternate, assigned = false },
+    { during = guide, site = guard, assigned = true },
+    { during = guide, site = west_approach, assigned = false },
+    { during = lead, site = guard, assigned = true },
+    { during = lead, site = bend, assigned = false },
+    { during = finish, site = guard, assigned = true },
+    { during = finish, site = returning, assigned = false }
+]
 
 [role second]
 npc = defender
@@ -27,7 +36,16 @@ site = second
 required_for_victory = false
 alliance = party
 recovery = 90
-stations = [{ during = meet, site = guard, assigned = true }, { during = meet, site = inlet, assigned = false }, { during = guide, site = guard, assigned = true }, { during = guide, site = curve, assigned = false }, { during = lead, site = guard, assigned = true }, { during = lead, site = shore, assigned = false }, { during = finish, site = guard, assigned = true }, { during = finish, site = rim, assigned = false }]
+stations = [
+    { during = meet, site = guard, assigned = true },
+    { during = meet, site = inlet, assigned = false },
+    { during = guide, site = guard, assigned = true },
+    { during = guide, site = curve, assigned = false },
+    { during = lead, site = guard, assigned = true },
+    { during = lead, site = shore, assigned = false },
+    { during = finish, site = guard, assigned = true },
+    { during = finish, site = rim, assigned = false }
+]
 
 [role tear]
 npc = tear
@@ -48,17 +66,11 @@ duration_ms = 3000
 repeat_ms = 30000
 count = 10
 
-[visit power]
-offset_ms = 14000
-duration_ms = 100
-repeat_ms = 30000
-count = 10
-
 [link/tempo power_overwhelming]
 trigger = periodic
 stacking = accumulate
 recipients = least_recent
-visit = power
+timing = { offset_ms = 14000, duration_ms = 100, repeat_ms = 30000, count = 10 }
 count = 3
 percent = 3
 limit = 100
@@ -69,32 +81,15 @@ splash_damage = 8
 radius_mm = 5486
 
 # Swell is suppressed only by a real party body in reach. 2.5 m is provisional.
-[visit well]
-offset_ms = 1000
-
 [field violent_swell]
-visit = well
+timing = { offset_ms = 1000 }
 role = sorrow
-radius_mm = 100000
-pulse_ms = 2000
-damage = 225
-include_party = true
-unless_party_near_mm = 2500
-
-[visit flood]
-offset_ms = 23000
-duration_ms = 2000
-repeat_ms = 28000
-count = 10
+effect = violent_swell
 
 [field merciless_flood]
-visit = flood
+timing = { offset_ms = 23000, duration_ms = 2000, repeat_ms = 28000, count = 10 }
 role = sorrow
-radius_mm = 100000
-warning_ms = 2000
-lifetime_ms = 33
-damage = 440
-include_party = true
+effect = merciless_flood
 
 # The relief leads through separated positions. Only a defeated Tear creates a pool.
 [visit meet]
@@ -125,15 +120,13 @@ entry_ms = 500
 active_limit = 21
 required_packets = 0
 require_clear = false
-packets = [{ after_ms = 30000, size = 3, members = [tear, tear, tear] }, { after_ms = 70000, size = 3, members = [tear, tear, tear] }, { after_ms = 110000, size = 3, members = [tear, tear, tear] }, { after_ms = 150000, size = 3, members = [tear, tear, tear] }, { after_ms = 190000, size = 3, members = [tear, tear, tear] }, { after_ms = 230000, size = 3, members = [tear, tear, tear] }, { after_ms = 270000, size = 3, members = [tear, tear, tear] }]
+packets = [
+    { after_ms = 30000, repeat_ms = 40000, count = 7, size = 3, members = [tear, tear, tear] },
+]
 
 [field renewal]
 after_defeat = tear
-radius_mm = 2743
-contact = swept
-consume = first
-reset_meter = true
-include_party = true
+effect = renewal
 
 [link/seek relief]
 cohort = idle_defenders

@@ -10,3 +10,11 @@ payment = none
 
 [payload/damage]
 amount = 590
+
+[pattern]
+action = frontal
+warning_ms = 1000
+range_mm = 10286
+angle_degrees = 90
+share = false
+entry = hit

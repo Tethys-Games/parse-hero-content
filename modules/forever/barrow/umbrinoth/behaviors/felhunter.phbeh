@@ -22,19 +22,13 @@ navigation = { profile = seek }
 policies = [transfer, claw]
 
 [policy/fixed transfer]
-invoke = transfer
+member = transfer
+recipient = { cohort = named_role, role = umbrinoth, order = nearest, movement = approach, range_mm = 12000 }
 first_after_ms = 4000
 repeat_ms = 8000
 
-[invoke transfer]
-member = transfer
-recipient = { cohort = named_role, role = umbrinoth, order = nearest, movement = approach, range_mm = 12000 }
-
 [policy/fixed claw]
-invoke = claw
-first_after_ms = 900
-repeat_ms = 2200
-
-[invoke claw]
 member = claw
 recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 2000 }
+first_after_ms = 900
+repeat_ms = 2200

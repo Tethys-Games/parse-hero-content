@@ -71,50 +71,22 @@ duration_ms = 51000
 offset_ms = 151100
 
 # A lone player still gets a second body to space against. Separate selected footprints can overlap.
-[visit spikes]
-offset_ms = 12000
-duration_ms = 100
-repeat_ms = 10000
-count = 17
-
-[selection pair]
-visit = spikes
+[action pair]
 source = chillhowl
-order = farthest
-count = 2
 allies = [first]
 
 [field ice_spikes]
 after_selection = pair
 place = impact
-radius_mm = 3429
-lifetime_ms = 33
-damage = 100
-damage_category = [magical.frost]
-include_party = true
+effect = ice_spikes
 
-[visit boulder]
-offset_ms = 16000
-duration_ms = 100
-repeat_ms = 24000
-count = 7
-
-[selection snow_boulder]
-visit = boulder
+[action snow_boulder]
 source = chillhowl
-order = farthest
 
 [field boulder_impact]
 after_selection = snow_boulder
 place = lock
-radius_mm = 3429
-warning_ms = 1500
-lifetime_ms = 33
-damage = 350
-damage_category = [magical.frost]
-include_party = true
-pull_start_mm_per_tick = -3429
-pull_end_mm_per_tick = -3429
+effect = boulder_impact
 
 # Five unavoidable Blizzard payments. The squall is tuned for movement at 4.8 m/s.
 [visit frigid_squall]
@@ -131,32 +103,17 @@ force_radius_mm = 100000
 [field blizzard]
 visit = frigid_squall
 role = chillhowl
-radius_mm = 100000
-damage_category = [magical.frost]
-include_party = true
-lifetime_ms = 10000
-pulse_ms = 2000
-damage = 136
+effect = blizzard
 
 [field furious_smash]
 visit = frigid_squall
 role = chillhowl
-radius_mm = 13714
-damage_category = [magical.frost]
-include_party = true
-warning_ms = 10000
-lifetime_ms = 33
-damage = 620
+effect = furious_smash
 
 [field packed_ice]
 visit = frigid_squall
 role = chillhowl
-radius_mm = 13714
-damage_category = [magical.frost]
-include_party = true
-arm_ms = 12000
-pulse_ms = 2000
-damage = 95
+effect = packed_ice
 
 [interaction/pull ready]
 site = ready

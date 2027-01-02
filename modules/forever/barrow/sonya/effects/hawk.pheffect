@@ -1,0 +1,11 @@
+effect hawk
+
+[area]
+warning_ms = 3000
+lifetime_ms = 10000
+beam_length_mm = 69000
+radius_mm = 840
+requires_sight = true
+damage = 410
+pulse_ms = 2000
+include_party = true

@@ -10,10 +10,12 @@ stop_distance_mm = 150
 policies = [huntress_hit]
 
 [policy/fixed huntress_hit]
-invoke = huntress_hit
+member = huntress_hit
+recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
 first_after_ms = 1000
 repeat_ms = 2600
 
-[invoke huntress_hit]
-member = huntress_hit
-recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
+[decision glaive]
+timing = { offset_ms = 26000, repeat_ms = 15000, count = 19, duration_ms = 1200 }
+order = nearest
+pattern = glaive

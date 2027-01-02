@@ -3,4 +3,4 @@ behavior = dusksong
 radius_mm = 550
 height_mm = 2200
 health = 3220
-class = dusksong
+abilities = [swing]

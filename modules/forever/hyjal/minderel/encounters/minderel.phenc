@@ -48,8 +48,19 @@ taunt_ms = 2400
 station = front
 stun_during = [ward]
 wake_at = [released]
-guard_windows = [{ during = ward, until = released, incoming_percent = 1, reflect_percent = 100, minimum_work = 1 }, { during = support_aura, near = sentinel, within_mm = 13714, incoming_percent = 85 }, { during = crystallize, incoming_school = fire, incoming_percent = 125 }]
-member_windows = [{ member = cut, during = [released] }, { member = moonfire, during = [moonfire] }, { member = bloom, during = [bloom] }, { member = wither, during = [wither] }, { member = enfeeble, during = [enfeeble] }, { member = faerie_fire, during = [trade] }]
+guard_windows = [
+    { during = ward, until = released, incoming_percent = 1, reflect_percent = 100, minimum_work = 1 },
+    { during = support_aura, near = sentinel, within_mm = 13714, incoming_percent = 85 },
+    { during = crystallize, incoming_school = fire, incoming_percent = 125 }
+]
+member_windows = [
+    { member = cut, during = [released] },
+    { member = moonfire, during = [moonfire] },
+    { member = bloom, during = [bloom] },
+    { member = wither, during = [wither] },
+    { member = enfeeble, during = [enfeeble] },
+    { member = faerie_fire, during = [trade] }
+]
 
 [role first]
 npc = defender
@@ -101,63 +112,33 @@ signal_from = sylandris
 signal = leave
 at_work = { role = sylandris, remaining = 360 }
 
-[selection rage_1]
-visit = rage_1
+[action rage_1]
 source = sylandris
-order = nearest
+decision = rage
+visit = rage_1
 allies = [first, second]
-warning_ms = 5000
 
 [field rage_1]
 after_selection = rage_1
 place = launch
-radius_mm = 8229
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 410
-include_party = true
+effect = rage
 
-[visit lucent_1]
-offset_ms = 7000
-duration_ms = 2300
-repeat_ms = 17000
-count = 22
-
-[selection lucent_1]
-visit = lucent_1
+[action lucent_1]
 source = sylandris
-order = seeded
+decision = lucent
+timing = { offset_ms = 7000, duration_ms = 2300, repeat_ms = 17000, count = 22 }
 seed = 111
 
 [field beam_1]
 after_selection = lucent_1
 place = lock
-radius_mm = 3429
-warning_ms = 2000
-lifetime_ms = 33
-damage = 300
-include_party = true
+effect = beam
 
-[visit glaive_1]
-offset_ms = 12500
-duration_ms = 2400
-repeat_ms = 21000
-count = 18
-
-[selection glaive_1]
-visit = glaive_1
+[action glaive_1]
 source = sylandris
-order = farthest
+decision = glaive
+timing = { offset_ms = 12500, duration_ms = 2400, repeat_ms = 21000, count = 18 }
 allies = [first, second]
-action = chain
-hit = { ability = glaive, entry = hit }
-jumps = 3
-jump_radius_mm = 6171
-numerator = 6
-denominator = 5
-rounding = nearest
-damage_cap = 240
-warning_ms = 1200
 
 [visit rage_2]
 duration_ms = 11000
@@ -165,63 +146,33 @@ signal_from = aelandra
 signal = leave
 at_work = { role = aelandra, remaining = 360 }
 
-[selection rage_2]
-visit = rage_2
+[action rage_2]
 source = aelandra
-order = nearest
+decision = rage
+visit = rage_2
 allies = [first, second]
-warning_ms = 5000
 
 [field rage_2]
 after_selection = rage_2
 place = launch
-radius_mm = 8229
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 410
-include_party = true
+effect = rage
 
-[visit lucent_2]
-offset_ms = 13000
-duration_ms = 2300
-repeat_ms = 17000
-count = 21
-
-[selection lucent_2]
-visit = lucent_2
+[action lucent_2]
 source = aelandra
-order = seeded
+decision = lucent
+timing = { offset_ms = 13000, duration_ms = 2300, repeat_ms = 17000, count = 21 }
 seed = 112
 
 [field beam_2]
 after_selection = lucent_2
 place = lock
-radius_mm = 3429
-warning_ms = 2000
-lifetime_ms = 33
-damage = 300
-include_party = true
+effect = beam
 
-[visit glaive_2]
-offset_ms = 17500
-duration_ms = 2400
-repeat_ms = 21000
-count = 17
-
-[selection glaive_2]
-visit = glaive_2
+[action glaive_2]
 source = aelandra
-order = farthest
+decision = glaive
+timing = { offset_ms = 17500, duration_ms = 2400, repeat_ms = 21000, count = 17 }
 allies = [first, second]
-action = chain
-hit = { ability = glaive, entry = hit }
-jumps = 3
-jump_radius_mm = 6171
-numerator = 6
-denominator = 5
-rounding = nearest
-damage_cap = 240
-warning_ms = 1200
 
 [wave_schedule sentinel_waves]
 lanes = canopy
@@ -231,24 +182,8 @@ required_packets = 0
 require_clear = false
 
 packets = [
-    { after_ms = 24000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 44000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 64000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 84000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 104000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 124000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 144000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 164000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 184000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 204000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 224000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 244000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 264000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 284000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 304000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 324000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 344000, start_lane = 1, members = [sentinel, sentinel], size = 2 },
-    { after_ms = 364000, start_lane = 2, members = [sentinel, sentinel], size = 2 },
+    { after_ms = 24000, repeat_ms = 20000, count = 18, start_lanes = [1, 2],
+      members = [sentinel, sentinel], size = 2 },
 ]
 
 [wave_schedule talon_waves]
@@ -259,18 +194,8 @@ required_packets = 0
 require_clear = false
 
 packets = [
-    { after_ms = 36000, start_lane = 1, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 66000, start_lane = 2, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 96000, start_lane = 1, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 126000, start_lane = 2, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 156000, start_lane = 1, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 186000, start_lane = 2, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 216000, start_lane = 1, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 246000, start_lane = 2, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 276000, start_lane = 1, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 306000, start_lane = 2, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 336000, start_lane = 1, members = [talon, talon], size = "min(N, 2)" },
-    { after_ms = 366000, start_lane = 2, members = [talon, talon], size = "min(N, 2)" },
+    { after_ms = 36000, repeat_ms = 30000, count = 12, start_lanes = [1, 2],
+      members = [talon, talon], size = "min(N, 2)" },
 ]
 
 [wave_schedule claw_waves]
@@ -281,12 +206,7 @@ required_packets = 0
 require_clear = false
 
 packets = [
-    { after_ms = 66000, start_lane = 1, members = [claw], size = 1 },
-    { after_ms = 126000, start_lane = 1, members = [claw], size = 1 },
-    { after_ms = 186000, start_lane = 1, members = [claw], size = 1 },
-    { after_ms = 246000, start_lane = 1, members = [claw], size = 1 },
-    { after_ms = 306000, start_lane = 1, members = [claw], size = 1 },
-    { after_ms = 366000, start_lane = 1, members = [claw], size = 1 },
+    { after_ms = 66000, repeat_ms = 60000, count = 6, start_lane = 1, members = [claw], size = 1 },
 ]
 
 [visit moonfire]
@@ -333,25 +253,15 @@ duration_ms = 7000
 repeat_ms = 43000
 count = 6
 
-[selection cyclone]
-visit = cyclone
+[action cyclone]
 source = minderel
-order = farthest
+visit = cyclone
 allies = [first, second]
-action = path
-warning_ms = 1500
-travel_ms = 2500
-radius_mm = 2057
-contact_limit = 20
-returning = true
-hit = { ability = cyclone, entry = hit }
 
 [field suffocation]
 after_selection = cyclone
 place = crossing
-carry_ms = 6000
-healing_loss_percent = 75
-freeze_ms = 6000
+effect = suffocation
 
 [visit trade]
 after_visit = released
@@ -360,50 +270,15 @@ duration_ms = 1200
 repeat_ms = 45000
 count = 6
 
-[selection trade]
-visit = trade
+[action trade]
 source = minderel
-order = focus
+visit = trade
 allies = [first, second]
-action = strike
-hit = { ability = faerie_cut, entry = hit }
-exchange = true
-warning_ms = 200
 
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 3500
-grants = [restore, shock, fire_strike, cleanse_magic, cleanse_curse]
-
-[grant/interaction restore]
-definition = restore
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction shock]
-definition = shock
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction fire_strike]
-definition = fire_strike
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cleanse_magic]
-definition = cleanse_magic
-slot = 4
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cleanse_curse]
-definition = cleanse_curse
-slot = 5
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [{ id = restore, slot = 1 }, { id = shock, slot = 2 }, { id = fire_strike, slot = 3 }, { id = cleanse_magic, slot = 4 }, { id = cleanse_curse, slot = 5 }]
 
 [interaction/pull ready]
 site = ready

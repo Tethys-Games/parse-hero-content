@@ -1,0 +1,6 @@
+effect tortured_minds
+
+[area]
+carry_ms = 10000
+carry_damage = 40
+carry_pulse_ms = 2000

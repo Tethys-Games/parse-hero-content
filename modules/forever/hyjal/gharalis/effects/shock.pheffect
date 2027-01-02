@@ -1,0 +1,8 @@
+effect shock
+
+[area]
+warning_ms = 2000
+radius_mm = 100000
+include_party = true
+damage = 160
+lifetime_ms = 33

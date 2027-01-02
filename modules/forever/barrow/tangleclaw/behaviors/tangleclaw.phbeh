@@ -10,3 +10,8 @@ candidates = [claw]
 [invoke claw]
 member = claw
 recipient = { cohort = base_party, order = focus, movement = hold, first_after_ms = 1000, range_mm = 2500 }
+
+[decision chain_lightning]
+timing = { offset_ms = 6000, duration_ms = 3100, repeat_ms = 14500, count = 13 }
+order = seeded
+pattern = lightning

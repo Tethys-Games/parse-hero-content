@@ -1,0 +1,9 @@
+effect slam
+
+[area]
+warning_ms = 3000
+lifetime_ms = 33
+radius_mm = 10286
+damage = 610
+include_party = true
+marker = scatter

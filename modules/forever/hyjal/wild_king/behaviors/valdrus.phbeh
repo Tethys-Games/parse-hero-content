@@ -5,14 +5,11 @@ initial_state = fight
 policies = [cosmic_wrath, claw]
 
 [policy/fixed cosmic_wrath]
-invoke = cosmic_wrath
+member = cosmic_wrath
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 12000 }
 clock = combat_start
 first_after_ms = 1800
 repeat_ms = 2500
-
-[invoke cosmic_wrath]
-member = cosmic_wrath
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 12000 }
 
 [policy/ready claw]
 candidates = [claw]
@@ -20,3 +17,45 @@ candidates = [claw]
 [invoke claw]
 member = claw
 recipient = { cohort = base_party, order = focus, movement = hold, first_after_ms = 1000, range_mm = 2500 }
+
+[decision rend_rake]
+cohort = roles
+order = focus
+pattern = dire_laceration
+
+[decision rend_wound]
+cohort = roles
+order = focus
+pattern = dire_laceration
+
+[decision spark_arc]
+order = focus
+pattern = lightning
+
+[decision spark_storm]
+order = focus
+pattern = lightning
+
+[decision poison_venom]
+order = seeded
+seed = 712
+reference_humans = 18
+count = 5
+
+[decision overlap]
+order = seeded
+seed = 712
+reference_humans = 18
+count = 5
+
+[decision panic_fear]
+order = seeded
+seed = 917
+reference_humans = 18
+count = 5
+
+[decision leap]
+order = farthest
+range_mm = 85000
+travel_ms = 1500
+rush = true

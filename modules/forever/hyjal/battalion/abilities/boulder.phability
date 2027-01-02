@@ -10,3 +10,11 @@ payment = none
 
 [payload/damage]
 amount = 435
+
+[pattern]
+action = path
+warning_ms = 1600
+travel_ms = 2600
+radius_mm = 2057
+contact_limit = 20
+entry = hit

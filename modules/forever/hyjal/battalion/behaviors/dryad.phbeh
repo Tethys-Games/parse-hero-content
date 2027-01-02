@@ -10,10 +10,7 @@ stop_distance_mm = 150
 policies = [dryad_hit]
 
 [policy/fixed dryad_hit]
-invoke = dryad_hit
-first_after_ms = 1250
-repeat_ms = 2600
-
-[invoke dryad_hit]
 member = dryad_hit
 recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
+first_after_ms = 1250
+repeat_ms = 2600

@@ -43,7 +43,11 @@ guard_windows = [{ during = aegis, absorb_per_human = 100, overflow = pass }, { 
 [role first]
 npc = defender
 site = first
-stations = [{ during = vaelorian, site = first, assigned = false }, { during = brand, site = fire_exit, assigned = false }, { during = second_brand, site = fire_exit, assigned = false }]
+stations = [
+    { during = vaelorian, site = first, assigned = false },
+    { during = brand, site = fire_exit, assigned = false },
+    { during = second_brand, site = fire_exit, assigned = false }
+]
 required_for_victory = false
 alliance = party
 recovery = 76
@@ -138,48 +142,31 @@ after_visit = vaelorian
 offset_ms = 14000
 duration_ms = 2200
 
-[selection kindling]
-visit = kindling
+[action kindling]
 source = vaelorian
-order = seeded
-seed = 8735
-count = 5
-reference_humans = 17
+visit = kindling
 
 [field kindling]
 after_selection = kindling
 place = carrier
-carry_ms = 9000
-carry_pulse_ms = 1500
-carry_damage = 132
-splash_mm = 3429
 cure_grant = cleanse_magic
 cure_priority = 4
+effect = kindling
 
 [visit brand]
 after_visit = vaelorian
 offset_ms = 21000
 duration_ms = 6800
 
-[selection brand]
-visit = brand
+[action brand]
 source = vaelorian
-order = focus
+visit = brand
 allies = [first, second, third]
-action = strike
-hit = { ability = brand, entry = hit }
-exchange = true
 
 [field brand]
 after_selection = brand
 place = carrier
-carry_ms = 5000
-reentry_ms = 2000
-lifetime_ms = 30000
-radius_mm = 3429
-pulse_ms = 1000
-damage = 165
-include_party = true
+effect = brand
 
 [visit demon]
 after_visit = vaelorian
@@ -188,37 +175,24 @@ duration_ms = 12000
 signal_from = vaelorian
 signal = spread
 
-[selection demon]
-visit = demon
+[action demon]
 source = vaelorian
-order = focus
+visit = demon
 allies = [first, second, third]
-action = strike
-hit = { ability = demon, entry = hit }
-exchange = true
-clear_threat = true
 
 [visit chaos]
 after_visit = vaelorian
 offset_ms = 36000
 duration_ms = 2200
 
-[selection chaos]
-visit = chaos
+[action chaos]
 source = vaelorian
-order = seeded
-seed = 883
-count = 3
-reference_humans = 17
+visit = chaos
 
 [field chaos]
 after_selection = chaos
 place = lock
-radius_mm = 5486
-warning_ms = 2000
-lifetime_ms = 33
-damage = 360
-include_party = true
+effect = chaos
 
 [visit boulder]
 after_visit = basaltus
@@ -227,64 +201,35 @@ duration_ms = 4600
 repeat_ms = 21000
 count = 2
 
-[selection boulder]
-visit = boulder
+[action boulder]
 source = basaltus
-order = farthest
-action = path
-warning_ms = 1600
-travel_ms = 2600
-radius_mm = 2057
-contact_limit = 20
-hit = { ability = boulder, entry = hit }
+visit = boulder
 
 [visit avalanche]
 after_visit = basaltus
 offset_ms = 27000
 duration_ms = 1100
 
-[selection avalanche]
-visit = avalanche
+[action avalanche]
 source = basaltus
-order = focus
+visit = avalanche
 allies = [first, second, third]
-action = frontal
-range_mm = 80000
-angle_cdeg = 36000
-share = false
-warning_ms = 1000
-throw_mm = 6171
-throw_ms = 500
-hit = { ability = avalanche, entry = hit }
 
 [visit bloom]
 after_visit = astraea
 offset_ms = 10000
 duration_ms = 2200
 
-[selection bloom]
-visit = bloom
+[action bloom]
 source = astraea
-order = seeded
-seed = 341
+visit = bloom
 
 [field bloom]
 after_selection = bloom
 place = carrier
-carry_ms = 5000
 cure_grant = cleanse_magic
-pass_after_ms = 2000
-maximum_passes = 4
-motion_ms = 100
-pull_start_mm_per_tick = -2286
-pull_end_mm_per_tick = -2286
-reentry_ms = 2000
-lifetime_ms = 60000
-radius_mm = 6857
-pulse_ms = 1000
-damage = 200
-include_party = true
 cure_priority = 3
+effect = bloom
 
 [visit rend]
 after_visit = astraea
@@ -293,24 +238,15 @@ duration_ms = 500
 repeat_ms = 13000
 count = 4
 
-[selection rend]
-visit = rend
+[action rend]
 source = astraea
-order = focus
+visit = rend
 allies = [first, second, third]
-action = strike
-hit = { ability = rend, entry = hit }
-exchange = true
 
 [field rend]
 after_selection = rend
 place = carrier
-carry_ms = 10000
-reentry_ms = 1000
-radius_mm = 4800
-lifetime_ms = 33
-damage = 485
-include_party = true
+effect = rend
 
 [visit aegis]
 after_visit = astraea
@@ -322,48 +258,33 @@ after_visit = vaelorian_returns
 offset_ms = 14000
 duration_ms = 2200
 
-[selection second_kindling]
-visit = second_kindling
+[action second_kindling]
 source = vaelorian
-order = seeded
-seed = 8735
-count = 5
-reference_humans = 17
+decision = kindling
+visit = second_kindling
 
 [field second_kindling]
 after_selection = second_kindling
 place = carrier
-carry_ms = 9000
-carry_pulse_ms = 1500
-carry_damage = 132
-splash_mm = 3429
 cure_grant = cleanse_magic
 cure_priority = 2
+effect = kindling
 
 [visit second_brand]
 after_visit = vaelorian_returns
 offset_ms = 21000
 duration_ms = 6800
 
-[selection second_brand]
-visit = second_brand
+[action second_brand]
 source = vaelorian
-order = focus
+decision = brand
+visit = second_brand
 allies = [first, second, third]
-action = strike
-hit = { ability = brand, entry = hit }
-exchange = true
 
 [field second_brand]
 after_selection = second_brand
 place = carrier
-carry_ms = 5000
-reentry_ms = 2000
-lifetime_ms = 30000
-radius_mm = 3429
-pulse_ms = 1000
-damage = 165
-include_party = true
+effect = brand
 
 [visit second_demon]
 after_visit = vaelorian_returns
@@ -372,37 +293,26 @@ duration_ms = 12000
 signal_from = vaelorian
 signal = spread
 
-[selection second_demon]
-visit = second_demon
+[action second_demon]
 source = vaelorian
-order = focus
+decision = demon
+visit = second_demon
 allies = [first, second, third]
-action = strike
-hit = { ability = demon, entry = hit }
-exchange = true
-clear_threat = true
 
 [visit second_chaos]
 after_visit = vaelorian_returns
 offset_ms = 36000
 duration_ms = 2200
 
-[selection second_chaos]
-visit = second_chaos
+[action second_chaos]
 source = vaelorian
-order = seeded
-seed = 883
-count = 3
-reference_humans = 17
+decision = chaos
+visit = second_chaos
 
 [field second_chaos]
 after_selection = second_chaos
 place = lock
-radius_mm = 5486
-warning_ms = 2000
-lifetime_ms = 33
-damage = 360
-include_party = true
+effect = chaos
 
 [visit second_boulder]
 after_visit = basaltus_returns
@@ -411,64 +321,38 @@ duration_ms = 4600
 repeat_ms = 21000
 count = 2
 
-[selection second_boulder]
-visit = second_boulder
+[action second_boulder]
 source = basaltus
-order = farthest
-action = path
-warning_ms = 1600
-travel_ms = 2600
-radius_mm = 2057
-contact_limit = 20
-hit = { ability = boulder, entry = hit }
+decision = boulder
+visit = second_boulder
 
 [visit second_avalanche]
 after_visit = basaltus_returns
 offset_ms = 27000
 duration_ms = 1100
 
-[selection second_avalanche]
-visit = second_avalanche
+[action second_avalanche]
 source = basaltus
-order = focus
+decision = avalanche
+visit = second_avalanche
 allies = [first, second, third]
-action = frontal
-range_mm = 80000
-angle_cdeg = 36000
-share = false
-warning_ms = 1000
-throw_mm = 6171
-throw_ms = 500
-hit = { ability = avalanche, entry = hit }
 
 [visit second_bloom]
 after_visit = astraea_returns
 offset_ms = 10000
 duration_ms = 2200
 
-[selection second_bloom]
-visit = second_bloom
+[action second_bloom]
 source = astraea
-order = seeded
-seed = 341
+decision = bloom
+visit = second_bloom
 
 [field second_bloom]
 after_selection = second_bloom
 place = carrier
-carry_ms = 5000
 cure_grant = cleanse_magic
-pass_after_ms = 2000
-maximum_passes = 4
-motion_ms = 100
-pull_start_mm_per_tick = -2286
-pull_end_mm_per_tick = -2286
-reentry_ms = 2000
-lifetime_ms = 60000
-radius_mm = 6857
-pulse_ms = 1000
-damage = 200
-include_party = true
 cure_priority = 1
+effect = bloom
 
 [visit second_rend]
 after_visit = astraea_returns
@@ -477,24 +361,16 @@ duration_ms = 500
 repeat_ms = 13000
 count = 4
 
-[selection second_rend]
-visit = second_rend
+[action second_rend]
 source = astraea
-order = focus
+decision = rend
+visit = second_rend
 allies = [first, second, third]
-action = strike
-hit = { ability = rend, entry = hit }
-exchange = true
 
 [field second_rend]
 after_selection = second_rend
 place = carrier
-carry_ms = 10000
-reentry_ms = 1000
-radius_mm = 4800
-lifetime_ms = 33
-damage = 485
-include_party = true
+effect = rend
 
 [visit second_aegis]
 after_visit = astraea_returns
@@ -502,24 +378,9 @@ offset_ms = 28000
 duration_ms = 18500
 
 # One chain leader at a time. No eligible Huntress means a skipped attack.
-[visit glaive]
-offset_ms = 26000
-repeat_ms = 15000
-count = 19
-duration_ms = 1200
-
-[selection glaive]
-visit = glaive
+[action glaive]
 source = huntress
-order = nearest
 allies = [first, second, third]
-action = chain
-hit = { ability = glaive, entry = hit }
-range_mm = 18000
-warning_ms = 1000
-jumps = 3
-jump_radius_mm = 5486
-add_per_jump = 10
 
 [wave_schedule troops]
 lanes = gap
@@ -529,35 +390,14 @@ required_packets = 0
 require_clear = false
 
 packets = [
-    { after_ms = 21000, start_lane = 1, members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
-    { after_ms = 81000, start_lane = 1, members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
-    { after_ms = 141000, start_lane = 1, members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
-    { after_ms = 201000, start_lane = 1, members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
-    { after_ms = 261000, start_lane = 1, members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
+    { after_ms = 21000, repeat_ms = 60000, count = 5, start_lane = 1,
+      members = [archer, huntress, bear, dryad, sapling, archer], size = "min(N + 4, 6)" },
 ]
 
 [interaction/grant_choices supplies]
 site = supplies
 range_mm = 3500
-grants = [cleanse_magic, cleanse_poison, sweep]
-
-[grant/interaction cleanse_magic]
-definition = cleanse_magic
-slot = 1
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction cleanse_poison]
-definition = cleanse_poison
-slot = 2
-placement = supplemental
-cooldown_owner = entitlement
-
-[grant/interaction sweep]
-definition = sweep
-slot = 3
-placement = supplemental
-cooldown_owner = entitlement
+personal_tools = [{ id = cleanse_magic, slot = 1 }, { id = cleanse_poison, slot = 2 }, { id = sweep, slot = 3 }]
 
 [interaction/pull ready]
 site = ready

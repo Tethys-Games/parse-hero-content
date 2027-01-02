@@ -1,8 +1,0 @@
-class anara
-player_selectable = false
-abilities = [{ definition = strike, resource = energy }, { definition = moonfire, resource = energy }, { definition = lunar_mark, resource = energy }, { definition = umbral_mark, resource = energy }]
-
-[resource/bounded_int energy]
-maximum = 100
-initial = 100
-primary = true

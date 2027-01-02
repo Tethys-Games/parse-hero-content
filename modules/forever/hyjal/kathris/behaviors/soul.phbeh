@@ -31,9 +31,6 @@ after_ms = 19967
 policies = [malady]
 
 [policy/fixed malady]
-invoke = malady
+member = malady
 first_after_ms = 1
 repeat_ms = 300000
-
-[invoke malady]
-member = malady

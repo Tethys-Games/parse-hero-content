@@ -4,4 +4,4 @@ effect woven_web
 radius_mm = 32229
 inner_radius_mm = 22629
 lifetime_ms = 215967
-speed_permille = 450
+speed = 45%

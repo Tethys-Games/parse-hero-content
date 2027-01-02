@@ -1,6 +1,6 @@
 # Forever · ground, movement and recovery
 
-Open each linked encounter for the defender assignments, Pull, visit clocks, selections and fields. Its sibling map owns the floor and named sites. The module’s behaviors and abilities own ordinary attacks. The source keys below refer to the supplied design and guide index. Timings, losses, stations and unsettled guide readings are local practice choices.
+Open each linked encounter for the defender assignments, Pull, shared openings and placement of hazards. Its sibling map owns the floor and named sites. Follow the NPC to its behavior for ordinary requests and scheduled decisions, then to abilities for attack patterns and effects for lasting hazards. The source keys below refer to the supplied design and guide index. Timings, losses, stations and unsettled guide readings are local practice choices.
 
 Each boss requires the stated work per human enrolled at Pull. The human and defender health limits are 1,000 and 2,000. Recovery is HP per second, human first. Each encounter starts two real defenders. An assignment still needs reach, and a dead defender cannot take over. Each deadline is a hard failure. Kill the boss to win. Retry starts a fresh attempt, including grants, sites and counters. One yard is 4,800 / 7 mm. The reference attendance is eight humans in Barrow and eighteen in Hyjal.
 

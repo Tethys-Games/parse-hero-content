@@ -3,4 +3,4 @@ behavior = anara
 radius_mm = 790
 height_mm = 2350
 health = 1880
-class = anara
+abilities = [strike, moonfire, lunar_mark, umbral_mark]

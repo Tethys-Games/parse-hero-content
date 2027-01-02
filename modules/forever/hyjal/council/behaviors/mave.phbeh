@@ -26,30 +26,21 @@ to = poison
 after_ms = 33500
 
 [policy/fixed tranquility]
-invoke = tranquility
+member = tranquility
+recipient = { cohort = self, exclude_self = false }
 clock = combat_start
 first_after_ms = 21000
 repeat_ms = 21000
 
-[invoke tranquility]
-member = tranquility
-recipient = { cohort = self, exclude_self = false }
-
 [policy/fixed rejuvenation]
-invoke = rejuvenation
+member = rejuvenation
+recipient = { cohort = self, exclude_self = false }
 clock = combat_start
 first_after_ms = 6000
 repeat_ms = 18000
 
-[invoke rejuvenation]
-member = rejuvenation
-recipient = { cohort = self, exclude_self = false }
-
 [policy/fixed swarm]
-invoke = swarm
-first_after_ms = 1
-repeat_ms = 200
-
-[invoke swarm]
 member = swarm
 recipient = { cohort = enrolled_humans, order = cycling, movement = hold, range_mm = 60000, group_maximum = 5, reference_humans = 16 }
+first_after_ms = 1
+repeat_ms = 200

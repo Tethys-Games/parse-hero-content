@@ -10,3 +10,10 @@ payment = none
 
 [payload/damage]
 amount = 390
+
+[pattern]
+action = strike
+entry = hit
+throw_mm = 8914
+throw_ms = 650
+exchange = true

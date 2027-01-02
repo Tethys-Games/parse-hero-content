@@ -1,0 +1,9 @@
+effect blizzard
+
+[area]
+radius_mm = 100000
+damage_category = [magical.frost]
+include_party = true
+lifetime_ms = 10000
+pulse_ms = 2000
+damage = 136

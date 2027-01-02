@@ -10,10 +10,20 @@ stop_distance_mm = 150
 policies = [swing]
 
 [policy/fixed swing]
-invoke = swing
+member = swing
+recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }
 first_after_ms = 1400
 repeat_ms = 2000
 
-[invoke swing]
-member = swing
-recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }
+[decision ricochet]
+order = nearest
+pattern = ricochet
+
+[decision shot]
+order = focus
+pattern = charged_shot
+
+[decision rain]
+order = farthest
+warning_ms = 1000
+travel_ms = 1500

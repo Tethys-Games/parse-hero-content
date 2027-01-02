@@ -5,24 +5,18 @@ initial_state = fight
 policies = [claw, pierce]
 
 [policy/fixed claw]
-invoke = claw
+member = claw
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 1000
 repeat_ms = 2000
 
-[invoke claw]
-member = claw
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
-
 [policy/fixed pierce]
-invoke = pierce
+member = pierce
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 12000 }
 clock = combat_start
 first_after_ms = 11000
 repeat_ms = 15000
-
-[invoke pierce]
-member = pierce
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 12000 }
 
 [decision ruinous_blight]
 timing = { offset_ms = 20000, duration_ms = 500, repeat_ms = 25000, count = 8 }

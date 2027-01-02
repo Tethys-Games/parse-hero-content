@@ -10,10 +10,7 @@ stop_distance_mm = 150
 policies = [limb]
 
 [policy/fixed limb]
-invoke = limb
-first_after_ms = 1000
-repeat_ms = 2200
-
-[invoke limb]
 member = limb
 recipient = { cohort = base_party, order = nearest, movement = approach, range_mm = 60000 }
+first_after_ms = 1000
+repeat_ms = 2200

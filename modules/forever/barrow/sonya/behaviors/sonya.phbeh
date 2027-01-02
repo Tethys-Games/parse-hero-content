@@ -10,10 +10,29 @@ stop_distance_mm = 150
 policies = [swing]
 
 [policy/fixed swing]
-invoke = swing
+member = swing
+recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }
 first_after_ms = 1400
 repeat_ms = 2000
 
-[invoke swing]
-member = swing
-recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }
+[decision kick]
+order = focus
+pattern = kick
+
+[decision strike]
+pattern = shadow_strike
+
+[decision blink]
+timing = { offset_ms = 22000, repeat_ms = 27000, count = 14, duration_ms = 1000 }
+order = farthest
+travel_ms = 1500
+range_mm = 90000
+rush = true
+
+[decision fan]
+timing = { offset_ms = 23500, repeat_ms = 27000, count = 14, duration_ms = 1000 }
+pattern = fan
+
+[decision dive]
+order = seeded
+warning_ms = 3000

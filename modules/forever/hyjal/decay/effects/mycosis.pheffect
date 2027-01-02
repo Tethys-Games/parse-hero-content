@@ -1,0 +1,10 @@
+effect mycosis
+
+[area]
+radius_mm = 2057
+lifetime_ms = 300000
+carry_ms = 12000
+carry_damage = 150
+carry_pulse_ms = 1000
+reentry_ms = 1000
+secondary_limit = 48

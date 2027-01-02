@@ -18,7 +18,16 @@ site = first
 required_for_victory = false
 alliance = party
 recovery = 89
-stations = [{ during = initial, site = outside, assigned = true }, { during = initial, site = side, assigned = false }, { during = south, site = outside_south, assigned = true }, { during = south, site = side_south, assigned = false }, { during = southwest, site = outside_southwest, assigned = true }, { during = southwest, site = side_southwest, assigned = false }, { during = west, site = outside_west, assigned = true }, { during = west, site = side_west, assigned = false }]
+stations = [
+    { during = initial, site = outside, assigned = true },
+    { during = initial, site = side, assigned = false },
+    { during = south, site = outside_south, assigned = true },
+    { during = south, site = side_south, assigned = false },
+    { during = southwest, site = outside_southwest, assigned = true },
+    { during = southwest, site = side_southwest, assigned = false },
+    { during = west, site = outside_west, assigned = true },
+    { during = west, site = side_west, assigned = false }
+]
 
 [role second]
 npc = defender
@@ -26,7 +35,16 @@ site = second
 required_for_victory = false
 alliance = party
 recovery = 89
-stations = [{ during = initial, site = outside, assigned = true }, { during = initial, site = bench, assigned = false }, { during = south, site = outside_south, assigned = true }, { during = south, site = bench_south, assigned = false }, { during = southwest, site = outside_southwest, assigned = true }, { during = southwest, site = bench_southwest, assigned = false }, { during = west, site = outside_west, assigned = true }, { during = west, site = bench_west, assigned = false }]
+stations = [
+    { during = initial, site = outside, assigned = true },
+    { during = initial, site = bench, assigned = false },
+    { during = south, site = outside_south, assigned = true },
+    { during = south, site = bench_south, assigned = false },
+    { during = southwest, site = outside_southwest, assigned = true },
+    { during = southwest, site = bench_southwest, assigned = false },
+    { during = west, site = outside_west, assigned = true },
+    { during = west, site = bench_west, assigned = false }
+]
 
 [composition/pull]
 roles = [decay, first, second]
@@ -50,56 +68,24 @@ duration_ms = 51000
 offset_ms = 137000
 duration_ms = 51000
 
-[visit breath]
-offset_ms = 16000
-duration_ms = 100
-repeat_ms = 18000
-count = 9
-
-[selection rot]
-visit = breath
+[action rot]
 source = decay
-order = focus
 allies = [first, second]
-action = frontal
-angle_cdeg = 6000
-range_mm = 10286
-share = false
-exchange = true
-hit = { ability = rotting_breath, entry = hit }
 
 [field unhealed]
 after_selection = rot
 place = contact
-carry_ms = 30000
-healing_loss_percent = 25
+effect = unhealed
 
 # Provisional 3 yd edge and 1 s re-entry grace. The finite reserve is for secondary infections.
-[visit mycosis]
-offset_ms = 11000
-duration_ms = 100
-repeat_ms = 13000
-count = 12
-
-[selection infection]
-visit = mycosis
+[action infection]
 source = decay
-order = seeded
-count = 3
-seed = 2704
-reference_humans = 18
 
 [field mycosis]
 after_selection = infection
 place = carrier
-radius_mm = 2057
-lifetime_ms = 300000
-carry_ms = 12000
-carry_damage = 150
-carry_pulse_ms = 1000
 cure_grant = disease_cure
-reentry_ms = 1000
-secondary_limit = 48
+effect = mycosis
 
 # Putrefaction samples occupied points every 2 s through the 8 s channel. All bursts share the same clock per victim.
 [visit sample_1]
@@ -110,102 +96,57 @@ duration_ms = 8000
 repeat_ms = 51000
 count = 3
 
-[selection mushrooms_1]
-visit = sample_1
+[action mushrooms_1]
 source = decay
-order = seeded
-count = 3
+decision = mushrooms
+visit = sample_1
 seed = 71
 
 [field burst_1]
 after_selection = mushrooms_1
 place = lock
-radius_mm = 3429
-warning_ms = 5000
-lifetime_ms = 33
-damage = 350
-lockout_ms = 3000
+effect = burst
 
-[visit sample_2]
-offset_ms = 29000
-duration_ms = 100
-repeat_ms = 51000
-count = 3
-
-[selection mushrooms_2]
-visit = sample_2
+[action mushrooms_2]
 source = decay
-order = seeded
-count = 3
+decision = mushrooms
+timing = { offset_ms = 29000, duration_ms = 100, repeat_ms = 51000, count = 3 }
 seed = 72
 
 [field burst_2]
 after_selection = mushrooms_2
 place = lock
-radius_mm = 3429
-warning_ms = 5000
-lifetime_ms = 33
-damage = 350
-lockout_ms = 3000
 lockout_with = burst_1
+effect = burst
 
-[visit sample_3]
-offset_ms = 31000
-duration_ms = 100
-repeat_ms = 51000
-count = 3
-
-[selection mushrooms_3]
-visit = sample_3
+[action mushrooms_3]
 source = decay
-order = seeded
-count = 3
+decision = mushrooms
+timing = { offset_ms = 31000, duration_ms = 100, repeat_ms = 51000, count = 3 }
 seed = 73
 
 [field burst_3]
 after_selection = mushrooms_3
 place = lock
-radius_mm = 3429
-warning_ms = 5000
-lifetime_ms = 33
-damage = 350
-lockout_ms = 3000
 lockout_with = burst_1
+effect = burst
 
-[visit sample_4]
-offset_ms = 33000
-duration_ms = 100
-repeat_ms = 51000
-count = 3
-
-[selection mushrooms_4]
-visit = sample_4
+[action mushrooms_4]
 source = decay
-order = seeded
-count = 3
+decision = mushrooms
+timing = { offset_ms = 33000, duration_ms = 100, repeat_ms = 51000, count = 3 }
 seed = 74
 
 [field burst_4]
 after_selection = mushrooms_4
 place = lock
-radius_mm = 3429
-warning_ms = 5000
-lifetime_ms = 33
-damage = 350
-lockout_ms = 3000
 lockout_with = burst_1
-
-[visit edge]
-offset_ms = 33
+effect = burst
 
 [field outside]
-visit = edge
+timing = { offset_ms = 33 }
 site = rim
-radius_mm = 100000
-height_mm = 4000
-pulse_ms = 33
-damage = 65535
-include_party = true
+effect = outside
 
 [grant/interaction disease_cure]
 definition = disease_cure

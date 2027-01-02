@@ -10,10 +10,7 @@ stop_distance_mm = 150
 policies = [drain]
 
 [policy/fixed drain]
-invoke = drain
-first_after_ms = 1200
-repeat_ms = 7000
-
-[invoke drain]
 member = drain
 recipient = { cohort = named_role, role = alaro, movement = approach }
+first_after_ms = 1200
+repeat_ms = 7000

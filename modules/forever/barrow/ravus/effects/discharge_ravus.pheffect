@@ -1,0 +1,11 @@
+effect discharge_ravus
+
+[area]
+carry_ms = 6000
+lifetime_ms = 242000
+radius_mm = 4114
+arm_ms = 1000
+pulse_ms = 1000
+damage = 100
+reentry_ms = 1000
+include_party = true

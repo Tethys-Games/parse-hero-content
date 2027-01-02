@@ -10,3 +10,9 @@ payment = none
 
 [payload/damage]
 amount = 120
+
+[pattern]
+action = strike
+entry = hit
+exchange = true
+clear_threat = true

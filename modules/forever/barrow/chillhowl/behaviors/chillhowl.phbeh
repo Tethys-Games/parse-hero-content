@@ -5,21 +5,24 @@ initial_state = fight
 policies = [rime_slam, claw]
 
 [policy/fixed rime_slam]
-invoke = rime_slam
+member = rime_slam
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 8000
 repeat_ms = 10000
 
-[invoke rime_slam]
-member = rime_slam
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
-
 [policy/fixed claw]
-invoke = claw
+member = claw
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 1000
 repeat_ms = 2000
 
-[invoke claw]
-member = claw
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+[decision pair]
+timing = { offset_ms = 12000, duration_ms = 100, repeat_ms = 10000, count = 17 }
+order = farthest
+count = 2
+
+[decision snow_boulder]
+timing = { offset_ms = 16000, duration_ms = 100, repeat_ms = 24000, count = 7 }
+order = farthest

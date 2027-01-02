@@ -1,5 +1,6 @@
 ability purge
 controllers = [player]
+description = "Remove one beneficial magic effect from an enemy."
 
 [activation/instant]
 category = utility

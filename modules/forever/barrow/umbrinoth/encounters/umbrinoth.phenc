@@ -93,22 +93,9 @@ repeat_ms = 21000
 count = 24
 duration_ms = 6000
 
-[visit slash]
-offset_ms = 12000
-repeat_ms = 21000
-count = 24
-duration_ms = 1000
-
-[selection infernal_slash]
-visit = slash
+[action infernal_slash]
 source = umbrinoth
-action = frontal
-order = focus
 allies = [first, near, center, far]
-warning_ms = 1500
-range_mm = 23314
-angle_cdeg = 11000
-hit = { ability = infernal_slash, entry = hit }
 
 [link/tempo exposure]
 trigger = contact
@@ -118,20 +105,10 @@ share_percent = true
 duration_ms = 20000
 percent = 50
 
-[visit rain]
-offset_ms = 31000
-repeat_ms = 32000
-count = 15
-duration_ms = 1000
-
 [field rain]
-visit = rain
+timing = { offset_ms = 31000, repeat_ms = 32000, count = 15, duration_ms = 1000 }
 role = umbrinoth
-radius_mm = 100000
-lifetime_ms = 6000
-damage = 43
-pulse_ms = 500
-include_party = true
+effect = rain
 
 [visit fire]
 signal_from = first
@@ -141,90 +118,48 @@ repeat_ms = 41000
 count = 12
 duration_ms = 6000
 
-[visit trail_1]
-offset_ms = 17500
-repeat_ms = 41000
-count = 12
-duration_ms = 1000
-
-[selection trail_1]
-visit = trail_1
+[action trail_1]
 source = umbrinoth
-cohort = roles
-order = nearest
+decision = trail
+timing = { offset_ms = 17500, repeat_ms = 41000, count = 12, duration_ms = 1000 }
 allies = [first]
 
 [field trail_1]
 after_selection = trail_1
 place = impact
-radius_mm = 2057
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 55
-include_party = true
+effect = trail
 
-[visit trail_2]
-offset_ms = 19000
-repeat_ms = 41000
-count = 12
-duration_ms = 1000
-
-[selection trail_2]
-visit = trail_2
+[action trail_2]
 source = umbrinoth
-cohort = roles
-order = nearest
+decision = trail
+timing = { offset_ms = 19000, repeat_ms = 41000, count = 12, duration_ms = 1000 }
 allies = [first]
 
 [field trail_2]
 after_selection = trail_2
 place = impact
-radius_mm = 2057
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 55
-include_party = true
+effect = trail
 
-[visit trail_3]
-offset_ms = 20500
-repeat_ms = 41000
-count = 12
-duration_ms = 1000
-
-[selection trail_3]
-visit = trail_3
+[action trail_3]
 source = umbrinoth
-cohort = roles
-order = nearest
+decision = trail
+timing = { offset_ms = 20500, repeat_ms = 41000, count = 12, duration_ms = 1000 }
 allies = [first]
 
 [field trail_3]
 after_selection = trail_3
 place = impact
-radius_mm = 2057
-lifetime_ms = 6000
-pulse_ms = 1000
-damage = 55
-include_party = true
+effect = trail
 
 [field separate]
 role = umbrinoth
 after_removal = doom
-placement_limit = 13
-lifetime_ms = 30
-radius_mm = 3429
-damage = 120
-include_party = true
+effect = separate
 
 [field landing]
 role = umbrinoth
 after_removal = chaos
-placement_limit = 12
-warning_ms = 3000
-lifetime_ms = 30
-radius_mm = 6857
-damage = 180
-include_party = true
+effect = landing
 
 [visit north]
 at_work = { role = umbrinoth, remaining = 5040 }
@@ -246,28 +181,18 @@ offset_ms = 1000
 after_visit = west
 duration_ms = 12000
 
-[selection cave_in]
-visit = cave
+[action cave_in]
 source = umbrinoth
-order = seeded
-action = strike
-count = 100
-warning_ms = 4000
-hit = { ability = cave_in, entry = hit }
+visit = cave
 
 [field cave_in]
 after_selection = cave_in
 place = contact
-carry_ms = 2000
-freeze_ms = 2000
+effect = cave_in
 
 [field remains]
 after_defeat = umbrinoth
-warning_ms = 4000
-lifetime_ms = 30
-radius_mm = 10286
-damage = 1000
-include_party = true
+effect = remains
 
 [wave_schedule north_gate]
 lanes = north
@@ -277,10 +202,10 @@ required_packets = 0
 require_clear = false
 
 packets = [
-    { after_visit = north, after_ms = 10000, start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
-    { after_visit = north, after_ms = 15000, start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
-    { after_visit = all_gates, after_ms = 10000, start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
-    { after_visit = all_gates, after_ms = 15000, start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
+    { after_visit = north, after_ms = 10000, repeat_ms = 5000, count = 2,
+      start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
+    { after_visit = all_gates, after_ms = 10000, repeat_ms = 5000, count = 2,
+      start_lane = 1, members = [imp, imp, imp, imp, imp, imp], size = 6 },
 ]
 
 [wave_schedule east_gate]

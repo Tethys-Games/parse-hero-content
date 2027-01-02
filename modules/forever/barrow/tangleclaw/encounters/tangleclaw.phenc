@@ -69,31 +69,9 @@ roles = [tangleclaw, first, second, fire, water, wind, earth, rumbler, prison]
 deadline_ms = 195000
 human_recovery = 34
 
-[visit arc]
-offset_ms = 6000
-duration_ms = 3100
-repeat_ms = 14500
-count = 13
-
-[selection chain_lightning]
-visit = arc
+[action chain_lightning]
 source = tangleclaw
-action = chain
-order = seeded
 allies = [first, second]
-warning_ms = 3000
-jumps = 5
-jump_radius_mm = 8229
-hit = { ability = lightning, entry = hit }
-
-[visit pairs]
-offset_ms = 14000
-duration_ms = 100
-repeat_ms = 46000
-count = 4
-
-[visit surge]
-at_work = { role = tangleclaw, remaining = 483 }
 
 [wave_schedule altars]
 lanes = sockets
@@ -101,12 +79,15 @@ roles = [fire, water, wind, earth]
 entry_ms = 100
 draw = 2
 seed = 1
-visit = pairs
+timing = { offset_ms = 14000, duration_ms = 100, repeat_ms = 46000, count = 4 }
 replenish_at = surge
 pulse_from = fire
 pulse_ms = 3000
 pulse_damage = 120
 pulse_damage_step = 24
+
+[visit surge]
+at_work = { role = tangleclaw, remaining = 483 }
 
 [wave_schedule tremors]
 lanes = quake
@@ -125,14 +106,8 @@ while_alive = wind
 percent = 10
 limit = 30
 
-[visit trap]
-offset_ms = 12000
-duration_ms = 100
-repeat_ms = 12000
-count = 16
-
 [link/restraint bubble]
-visit = trap
+timing = { offset_ms = 12000, duration_ms = 100, repeat_ms = 12000, count = 16 }
 source = water
 release = prison
 external_only = true

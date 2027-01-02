@@ -12,22 +12,12 @@ defenders = [first, second]
 contact_threat = 200
 taunt_ms = 3000
 
-[role first]
-npc = defender
-site = first
-required_for_victory = false
-alliance = party
-recovery = 85
-station = brace
-stations = [{ during = separate, site = back }]
-
-[role second]
-npc = defender
-site = second
-required_for_victory = false
-alliance = party
-recovery = 85
-station = side
+[roles defenders]
+defaults = { npc = defender, required_for_victory = false, alliance = party, recovery = 85 }
+members = [
+    { id = first, site = first, station = brace, stations = [{ during = separate, site = back }] },
+    { id = second, site = second, station = side },
+]
 
 [role fog_lurker]
 npc = fog_lurker
@@ -100,11 +90,7 @@ sight_mm = 15771
 [field leave_water]
 visit = mist
 site = shore
-radius_mm = 100000
-height_mm = 4000
-pulse_ms = 33
-damage = 65535
-include_party = true
+effect = leave_water
 
 [visit beseech]
 signal_from = gloomlurker
@@ -119,35 +105,14 @@ offset_ms = 35700
 duration_ms = 17200
 
 # Mournful Blow pays against the original holder. Normal targeting and real trunk collision remain in force.
-[visit blow]
-offset_ms = 35000
-duration_ms = 100
-repeat_ms = 35000
-count = 7
-
-[selection blow]
-visit = blow
+[action blow]
 source = gloomlurker
-order = focus
 allies = [first, second]
-action = strike
-hit = { ability = mournful_blow, entry = hit }
-throw_mm = 17143
-throw_ms = 700
-
-[visit wail]
-offset_ms = 18000
-duration_ms = 100
-repeat_ms = 18000
-count = 15
 
 [field wail]
-visit = wail
+timing = { offset_ms = 18000, duration_ms = 100, repeat_ms = 18000, count = 15 }
 role = gloomlurker
-radius_mm = 15771
-damage = 270
-lifetime_ms = 33
-include_party = true
+effect = wail
 
 # The first pulse is due three seconds after admission. The cry can be heard through fog.
 [visit bank]
@@ -157,12 +122,8 @@ offset_ms = 33000
 visit = bank
 role = bank
 while_alive = bank
-warning_ms = 3000
-radius_mm = 100000
-pulse_ms = 3000
-damage = 136
-include_party = true
 signal_grant = call
+effect = agony_bank
 
 [visit east]
 offset_ms = 77000
@@ -171,12 +132,8 @@ offset_ms = 77000
 visit = east
 role = east
 while_alive = east
-warning_ms = 3000
-radius_mm = 100000
-pulse_ms = 3000
-damage = 136
-include_party = true
 signal_grant = call
+effect = agony_bank
 
 [visit west]
 offset_ms = 121000
@@ -185,12 +142,8 @@ offset_ms = 121000
 visit = west
 role = west
 while_alive = west
-warning_ms = 3000
-radius_mm = 100000
-pulse_ms = 3000
-damage = 136
-include_party = true
 signal_grant = call
+effect = agony_bank
 
 [visit south]
 offset_ms = 165000
@@ -199,12 +152,8 @@ offset_ms = 165000
 visit = south
 role = south
 while_alive = south
-warning_ms = 3000
-radius_mm = 100000
-pulse_ms = 3000
-damage = 136
-include_party = true
 signal_grant = call
+effect = agony_bank
 
 [visit bend]
 offset_ms = 209000
@@ -213,12 +162,8 @@ offset_ms = 209000
 visit = bend
 role = bend
 while_alive = bend
-warning_ms = 3000
-radius_mm = 100000
-pulse_ms = 3000
-damage = 136
-include_party = true
 signal_grant = call
+effect = agony_bank
 
 [visit edge]
 offset_ms = 253000
@@ -227,12 +172,8 @@ offset_ms = 253000
 visit = edge
 role = edge
 while_alive = edge
-warning_ms = 3000
-radius_mm = 100000
-pulse_ms = 3000
-damage = 136
-include_party = true
 signal_grant = call
+effect = agony_bank
 
 [grant/interaction call]
 definition = call

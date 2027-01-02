@@ -5,14 +5,11 @@ initial_state = fight
 policies = [cut, affliction]
 
 [policy/fixed cut]
-invoke = cut
+member = cut
+recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 clock = combat_start
 first_after_ms = 400
 repeat_ms = 1800
-
-[invoke cut]
-member = cut
-recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
 
 [invoke moonfire]
 member = moonfire
@@ -36,3 +33,11 @@ recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 60
 
 [policy/ready affliction]
 candidates = [moonfire, bloom, wither, enfeeble, faerie_fire]
+
+[decision cyclone]
+order = farthest
+pattern = cyclone
+
+[decision trade]
+order = focus
+pattern = faerie_cut

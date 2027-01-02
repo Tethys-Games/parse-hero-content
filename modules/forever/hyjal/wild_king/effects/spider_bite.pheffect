@@ -1,0 +1,7 @@
+effect spider_bite
+
+[area]
+radius_mm = 33600
+inner_radius_mm = 6857
+damage = 195
+lifetime_ms = 33

@@ -101,14 +101,8 @@ timing = { offset_ms = 2000 }
 role = nythus
 effect = agony
 
-[visit embrace]
-offset_ms = 30000
-duration_ms = 100
-repeat_ms = 51000
-count = 6
-
 [link/restraint vines]
-visit = embrace
+timing = { offset_ms = 30000, duration_ms = 100, repeat_ms = 51000, count = 6 }
 source = nythus
 release = bramble
 count = 5

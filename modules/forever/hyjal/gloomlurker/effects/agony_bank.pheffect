@@ -1,0 +1,8 @@
+effect agony_bank
+
+[area]
+warning_ms = 3000
+radius_mm = 100000
+pulse_ms = 3000
+damage = 136
+include_party = true

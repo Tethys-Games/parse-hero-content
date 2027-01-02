@@ -16,3 +16,11 @@ repeat_ms = 2000
 [invoke claw]
 member = claw
 recipient = { cohort = base_party, order = focus, movement = hold, range_mm = 2500 }
+
+[decision ravish_ravus]
+order = focus
+pattern = ravish
+
+[decision bomb_ravus]
+order = seeded
+seed = 31

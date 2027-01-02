@@ -1,5 +1,6 @@
 ability pack_stun
 controllers = [player]
+description = "Cast for 1.3 seconds to stun susceptible enemies within 4 m for 3.5 seconds."
 
 [activation/cast]
 category = spell

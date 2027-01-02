@@ -10,3 +10,9 @@ payment = none
 
 [payload/damage]
 amount = 320
+
+[pattern]
+action = chain
+entry = hit
+jumps = 5
+jump_radius_mm = 6857

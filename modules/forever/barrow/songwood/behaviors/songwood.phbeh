@@ -10,10 +10,19 @@ stop_distance_mm = 150
 policies = [swing]
 
 [policy/fixed swing]
-invoke = swing
+member = swing
+recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }
 first_after_ms = 1400
 repeat_ms = 2000
 
-[invoke swing]
-member = swing
-recipient = { cohort = base_party, order = focus, movement = hold, exclude_self = true, range_mm = 2500 }
+[decision orb]
+order = focus
+pattern = intercept
+
+[decision impact]
+pattern = impact
+
+[decision tempest]
+order = seeded
+count = 8
+warning_ms = 800
